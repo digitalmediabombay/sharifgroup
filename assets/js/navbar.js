@@ -839,12 +839,34 @@
 
   // Mount Navbar to Page
   function mountUniversalNavbar(targetSelector) {
-    // Ensure font awesome & fonts are loaded
-    if (!document.querySelector('link[href*="navbar.css"]')) {
+    // Ensure navbar.css is loaded BEFORE injecting #drawer / .mega-dropdown HTML (prevents FOUC)
+    const existingNavCss = document.querySelector('link[href*="navbar.css"]');
+    if (!existingNavCss) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = getAssetUrl('assets/css/navbar.css');
+      link.href = getAssetUrl('assets/css/navbar.css?v=20261128_v2');
+      let mounted = false;
+      const doMount = () => {
+        if (mounted) return;
+        mounted = true;
+        mountUniversalNavbar(targetSelector);
+      };
+      link.onload = doMount;
+      link.onerror = doMount;
       document.head.appendChild(link);
+      setTimeout(doMount, 1500);
+      return;
+    } else if (!existingNavCss.sheet) {
+      let mounted = false;
+      const doMount = () => {
+        if (mounted) return;
+        mounted = true;
+        mountUniversalNavbar(targetSelector);
+      };
+      existingNavCss.addEventListener('load', doMount, { once: true });
+      existingNavCss.addEventListener('error', doMount, { once: true });
+      setTimeout(doMount, 1500);
+      return;
     }
 
     let headerEl = null;
