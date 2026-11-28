@@ -1115,6 +1115,27 @@ function regenerateStaticArticlePages($rootDir, $activeBlogs, $deletedSlugs = []
                 $body = '<p>' . htmlspecialchars($enExcerpt ?: $title, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p>';
             }
 
+            // Strip MS Word / paste-from-editor inline styles from headings (h2, h3, h4)
+            // so our CSS typography rules control sizing consistently across all languages.
+            // This removes font-size, font-weight, margin, line-height from inline style= attrs
+            // on heading tags only — preserving any other legitimate inline styles.
+            if (stripos($body, 'style=') !== false) {
+                // Remove entire style= attribute from h2/h3/h4 tags (MS Word paste noise)
+                $body = preg_replace_callback(
+                    '#(<h[234])\s+style="[^"]*"([^>]*)>#i',
+                    function($m) { return $m[1] . $m[2] . '>'; },
+                    $body
+                );
+                // Also handle style with single quotes
+                $body = preg_replace_callback(
+                    "#(<h[234])\s+style='[^']*'([^>]*)>#i",
+                    function($m) { return $m[1] . $m[2] . '>'; },
+                    $body
+                );
+                // Strip class="MsoNormal" and similar MS Word classes from headings
+                $body = preg_replace('/<h([234])([^>]*)\s+class="Mso[^"]*"([^>]*)>/i', '<h$1$2$3>', $body);
+            }
+
             // Clean description
             $cleanText = trim(preg_replace('/\s+/', ' ', strip_tags($body)));
             $desc = trim($ld['meta_desc'] ?? ($ld['excerpt'] ?? ''));

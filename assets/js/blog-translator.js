@@ -1357,8 +1357,23 @@
         var curLang = (window.getCurrentLanguage ? window.getCurrentLanguage() : null) || getStoredOrInitialLang();
 
         // If the page was ALREADY server-rendered in this exact native language, do NOT overwrite it!
+        // UNLESS the static content is actually in the wrong language (e.g. /zh/ page with English body)
         if (curLang && curLang !== 'en' && curLang !== pageNativeLang) {
             translateStaticArticlePage(curLang);
+        } else if (curLang && curLang !== 'en' && curLang === pageNativeLang) {
+            // Page was SSG-rendered for this language. Verify it actually contains target language content.
+            // If the body is still in English (SSG had stale data), force translate it.
+            var contentCheck = document.querySelector('.article-content');
+            var bodyText = contentCheck ? (contentCheck.textContent || '').trim() : '';
+            var needsTranslate = false;
+            if (bodyText.length > 20) {
+                if (curLang === 'zh' && !/[\u4E00-\u9FFF]/.test(bodyText)) needsTranslate = true;
+                if ((curLang === 'ar' || curLang === 'fa') && !/[\u0600-\u06FF]/.test(bodyText)) needsTranslate = true;
+            }
+            if (needsTranslate) {
+                // Static content is English but page is a non-English URL — force translate
+                translateStaticArticlePage(curLang);
+            }
         }
 
         // Listen for language switch

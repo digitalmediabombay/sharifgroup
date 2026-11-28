@@ -1553,3 +1553,61 @@ html[lang="ar"] .cd-lbl {
 
 /* Global suppression of 'New' badges */
 .sg-badge-new, .nav-new-badge, .nav-new, [data-i18n="nav.newBadge"], .foot-new-row .nav-new-badge { display: none !important; }
+
+/* =========================================================
+   Article Content Typography — Bug Fix (2026-11-28)
+   Forces consistent heading styles inside .article-content
+   regardless of MS Word inline styles, Tailwind font-light,
+   or language-specific font-family overrides.
+   This ensures h2/h3 are ALWAYS bold on ALL languages.
+   ========================================================= */
+.article-content h2 {
+    font-weight: 700 !important;
+    font-size: 1.35rem !important;
+    line-height: 1.4 !important;
+    margin-top: 1.5em !important;
+    margin-bottom: 0.5em !important;
+    color: #171717 !important;
+}
+.article-content h3 {
+    font-weight: 600 !important;
+    font-size: 1.1rem !important;
+    line-height: 1.4 !important;
+    margin-top: 1.2em !important;
+    margin-bottom: 0.4em !important;
+    color: #262626 !important;
+}
+.article-content h4 {
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    line-height: 1.4 !important;
+    margin-top: 1em !important;
+    margin-bottom: 0.3em !important;
+    color: #404040 !important;
+}
+/* Strip MS Word inline font-size overrides on h2 so our CSS size wins */
+.article-content h2[style],
+.article-content h3[style],
+.article-content h4[style] {
+    font-size: inherit !important;
+}
+/* Explicit size re-enforce after style="" stripping (cascade order wins) */
+.article-content h2 { font-size: 1.35rem !important; }
+.article-content h3 { font-size: 1.1rem !important; }
+/* RTL direction for AR/FA article content */
+html[lang="ar"] .article-content h2,
+html[lang="fa"] .article-content h2,
+[dir="rtl"] .article-content h2,
+html[lang="ar"] .article-content h3,
+html[lang="fa"] .article-content h3,
+[dir="rtl"] .article-content h3 {
+    direction: rtl !important;
+    text-align: right !important;
+    font-weight: 700 !important;
+    font-size: 1.35rem !important;
+}
+html[lang="ar"] .article-content h3,
+html[lang="fa"] .article-content h3,
+[dir="rtl"] .article-content h3 {
+    font-size: 1.1rem !important;
+}
