@@ -1171,6 +1171,9 @@ function regenerateStaticArticlePages($rootDir, $activeBlogs, $deletedSlugs = []
                 ['/assets/', '/assets/'],
                 $pageHtml
             );
+            // Bump cache-buster on updated CSS/JS so browsers bypass 30-day max-age cache
+            $pageHtml = ssgPregReplaceLiteral('#/assets/css/multilingual\.css(?:\?v=[^"\'\s]+)?#i', '/assets/css/multilingual.css?v=20261128_v2', $pageHtml);
+            $pageHtml = ssgPregReplaceLiteral('#/assets/js/blog-translator\.js(?:\?v=[^"\'\s]+)?#i', '/assets/js/blog-translator.js?v=20261128_v2', $pageHtml);
 
             // 0b. Enforce document dir and lang
             $pageHtml = ssgPregReplaceLiteral('#<html[^>]*>#is', '<html class="scroll-smooth" dir="' . $info['dir'] . '" lang="' . $lang . '">', $pageHtml, 1);
