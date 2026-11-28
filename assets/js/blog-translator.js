@@ -811,6 +811,9 @@
     // Automatically translates blog/<slug>/index.html pages into AR / FA / ZH
     // =========================================================================
     var originalStaticData = null;
+    // pageNativeLang: the language this page was SSG-rendered in (detected from URL path)
+    // e.g. 'ar' for /ar/blog/..., 'zh' for /zh/blog/..., 'en' otherwise
+    var _pageNativeLang = 'en';
 
     function getArticleSlugFromPath() {
         var path = (window.location && window.location.pathname) ? window.location.pathname : '';
@@ -1152,7 +1155,18 @@
             }
 
             // 4. Content HTML
-            var contentHtml = (curatedArt && curatedArt.content) || (baseArt && baseArt.content);
+            // When the page was SSG-rendered for this language (curLang === _pageNativeLang),
+            // always restore from originalStaticData.content (the SSG HTML) instead of the
+            // auto-translated JSON body. This preserves h2 bold/styling from the original HTML
+            // and prevents the font-shrink-on-reload bug caused by overwriting SSG content
+            // with a plain-text auto-translated version from the JSON dataset.
+            var contentHtml = null;
+            if (curLang === _pageNativeLang && originalStaticData && originalStaticData.content) {
+                // Native language page: always use the SSG-baked HTML as the source of truth
+                contentHtml = originalStaticData.content;
+            } else {
+                contentHtml = (curatedArt && curatedArt.content) || (baseArt && baseArt.content);
+            }
             if (contentHtml && contentHtml.trim()) {
                 contentEl.innerHTML = sanitizeLocalizedText(contentHtml, curLang);
             }
@@ -1349,18 +1363,19 @@
 
         var pathname = (window.location && window.location.pathname) ? window.location.pathname : '';
         var segments = pathname.split('/').filter(Boolean);
-        var pageNativeLang = 'en';
+        // Detect which language this page was SSG-rendered in (from URL prefix)
+        _pageNativeLang = 'en';
         if (segments.length > 0 && ['ar', 'fa', 'zh'].indexOf(segments[0].toLowerCase()) !== -1) {
-            pageNativeLang = segments[0].toLowerCase();
+            _pageNativeLang = segments[0].toLowerCase();
         }
 
         var curLang = (window.getCurrentLanguage ? window.getCurrentLanguage() : null) || getStoredOrInitialLang();
 
         // If the page was ALREADY server-rendered in this exact native language, do NOT overwrite it!
         // UNLESS the static content is actually in the wrong language (e.g. /zh/ page with English body)
-        if (curLang && curLang !== 'en' && curLang !== pageNativeLang) {
+        if (curLang && curLang !== 'en' && curLang !== _pageNativeLang) {
             translateStaticArticlePage(curLang);
-        } else if (curLang && curLang !== 'en' && curLang === pageNativeLang) {
+        } else if (curLang && curLang !== 'en' && curLang === _pageNativeLang) {
             // Page was SSG-rendered for this language. Verify it actually contains target language content.
             // If the body is still in English (SSG had stale data), force translate it.
             var contentCheck = document.querySelector('.article-content');
@@ -1379,6 +1394,9 @@
         // Listen for language switch
         window.addEventListener('languageChanged', function(e) {
             var newLang = (e.detail && e.detail.lang) || (window.getCurrentLanguage && window.getCurrentLanguage()) || 'en';
+            // When switching TO the page's own native language AND originalStaticData is already
+            // captured, the applyData function will use originalStaticData.content (SSG HTML).
+            // For other languages, translateStaticArticlePage fetches and applies the JSON dataset.
             translateStaticArticlePage(newLang);
         });
 
