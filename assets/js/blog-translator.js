@@ -974,7 +974,7 @@
         };
     }
 
-    function translateStaticArticlePage(lang) {
+    function translateStaticArticlePage(lang, onlyRelated) {
         var slug = getArticleSlugFromPath();
         if (!slug) return;
 
@@ -1090,7 +1090,89 @@
             return;
         }
 
-        // Apply translations for target language
+        function translateRelatedGuidesSection(targetLang, dataset) {
+            var relSec = getRelatedSection();
+            if (!relSec) return;
+
+            var rBadge = relSec.querySelector('span.text-luxury-gold');
+            if (rBadge) {
+                var BADGE_TEXTS = {
+                    'ar': 'قراءات موصى بها',
+                    'fa': 'مطالعه پیشنهادی',
+                    'zh': '推荐阅读'
+                };
+                rBadge.textContent = BADGE_TEXTS[targetLang] || 'Recommended Reading';
+            }
+
+            var rH2 = relSec.querySelector('h2');
+            if (rH2) {
+                var HEADING_TEXTS = {
+                    'ar': 'أدلة استشارية ذات صلة',
+                    'fa': 'راهنماهای مشاوره‌ای مرتبط',
+                    'zh': '相关咨询指南'
+                };
+                rH2.textContent = HEADING_TEXTS[targetLang] || 'Related Advisory Guides';
+            }
+
+            var rCards = relSec.querySelectorAll('article, .blog-item');
+            var READ_MORE_TEXTS = {
+                'ar': 'اقرأ المزيد',
+                'fa': 'بیشتر بخوانید',
+                'zh': '阅读全文'
+            };
+            var readMoreText = READ_MORE_TEXTS[targetLang] || 'READ MORE';
+
+            rCards.forEach(function(card, cIdx) {
+                var linkEl = card.querySelector('a[href*="/blog/"]');
+                var href = linkEl ? linkEl.getAttribute('href') : '';
+                var m = href.match(/\/blog\/([^\/]+)/);
+                var cardSlug = m ? m[1] : '';
+
+                // Category
+                var catEl = card.querySelector('.related-category-tag') || card.querySelector('.text-\\[\\#786142\\]') || card.querySelector('.text-luxury-gold.uppercase') || card.querySelector('div.text-\\[11px\\]');
+                if (catEl) {
+                    var transCat = null;
+                    if (cardSlug && dataset && dataset[cardSlug] && dataset[cardSlug].category) {
+                        transCat = translateCategory(dataset[cardSlug].category, targetLang);
+                    } else if (cardSlug && FULL_ARTICLES[cardSlug] && FULL_ARTICLES[cardSlug][targetLang] && FULL_ARTICLES[cardSlug][targetLang].category) {
+                        transCat = translateCategory(FULL_ARTICLES[cardSlug][targetLang].category, targetLang);
+                    }
+                    if (!transCat || /^[A-Za-z\s&]+$/.test(transCat.trim())) {
+                        var rawCat = (catEl.getAttribute('data-category')) ||
+                                     (originalStaticData && originalStaticData.related && originalStaticData.related.cards[cIdx] && originalStaticData.related.cards[cIdx].cat) ||
+                                     catEl.textContent.trim();
+                        if ((!rawCat || rawCat === '') && cardSlug) {
+                            var b = getBaseArticleBySlug(cardSlug);
+                            if (b && b.category) rawCat = b.category;
+                        }
+                        transCat = translateCategory(rawCat, targetLang);
+                    }
+                    if (transCat) catEl.textContent = sanitizeLocalizedText(transCat, targetLang);
+                }
+
+                // Title & Image Alt
+                var titleEl = card.querySelector('h3');
+                var imgEl = card.querySelector('img');
+                var cardTitle = null;
+                if (dataset && dataset[cardSlug] && dataset[cardSlug].title) {
+                    cardTitle = dataset[cardSlug].title;
+                } else if (FULL_ARTICLES[cardSlug] && FULL_ARTICLES[cardSlug][targetLang] && FULL_ARTICLES[cardSlug][targetLang].title) {
+                    cardTitle = FULL_ARTICLES[cardSlug][targetLang].title;
+                } else if (window.getTranslation) {
+                    cardTitle = window.getTranslation('blog.articles.' + cardSlug + '.title', targetLang);
+                }
+                if (cardTitle) {
+                    cardTitle = sanitizeLocalizedText(cardTitle, targetLang);
+                    if (titleEl) titleEl.textContent = cardTitle;
+                    if (imgEl) imgEl.setAttribute('alt', cardTitle);
+                }
+
+                // Read More Button
+                if (linkEl) {
+                    linkEl.textContent = readMoreText;
+                }
+            });
+        }
         function applyData(dataset) {
             var baseArt = (dataset && dataset[slug]) || null;
             var curatedArt = (FULL_ARTICLES[slug] && FULL_ARTICLES[slug][curLang]) || null;
@@ -1250,87 +1332,7 @@
             }
 
             // 8. Related Advisory Guides Section
-            var relSec = getRelatedSection();
-            if (relSec) {
-                var rBadge = relSec.querySelector('span.text-luxury-gold');
-                if (rBadge) {
-                    var BADGE_TEXTS = {
-                        'ar': 'قراءات موصى بها',
-                        'fa': 'مطالعه پیشنهادی',
-                        'zh': '推荐阅读'
-                    };
-                    rBadge.textContent = BADGE_TEXTS[curLang] || 'Recommended Reading';
-                }
-
-                var rH2 = relSec.querySelector('h2');
-                if (rH2) {
-                    var HEADING_TEXTS = {
-                        'ar': 'أدلة استشارية ذات صلة',
-                        'fa': 'راهنماهای مشاوره‌ای مرتبط',
-                        'zh': '相关咨询指南'
-                    };
-                    rH2.textContent = HEADING_TEXTS[curLang] || 'Related Advisory Guides';
-                }
-
-                var rCards = relSec.querySelectorAll('article, .blog-item');
-                var READ_MORE_TEXTS = {
-                    'ar': 'اقرأ المزيد',
-                    'fa': 'بیشتر بخوانید',
-                    'zh': '阅读全文'
-                };
-                var readMoreText = READ_MORE_TEXTS[curLang] || 'READ MORE';
-
-                rCards.forEach(function(card, cIdx) {
-                    var linkEl = card.querySelector('a[href*="/blog/"]');
-                    var href = linkEl ? linkEl.getAttribute('href') : '';
-                    var m = href.match(/\/blog\/([^\/]+)/);
-                    var cardSlug = m ? m[1] : '';
-
-                    // Category
-                    var catEl = card.querySelector('.related-category-tag') || card.querySelector('.text-\\[\\#786142\\]') || card.querySelector('.text-luxury-gold.uppercase') || card.querySelector('div.text-\\[11px\\]');
-                    if (catEl) {
-                        var transCat = null;
-                        if (cardSlug && dataset && dataset[cardSlug] && dataset[cardSlug].category) {
-                            transCat = dataset[cardSlug].category;
-                        } else if (cardSlug && FULL_ARTICLES[cardSlug] && FULL_ARTICLES[cardSlug][curLang] && FULL_ARTICLES[cardSlug][curLang].category) {
-                            transCat = FULL_ARTICLES[cardSlug][curLang].category;
-                        }
-                        if (!transCat) {
-                            var rawCat = (catEl.getAttribute('data-category')) ||
-                                         (originalStaticData && originalStaticData.related && originalStaticData.related.cards[cIdx] && originalStaticData.related.cards[cIdx].cat) ||
-                                         catEl.textContent.trim();
-                            if ((!rawCat || rawCat === '') && cardSlug) {
-                                var b = getBaseArticleBySlug(cardSlug);
-                                if (b && b.category) rawCat = b.category;
-                            }
-                            transCat = translateCategory(rawCat, curLang);
-                        }
-                        if (transCat) catEl.textContent = sanitizeLocalizedText(transCat, curLang);
-                    }
-
-                    // Title & Image Alt
-                    var titleEl = card.querySelector('h3');
-                    var imgEl = card.querySelector('img');
-                    var cardTitle = null;
-                    if (dataset && dataset[cardSlug] && dataset[cardSlug].title) {
-                        cardTitle = dataset[cardSlug].title;
-                    } else if (FULL_ARTICLES[cardSlug] && FULL_ARTICLES[cardSlug][curLang] && FULL_ARTICLES[cardSlug][curLang].title) {
-                        cardTitle = FULL_ARTICLES[cardSlug][curLang].title;
-                    } else if (window.getTranslation) {
-                        cardTitle = window.getTranslation('blog.articles.' + cardSlug + '.title', curLang);
-                    }
-                    if (cardTitle) {
-                        cardTitle = sanitizeLocalizedText(cardTitle, curLang);
-                        if (titleEl) titleEl.textContent = cardTitle;
-                        if (imgEl) imgEl.setAttribute('alt', cardTitle);
-                    }
-
-                    // Read More Button
-                    if (linkEl) {
-                        linkEl.textContent = readMoreText;
-                    }
-                });
-            }
+            translateRelatedGuidesSection(curLang, dataset);
 
             // 9. Localize Consultation & Inquiry Form elements
             if (typeof window.translateConsultationForms === 'function') {
@@ -1341,17 +1343,29 @@
         // 1. If we already have dataset cached, apply immediately!
         var store = window.articlesTranslations && window.articlesTranslations[curLang];
         if (store) {
-            applyData(store);
+            if (onlyRelated) {
+                translateRelatedGuidesSection(curLang, store);
+            } else {
+                applyData(store);
+            }
             return;
         }
 
         // 2. Apply immediately using synchronous localized data / defaults so FAQs & page render instantly
-        applyData(null);
+        if (onlyRelated) {
+            translateRelatedGuidesSection(curLang, null);
+        } else {
+            applyData(null);
+        }
 
         // 3. Always fetch and ensure full dataset is loaded, then apply complete faqs & related guides
         loadArticlesDataset(curLang, function(dataset) {
             if (dataset) {
-                applyData(dataset);
+                if (onlyRelated) {
+                    translateRelatedGuidesSection(curLang, dataset);
+                } else {
+                    applyData(dataset);
+                }
             }
         });
     }
@@ -1388,6 +1402,10 @@
             if (needsTranslate) {
                 // Static content is English but page is a non-English URL — force translate
                 translateStaticArticlePage(curLang);
+            } else {
+                // Main article body is already in target language, but Related Advisory Guides cards
+                // in the static template may still have English titles/categories — translate only that section.
+                translateStaticArticlePage(curLang, true);
             }
         }
 
