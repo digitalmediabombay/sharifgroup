@@ -878,6 +878,11 @@ HTML;
             }
         }
 
+        // Bump asset cache-busters on listing pages too so updated CSS/JS load immediately
+        $html = ssgPregReplaceLiteral('#/assets/css/multilingual\.css(?:\?v=[^"\'\s]+)?#i', '/assets/css/multilingual.css?v=20261128_v2', $html);
+        $html = ssgPregReplaceLiteral('#/assets/js/blog-translator\.js(?:\?v=[^"\'\s]+)?#i', '/assets/js/blog-translator.js?v=20261128_v2', $html);
+        $html = ssgPregReplaceLiteral('#/assets/js/navbar\.js(?:\?v=[^"\'\s]+)?#i', '/assets/js/navbar.js?v=20261128_v2', $html);
+
         // Strict integrity guard: never overwrite an HTML file with NULL, empty, or truncated content
         if (!is_string($html) || strlen($html) < 5000 || stripos($html, '</html>') === false || strpos($html, 'all-blogs-grid') === false) {
             $errors[] = "Refusing to write invalid or truncated HTML for {$filePath}";

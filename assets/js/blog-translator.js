@@ -1430,10 +1430,173 @@
         } catch(e) {}
     }
 
+    // =========================================================================
+    // SPA DETAIL VIEW (#blog-detail-view-container) RELATED GUIDES + STYLING
+    // Ensures clicking a blog card from /blog/ (before refresh) shows the exact
+    // same 3 Related Advisory Guides cards and bold h2 styling as static pages.
+    // =========================================================================
+    function renderSpaRelatedArticles(activeSlug, lang) {
+        var detailContainer = document.getElementById('blog-detail-view-container');
+        var faqWrapper = document.getElementById('detail-faq-wrapper');
+        if (!detailContainer || !faqWrapper) return;
+
+        // Ensure .article-content styling (bold h2/h3) applies in SPA detail view too
+        var bodyEl = document.getElementById('detail-content-body');
+        if (bodyEl && !bodyEl.classList.contains('article-content')) {
+            bodyEl.classList.add('article-content');
+        }
+
+        var curLang = lang || (window.getCurrentLanguage ? window.getCurrentLanguage() : getStoredOrInitialLang()) || 'en';
+        var cleanActive = String(activeSlug || window.currentActiveArticleSlug || '').trim().toLowerCase();
+
+        // Gather candidate articles from pre-rendered CMS blogs, localStorage, or articlesDatabase
+        var pool = [];
+        var seen = {};
+        function addCandidate(item) {
+            if (!item || !item.slug) return;
+            var s = String(item.slug).trim().toLowerCase();
+            if (!s || s === cleanActive || seen[s]) return;
+            seen[s] = true;
+            pool.push(item);
+        }
+
+        var cmsSources = [];
+        try {
+            if (window._data && Array.isArray(window._data.sgcms_blog)) cmsSources = cmsSources.concat(window._data.sgcms_blog);
+            if (Array.isArray(window.__PRE_RENDERED_CMS_BLOGS)) cmsSources = cmsSources.concat(window.__PRE_RENDERED_CMS_BLOGS);
+            var rawLs = localStorage.getItem('sgcms_blog_live');
+            if (rawLs) {
+                var parsedLs = JSON.parse(rawLs);
+                if (Array.isArray(parsedLs)) cmsSources = cmsSources.concat(parsedLs);
+            }
+        } catch (e) {}
+
+        cmsSources.forEach(function(b) {
+            if (!b) return;
+            var st = String(b['status_' + curLang] || b.status_en || b.status || (b.en && b.en.status) || 'published').toLowerCase();
+            if (st === 'draft' || st === 'hidden') return;
+            var s = b.slug || (b.en && b.en.slug) || b.id;
+            var ld = b[curLang] || b.en || b;
+            var title = (ld && ld.title) || (b.en && b.en.title) || b.title || '';
+            if (!s || !title) return;
+            addCandidate({
+                slug: s,
+                title: title,
+                category: b.category || 'Sharif Group Insights',
+                image: b.featured_img || '/assets/images/dubai-office-2.webp'
+            });
+        });
+
+        if (window.articlesDatabase && typeof window.articlesDatabase === 'object') {
+            Object.keys(window.articlesDatabase).forEach(function(k) {
+                var a = window.articlesDatabase[k];
+                if (!a || !a.title) return;
+                addCandidate({
+                    slug: k,
+                    title: a.title,
+                    category: a.category || 'Sharif Group Insights',
+                    image: a.image || '/assets/images/dubai-office-2.webp'
+                });
+            });
+        }
+
+        if (!pool.length) return;
+        var picks = pool.slice(0, 3);
+
+        var sec = document.getElementById('spa-related-articles-section');
+        if (!sec) {
+            sec = document.createElement('section');
+            sec.id = 'spa-related-articles-section';
+            sec.className = 'pt-12 border-t border-neutral-200/80 space-y-8';
+            faqWrapper.parentNode.insertBefore(sec, faqWrapper.nextSibling);
+        }
+
+        var BADGE_TEXTS = { 'ar': 'قراءات موصى بها', 'fa': 'مطالعه پیشنهادی', 'zh': '推荐阅读' };
+        var HEADING_TEXTS = { 'ar': 'أدلة استشارية ذات صلة', 'fa': 'راهنماهای مشاوره‌ای مرتبط', 'zh': '相关咨询指南' };
+        var READ_MORE_TEXTS = { 'ar': 'اقرأ المزيد', 'fa': 'بیشتر بخوانید', 'zh': '阅读全文' };
+
+        var badgeTxt = BADGE_TEXTS[curLang] || 'Recommended Reading';
+        var headingTxt = HEADING_TEXTS[curLang] || 'Related Advisory Guides';
+        var readMoreTxt = READ_MORE_TEXTS[curLang] || 'READ MORE';
+        var prefix = (curLang === 'en') ? '/' : ('/' + curLang + '/');
+
+        function renderCards(dataset) {
+            var cardsHtml = picks.map(function(p) {
+                var cTitle = (dataset && dataset[p.slug] && dataset[p.slug].title) ||
+                             (FULL_ARTICLES[p.slug] && FULL_ARTICLES[p.slug][curLang] && FULL_ARTICLES[p.slug][curLang].title) ||
+                             p.title;
+                cTitle = sanitizeLocalizedText(cTitle, curLang);
+                var rawCat = (dataset && dataset[p.slug] && dataset[p.slug].category) || p.category;
+                var cCat = sanitizeLocalizedText(translateCategory(rawCat, curLang), curLang);
+                var safeTitle = String(cTitle).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                var safeAttrTitle = safeTitle.replace(/"/g, '&quot;');
+                var safeImg = String(p.image || '/assets/images/dubai-office-2.webp').replace(/"/g, '&quot;');
+                var href = prefix + 'blog/' + encodeURIComponent(p.slug) + '/';
+
+                return '<article class="space-y-4 text-left flex flex-col justify-between blog-item bg-white p-5 rounded-2xl border border-neutral-200/70 shadow-sm neon-card-hover">' +
+                    '<div class="space-y-3">' +
+                        '<div class="aspect-[4/3] rounded-xl overflow-hidden bg-neutral-100 shadow-sm">' +
+                            '<img alt="' + safeAttrTitle + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="' + safeImg + '" onerror="this.onerror=null;this.src=\'/assets/images/dubai-office-2.webp\'" loading="lazy" decoding="async" />' +
+                        '</div>' +
+                        '<div class="text-[11px] font-bold tracking-wider text-[#786142] uppercase related-category-tag">' + cCat + '</div>' +
+                        '<h3 class="font-serif font-bold text-base text-neutral-900 leading-snug line-clamp-2">' + safeTitle + '</h3>' +
+                    '</div>' +
+                    '<a class="inline-block text-[11px] font-bold uppercase tracking-wider text-neutral-800 border-b border-neutral-800 hover:text-luxury-gold hover:border-luxury-gold transition-colors pb-0.5 self-start cursor-pointer" href="' + href + '" onclick="openBlogDetailBySlug(\'' + p.slug.replace(/'/g, "\\'") + '\', event)">' + readMoreTxt + '</a>' +
+                '</article>';
+            }).join('');
+
+            sec.innerHTML =
+                '<div class="text-center space-y-2">' +
+                    '<span class="text-xs font-bold uppercase tracking-[0.25em] text-luxury-gold">' + badgeTxt + '</span>' +
+                    '<h2 class="font-serif text-2xl sm:text-3xl font-bold text-neutral-900">' + headingTxt + '</h2>' +
+                '</div>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">' + cardsHtml + '</div>';
+        }
+
+        renderCards((window.articlesTranslations && window.articlesTranslations[curLang]) || null);
+        if (curLang !== 'en' && !(window.articlesTranslations && window.articlesTranslations[curLang])) {
+            loadArticlesDataset(curLang, function(dataset) {
+                if (dataset) renderCards(dataset);
+            });
+        }
+    }
+
+    function initSpaRelatedArticlesHook() {
+        if (!document.getElementById('blog-detail-view-container')) return;
+        if (typeof window.openBlogDetailBySlug === 'function' && !window.openBlogDetailBySlug.__sgRelatedWrapped) {
+            var origOpen = window.openBlogDetailBySlug;
+            var wrappedOpen = function(slug, event) {
+                var res = origOpen.apply(this, arguments);
+                setTimeout(function() {
+                    renderSpaRelatedArticles(slug);
+                }, 0);
+                return res;
+            };
+            wrappedOpen.__sgRelatedWrapped = true;
+            window.openBlogDetailBySlug = wrappedOpen;
+        }
+        window.addEventListener('languageChanged', function(e) {
+            var detailContainer = document.getElementById('blog-detail-view-container');
+            if (detailContainer && !detailContainer.classList.contains('hidden')) {
+                var newLang = (e.detail && e.detail.lang) || (window.getCurrentLanguage && window.getCurrentLanguage()) || 'en';
+                setTimeout(function() {
+                    renderSpaRelatedArticles(window.currentActiveArticleSlug, newLang);
+                }, 0);
+            }
+        });
+        // If already opened directly via URL before this script ran
+        var dc = document.getElementById('blog-detail-view-container');
+        if (dc && (!dc.classList.contains('hidden') || document.documentElement.classList.contains('is-direct-blog-detail'))) {
+            renderSpaRelatedArticles(window.currentActiveArticleSlug);
+        }
+    }
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initStaticBlogTranslator);
+        document.addEventListener('DOMContentLoaded', initSpaRelatedArticlesHook);
     } else {
         initStaticBlogTranslator();
+        initSpaRelatedArticlesHook();
     }
 
 })();
