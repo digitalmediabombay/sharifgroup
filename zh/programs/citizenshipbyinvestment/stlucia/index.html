@@ -791,13 +791,13 @@
 </div>
 <div class="stlucia-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000" style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.55), rgba(11,15,20,0.65)), url('https://d2exd72xrrp1s7.cloudfront.net/www/000/1k5/18/18d8765k4ztyvviyuld4n5zke3nh5pykp-uhi28269345/0?width=2880&amp;crop=false&amp;q=80')">
 </div>
-<div class="stlucia-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000" style="opacity: 1; background-image: linear-gradient(rgba(11,15,20,0.55), rgba(11,15,20,0.65)), url('https://us.images.westend61.de/0000410418pw/caribbean-st-lucia-cap-estate-pigeon-island-national-park-and-fort-rodney-AMF002654.jpg');">
+<div class="stlucia-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000" style="opacity: 0; background-image: linear-gradient(rgba(11,15,20,0.55), rgba(11,15,20,0.65)), url('https://us.images.westend61.de/0000410418pw/caribbean-st-lucia-cap-estate-pigeon-island-national-park-and-fort-rodney-AMF002654.jpg');">
 </div>
-<div class="stlucia-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000" style="opacity: 1; background-image: linear-gradient(rgba(11,15,20,0.55), rgba(11,15,20,0.65)), url('https://i0.wp.com/stlucia.org/wp-content/uploads/2026/05/saint-lucia-fort-charlotte-morne-fortune.webp?w=1280&amp;ssl=1');">
+<div class="stlucia-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000" style="opacity: 0; background-image: linear-gradient(rgba(11,15,20,0.55), rgba(11,15,20,0.65)), url('https://i0.wp.com/stlucia.org/wp-content/uploads/2026/05/saint-lucia-fort-charlotte-morne-fortune.webp?w=1280&amp;ssl=1');">
 </div>
-<div class="stlucia-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000" style="opacity: 1; background-image: linear-gradient(rgba(11,15,20,0.55), rgba(11,15,20,0.65)), url('https://d2exd72xrrp1s7.cloudfront.net/www/000/1ka/2m/2mcqujksd3n0ib1u7g8c4gvh5n4zxarz-uhi97425795/0?width=2880&amp;crop=false&amp;q=80');">
+<div class="stlucia-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000" style="opacity: 0; background-image: linear-gradient(rgba(11,15,20,0.55), rgba(11,15,20,0.65)), url('https://d2exd72xrrp1s7.cloudfront.net/www/000/1ka/2m/2mcqujksd3n0ib1u7g8c4gvh5n4zxarz-uhi97425795/0?width=2880&amp;crop=false&amp;q=80');">
 </div>
-<div class="stlucia-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000" style="opacity: 1; background-image: linear-gradient(rgba(11,15,20,0.55), rgba(11,15,20,0.65)), url('https://i0.wp.com/stlucia.org/wp-content/uploads/2026/05/saint-lucia-historic-fort-cannon-sea-view.webp?w=1280&amp;ssl=1');">
+<div class="stlucia-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000" style="opacity: 0; background-image: linear-gradient(rgba(11,15,20,0.55), rgba(11,15,20,0.65)), url('https://i0.wp.com/stlucia.org/wp-content/uploads/2026/05/saint-lucia-historic-fort-cannon-sea-view.webp?w=1280&amp;ssl=1');">
 </div>
 </div>
 <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-transparent to-neutral-950/40 z-0">
@@ -2715,7 +2715,6 @@
 
         // Hero Slideshow Autoplay
         let activeIndex = 0;
-        let activeIndex = 0;
         const slides = document.querySelectorAll('.dominica-hero-slide, .stlucia-hero-slide, .hero-slide');
         if (slides.length > 0) {
             function loadSlideBg(el) {
@@ -2733,7 +2732,6 @@
                 const nextIdx = (activeIndex + 1) % slides.length;
                 loadSlideBg(slides[nextIdx]);
             }, 3500);
-        }
         }
 
         // FAQ Accordion Toggle
