@@ -939,7 +939,7 @@ html[lang="ar"] .cd-lbl {
 <!-- Accordion Cards Stack (Itemized List with Neon Glowing Borders) -->
 <div class="space-y-4 max-w-5xl mx-auto" id="focus-accordion-container">
 <!-- Pillar 01: Citizenship By Investment -->
-<div class="focus-acc-item relative rounded-[2rem] border border-white/10 bg-[#0c1424]/60 shadow-xl overflow-hidden cursor-pointer" onmouseenter="activateFocusCard(this)" onmouseleave="deactivateFocusCard(this)">
+<div class="focus-acc-item relative rounded-[2rem] border border-white/10 bg-[#0c1424]/60 shadow-xl overflow-hidden cursor-pointer" tabindex="0" role="button" aria-expanded="false" onmouseenter="activateFocusCard(this)" onmouseleave="deactivateFocusCard(this)" onclick="toggleFocusCard(this, event)" onkeydown="handleFocusCardKey(this, event)">
 <div class="absolute inset-0 bg-cover bg-center opacity-15 transition-transform duration-700 pointer-events-none" style="background-image: url('citizenshipbyinvestment.webp');"></div>
 <div class="absolute inset-0 bg-gradient-to-r from-[#070E1A]/95 via-[#0c1424]/90 to-transparent pointer-events-none"></div>
 <div class="relative z-10 p-5 sm:p-8">
@@ -1063,7 +1063,7 @@ html[lang="ar"] .cd-lbl {
 </div>
 </div>
 <!-- Pillar 02: Residency By Investment -->
-<div class="focus-acc-item relative rounded-[2rem] border border-white/10 bg-[#0c1424]/60 shadow-xl overflow-hidden cursor-pointer" onmouseenter="activateFocusCard(this)" onmouseleave="deactivateFocusCard(this)">
+<div class="focus-acc-item relative rounded-[2rem] border border-white/10 bg-[#0c1424]/60 shadow-xl overflow-hidden cursor-pointer" tabindex="0" role="button" aria-expanded="false" onmouseenter="activateFocusCard(this)" onmouseleave="deactivateFocusCard(this)" onclick="toggleFocusCard(this, event)" onkeydown="handleFocusCardKey(this, event)">
 <div class="absolute inset-0 bg-cover bg-center opacity-15 transition-transform duration-700 pointer-events-none" style="background-image: url('residencybyinvestment.webp');"></div>
 <div class="absolute inset-0 bg-gradient-to-r from-[#070E1A]/95 via-[#0c1424]/90 to-transparent pointer-events-none"></div>
 <div class="relative z-10 p-5 sm:p-8">
@@ -1139,7 +1139,7 @@ html[lang="ar"] .cd-lbl {
 </div>
 </div>
 <!-- Pillar 03: UAE 10-Year Golden Visa -->
-<div class="focus-acc-item relative rounded-[2rem] border border-white/10 bg-[#0c1424]/60 shadow-xl overflow-hidden cursor-pointer" onmouseenter="activateFocusCard(this)" onmouseleave="deactivateFocusCard(this)">
+<div class="focus-acc-item relative rounded-[2rem] border border-white/10 bg-[#0c1424]/60 shadow-xl overflow-hidden cursor-pointer" tabindex="0" role="button" aria-expanded="false" onmouseenter="activateFocusCard(this)" onmouseleave="deactivateFocusCard(this)" onclick="toggleFocusCard(this, event)" onkeydown="handleFocusCardKey(this, event)">
 <div class="absolute inset-0 bg-cover bg-center opacity-15 transition-transform duration-700 pointer-events-none" style="background-image: url('https://webapi.bnw.ae/uploads/UAE_Golden_Visa_2f718c69d8.jpg');"></div>
 <div class="absolute inset-0 bg-gradient-to-r from-[#070E1A]/95 via-[#0c1424]/90 to-transparent pointer-events-none"></div>
 <div class="relative z-10 p-5 sm:p-8">
@@ -1167,7 +1167,7 @@ html[lang="ar"] .cd-lbl {
 </div>
 </div>
 <!-- Pillar 04: Prime Real Estate Advisory -->
-<div class="focus-acc-item relative rounded-[2rem] border border-white/10 bg-[#0c1424]/60 shadow-xl overflow-hidden cursor-pointer" onmouseenter="activateFocusCard(this)" onmouseleave="deactivateFocusCard(this)">
+<div class="focus-acc-item relative rounded-[2rem] border border-white/10 bg-[#0c1424]/60 shadow-xl overflow-hidden cursor-pointer" tabindex="0" role="button" aria-expanded="false" onmouseenter="activateFocusCard(this)" onmouseleave="deactivateFocusCard(this)" onclick="toggleFocusCard(this, event)" onkeydown="handleFocusCardKey(this, event)">
 <div class="absolute inset-0 bg-cover bg-center opacity-15 transition-transform duration-700 pointer-events-none" style="background-image: url('/assets/images/Dubai_realestate_market_soars.jpg');"></div>
 <div class="absolute inset-0 bg-gradient-to-r from-[#070E1A]/95 via-[#0c1424]/90 to-transparent pointer-events-none"></div>
 <div class="relative z-10 p-5 sm:p-8">
@@ -1195,7 +1195,7 @@ html[lang="ar"] .cd-lbl {
 </div>
 </div>
 <!-- Pillar 05: Educational Advisory -->
-<div class="focus-acc-item relative rounded-[2rem] border border-white/10 bg-[#0c1424]/60 shadow-xl overflow-hidden cursor-pointer" onmouseenter="activateFocusCard(this)" onmouseleave="deactivateFocusCard(this)">
+<div class="focus-acc-item relative rounded-[2rem] border border-white/10 bg-[#0c1424]/60 shadow-xl overflow-hidden cursor-pointer" tabindex="0" role="button" aria-expanded="false" onmouseenter="activateFocusCard(this)" onmouseleave="deactivateFocusCard(this)" onclick="toggleFocusCard(this, event)" onkeydown="handleFocusCardKey(this, event)">
 <div class="absolute inset-0 bg-cover bg-center opacity-15 transition-transform duration-700 pointer-events-none" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&amp;fit=crop&amp;q=80&amp;w=800');"></div>
 <div class="absolute inset-0 bg-gradient-to-r from-[#070E1A]/95 via-[#0c1424]/90 to-transparent pointer-events-none"></div>
 <div class="relative z-10 p-5 sm:p-8">
@@ -2564,6 +2564,7 @@ html[lang="ar"] .cd-lbl {
             document.querySelectorAll('.focus-acc-item').forEach(c => {
                 if (c !== card) {
                     c.classList.remove('is-active');
+                    c.setAttribute('aria-expanded', 'false');
                     const badge = c.querySelector('.focus-badge');
                     if (badge) {
                         badge.className = 'focus-badge hidden sm:inline-block text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border border-neutral-700 text-neutral-400 shrink-0 transition-all duration-500';
@@ -2574,6 +2575,7 @@ html[lang="ar"] .cd-lbl {
             });
 
             card.classList.add('is-active');
+            card.setAttribute('aria-expanded', 'true');
             const activeBadge = card.querySelector('.focus-badge');
             if (activeBadge) {
                 activeBadge.className = 'focus-badge hidden sm:inline-block text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border border-luxury-gold bg-luxury-gold/20 text-luxury-gold shrink-0 transition-all duration-500';
@@ -2585,11 +2587,30 @@ html[lang="ar"] .cd-lbl {
         function deactivateFocusCard(card) {
             const texts = getFocusBadgeTexts();
             card.classList.remove('is-active');
+            card.setAttribute('aria-expanded', 'false');
             const badge = card.querySelector('.focus-badge');
             if (badge) {
                 badge.className = 'focus-badge hidden sm:inline-block text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border border-neutral-700 text-neutral-400 shrink-0 transition-all duration-500';
                 badge.textContent = texts.hoverText;
                 badge.setAttribute('data-i18n', 'services.hoverToExpand');
+            }
+        }
+
+        function toggleFocusCard(card, event) {
+            if (event && event.target && event.target.closest && event.target.closest('a, button')) return;
+            if (card.classList.contains('is-active')) {
+                deactivateFocusCard(card);
+            } else {
+                activateFocusCard(card);
+            }
+        }
+
+        function handleFocusCardKey(card, event) {
+            if (!event) return;
+            if (event.target !== card) return;
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggleFocusCard(card, event);
             }
         }
 
