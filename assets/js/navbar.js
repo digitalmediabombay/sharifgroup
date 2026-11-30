@@ -188,14 +188,14 @@
         cbiTitle: '投资入籍项目',
         rbiTitle: '投资居留项目',
         viewAllServices: '查看所有服务',
-        realEstate: '迪拜房地产咨询',
-        education: '留学教育咨询',
+        realEstate: '迪拜房产咨询',
+        education: '留学与教育咨询',
         socialResp: '企业社会责任',
         corporateIdentity: '公司介绍',
         overview: '概览',
         ourStory: '品牌故事',
         aboutSharif: '关于谢里夫集团',
-        aboutFounder: '创始人简介 | 阿里·谢里夫',
+        aboutFounder: '创始人简介：阿里·谢里夫',
         becomePartner: '成为合作伙伴'
       },
       cbi: {

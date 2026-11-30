@@ -1317,7 +1317,7 @@ MGHTML;
             if ($lang === 'zh') {
                 $pageHtml = str_replace(
                     ['Back to All Articles', 'Desk Answers', 'Last Updated:', 'Sharif Group Advisory Desk', 'Sharif Group Legal Desk'],
-                    ['返回所有文章', '专家解答', '最近更新：', '谢里夫集团咨询顾问部', '谢里夫集团法律顾问部'],
+                    ['返回全部文章', '顾问解答', '最近更新：', '谢里夫集团咨询顾问部', '谢里夫集团法律顾问部'],
                     $pageHtml
                 );
             }
