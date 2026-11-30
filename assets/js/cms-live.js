@@ -1355,6 +1355,43 @@
     });
   }
 
+  /* ── Program Card Minimum Investment Sync ────────── */
+  function formatProgramMinAmount(raw, fmt) {
+    if (!raw || typeof raw !== 'string') return '';
+    var trimmed = raw.trim();
+    if (fmt === 'usd-prefix') {
+      var m = trimmed.match(/[\d,]+(?:\.\d+)?/);
+      return m ? ('USD ' + m[0]) : trimmed;
+    }
+    return trimmed;
+  }
+
+  function hydrateProgramMinAmounts(l) {
+    if (!_data) return;
+    var els = document.querySelectorAll('[data-cms-program-min]');
+    if (!els.length) return;
+
+    var cits = Array.isArray(_data.sgcms_citizenship) ? _data.sgcms_citizenship : [];
+    var res = Array.isArray(_data.sgcms_residency) ? _data.sgcms_residency : [];
+    var progs = cits.concat(res);
+    if (!progs.length) return;
+
+    els.forEach(function(el) {
+      var target = (el.getAttribute('data-cms-program-min') || '').toLowerCase().trim();
+      if (!target) return;
+      var prog = progs.find(function(p) {
+        if (!p) return false;
+        var pSlug = (p.slug || p.id || '').toLowerCase();
+        return pSlug === target;
+      });
+      if (!prog) return;
+      var ld = (l === 'en') ? (prog.en || prog) : (prog[l] || null);
+      if (!ld || !ld.investment_from || isCorrupted(ld.investment_from)) return;
+      var formatted = formatProgramMinAmount(ld.investment_from, el.getAttribute('data-cms-min-format') || '');
+      if (formatted) el.textContent = formatted;
+    });
+  }
+
   /* ── Main Hydration Router ──────────────────────── */
   function runHydration(lang) {
     if (!_data) {
@@ -1390,6 +1427,7 @@
     // Program pages or any page containing an insights/blog carousel
     hydrateProgramPageBlogs(l);
     hydrateProgramPageFaqs(l);
+    hydrateProgramMinAmounts(l);
 
     // DOM overrides apply to every page (programme pages etc.)
     applyDomOverrides(l);
