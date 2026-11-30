@@ -114,10 +114,8 @@ ErrorDocument 410 /404.html
     # 8b. Automated Multilingual XML Sitemap Engine
     RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
-    # 8c. Explicit 410 Gone for legacy deleted test articles (only if not physically present)
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^(?:(ar|fa|zh)/)?blog/(?:sample-dominicaartcile|sample-dominicaarticle)(?:/.*)?$ - [G,L,NC]
+    # 8c. Explicit 410 Gone for legacy deleted test articles (block even if stale files/folders exist on server)
+    RewriteRule ^(?:(ar|fa|zh)/)?blog/sample-dominica-?art(?:ci|ic)le(?:/.*)?$ - [G,L,NC]
 
     # 8d. Explicit 404 for deleted or non-existent blog articles (never fallback to blog index)
     RewriteCond %{REQUEST_FILENAME} !-f
