@@ -1094,12 +1094,12 @@ const DEFAULTS = {
         ],
         benefits: [
           { title: 'Efficient Processing', desc: 'Citizenship achievable within 5 to 8 months.' },
-          { title: 'Global Access', desc: 'Visa-free access to over 132 countries including the EU and UK.' },
+          { title: 'Global Access', desc: 'Visa-free access to over 130 countries and territories worldwide including the Schengen Area.' },
           { title: 'Investment Flexibility', desc: 'Invest only after application approval, with options including donations or real estate.' },
           { title: 'Advantageous Tax Conditions', desc: 'Enjoy no taxation on worldwide income, gifts, wealth, or inheritance.' },
           { title: 'Inclusive Family Benefits', desc: 'Include dependent children under 30, unmarried daughters under 30, and dependent parents over 55.' },
           { title: 'Dual Citizenship', desc: 'Permitted without the need to renounce your current nationality.' },
-          { title: 'Extended UK Stays', desc: 'Stay in the UK for up to 6 months at a time.' },
+          { title: 'Global Mobility & Ease of Entry', desc: 'Seamless travel and extended stays across key international business and leisure destinations.' },
           { title: 'Flexible Residency Requirements', desc: 'Acquire citizenship without mandatory residency in Dominica.' }
         ],
         investment_options: [
