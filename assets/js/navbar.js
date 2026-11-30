@@ -394,12 +394,12 @@
                 </div>
                 <div class="sg-mm-cards-grid">
                   <a class="sg-mm-card" href="${site + p}realestate/">
-                    <img src="${getAssetUrl('assets/images/isdubairealestateago_3194a5.webp')}" alt="Real Estate" loading="lazy">
+                    <img src="${getAssetUrl('assets/images/isdubairealestateago_3194a5.webp')}" alt="" loading="lazy">
                     <div class="sg-mm-card-overlay"></div>
                     <span class="sg-mm-card-title">${esc(n.realEstate)}</span>
                   </a>
                   <a class="sg-mm-card" href="${site + p}educationaladvisory/">
-                    <img src="${getAssetUrl('assets/images/photo-154133990719_46b647.webp')}" alt="Educational Advisory" loading="lazy">
+                    <img src="${getAssetUrl('assets/images/photo-154133990719_46b647.webp')}" alt="" loading="lazy">
                     <div class="sg-mm-card-overlay"></div>
                     <span class="sg-mm-card-title">${esc(n.education)}</span>
                   </a>
@@ -423,22 +423,22 @@
                 </div>
                 <div class="sg-mm-cards-grid">
                   <a class="sg-mm-card" href="${site + p}aboutus/">
-                    <img src="${getAssetUrl('assets/images/dubai-office-2.webp')}" alt="About Sharif Group" loading="lazy">
+                    <img src="${getAssetUrl('assets/images/dubai-office-2.webp')}" alt="" loading="lazy">
                     <div class="sg-mm-card-overlay"></div>
                     <span class="sg-mm-card-title">${esc(n.aboutSharif)}</span>
                   </a>
                   <a class="sg-mm-card" href="${site + p}about-founder/">
-                    <img src="${getAssetUrl('assets/images/alirezasharif.svg')}" alt="About Founder | Ali Sharif" loading="lazy">
+                    <img src="${getAssetUrl('assets/images/alirezasharif.svg')}" alt="" loading="lazy">
                     <div class="sg-mm-card-overlay"></div>
                     <span class="sg-mm-card-title">${esc(n.aboutFounder)}</span>
                   </a>
                   <a class="sg-mm-card" href="${site + p}socialresponsibility/">
-                    <img src="${getAssetUrl('assets/images/photo-148852178799_7302db.webp')}" alt="Social Responsibility" loading="lazy">
+                    <img src="${getAssetUrl('assets/images/photo-148852178799_7302db.webp')}" alt="" loading="lazy">
                     <div class="sg-mm-card-overlay"></div>
                     <span class="sg-mm-card-title">${esc(n.socialResp)}</span>
                   </a>
                   <a class="sg-mm-card sg-mm-card-partner" href="${isPartnerDemo ? '#/partners' : site + p + 'partners/'}">
-                    <img src="${getAssetUrl('assets/images/card.webp')}" alt="${esc(n.becomePartner)}" loading="lazy">
+                    <img src="${getAssetUrl('assets/images/card.webp')}" alt="" loading="lazy">
                     <div class="sg-mm-card-overlay sg-mm-card-partner-overlay"></div>
                     <div class="sg-mm-card-partner-content">
                       <div class="sg-mm-card-partner-text">
