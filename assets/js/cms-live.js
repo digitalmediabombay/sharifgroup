@@ -643,9 +643,13 @@
         var existingCat = existingCard.getAttribute('data-cat') || ''; var combinedCat = Array.from(new Set((existingCat + ' ' + dataCat).trim().split(/\s+/))).filter(Boolean).join(' '); existingCard.setAttribute('data-cat', combinedCat);
         existingCard.setAttribute('data-cms-slug', slug);
         var h4El = existingCard.querySelector('h4');
-        if (h4El) h4El.textContent = title;
+        if (h4El && (l === 'en' || hasTargetScript(title, l) || !hasTargetScript(h4El.textContent, l))) {
+          h4El.textContent = title;
+        }
         var pEl = existingCard.querySelector('p');
-        if (pEl && ld.excerpt) pEl.textContent = ld.excerpt;
+        if (pEl && ld.excerpt && (l === 'en' || hasTargetScript(ld.excerpt, l) || !hasTargetScript(pEl.textContent, l))) {
+          pEl.textContent = ld.excerpt;
+        }
         var existingImgEl = existingCard.querySelector('img');
         if (existingImgEl && b.featured_img) existingImgEl.src = normalizeImageUrl(b.featured_img);
         var rm = existingCard.querySelector('a[onclick*="openBlogDetailBySlug"]');
@@ -683,15 +687,68 @@
     }
   }
 
+  /* ── Shared Localization Helpers for CMS Blog Cards ─── */
+  function hasTargetScript(txt, langCode) {
+    if (!txt || typeof txt !== 'string') return false;
+    if (langCode === 'zh') return /[\u4E00-\u9FFF]/.test(txt);
+    if (langCode === 'ar' || langCode === 'fa') return /[\u0600-\u06FF]/.test(txt);
+    return true;
+  }
+
+  function localizeBlogCategory(cat, subcat, l) {
+    var key = (subcat ? String(subcat) : (cat ? String(cat) : 'insights')).trim().toLowerCase();
+    if (l === 'zh') {
+      var zhMap = {
+        'dominica': '多米尼克',
+        'st-kitts': '圣基茨',
+        'stkitts': '圣基茨',
+        'st-kitts-and-nevis': '圣基茨和尼维斯',
+        'antigua': '安提瓜',
+        'antigua-and-barbuda': '安提瓜和巴布达',
+        'saint-lucia': '圣卢西亚',
+        'st-lucia': '圣卢西亚',
+        'grenada': '格林纳达',
+        'vanuatu': '瓦努阿图',
+        'sao-tome': '圣多美',
+        'sao-tome-and-principe': '圣多美和普林西比',
+        'nauru': '瑙鲁',
+        'portugal': '葡萄牙',
+        'greece': '希腊',
+        'panama': '巴拿马',
+        'uae': '阿联酋',
+        'citizenship': '投资入籍',
+        'residency': '投资居留',
+        'real-estate': '迪拜房产',
+        'realestate': '迪拜房产',
+        'real estate': '迪拜房产',
+        'educational-advisory': '教育咨询',
+        'educationaladvisory': '教育咨询',
+        'education': '教育咨询',
+        'company': '企业设立',
+        'tax': '税务规划',
+        'insights': '专家视点'
+      };
+      if (zhMap[key]) return zhMap[key];
+      var catKey = cat ? String(cat).trim().toLowerCase() : '';
+      if (zhMap[catKey]) return zhMap[catKey];
+    }
+    return subcat ? String(subcat).toUpperCase().replace(/-/g, ' ') : (cat ? String(cat).toUpperCase() : 'INSIGHTS');
+  }
+
   /* ── Homepage Blog Carousel Hydration ─────────────────── */
-  function formatBlogDate(raw) {
-    if (!raw) return 'Oct 04, 2026';
+  function formatBlogDate(raw, l) {
+    if (!raw) return (l === 'zh') ? '2026年10月4日' : 'Oct 04, 2026';
     try {
       var parts = String(raw).split('-');
       if (parts.length === 3) {
-        var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        var y = parseInt(parts[0], 10);
         var mIdx = parseInt(parts[1], 10) - 1;
+        var dNum = parseInt(parts[2], 10);
         if (mIdx >= 0 && mIdx < 12) {
+          if (l === 'zh') {
+            return y + '年' + (mIdx + 1) + '月' + dNum + '日';
+          }
+          var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
           return months[mIdx] + ' ' + parts[2] + ', ' + parts[0];
         }
       }
@@ -822,15 +879,15 @@
       }
 
       var cleanImg = normalizeImageUrl(b.featured_img);
-      var catBadge = b.subcategory ? b.subcategory.toUpperCase().replace(/-/g, ' ') : (b.category ? b.category.toUpperCase() : 'INSIGHTS');
+      var catBadge = localizeBlogCategory(b.category, b.subcategory, l);
       var blogUrl = '/' + (l !== 'en' ? l + '/' : '') + 'blog/' + slug + '/';
-      var dateStr = formatBlogDate(b.publish_date || '2026-10-01');
+      var dateStr = formatBlogDate(b.publish_date || '2026-10-01', l);
 
       // Check if dynamic card already exists
       var existing = slider.querySelector('[data-cms-blog-id="' + b.id + '"], [data-cms-slug="' + slug + '"]');
       if (existing) {
         var h3Link = existing.querySelector('h3 a') || existing.querySelector('h3');
-        if (h3Link) {
+        if (h3Link && (l === 'en' || hasTargetScript(title, l) || !hasTargetScript(h3Link.textContent, l))) {
           h3Link.textContent = title;
           if (h3Link.tagName.toLowerCase() === 'a') {
             h3Link.setAttribute('href', blogUrl);
@@ -843,7 +900,7 @@
           }
         }
         var p = existing.querySelector('p');
-        if (p && excerpt) p.textContent = excerpt;
+        if (p && excerpt && (l === 'en' || hasTargetScript(excerpt, l) || !hasTargetScript(p.textContent, l))) p.textContent = excerpt;
         var img = existing.querySelector('img');
         if (img && cleanImg) {
           img.src = cleanImg;
@@ -851,7 +908,7 @@
           if (imgLink) imgLink.setAttribute('href', blogUrl);
         }
         var badge = existing.querySelector('.relative span');
-        if (badge && catBadge) badge.textContent = catBadge;
+        if (badge && catBadge && (l === 'en' || hasTargetScript(catBadge, l) || !hasTargetScript(badge.textContent, l))) badge.textContent = catBadge;
         var dateEl = existing.querySelector('.text-\\[10px\\]');
         if (dateEl) dateEl.innerHTML = '<i class="fa-regular fa-calendar mr-1"></i> ' + dateStr;
         var rm = existing.querySelector('[data-home-read-more], .home-blog-read-more, div.px-6.pb-6 a');
@@ -877,7 +934,7 @@
         foundStatic.setAttribute('data-cms-blog-id', b.id);
         foundStatic.setAttribute('data-cms-slug', slug);
         var staticH3Link = foundStatic.querySelector('h3 a') || foundStatic.querySelector('h3');
-        if (staticH3Link) {
+        if (staticH3Link && (l === 'en' || hasTargetScript(title, l) || !hasTargetScript(staticH3Link.textContent, l))) {
           staticH3Link.textContent = title;
           if (staticH3Link.tagName.toLowerCase() === 'a') {
             staticH3Link.setAttribute('href', blogUrl);
@@ -890,9 +947,19 @@
           }
         }
         var staticP = foundStatic.querySelector('p');
-        if (staticP && excerpt) staticP.textContent = excerpt;
+        if (staticP && excerpt && (l === 'en' || hasTargetScript(excerpt, l) || !hasTargetScript(staticP.textContent, l))) staticP.textContent = excerpt;
         var staticImg = foundStatic.querySelector('img');
         if (staticImg && cleanImg) staticImg.src = cleanImg;
+        var staticBadge = foundStatic.querySelector('.relative span');
+        if (staticBadge && catBadge && (l === 'en' || hasTargetScript(catBadge, l) || !hasTargetScript(staticBadge.textContent, l))) staticBadge.textContent = catBadge;
+        var staticDate = foundStatic.querySelector('.text-\\[10px\\]');
+        if (staticDate) staticDate.innerHTML = '<i class="fa-regular fa-calendar mr-1"></i> ' + dateStr;
+        var staticRm = foundStatic.querySelector('[data-home-read-more], .home-blog-read-more, div.px-6.pb-6 a');
+        if (staticRm && staticRm !== staticH3Link) {
+          staticRm.setAttribute('href', blogUrl);
+          var stSp = staticRm.querySelector('span');
+          if (stSp) stSp.textContent = readMoreText;
+        }
         return;
       }
 
@@ -1119,25 +1186,25 @@
       }
 
       var cleanImg = normalizeImageUrl(b.featured_img);
-      var catBadge = b.subcategory ? b.subcategory.toUpperCase().replace(/-/g, ' ') : (b.category || 'INSIGHTS');
+      var catBadge = localizeBlogCategory(b.category, b.subcategory, l);
       var blogUrl = '/' + (l !== 'en' ? l + '/' : '') + 'blog/' + slug + '/';
-      var dateStr = b.publish_date || '2026-09-01';
+      var dateStr = formatBlogDate(b.publish_date || '2026-09-01', l);
 
       // Check if dynamic card already exists
       var existing = slider.querySelector('[data-cms-blog-id="' + b.id + '"], [data-cms-slug="' + slug + '"]');
       if (existing) {
         var h4Link = existing.querySelector('h4 a');
-        if (h4Link) {
+        if (h4Link && (l === 'en' || hasTargetScript(title, l) || !hasTargetScript(h4Link.textContent, l))) {
           h4Link.textContent = title;
           h4Link.setAttribute('href', blogUrl);
         } else {
           var h4 = existing.querySelector('h4');
-          if (h4) {
+          if (h4 && (l === 'en' || hasTargetScript(title, l) || !hasTargetScript(h4.textContent, l))) {
             h4.innerHTML = '<a href="' + blogUrl + '">' + title + '</a>';
           }
         }
         var p = existing.querySelector('p');
-        if (p && excerpt) p.textContent = excerpt;
+        if (p && excerpt && (l === 'en' || hasTargetScript(excerpt, l) || !hasTargetScript(p.textContent, l))) p.textContent = excerpt;
         var img = existing.querySelector('img');
         if (img && cleanImg) {
           img.src = cleanImg;
@@ -1167,17 +1234,17 @@
         foundStatic.setAttribute('data-cms-blog-id', b.id);
         foundStatic.setAttribute('data-cms-slug', slug);
         var staticH4Link = foundStatic.querySelector('h4 a');
-        if (staticH4Link) {
+        if (staticH4Link && (l === 'en' || hasTargetScript(title, l) || !hasTargetScript(staticH4Link.textContent, l))) {
           staticH4Link.textContent = title;
           staticH4Link.setAttribute('href', blogUrl);
         } else {
           var staticH4 = foundStatic.querySelector('h4');
-          if (staticH4) {
+          if (staticH4 && (l === 'en' || hasTargetScript(title, l) || !hasTargetScript(staticH4.textContent, l))) {
             staticH4.innerHTML = '<a href="' + blogUrl + '">' + title + '</a>';
           }
         }
         var p = foundStatic.querySelector('p');
-        if (p && excerpt) p.textContent = excerpt;
+        if (p && excerpt && (l === 'en' || hasTargetScript(excerpt, l) || !hasTargetScript(p.textContent, l))) p.textContent = excerpt;
         var img = foundStatic.querySelector('img');
         if (img && cleanImg) {
           img.src = cleanImg;

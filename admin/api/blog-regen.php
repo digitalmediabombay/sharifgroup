@@ -848,10 +848,14 @@ window.__PRE_RENDERED_CMS_BLOGS = {$cleanActiveBlogsJson};
             var bId = String(b.id || '').toLowerCase();
             var enLd = b.en || b;
             var dFaqs = (ld.faqs && Array.isArray(ld.faqs) && ld.faqs.length) ? ld.faqs : ((enLd.faqs && Array.isArray(enLd.faqs) && enLd.faqs.length) ? enLd.faqs : (b.faqs || []));
+            var rawAuthorName = b.author || 'Sharif Group Advisory';
+            var locAuthorName = ('{$lang}' === 'zh')
+                ? (/legal/i.test(rawAuthorName) ? '谢里夫集团法律顾问部' : (/^sharif group/i.test(rawAuthorName) ? '谢里夫集团咨询顾问部' : rawAuthorName))
+                : rawAuthorName;
             var entry = {
                 title: ld.title || (b.en && b.en.title) || b.title,
                 category: b.category || 'Citizenship',
-                author: b.author || 'Sharif Group Advisory',
+                author: locAuthorName,
                 date: b.publish_date || '2026-09-01',
                 updated: b.publish_date || '2026-09-01',
                 image: b.featured_img || '/assets/images/dubai-office-2.webp',
@@ -1287,16 +1291,36 @@ MGHTML;
             $blogUrl = ($lang === 'en') ? '/blog/' : '/' . $lang . '/blog/';
 
             $pageHtml = ssgPregReplaceLiteral('#<a[^>]+href="[^"]*blog/[^"]*"[^>]*class="[^"]*inline-flex items-center[^"]*"[^>]*>.*?</a>#is', '<a href="' . $blogUrl . '" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-600 hover:text-luxury-gold transition mb-8">' . $backText . '</a>', $pageHtml, 1);
-            $pageHtml = ssgPregReplaceLiteral('#<a[^>]+href="/"[^>]*class="hover:text-luxury-gold[^"]*"[^>]*>.*?</a>#is', '<a href="' . $homeUrl . '" class="hover:text-luxury-gold transition">' . $homeText . '</a>', $pageHtml, 1);
-            $pageHtml = ssgPregReplaceLiteral('#<a[^>]+href="/(?:ar/|fa/|zh/)?blog/"[^>]*class="hover:text-luxury-gold[^"]*"[^>]*>.*?</a>#is', '<a href="' . $blogUrl . '" class="hover:text-luxury-gold transition">' . $blogText . '</a>', $pageHtml, 1);
+            $pageHtml = ssgPregReplaceLiteral('#<a[^>]+href="/(?:ar/|fa/|zh/)?"[^>]*class="hover:text-neutral-(?:900|luxury-gold)[^"]*"[^>]*>.*?</a>#is', '<a href="' . $homeUrl . '" class="hover:text-luxury-gold transition">' . $homeText . '</a>', $pageHtml, 1);
+            $pageHtml = ssgPregReplaceLiteral('#<a[^>]+href="/(?:ar/|fa/|zh/)?blog/"[^>]*class="hover:text-neutral-(?:900|luxury-gold)[^"]*"[^>]*>.*?</a>#is', '<a href="' . $blogUrl . '" class="hover:text-luxury-gold transition">' . $blogText . '</a>', $pageHtml, 1);
             $pageHtml = ssgPregReplaceLiteral('#<span class="text-luxury-gold truncate max-w-\[200px\][^"]*">.*?</span>#is', '<span class="text-luxury-gold truncate max-w-[200px] sm:max-w-xs">' . $safeTitle . '</span>', $pageHtml, 1);
 
             // 7. Replace Hero H1
             $pageHtml = ssgPregReplaceLiteral('#<h1 class="font-serif[^"]*">.*?</h1>#is', '<h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 leading-tight">' . $safeTitle . '</h1>', $pageHtml, 1);
 
             // 8. Replace Author and Dates in Meta Bar
-            $pageHtml = ssgPregReplaceLiteral('#<span>Sharif Group Advisory Desk</span>#is', '<span>' . htmlspecialchars($author, ENT_QUOTES, 'UTF-8') . '</span>', $pageHtml, 1);
-            $pageHtml = ssgPregReplaceLiteral('#<span>August 2026</span>#is', '<span>' . $dateFormatted . '</span>', $pageHtml);
+            $locAuthor = $author;
+            $locDate = $dateFormatted;
+            if ($lang === 'zh') {
+                if (stripos($locAuthor, 'Sharif Group Advisory') !== false) {
+                    $locAuthor = '谢里夫集团咨询顾问部';
+                } elseif (stripos($locAuthor, 'Sharif Group Legal') !== false) {
+                    $locAuthor = '谢里夫集团法律顾问部';
+                }
+                $tsPub = strtotime($pubDate);
+                if ($tsPub) $locDate = date('Y年n月', $tsPub);
+            }
+            $pageHtml = ssgPregReplaceLiteral('#<span>Sharif Group Advisory Desk</span>#is', '<span>' . htmlspecialchars($locAuthor, ENT_QUOTES, 'UTF-8') . '</span>', $pageHtml, 1);
+            $pageHtml = ssgPregReplaceLiteral('#<span>谢里夫集团咨询顾问部</span>#is', '<span>' . htmlspecialchars($locAuthor, ENT_QUOTES, 'UTF-8') . '</span>', $pageHtml, 1);
+            $pageHtml = ssgPregReplaceLiteral('#<span>(?:August|January|February|March|April|May|June|July|September|October|November|December) \d{4}</span>#is', '<span>' . $locDate . '</span>', $pageHtml);
+            $pageHtml = ssgPregReplaceLiteral('#<span>\d{4}年\d{1,2}月</span>#is', '<span>' . $locDate . '</span>', $pageHtml);
+            if ($lang === 'zh') {
+                $pageHtml = str_replace(
+                    ['Back to All Articles', 'Desk Answers', 'Last Updated:', 'Sharif Group Advisory Desk', 'Sharif Group Legal Desk'],
+                    ['返回所有文章', '专家解答', '最近更新：', '谢里夫集团咨询顾问部', '谢里夫集团法律顾问部'],
+                    $pageHtml
+                );
+            }
 
             // 9. Replace Featured Image
             $imgTag = '<img alt="' . $safeTitle . '" class="w-full h-full object-cover" src="' . htmlspecialchars($imgUrl, ENT_QUOTES, 'UTF-8') . '" onerror="this.onerror=null;this.src=\'/assets/images/dubai-office-2.webp\'"/>';

@@ -111,7 +111,42 @@ if (!function_exists('ssgGenerateBlogCard')) {
 
         $subcat = trim($b['subcategory'] ?? '');
         $cat = trim($b['category'] ?? '');
-        $catBadge = $subcat !== '' ? strtoupper(str_replace('-', ' ', $subcat)) : ($cat !== '' ? strtoupper($cat) : 'INSIGHTS');
+        $rawBadgeKey = strtolower(trim($subcat !== '' ? $subcat : ($cat !== '' ? $cat : 'insights')));
+        $zhBadgeMap = [
+            'dominica' => '多米尼克',
+            'st-kitts' => '圣基茨',
+            'stkitts' => '圣基茨',
+            'st-kitts-and-nevis' => '圣基茨和尼维斯',
+            'antigua' => '安提瓜',
+            'antigua-and-barbuda' => '安提瓜和巴布达',
+            'saint-lucia' => '圣卢西亚',
+            'st-lucia' => '圣卢西亚',
+            'grenada' => '格林纳达',
+            'vanuatu' => '瓦努阿图',
+            'sao-tome' => '圣多美',
+            'sao-tome-and-principe' => '圣多美和普林西比',
+            'nauru' => '瑙鲁',
+            'portugal' => '葡萄牙',
+            'greece' => '希腊',
+            'panama' => '巴拿马',
+            'uae' => '阿联酋',
+            'citizenship' => '投资入籍',
+            'residency' => '投资居留',
+            'real-estate' => '迪拜房产',
+            'realestate' => '迪拜房产',
+            'real estate' => '迪拜房产',
+            'educational-advisory' => '教育咨询',
+            'educationaladvisory' => '教育咨询',
+            'education' => '教育咨询',
+            'company' => '企业设立',
+            'tax' => '税务规划',
+            'insights' => '专家视点',
+        ];
+        if ($lang === 'zh') {
+            $catBadge = $zhBadgeMap[$rawBadgeKey] ?? ($zhBadgeMap[strtolower($cat)] ?? ($subcat !== '' ? strtoupper(str_replace('-', ' ', $subcat)) : ($cat !== '' ? strtoupper($cat) : '专家视点')));
+        } else {
+            $catBadge = $subcat !== '' ? strtoupper(str_replace('-', ' ', $subcat)) : ($cat !== '' ? strtoupper($cat) : 'INSIGHTS');
+        }
 
         $prefix = ($lang === 'en') ? '' : $lang . '/';
         $blogUrl = '/' . $prefix . 'blog/' . rawurlencode($slug) . '/';
@@ -125,7 +160,12 @@ if (!function_exists('ssgGenerateBlogCard')) {
         $readMoreText = $readMoreTexts[$lang] ?? 'Read More';
 
         $rawDate = trim($b['publish_date'] ?? date('Y-m-d'));
-        $dateFormatted = date('M d, Y', strtotime($rawDate));
+        $tsDate = strtotime($rawDate);
+        if ($lang === 'zh') {
+            $dateFormatted = $tsDate ? date('Y年n月j日', $tsDate) : date('Y年n月j日');
+        } else {
+            $dateFormatted = $tsDate ? date('M d, Y', $tsDate) : date('M d, Y');
+        }
 
         $alignClass = in_array($lang, ['ar', 'fa']) ? 'text-right' : 'text-left';
         $arrowClass = in_array($lang, ['ar', 'fa']) ? 'fa-arrow-left group-hover:-translate-x-1' : 'fa-arrow-right group-hover:translate-x-1';

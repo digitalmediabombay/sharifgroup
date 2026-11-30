@@ -592,7 +592,12 @@ window.__PRE_RENDERED_CMS_BLOGS = [{"id":"bid-izo738","slug":"dominica-passport-
             var entry = {
                 title: ld.title || (b.en && b.en.title) || b.title,
                 category: b.category || 'Citizenship',
-                author: b.author || 'Sharif Group Advisory',
+                author: (function(a) {
+                    var s = String(a || '').trim();
+                    if (!s || /^sharif group advisory$/i.test(s) || /^sharif group advisory desk$/i.test(s)) return '谢里夫集团咨询顾问部';
+                    if (/^sharif group legal desk$/i.test(s)) return '谢里夫集团法律顾问部';
+                    return s;
+                })(b.author),
                 date: b.publish_date || '2026-09-01',
                 updated: b.publish_date || '2026-09-01',
                 image: b.featured_img || '/assets/images/dubai-office-2.webp',
@@ -2087,9 +2092,9 @@ window.__PRE_RENDERED_CMS_BLOGS = [{"id":"bid-izo738","slug":"dominica-passport-
 <div class="space-y-4">
 <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-neutral-950 font-bold leading-tight" id="detail-title">Article Title</h2>
 <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-neutral-500 font-medium pt-1">
-<span class="flex items-center gap-1.5"><i class="fa-solid fa-user-tie text-luxury-gold"></i> <span id="detail-author">Sharif Group Legal Desk</span></span>
-<span class="flex items-center gap-1.5"><i class="fa-solid fa-calendar text-luxury-gold"></i> <span id="detail-date">January 2026</span></span>
-<span class="flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left text-luxury-gold"></i> <span data-i18n="blog.lastUpdated">最近更新：</span> <span id="detail-updated">July 2026</span></span>
+<span class="flex items-center gap-1.5"><i class="fa-solid fa-user-tie text-luxury-gold"></i> <span id="detail-author">谢里夫集团法律顾问部</span></span>
+<span class="flex items-center gap-1.5"><i class="fa-solid fa-calendar text-luxury-gold"></i> <span id="detail-date">2026年1月</span></span>
+<span class="flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left text-luxury-gold"></i> <span data-i18n="blog.lastUpdated">最近更新：</span> <span id="detail-updated">2026年7月</span></span>
 </div>
 </div>
 <!-- Featured Image -->
@@ -2338,7 +2343,7 @@ window.__PRE_RENDERED_CMS_BLOGS = [{"id":"bid-izo738","slug":"dominica-passport-
 <img alt="Investment Migration Council" class="h-10 w-auto brightness-0 invert object-contain" src="/imclogo.webp" width="107" height="40" loading="lazy" decoding="async" />
 </div>
 <div class="text-xs text-neutral-300 space-y-3 pt-2">
-<p class="flex items-start"><i class="fa-solid fa-location-dot mt-1 mr-3 text-luxury-gold text-sm"></i> <a class="hover:text-white transition" href="https://www.google.com/maps/place/SHARIF+GROUP/@25.1876327,55.2668163,21z/data=!4m6!3m5!1s0x3e5f694bf1864203:0x7f002413ffede264!8m2!3d25.1876174!4d55.26677!16s%2Fg%2F11k4ryw3_k?hl=en&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.address">阿拉伯联合酋长国 迪拜 商业湾 双子塔 116室</span></a></p>
+<p class="flex items-start"><i class="fa-solid fa-location-dot mt-1 mr-3 text-luxury-gold text-sm"></i> <a class="hover:text-white transition" href="https://www.google.com/maps/place/SHARIF+GROUP/@25.1876327,55.2668163,21z/data=!4m6!3m5!1s0x3e5f694bf1864203:0x7f002413ffede264!8m2!3d25.1876174!4d55.26677!16s%2Fg%2F11k4ryw3_k?hl=en&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.address">阿拉伯联合酋长国 迪拜 商业湾 The Binary Tower 116室</span></a></p>
 <p class="flex items-center"><i class="fa-solid fa-phone mr-3 text-luxury-gold text-sm"></i> <a class="hover:text-white transition" href="tel:+97143578737">+971 4 357 8737</a></p>
 <p class="flex items-center"><i class="fa-solid fa-envelope mr-3 text-luxury-gold text-sm"></i> <a class="hover:text-white transition" href="mailto:contact@sharifgroup.ae">contact@sharifgroup.ae</a></p>
 </div>
@@ -2404,7 +2409,7 @@ window.__PRE_RENDERED_CMS_BLOGS = [{"id":"bid-izo738","slug":"dominica-passport-
 <ul class="space-y-3 text-xs text-neutral-300">
 <li><a class="hover:text-luxury-gold transition" data-i18n="footer.privacyPolicy" href="/zh/privacypolicy/">隐私政策</a></li>
 <li><a class="hover:text-luxury-gold transition" data-i18n="footer.termsOfUse" href="/zh/termsofuse/">使用条款</a></li>
-<li><a class="hover:text-luxury-gold transition" data-i18n="footer.cookiePolicy" href="/zh/cookiepolicy/">信息记录程序政策</a></li>
+<li><a class="hover:text-luxury-gold transition" data-i18n="footer.cookiePolicy" href="/zh/cookiepolicy/">Cookie 政策</a></li>
 </ul>
 </div>
 </div>
@@ -3215,12 +3220,34 @@ window.__PRE_RENDERED_CMS_BLOGS = [{"id":"bid-izo738","slug":"dominica-passport-
                     catBadge.innerText = article.category;
                     catBadge.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
                 }
+                function localizeBlogDetailDate(raw, lang) {
+                    if (!raw || lang !== 'zh') return raw;
+                    var s = String(raw).trim();
+                    var mIso = s.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/);
+                    if (mIso) {
+                        return mIso[3] ? (parseInt(mIso[1], 10) + '年' + parseInt(mIso[2], 10) + '月' + parseInt(mIso[3], 10) + '日')
+                                       : (parseInt(mIso[1], 10) + '年' + parseInt(mIso[2], 10) + '月');
+                    }
+                    var monthMap = { jan:1, january:1, feb:2, february:2, mar:3, march:3, apr:4, april:4, may:5, jun:6, june:6, jul:7, july:7, aug:8, august:8, sep:9, sept:9, september:9, oct:10, october:10, nov:11, november:11, dec:12, december:12 };
+                    var mText = s.match(/^([A-Za-z]+)\s+(\d{4})$/);
+                    if (mText && monthMap[mText[1].toLowerCase()]) {
+                        return mText[2] + '年' + monthMap[mText[1].toLowerCase()] + '月';
+                    }
+                    return s;
+                }
+                function localizeBlogDetailAuthor(raw, lang) {
+                    var s = String(raw || '').trim();
+                    if (lang !== 'zh') return s;
+                    if (!s || /^sharif group advisory(?:\s+desk)?$/i.test(s)) return '谢里夫集团咨询顾问部';
+                    if (/^sharif group legal\s+desk$/i.test(s)) return '谢里夫集团法律顾问部';
+                    return s;
+                }
                 const authorEl = document.getElementById('detail-author');
-                if (authorEl) authorEl.innerText = article.author;
+                if (authorEl) authorEl.innerText = localizeBlogDetailAuthor(article.author, currentLang);
                 const dateEl = document.getElementById('detail-date');
-                if (dateEl) dateEl.innerText = article.date;
+                if (dateEl) dateEl.innerText = localizeBlogDetailDate(article.date, currentLang);
                 const updatedEl = document.getElementById('detail-updated');
-                if (updatedEl) updatedEl.innerText = article.updated;
+                if (updatedEl) updatedEl.innerText = localizeBlogDetailDate(article.updated, currentLang);
                 const imgEl = document.getElementById('detail-image');
                 if (imgEl) {
                     let imgSrc = article.image;
@@ -3408,7 +3435,8 @@ window.__PRE_RENDERED_CMS_BLOGS = [{"id":"bid-izo738","slug":"dominica-passport-
 
             function updateBlogArticleSeo(article, slug, currentLang) {
                 if (!article) return;
-                var titleText = article.title ? (article.title + ' | Sharif Group Dubai') : 'Investment Migration Insights & Blog | Sharif Group';
+                var brandSuffix = (currentLang === 'zh') ? ' | 谢里夫集团迪拜' : ' | Sharif Group Dubai';
+                var titleText = article.title ? (article.title + brandSuffix) : (currentLang === 'zh' ? '投资移民洞察与资讯 | 谢里夫集团' : 'Investment Migration Insights & Blog | Sharif Group');
                 document.title = titleText;
 
                 // Extract clean text snippet for description
@@ -3429,8 +3457,11 @@ window.__PRE_RENDERED_CMS_BLOGS = [{"id":"bid-izo738","slug":"dominica-passport-
 
                 var pubDate = article.date ? (article.date.indexOf('T') !== -1 ? article.date : (article.date + 'T00:00:00+04:00')) : '2026-01-15T00:00:00+04:00';
                 var modDate = article.updated ? (article.updated.indexOf('T') !== -1 ? article.updated : (article.updated + 'T00:00:00+04:00')) : (article.date ? pubDate : '2026-08-20T00:00:00+04:00');
-                var authorName = article.author || 'Sharif Group Advisory Desk';
-                var categoryName = article.category || 'Citizenship by Investment';
+                var rawAuthor = article.author || 'Sharif Group Advisory Desk';
+                var authorName = (currentLang === 'zh')
+                    ? (/legal/i.test(rawAuthor) ? '谢里夫集团法律顾问部' : (/^sharif group/i.test(rawAuthor) ? '谢里夫集团咨询顾问部' : rawAuthor))
+                    : rawAuthor;
+                var categoryName = article.category || (currentLang === 'zh' ? '投资入籍' : 'Citizenship by Investment');
 
                 // Helper for hreflang tags
                 function setHreflangTag(langCode, hrefUrl) {
@@ -3564,6 +3595,7 @@ window.__PRE_RENDERED_CMS_BLOGS = [{"id":"bid-izo738","slug":"dominica-passport-
                 }
 
                 // BreadcrumbList matching static code
+                var isZhLang = (currentLang === 'zh');
                 graph.push({
                     "@type": "BreadcrumbList",
                     "@id": `${canonicalUrl}#breadcrumb`,
@@ -3571,19 +3603,19 @@ window.__PRE_RENDERED_CMS_BLOGS = [{"id":"bid-izo738","slug":"dominica-passport-
                         {
                             "@type": "ListItem",
                             "position": 1,
-                            "name": "Home",
-                            "item": "https://sharifgroup.ae/"
+                            "name": isZhLang ? "首页" : "Home",
+                            "item": isZhLang ? "https://sharifgroup.ae/zh/" : "https://sharifgroup.ae/"
                         },
                         {
                             "@type": "ListItem",
                             "position": 2,
-                            "name": "Blog",
-                            "item": "https://sharifgroup.ae/blog/"
+                            "name": isZhLang ? "博客" : "Blog",
+                            "item": isZhLang ? "https://sharifgroup.ae/zh/blog/" : "https://sharifgroup.ae/blog/"
                         },
                         {
                             "@type": "ListItem",
                             "position": 3,
-                            "name": article.title || "Blog Article",
+                            "name": article.title || (isZhLang ? "博客文章" : "Blog Article"),
                             "item": canonicalUrl
                         }
                     ]
@@ -3603,19 +3635,23 @@ window.__PRE_RENDERED_CMS_BLOGS = [{"id":"bid-izo738","slug":"dominica-passport-
                     || document.documentElement.lang
                     || 'en';
                 var langPrefix = (curLang && curLang !== 'en') ? `/${curLang}` : '';
-                document.title = 'Investment Migration Insights & Blog | Sharif Group';
-                setMetaTag('meta[name="title"]', 'content', 'Investment Migration Insights & Blog | Sharif Group');
-                setMetaTag('meta[name="description"]', 'content', 'Explore expert guides on second citizenship, European Golden Visas, Dubai real estate, and international tax planning. Read our latest articles today.');
-                setMetaTag('meta[name="author"]', 'content', 'Sharif Group Legal Desk');
+                var isZh = (curLang === 'zh');
+                var defaultTitle = isZh ? '博客 | 谢里夫集团' : 'Investment Migration Insights & Blog | Sharif Group';
+                var defaultDesc = isZh ? '您探索国际投资移民、双重国籍与全球居留路径的专业战略罗盘。' : 'Explore expert guides on second citizenship, European Golden Visas, Dubai real estate, and international tax planning. Read our latest articles today.';
+                var defaultAuthor = isZh ? '谢里夫集团法律顾问部' : 'Sharif Group Legal Desk';
+                document.title = defaultTitle;
+                setMetaTag('meta[name="title"]', 'content', defaultTitle);
+                setMetaTag('meta[name="description"]', 'content', defaultDesc);
+                setMetaTag('meta[name="author"]', 'content', defaultAuthor);
                 setCanonicalUrl(`https://sharifgroup.ae${langPrefix}/blog/`);
                 setMetaTag('meta[property="og:type"]', 'content', 'website');
-                setMetaTag('meta[property="og:title"]', 'content', 'Investment Migration Insights & Blog | Sharif Group');
-                setMetaTag('meta[property="og:description"]', 'content', 'Explore expert guides on second citizenship, European Golden Visas, Dubai real estate, and international tax planning. Read our latest articles today.');
+                setMetaTag('meta[property="og:title"]', 'content', defaultTitle);
+                setMetaTag('meta[property="og:description"]', 'content', defaultDesc);
                 setMetaTag('meta[property="og:url"]', 'content', `https://sharifgroup.ae${langPrefix}/blog/`);
                 setMetaTag('meta[property="og:image"]', 'content', 'https://sharifgroup.ae/assets/images/dubai-office-2.webp');
                 setMetaTag('meta[name="twitter:card"]', 'content', 'summary_large_image');
-                setMetaTag('meta[name="twitter:title"]', 'content', 'Investment Migration Insights & Blog | Sharif Group');
-                setMetaTag('meta[name="twitter:description"]', 'content', 'Explore expert guides on second citizenship, European Golden Visas, Dubai real estate, and international tax planning. Read our latest articles today.');
+                setMetaTag('meta[name="twitter:title"]', 'content', defaultTitle);
+                setMetaTag('meta[name="twitter:description"]', 'content', defaultDesc);
                 setMetaTag('meta[name="twitter:image"]', 'content', 'https://sharifgroup.ae/assets/images/dubai-office-2.webp');
 
                 var dynSchema = document.getElementById('sg-dynamic-article-schema');

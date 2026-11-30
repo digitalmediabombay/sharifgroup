@@ -1826,7 +1826,7 @@
           <div id="central-passport-node">
             <div class="timeline-node-card">
               <div class="timeline-node-icon"><i class="fa-solid fa-play"></i></div>
-              <span class="timeline-node-badge">LIVE</span>
+              <span class="timeline-node-badge">${esc(lang === 'zh' ? '直播' : (lang === 'ar' ? 'مباشر' : (lang === 'fa' ? 'زنده' : 'LIVE')))}</span>
             </div>
           </div>
 
