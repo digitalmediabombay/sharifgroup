@@ -724,8 +724,13 @@
         'educational-advisory': '教育咨询',
         'educationaladvisory': '教育咨询',
         'education': '教育咨询',
-        'company': '企业设立',
+        'company': '企业与税务战略',
+        'corporate & tax strategy': '企业与税务战略',
         'tax': '税务规划',
+        'sharif': '谢里夫集团专栏',
+        'sharif group insights': '谢里夫集团专栏',
+        'golden-visa': '黄金签证',
+        'golden visa': '黄金签证',
         'insights': '专家视点'
       };
       if (zhMap[key]) return zhMap[key];

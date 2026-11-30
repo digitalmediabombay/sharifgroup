@@ -869,6 +869,7 @@
           </optgroup>
           <optgroup label="Residency by Investment">
             <option value="residency" data-cat="Residency" data-sub="">Residency — General</option>
+            <option value="golden-visa" data-cat="Golden Visa" data-sub="golden-visa">Golden Visa — General</option>
             <option value="portugal" data-cat="Residency" data-sub="portugal">Portugal — Golden Visa</option>
             <option value="greece" data-cat="Residency" data-sub="greece">Greece — Golden Visa</option>
             <option value="uae" data-cat="Residency" data-sub="uae">UAE — Golden Visa</option>
@@ -877,7 +878,8 @@
           <optgroup label="Advisory &amp; Corporate">
             <option value="realestate" data-cat="Real Estate" data-sub="dubai">Dubai Real Estate Advisory</option>
             <option value="educational" data-cat="Education" data-sub="advisory">Educational Advisory</option>
-            <option value="sharif" data-cat="Sharif" data-sub="sharif">Sharif Group — Corporate &amp; News</option>
+            <option value="company" data-cat="Corporate &amp; Tax Strategy" data-sub="company">Corporate &amp; Tax Strategy</option>
+            <option value="sharif" data-cat="Sharif Group Insights" data-sub="sharif">Sharif Group Insights</option>
           </optgroup>
         </select>
       </div>
@@ -1350,10 +1352,30 @@
     document.getElementById('slugInput').value = blogState.slug;
     autoSlugEnabled = false; // manual existing slug
 
-    // Select program dropdown
+    // Select program / editorial category dropdown (matches program, subcategory, or category)
     const select = document.getElementById('programSelect');
-    if (b.program) {
-      select.value = b.program;
+    const targetProg = (b.program || b.subcategory || '').toLowerCase();
+    const targetCat  = (b.category || '').toLowerCase();
+    let matchedProg = false;
+    for (let i = 0; i < select.options.length; i++) {
+      const opt = select.options[i];
+      const optSub = (opt.getAttribute('data-sub') || '').toLowerCase();
+      if ((targetProg && (opt.value.toLowerCase() === targetProg || optSub === targetProg))) {
+        select.selectedIndex = i;
+        matchedProg = true;
+        break;
+      }
+    }
+    if (!matchedProg && targetCat) {
+      for (let i = 0; i < select.options.length; i++) {
+        const opt = select.options[i];
+        const optCat = (opt.getAttribute('data-cat') || '').toLowerCase();
+        const optSub = (opt.getAttribute('data-sub') || '').toLowerCase();
+        if (optCat === targetCat && (!optSub || optSub === 'company' || optSub === 'sharif' || optSub === 'golden-visa')) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
     }
 
     // Featured image

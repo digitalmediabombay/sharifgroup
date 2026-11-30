@@ -904,6 +904,7 @@
           </optgroup>
           <optgroup label="Residency by Investment">
             <option value="residency" data-cat="Residency" data-sub="">Residency — General (No Specific Country / All Programs)</option>
+            <option value="golden-visa" data-cat="Golden Visa" data-sub="golden-visa">Golden Visa — General</option>
             <option value="portugal" data-cat="Residency" data-sub="portugal">Portugal — Golden Visa</option>
             <option value="greece" data-cat="Residency" data-sub="greece">Greece — Golden Visa</option>
             <option value="uae" data-cat="Residency" data-sub="uae">UAE — Golden Visa</option>
@@ -912,7 +913,8 @@
           <optgroup label="Advisory & Corporate">
             <option value="realestate" data-cat="Real Estate" data-sub="dubai">Dubai Real Estate Advisory</option>
             <option value="educational" data-cat="Education" data-sub="advisory">Educational Advisory</option>
-            <option value="sharif" data-cat="Sharif" data-sub="sharif">Sharif Group — Corporate & News</option>
+            <option value="company" data-cat="Corporate & Tax Strategy" data-sub="company">Corporate & Tax Strategy</option>
+            <option value="sharif" data-cat="Sharif Group Insights" data-sub="sharif">Sharif Group Insights</option>
           </optgroup>
         </select>
       </div>
@@ -2026,7 +2028,7 @@
           const opt = pSelect.options[i];
           const optCat = opt.getAttribute('data-cat') || '';
           const optSub = opt.getAttribute('data-sub');
-          if (optCat.toLowerCase() === (blogState.category || '').toLowerCase() && !optSub) {
+          if (optCat.toLowerCase() === (blogState.category || '').toLowerCase() && (!optSub || optSub === 'company' || optSub === 'sharif' || optSub === 'golden-visa')) {
             pSelect.selectedIndex = i;
             break;
           }

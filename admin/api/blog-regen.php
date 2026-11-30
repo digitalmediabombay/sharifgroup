@@ -144,10 +144,10 @@ if (!function_exists('mapCategoryToDataCat')) {
         $res = [];
         if (strpos($cat, 'citizen') !== false || strpos($subcat, 'citizen') !== false) $res[] = 'citizenship';
         if (strpos($cat, 'residen') !== false || strpos($subcat, 'residen') !== false) $res[] = 'residency';
-        if (strpos($cat, 'golden') !== false || strpos($subcat, 'golden') !== false) $res[] = 'golden-visa';
+        if (strpos($cat, 'golden') !== false || strpos($subcat, 'golden') !== false) { $res[] = 'golden-visa'; $res[] = 'residency'; }
         if (strpos($cat, 'estate') !== false || strpos($subcat, 'estate') !== false) $res[] = 'real-estate';
         if (strpos($cat, 'educat') !== false || strpos($subcat, 'educat') !== false) $res[] = 'educational';
-        if (strpos($cat, 'company') !== false || strpos($cat, 'tax') !== false || strpos($subcat, 'company') !== false) $res[] = 'company';
+        if (strpos($cat, 'company') !== false || strpos($cat, 'tax') !== false || strpos($cat, 'corporate') !== false || strpos($subcat, 'company') !== false) $res[] = 'company';
         if (strpos($cat, 'sharif') !== false || strpos($subcat, 'sharif') !== false) $res[] = 'sharif';
 
         $knownSubs = [
