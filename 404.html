@@ -305,9 +305,61 @@ Licensed government-authorized investment migration advisory based in Business B
         }
     };
 
+    var navTranslations404 = {
+        en: {
+            "nav.citizenship": "Citizenship",
+            "nav.residency": "Residency",
+            "nav.moreServices": "Other Services",
+            "nav.aboutUs": "About Us",
+            "nav.contact": "Contact Us",
+            "nav.blog": "Blog",
+            "nav.webinars": "Events",
+            "nav.eligibilityChecker": "Eligibility Checker",
+            "nav.bookConsultation": "Book Consultation",
+            "nav.newBadge": "New"
+        },
+        ar: {
+            "nav.citizenship": "الجنسية",
+            "nav.residency": "الإقامة",
+            "nav.moreServices": "خدمات أخرى",
+            "nav.aboutUs": "من نحن",
+            "nav.contact": "اتصل بنا",
+            "nav.blog": "المدونة",
+            "nav.webinars": "الفعاليات",
+            "nav.eligibilityChecker": "التحقق من الأهلية",
+            "nav.bookConsultation": "حجز استشارة",
+            "nav.newBadge": "جديد"
+        },
+        fa: {
+            "nav.citizenship": "شهروندی",
+            "nav.residency": "اقامت",
+            "nav.moreServices": "خدمات دیگر",
+            "nav.aboutUs": "درباره ما",
+            "nav.contact": "تماس با ما",
+            "nav.blog": "وبلاگ",
+            "nav.webinars": "رویدادها",
+            "nav.eligibilityChecker": "بررسی واجد شرایط بودن",
+            "nav.bookConsultation": "رزرو مشاوره",
+            "nav.newBadge": "جدید"
+        },
+        zh: {
+            "nav.citizenship": "公民身份",
+            "nav.residency": "居留权",
+            "nav.moreServices": "其他服务",
+            "nav.aboutUs": "关于我们",
+            "nav.contact": "联系我们",
+            "nav.blog": "博客",
+            "nav.webinars": "活动",
+            "nav.eligibilityChecker": "资格评估",
+            "nav.bookConsultation": "预约咨询",
+            "nav.newBadge": "新"
+        }
+    };
+
     function apply404Language(lang) {
         lang = (lang || 'en').toLowerCase();
         var t = translations404[lang] || translations404.en;
+        var navT = navTranslations404[lang] || navTranslations404.en;
         var isRtl = (lang === 'ar' || lang === 'fa');
 
         document.documentElement.lang = lang;
@@ -338,6 +390,24 @@ Licensed government-authorized investment migration advisory based in Business B
         if (homeBtn) homeBtn.setAttribute('href', pfx + '/');
         if (blogBtn) blogBtn.setAttribute('href', pfx + '/blog/');
         if (contactBtn) contactBtn.setAttribute('href', pfx + '/contact/');
+
+        // Sync header navbar & links to active 404 language
+        var header = document.getElementById('main-header');
+        if (header) {
+            header.querySelectorAll('[data-i18n]').forEach(function(el) {
+                var key = el.getAttribute('data-i18n');
+                if (navT[key]) el.textContent = navT[key];
+            });
+            header.querySelectorAll('.nav-new-badge').forEach(function(el) {
+                el.textContent = navT['nav.newBadge'];
+            });
+            header.querySelectorAll('a[href^="/"]').forEach(function(a) {
+                var raw = a.getAttribute('href') || '/';
+                var clean = raw.replace(/^\/(ar|fa|zh)(\/|$)/i, '/');
+                if (!clean.startsWith('/')) clean = '/' + clean;
+                a.setAttribute('href', pfx + clean);
+            });
+        }
     }
 
     function toggleLangDropdown(e) {
