@@ -1396,7 +1396,7 @@ html[lang="ar"] .cd-lbl {
 <div class="w-7 h-7 rounded-lg bg-luxury-gold/15 text-luxury-gold flex items-center justify-center shrink-0">
 <i class="fa-regular fa-calendar-check text-xs"></i>
 </div>
-<span data-i18n="homeWebinar.dateTime">11月25日星期三 · 喀布尔 20:00 / 迪拜 19:30</span>
+<span data-i18n="homeWebinar.dateTime">12月9日星期三 · 喀布尔 20:00 / 迪拜 19:30</span>
 </div>
 <div class="flex items-center gap-2.5 text-xs text-neutral-300">
 <div class="w-7 h-7 rounded-lg bg-luxury-gold/15 text-luxury-gold flex items-center justify-center shrink-0">
@@ -1434,12 +1434,12 @@ html[lang="ar"] .cd-lbl {
 <!-- Date & Time Heading -->
 <div style="margin-bottom: 20px;">
 <div class="side-label" data-i18n="homeWebinar.dateLabel" style="margin-bottom: 6px;">讲座时间</div>
-<div class="date-line" data-i18n="homeWebinar.dateValue">2026年11月25日 星期三</div>
+<div class="date-line" data-i18n="homeWebinar.dateValue">2026年12月9日 星期三</div>
 </div>
 <!-- Starts In Heading -->
 <div class="side-label" data-i18n="homeWebinar.startsIn" style="margin-bottom: 10px;">距开始还有</div>
 <!-- 4-Box Countdown Timer -->
-<div class="countdown" data-cd="2026-11-25T15:30:00Z" id="home-webinar-countdown" style="margin-bottom: 20px;">
+<div class="countdown" data-cd="2026-12-09T15:30:00Z" id="home-webinar-countdown" style="margin-bottom: 20px;">
 <div class="cd-cell">
 <div class="cd-num" id="hw-cd-days">--</div>
 <div class="cd-lbl" data-i18n="homeWebinar.cdDays">天</div>
@@ -2819,7 +2819,7 @@ html[lang="ar"] .cd-lbl {
         targetSession = webinars[1] || webinars[0];
     }
 
-    var startUtc = '2026-11-25T15:30:00Z';
+    var startUtc = '2026-12-09T15:30:00Z';
     if (targetSession) {
         var sNum = targetSession.session_no;
         if (sch && sch.sessions && sch.sessions[sNum] && sch.sessions[sNum].start_utc) {
@@ -2951,7 +2951,13 @@ html[lang="ar"] .cd-lbl {
         if (elS) elS.textContent = formatNum(s);
     }
 
-    if (window._hwTickInterval) clearInterval(window._hwTickInterval);
+    if (!window._hwLangListenerAttached) {
+                window._hwLangListenerAttached = true;
+                window.addEventListener('languageChanged', function () {
+                    setTimeout(initHomeWebinarCountdown, 0);
+                });
+            }
+            if (window._hwTickInterval) clearInterval(window._hwTickInterval);
     tick();
     window._hwTickInterval = setInterval(tick, 1000);
 

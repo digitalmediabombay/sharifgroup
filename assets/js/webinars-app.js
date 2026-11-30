@@ -501,7 +501,7 @@
         "session_no": 2,
         "category": "Citizenship",
         "subcategory": "dominica",
-        "start_utc": "2026-11-19T15:30:00Z",
+        "start_utc": "2026-12-09T15:30:00Z",
         "date_confirmed": true,
         "duration_min": 65,
         "room_opens_min_before": 10,
@@ -764,11 +764,14 @@
       sourceList = BASELINE_SESSIONS;
     }
 
-    // Read ONLY schedule overrides (date/time & link) from sgcms_webinar_schedule
+    // Read ONLY schedule overrides (date/time & link) from sgcms_webinar_schedule when previewing
     let schedule = null;
     try {
-      const schStr = localStorage.getItem('sgcms_webinar_schedule');
-      if (schStr) schedule = JSON.parse(schStr);
+      const isPreview = window.location.search.indexOf('preview=') !== -1 || window.location.search.indexOf('cms_preview') !== -1 || window.location.search.indexOf('cms_editor') !== -1;
+      if (isPreview) {
+        const schStr = localStorage.getItem('sgcms_webinar_schedule');
+        if (schStr) schedule = JSON.parse(schStr);
+      }
     } catch (e) {}
 
     const now = Date.now();
