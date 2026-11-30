@@ -1701,7 +1701,7 @@ html[lang="ar"] .cd-lbl {
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <div>
 <label for="portal-full-name" class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1"><span data-i18n="contact.fullName">您的全名</span> <span class="text-red-500">*</span></label>
-<input id="portal-full-name" autocomplete="name" class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs focus:outline-none focus:border-[#786142] transition shadow-sm" name="fullName" placeholder="John Doe" required="" type="text"/ inputmode="text">
+<input id="portal-full-name" autocomplete="name" class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs focus:outline-none focus:border-[#786142] transition shadow-sm" name="fullName" placeholder="例如：张伟" required="" type="text" inputmode="text"/>
 </div>
 <div>
 <label for="portal-email" class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1"><span data-i18n="contact.secureEmail">安全电子邮箱</span> <span class="text-red-500">*</span></label>
@@ -1714,16 +1714,16 @@ html[lang="ar"] .cd-lbl {
 <div class="flex" dir="ltr">
 <div class="custom-select-wrapper w-36 overflow-visible">
 <button class="w-full bg-white/95 border border-neutral-300 rounded-l-xl px-3 py-3 text-left text-xs focus:outline-none flex justify-between items-center whitespace-nowrap overflow-hidden shadow-sm" onclick="toggleCountryDropdown(this)" type="button">
-<span class="selected-country-span">🇦🇪 +971</span>
+<span class="selected-country-span">🇨🇳 +86</span>
 <i class="fa-solid fa-chevron-down text-[8px] text-neutral-500 ml-1"></i>
 </button>
 <div class="custom-select-dropdown p-2 bg-white border border-neutral-300 shadow-xl">
-<input class="w-full p-2 mb-2 border border-neutral-200 rounded-lg text-xs focus:outline-none" oninput="filterCountryCode(this)" placeholder="Search code/country..." type="text" id="portal-country-search" aria-label="Search country code"/>
+<input class="w-full p-2 mb-2 border border-neutral-200 rounded-lg text-xs focus:outline-none" oninput="filterCountryCode(this)" placeholder="搜索国家或区号..." type="text" id="portal-country-search" aria-label="搜索国家区号"/>
 <div class="country-list-container max-h-40 overflow-y-auto"></div>
 </div>
 </div>
-<input name="dialCode" class="dial-code-hidden-value" type="hidden" value="+971"/>
-<input id="portal-phone" autocomplete="tel" class="w-full bg-white/95 border-y border-r border-neutral-300 rounded-r-xl px-4 py-3 text-xs focus:outline-none focus:border-[#786142] transition shadow-sm" dir="ltr" name="phone" placeholder="50 123 4567" required="" type="tel"/ inputmode="tel">
+<input name="dialCode" class="dial-code-hidden-value" type="hidden" value="+86"/>
+<input id="portal-phone" autocomplete="tel" class="w-full bg-white/95 border-y border-r border-neutral-300 rounded-r-xl px-4 py-3 text-xs focus:outline-none focus:border-[#786142] transition shadow-sm" dir="ltr" name="phone" placeholder="138 0013 8000" required="" type="tel" inputmode="tel"/>
 </div>
 </div>
 <div>
@@ -1791,44 +1791,44 @@ html[lang="ar"] .cd-lbl {
 <label for="portal-timezone" class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1"><span data-i18n="contact.countryTimezone">所在国家 / 时区</span> </label>
 <select id="portal-timezone" class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs focus:outline-none focus:border-[#786142] transition shadow-sm" name="timezone">
 <option data-i18n="contact.selectTimezone" value="">请选择时区</option>
-<option value="UTC-12:00">UTC-12:00 (Baker Island)</option>
-<option value="UTC-11:00">UTC-11:00 (American Samoa, Niue)</option>
-<option value="UTC-10:00">UTC-10:00 (Hawaii, Cook Islands)</option>
-<option value="UTC-09:30">UTC-09:30 (Marquesas Islands)</option>
-<option value="UTC-09:00">UTC-09:00 (Alaska)</option>
-<option value="UTC-08:00">UTC-08:00 (Pacific Time - US/Canada, Los Angeles)</option>
-<option value="UTC-07:00">UTC-07:00 (Mountain Time - US/Canada, Denver)</option>
-<option value="UTC-06:00">UTC-06:00 (Central Time - US/Canada, Mexico City)</option>
-<option value="UTC-05:00">UTC-05:00 (Eastern Time - US/Canada, New York)</option>
-<option value="UTC-04:00">UTC-04:00 (Atlantic Time - Canada, Santiago)</option>
-<option value="UTC-03:30">UTC-03:30 (Newfoundland)</option>
-<option value="UTC-03:00">UTC-03:00 (Buenos Aires, Brasilia)</option>
-<option value="UTC-02:00">UTC-02:00 (South Georgia/Sandwich Islands)</option>
-<option value="UTC-01:00">UTC-01:00 (Azores, Cape Verde)</option>
-<option value="UTC+00:00">UTC+00:00 (GMT / London, Lisbon, Casablanca)</option>
-<option value="UTC+01:00">UTC+01:00 (Central European Time - Paris, Berlin, Rome)</option>
-<option value="UTC+02:00">UTC+02:00 (Eastern European Time - Cairo, Athens)</option>
-<option value="UTC+03:00">UTC+03:00 (Arabia & Turkey Time - Riyadh, Istanbul, Moscow)</option>
-<option value="UTC+03:30">UTC+03:30 (Tehran)</option>
-<option selected="" value="UTC+04:00">UTC+04:00 (GST - Gulf Standard Time / Dubai, Abu Dhabi)</option>
-<option value="UTC+04:30">UTC+04:30 (Kabul)</option>
-<option value="UTC+05:00">UTC+05:00 (Karachi, Tashkent)</option>
-<option value="UTC+05:30">UTC+05:30 (IST - Indian Standard Time / Mumbai, New Delhi)</option>
-<option value="UTC+05:45">UTC+05:45 (Kathmandu)</option>
-<option value="UTC+06:00">UTC+06:00 (Dhaka, Almaty)</option>
-<option value="UTC+06:30">UTC+06:30 (Yangon)</option>
-<option value="UTC+07:00">UTC+07:00 (Bangkok, Jakarta, Hanoi)</option>
-<option value="UTC+08:00">UTC+08:00 (Singapore, Beijing, Hong Kong)</option>
-<option value="UTC+08:45">UTC+08:45 (Eucla)</option>
-<option value="UTC+09:00">UTC+09:00 (Tokyo, Seoul)</option>
-<option value="UTC+09:30">UTC+09:30 (Adelaide, Darwin)</option>
-<option value="UTC+10:00">UTC+10:00 (Sydney, Melbourne, Guam)</option>
-<option value="UTC+10:30">UTC+10:30 (Lord Howe Island)</option>
-<option value="UTC+11:00">UTC+11:00 (Solomon Islands, Vanuatu)</option>
-<option value="UTC+12:00">UTC+12:00 (Auckland, Fiji)</option>
-<option value="UTC+12:45">UTC+12:45 (Chatham Islands)</option>
-<option value="UTC+13:00">UTC+13:00 (Samoa, Tonga)</option>
-<option value="UTC+14:00">UTC+14:00 (Line Islands, Kiribati)</option>
+<option value="UTC-12:00">UTC-12:00 (贝克岛)</option>
+<option value="UTC-11:00">UTC-11:00 (美属萨摩亚、纽埃)</option>
+<option value="UTC-10:00">UTC-10:00 (夏威夷、库克群岛)</option>
+<option value="UTC-09:30">UTC-09:30 (马克萨斯群岛)</option>
+<option value="UTC-09:00">UTC-09:00 (阿拉斯加)</option>
+<option value="UTC-08:00">UTC-08:00 (美国/加拿大太平洋时间 - 洛杉矶)</option>
+<option value="UTC-07:00">UTC-07:00 (美国/加拿大山地时间 - 丹佛)</option>
+<option value="UTC-06:00">UTC-06:00 (美国/加拿大中部时间 - 墨西哥城)</option>
+<option value="UTC-05:00">UTC-05:00 (美国/加拿大东部时间 - 纽约)</option>
+<option value="UTC-04:00">UTC-04:00 (大西洋时间 - 圣地亚哥)</option>
+<option value="UTC-03:30">UTC-03:30 (纽芬兰)</option>
+<option value="UTC-03:00">UTC-03:00 (布宜诺斯艾利斯、巴西利亚)</option>
+<option value="UTC-02:00">UTC-02:00 (南乔治亚岛)</option>
+<option value="UTC-01:00">UTC-01:00 (亚速尔群岛、佛得角)</option>
+<option value="UTC+00:00">UTC+00:00 (格林尼治标准时间 / 伦敦、里斯本)</option>
+<option value="UTC+01:00">UTC+01:00 (中欧时间 - 巴黎、柏林、罗马)</option>
+<option value="UTC+02:00">UTC+02:00 (东欧时间 - 开罗、雅典)</option>
+<option value="UTC+03:00">UTC+03:00 (利雅得、伊斯坦布尔、莫斯科)</option>
+<option value="UTC+03:30">UTC+03:30 (德黑兰)</option>
+<option value="UTC+04:00">UTC+04:00 (迪拜、阿布扎比 - 海湾标准时间)</option>
+<option value="UTC+04:30">UTC+04:30 (喀布尔)</option>
+<option value="UTC+05:00">UTC+05:00 (卡拉奇、塔什干)</option>
+<option value="UTC+05:30">UTC+05:30 (印度标准时间 - 孟买、新德里)</option>
+<option value="UTC+05:45">UTC+05:45 (加德满都)</option>
+<option value="UTC+06:00">UTC+06:00 (达卡、阿拉木图)</option>
+<option value="UTC+06:30">UTC+06:30 (仰光)</option>
+<option value="UTC+07:00">UTC+07:00 (曼谷、雅加达、河内)</option>
+<option selected="" value="UTC+08:00">UTC+08:00 (北京、香港、新加坡 - 中国标准时间)</option>
+<option value="UTC+08:45">UTC+08:45 (尤克拉)</option>
+<option value="UTC+09:00">UTC+09:00 (东京、首尔)</option>
+<option value="UTC+09:30">UTC+09:30 (阿德莱德、达尔文)</option>
+<option value="UTC+10:00">UTC+10:00 (悉尼、墨尔本、关岛)</option>
+<option value="UTC+10:30">UTC+10:30 (豪勋爵岛)</option>
+<option value="UTC+11:00">UTC+11:00 (所罗门群岛、瓦努阿图)</option>
+<option value="UTC+12:00">UTC+12:00 (奥克兰、斐济)</option>
+<option value="UTC+12:45">UTC+12:45 (查塔姆群岛)</option>
+<option value="UTC+13:00">UTC+13:00 (萨摩亚、汤加)</option>
+<option value="UTC+14:00">UTC+14:00 (莱恩群岛、基里巴斯)</option>
 </select>
 </div>
 <div>
