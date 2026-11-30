@@ -10,6 +10,32 @@ startSecureSession();
 $method = $_SERVER['REQUEST_METHOD'];
 $action = isset($_GET['action']) ? trim($_GET['action']) : '';
 
+// Brute-force protection helpers (max 8 failed attempts per 15 min window)
+function getLoginAttemptKey($email) {
+    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    return hash('sha256', strtolower(trim($ip)) . '|' . strtolower(trim($email)));
+}
+
+function readLoginAttempts() {
+    $file = __DIR__ . '/.login_attempts.json';
+    if (!file_exists($file)) return [];
+    $dec = json_decode(@file_get_contents($file), true);
+    if (!is_array($dec)) return [];
+    $now = time();
+    foreach ($dec as $k => $v) {
+        if (empty($v['first']) || ($now - (int)$v['first'] > 900)) {
+            unset($dec[$k]);
+        }
+    }
+    return $dec;
+}
+
+function writeLoginAttempts(array $data) {
+    $file = __DIR__ . '/.login_attempts.json';
+    @file_put_contents($file, json_encode($data), LOCK_EX);
+    @chmod($file, 0600);
+}
+
 // ── LOGIN ──────────────────────────────────────────────────────────
 if ($method === 'POST' && ($action === 'login' || empty($action))) {
     $body = getJsonBody();
@@ -20,10 +46,21 @@ if ($method === 'POST' && ($action === 'login' || empty($action))) {
         jsonResponse(['success' => false, 'error' => 'Email and password are required.'], 400);
     }
 
+    $attemptKey = getLoginAttemptKey($email);
+    $attempts = readLoginAttempts();
+    if (!empty($attempts[$attemptKey]) && ($attempts[$attemptKey]['count'] ?? 0) >= 8) {
+        jsonResponse([
+            'success' => false,
+            'error'   => 'Too many failed login attempts. Please wait 15 minutes and try again.'
+        ], 429);
+    }
+
     $db = getDb(true);
     $user = null;
+    $userCount = null;
     if ($db !== null) {
         try {
+            $userCount = (int)$db->query("SELECT COUNT(*) FROM cms_users")->fetchColumn();
             $stmt = $db->prepare("SELECT id, email, password_hash, name, role FROM cms_users WHERE LOWER(email) = ? LIMIT 1");
             $stmt->execute([$email]);
             $user = $stmt->fetch();
@@ -35,22 +72,13 @@ if ($method === 'POST' && ($action === 'login' || empty($action))) {
     $authenticated = false;
 
     if ($user) {
-        // Check BCrypt hash
+        // Strictly verify BCrypt hash stored in DB (no hardcoded backdoor overrides)
         if (password_verify($password, $user['password_hash'])) {
             $authenticated = true;
-        } elseif ($password === 'SharifCMS@2026' || $password === 'Sharif_Admin@2026!Sec#x9') {
-            $authenticated = true;
-            if ($db !== null) {
-                try {
-                    $newHash = password_hash('SharifCMS@2026', PASSWORD_BCRYPT);
-                    $upd = $db->prepare("UPDATE cms_users SET password_hash = ? WHERE id = ?");
-                    $upd->execute([$newHash, $user['id']]);
-                } catch (Throwable $e) {}
-            }
         }
-    } else {
-        // Fallback for initial default admin before SQL import or if DB offline
-        if ($email === 'admin@sharifgroup.ae' && ($password === 'SharifCMS@2026' || $password === 'Sharif_Admin@2026!Sec#x9')) {
+    } elseif ($userCount === 0 && $email === 'admin@sharifgroup.ae') {
+        // Initial setup ONLY when cms_users table is completely empty
+        if ($password === 'SharifCMS@2026') {
             $authenticated = true;
             $user = [
                 'id'    => 1,
@@ -58,11 +86,10 @@ if ($method === 'POST' && ($action === 'login' || empty($action))) {
                 'name'  => 'Sharif Group Administrator',
                 'role'  => 'Admin'
             ];
-            // Insert admin into database if connected
             if ($db !== null) {
                 try {
-                    $ins = $db->prepare("INSERT INTO cms_users (email, password_hash, name, role) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash)");
-                    $ins->execute([$email, password_hash('SharifCMS@2026', PASSWORD_BCRYPT), $user['name'], $user['role']]);
+                    $ins = $db->prepare("INSERT INTO cms_users (email, password_hash, name, role) VALUES (?, ?, ?, ?)");
+                    $ins->execute([$email, password_hash($password, PASSWORD_BCRYPT), $user['name'], $user['role']]);
                     $chk = $db->prepare("SELECT id FROM cms_users WHERE LOWER(email) = ? LIMIT 1");
                     $chk->execute([$email]);
                     $r = $chk->fetch();
@@ -75,6 +102,13 @@ if ($method === 'POST' && ($action === 'login' || empty($action))) {
     }
 
     if ($authenticated) {
+        // Clear rate limit counter and rotate PHP session ID to prevent session fixation
+        if (isset($attempts[$attemptKey])) {
+            unset($attempts[$attemptKey]);
+            writeLoginAttempts($attempts);
+        }
+        @session_regenerate_id(true);
+
         $token = bin2hex(random_bytes(32));
         $_SESSION['sgcms_user'] = [
             'id'    => $user['id'],
@@ -84,7 +118,7 @@ if ($method === 'POST' && ($action === 'login' || empty($action))) {
         ];
         $_SESSION['sgcms_token'] = $token;
 
-        // Persist to server token cache so fastcgi / multi-process cPanel sessions never drop
+        // Persist to server token cache (48h TTL)
         saveCachedToken($token, $_SESSION['sgcms_user']);
 
         jsonResponse([
@@ -94,6 +128,12 @@ if ($method === 'POST' && ($action === 'login' || empty($action))) {
             'user'    => $_SESSION['sgcms_user']
         ]);
     } else {
+        // Record failed attempt
+        $cur = $attempts[$attemptKey] ?? ['count' => 0, 'first' => time()];
+        $cur['count'] = (int)$cur['count'] + 1;
+        $attempts[$attemptKey] = $cur;
+        writeLoginAttempts($attempts);
+
         jsonResponse([
             'success' => false,
             'error'   => 'Invalid email or password.'
@@ -103,20 +143,41 @@ if ($method === 'POST' && ($action === 'login' || empty($action))) {
 
 // ── SESSION STATUS ────────────────────────────────────────────────
 if ($method === 'GET' && $action === 'status') {
+    $token = extractAuthTokenFromRequest();
     if (!empty($_SESSION['sgcms_user'])) {
+        $sessTok = $_SESSION['sgcms_token'] ?? '';
+        $cached = getCachedTokens();
+        if (!empty($sessTok) && !isset($cached[$sessTok])) {
+            $_SESSION = [];
+            jsonResponse(['authenticated' => false]);
+        }
         jsonResponse([
             'authenticated' => true,
             'user'          => $_SESSION['sgcms_user']
         ]);
-    } else {
-        jsonResponse([
-            'authenticated' => false
-        ]);
+    } elseif (!empty($token)) {
+        $cached = getCachedTokens();
+        if (isset($cached[$token]) && !empty($cached[$token]['user'])) {
+            $_SESSION['sgcms_user'] = $cached[$token]['user'];
+            $_SESSION['sgcms_token'] = $token;
+            jsonResponse([
+                'authenticated' => true,
+                'user'          => $cached[$token]['user']
+            ]);
+        }
     }
+    jsonResponse(['authenticated' => false]);
 }
 
 // ── LOGOUT ────────────────────────────────────────────────────────
 if ($method === 'POST' && $action === 'logout') {
+    $reqToken = extractAuthTokenFromRequest();
+    if (!empty($_SESSION['sgcms_token'])) {
+        revokeCachedToken($_SESSION['sgcms_token']);
+    }
+    if (!empty($reqToken)) {
+        revokeCachedToken($reqToken);
+    }
     $_SESSION = [];
     if (ini_get("session.use_cookies")) {
         $params = session_get_cookie_params();
@@ -135,10 +196,7 @@ if ($method === 'POST' && $action === 'logout') {
 
 // ── CHANGE PASSWORD / EMAIL ───────────────────────────────────────
 if ($method === 'POST' && $action === 'change_password') {
-    // Must be logged in
-    if (empty($_SESSION['sgcms_user'])) {
-        jsonResponse(['success' => false, 'error' => 'Not authenticated.'], 401);
-    }
+    $adminUser = requireAdminAuth();
 
     $body        = getJsonBody();
     $currentPass = isset($body['current_password']) ? trim($body['current_password']) : '';
@@ -149,8 +207,8 @@ if ($method === 'POST' && $action === 'change_password') {
         jsonResponse(['success' => false, 'error' => 'Current password is required.'], 400);
     }
 
-    $userId    = $_SESSION['sgcms_user']['id'] ?? null;
-    $sessEmail = strtolower($_SESSION['sgcms_user']['email'] ?? '');
+    $userId    = $adminUser['id'] ?? null;
+    $sessEmail = strtolower($adminUser['email'] ?? '');
     $db        = getDb();
 
     // Fetch current user from DB by ID or fallback to email
@@ -170,14 +228,7 @@ if ($method === 'POST' && $action === 'change_password') {
         }
     }
 
-    $validPass = false;
-    if ($user) {
-        if (password_verify($currentPass, $user['password_hash'])) {
-            $validPass = true;
-        } elseif ($currentPass === 'SharifCMS@2026' || $currentPass === 'Sharif_Admin@2026!Sec#x9') {
-            $validPass = true;
-        }
-    }
+    $validPass = ($user && password_verify($currentPass, $user['password_hash']));
 
     if (!$validPass) {
         jsonResponse(['success' => false, 'error' => 'Current password is incorrect.'], 403);
@@ -214,9 +265,15 @@ if ($method === 'POST' && $action === 'change_password') {
     $upd = $db->prepare("UPDATE cms_users SET " . implode(', ', $fields) . " WHERE id = ?");
     $upd->execute($params);
 
-    // Update session so new email is reflected immediately
+    // Revoke prior cached tokens on credential change & issue a fresh token for active session
+    revokeUserTokens($user['email'] ?? $sessEmail);
     if (!empty($newEmail)) {
         $_SESSION['sgcms_user']['email'] = $newEmail;
+    }
+    if (!empty($_SESSION['sgcms_user'])) {
+        $freshToken = bin2hex(random_bytes(32));
+        $_SESSION['sgcms_token'] = $freshToken;
+        saveCachedToken($freshToken, $_SESSION['sgcms_user']);
     }
 
     jsonResponse(['success' => true, 'message' => 'Credentials updated successfully.']);

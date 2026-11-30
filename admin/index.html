@@ -472,43 +472,12 @@
           return;
         }
 
-          // If on static hosting (e.g. Vercel preview returning 405 Method Not Allowed), allow master admin credentials
-          if (res.status === 405 || !res.ok) {
-            if (email === 'admin@sharifgroup.ae' && (password === 'SharifCMS@2026' || password === 'Sharif_Admin@2026!Sec#x9')) {
-              const previewUser = { name: 'Alireza Sharif', email: 'admin@sharifgroup.ae', role: 'Super Admin' };
-              const previewStr = JSON.stringify(previewUser);
-              const previewToken = 'sgcms_preview_' + Date.now();
-              sessionStorage.setItem('sgcms_auth', previewStr);
-              sessionStorage.setItem('sgcms_user', previewStr);
-              sessionStorage.setItem('sgcms_token', previewToken);
-              localStorage.setItem('sgcms_auth', previewStr);
-              localStorage.setItem('sgcms_user', previewStr);
-              localStorage.setItem('sgcms_token', previewToken);
-              window.location.replace('dashboard.html');
-              return;
-            }
-          }
-
           setLoading(false);
           showError((data && data.error) ? data.error : 'Incorrect email or password. Please try again.');
         } catch (err) {
-          // If offline / network error on static hosting, allow master credentials
-            if (email === 'admin@sharifgroup.ae' && (password === 'SharifCMS@2026' || password === 'Sharif_Admin@2026!Sec#x9')) {
-              const previewUser = { name: 'Alireza Sharif', email: 'admin@sharifgroup.ae', role: 'Super Admin' };
-              const previewStr = JSON.stringify(previewUser);
-              const previewToken = 'sgcms_preview_' + Date.now();
-              sessionStorage.setItem('sgcms_auth', previewStr);
-              sessionStorage.setItem('sgcms_user', previewStr);
-              sessionStorage.setItem('sgcms_token', previewToken);
-              localStorage.setItem('sgcms_auth', previewStr);
-              localStorage.setItem('sgcms_user', previewStr);
-              localStorage.setItem('sgcms_token', previewToken);
-              window.location.replace('dashboard.html');
-              return;
-            }
-            setLoading(false);
-            showError('Connection error. Please check your network and try again.');
-          }
+          setLoading(false);
+          showError('Connection error. Please check your network and try again.');
+        }
         });
 
       // ── Clear error on input ──────────────────────────────────────────────

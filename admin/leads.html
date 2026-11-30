@@ -740,7 +740,32 @@
 
     const exportBtn = document.getElementById('btnExportCsv');
     if (exportBtn) {
-      exportBtn.href = `/admin/api/leads-export.php?token=${encodeURIComponent(token)}`;
+      exportBtn.href = '/admin/api/leads-export.php';
+      exportBtn.addEventListener('click', async function(ev) {
+        ev.preventDefault();
+        try {
+          const res = await fetch('/admin/api/leads-export.php', {
+            method: 'GET',
+            credentials: 'include',
+            headers: { 'Authorization': `Bearer ${token}`, 'X-CMS-Token': token }
+          });
+          if (res.status === 401) {
+            window.location.replace('/admin/index.html');
+            return;
+          }
+          if (!res.ok) throw new Error('Export failed');
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `sharif-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+        } catch (err) {
+          alert('Failed to export CSV. Please try again.');
+        }
+      });
     }
 
     // ── 2. STATE ────────────────────────────────────────────────────────

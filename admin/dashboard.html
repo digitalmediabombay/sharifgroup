@@ -576,8 +576,13 @@
 
   // ── 3. LOGOUT ─────────────────────────────────────────────────────────
   document.getElementById('logoutBtn').addEventListener('click', function () {
-    // Fire-and-forget server logout
-    fetch('/admin/api/auth.php?action=logout', { method: 'POST', credentials: 'include' }).catch(function () {});
+    // Fire-and-forget server logout with token revocation
+    const tok = localStorage.getItem('sgcms_token') || sessionStorage.getItem('sgcms_token') || '';
+    fetch('/admin/api/auth.php?action=logout', {
+      method: 'POST',
+      credentials: 'include',
+      headers: tok ? { 'X-CMS-Token': tok, 'Authorization': 'Bearer ' + tok } : {}
+    }).catch(function () {});
     // Clear client storage
     ['sgcms_auth', 'sgcms_token'].forEach(function (k) {
       sessionStorage.removeItem(k);

@@ -1614,7 +1614,11 @@
 
       // Logout Handler
       document.getElementById('logoutBtn').addEventListener('click', function () {
-        fetch('/admin/api/auth.php?action=logout', { method: 'POST', credentials: 'include' }).catch(function () { });
+        fetch('/admin/api/auth.php?action=logout', {
+          method: 'POST',
+          credentials: 'include',
+          headers: token ? { 'X-CMS-Token': token, 'Authorization': 'Bearer ' + token } : {}
+        }).catch(function () { });
         ['sgcms_auth', 'sgcms_token', 'sgcms_user'].forEach(function (k) {
           sessionStorage.removeItem(k);
           localStorage.removeItem(k);

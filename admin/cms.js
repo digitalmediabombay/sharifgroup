@@ -55,7 +55,9 @@ const Auth = {
   },
   logout() {
     try {
-      fetch('api/auth.php?action=logout', { method: 'POST', credentials: 'include' }).catch(function(){});
+      const tok = _getAuthToken();
+      const headers = tok ? { 'X-CMS-Token': tok, 'Authorization': 'Bearer ' + tok } : {};
+      fetch('api/auth.php?action=logout', { method: 'POST', credentials: 'include', headers }).catch(function(){});
     } catch(e) {}
     sessionStorage.removeItem(KEYS.AUTH);
     localStorage.removeItem(KEYS.AUTH);
@@ -1950,22 +1952,16 @@ function _pushSaveToBackend(storeKey, data, retryCount) {
 
 function _refreshSession() {
   try {
-    const session = JSON.parse(sessionStorage.getItem('sgcms_auth') || localStorage.getItem('sgcms_auth') || '{}');
-    if (!session.email) return Promise.resolve(false);
-    return fetch('api/auth.php', {
-      method: 'POST',
+    const tok = _getAuthToken();
+    const headers = tok ? { 'X-CMS-Token': tok, 'Authorization': 'Bearer ' + tok } : {};
+    return fetch('api/auth.php?action=status', {
+      method: 'GET',
       credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: session.email, password: 'SharifCMS@2026' })
+      headers
     }).then(function(r) {
       return r.json();
     }).then(function(d) {
-      if (d && d.success && d.token) {
-        sessionStorage.setItem('sgcms_token', d.token);
-        localStorage.setItem('sgcms_token', d.token);
-        return true;
-      }
-      return false;
+      return !!(d && d.authenticated);
     }).catch(function() { return false; });
   } catch(e) { return Promise.resolve(false); }
 }
