@@ -1492,13 +1492,27 @@
     const syncCompany = () => {
       const tp = (form.querySelector('input[name="partner_type"]:checked') || {}).value;
       const cf = $('#company-field');
+      const compInput = $('#f-company');
+      const isInd = tp === 'individual';
       if (cf) {
-        cf.classList.toggle('is-optional', tp === 'individual');
+        cf.classList.toggle('is-optional', isInd);
         const reqEl = $('.req', cf);
-        if (reqEl) reqEl.style.display = tp === 'individual' ? 'none' : '';
+        if (reqEl) reqEl.style.display = isInd ? 'none' : '';
+        if (isInd) {
+          cf.classList.remove('has-err');
+        }
+      }
+      if (compInput) {
+        if (isInd) {
+          compInput.removeAttribute('aria-required');
+          compInput.setAttribute('aria-invalid', 'false');
+        } else {
+          compInput.setAttribute('aria-required', 'true');
+        }
       }
     };
     $$('input[name="partner_type"]', form).forEach(r => r.addEventListener('change', syncCompany));
+    syncCompany();
     if (preType) {
       const r = form.querySelector(`input[name="partner_type"][value="${preType}"]`);
       if (r) { r.checked = true; syncCompany(); }
