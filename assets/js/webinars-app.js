@@ -1621,12 +1621,29 @@
     return `<div class="countdown${light ? ' countdown--light' : ''}" data-cd="${w.start_utc}" aria-label="${esc(t('list.startsIn'))}">
       ${['d', 'h', 'm', 's'].map(u => `<div class="cd-cell"><div class="cd-num" data-u="${u}">--</div><div class="cd-lbl">${esc(t('cd.' + u))}</div></div>`).join('')}</div>`;
   }
+  const ZH_TZ_CITY = {
+    'Calcutta': '加尔各答', 'Kolkata': '加尔各答', 'Shanghai': '上海', 'Beijing': '北京',
+    'Chongqing': '重庆', 'Hong Kong': '香港', 'Taipei': '台北', 'Macau': '澳门',
+    'Tokyo': '东京', 'Seoul': '首尔', 'Singapore': '新加坡', 'Kuala Lumpur': '吉隆坡',
+    'Bangkok': '曼谷', 'Jakarta': '雅加达', 'London': '伦敦', 'Paris': '巴黎',
+    'Berlin': '柏林', 'Zurich': '苏黎世', 'New York': '纽约', 'Los Angeles': '洛杉矶',
+    'Chicago': '芝加哥', 'Toronto': '多伦多', 'Vancouver': '温哥华', 'Sydney': '悉尼',
+    'Melbourne': '墨尔本', 'Karachi': '卡拉奇', 'Tashkent': '塔什干', 'Riyadh': '利雅得',
+    'Doha': '多哈', 'Muscat': '马斯喀特', 'Kuwait': '科威特', 'Tehran': '德黑兰'
+  };
+  function formatTzCityName(tzId) {
+    const raw = String(tzId || '').split('/').pop().replace(/_/g, ' ');
+    if (lang === 'zh') {
+      return ZH_TZ_CITY[raw] || raw;
+    }
+    return raw;
+  }
   function tzHTML(w, light) {
     const d = startOf(w);
     const rows = [['kabul', TZ.kabul], ['dubai', TZ.dubai], ['istanbul', TZ.istanbul]];
     const known = Object.values(TZ).includes(userTZ);
     let h = rows.map(([k, z]) => `<div class="tz-row${z === userTZ ? ' is-you' : ''}"><span class="tz-city">${esc(t('tz.' + k))}${z === userTZ ? ' · ' + esc(t('tz.you')) : ''}</span><span class="tz-time">${tm(d, z)}</span></div>`).join('');
-    if (userTZ && !known) h += `<div class="tz-row is-you"><span class="tz-city">${esc(t('tz.you'))} <small class="ltr">(${esc(userTZ.split('/').pop().replace(/_/g, ' '))})</small></span><span class="tz-time">${tm(d, userTZ)} · ${esc(dShort(d, userTZ))}</span></div>`;
+    if (userTZ && !known) h += `<div class="tz-row is-you"><span class="tz-city">${esc(t('tz.you'))} <small class="ltr">(${esc(formatTzCityName(userTZ))})</small></span><span class="tz-time">${tm(d, userTZ)} · ${esc(dShort(d, userTZ))}</span></div>`;
     return `<div class="tz-list${light ? ' tz-list--light' : ''}">${h}</div>`;
   }
   function dateLine(w) {
