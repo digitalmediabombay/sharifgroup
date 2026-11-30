@@ -419,17 +419,33 @@
         return segments.length > 0 ? '/' + segments.join('/') + '/' : '/';
     }
 
+    function getPreservedSearchAndHash() {
+        var search = (window.location && window.location.search) ? window.location.search : '';
+        if (search) {
+            try {
+                var params = new URLSearchParams(search);
+                params.delete('lang');
+                var str = params.toString();
+                search = str ? ('?' + str) : '';
+            } catch (e) {}
+        }
+        var hash = (window.location && window.location.hash) ? window.location.hash : '';
+        return search + hash;
+    }
+
     function updateLanguageSwitcherHrefs() {
         var cleanPath = getCleanCurrentPath();
+        var suffix = getPreservedSearchAndHash();
         var links = document.querySelectorAll('.lang-option, .mobile-lang-option, .sg-drawer-lang-btn, .sg-lang-link, [data-lang]');
         links.forEach(function (el) {
             var l = normalizeLang(el.getAttribute('data-lang'));
-            var targetUrl = (l === 'en') ? cleanPath : ('/' + l + (cleanPath === '/' ? '/' : cleanPath));
+            var targetUrl = ((l === 'en') ? cleanPath : ('/' + l + (cleanPath === '/' ? '/' : cleanPath))) + suffix;
             if (el.tagName && el.tagName.toLowerCase() === 'a') {
                 el.setAttribute('href', targetUrl);
             }
         });
     }
+    window.updateLanguageSwitcherHrefs = updateLanguageSwitcherHrefs;
 
     function localizeInternalLinks(lang) {
         var isLang = (lang === 'ar' || lang === 'fa' || lang === 'zh');
@@ -1472,9 +1488,12 @@
         var cleanPath = getCleanCurrentPath();
         var targetUrl = (lang === 'en') ? cleanPath : ('/' + lang + (cleanPath === '/' ? '/' : cleanPath));
         if (explicitHref && explicitHref !== '#' && !explicitHref.startsWith('javascript:')) {
-            var isMatchingLang = (lang === 'en') ? !/^\/(ar|fa|zh)(\/|$)/i.test(explicitHref) : new RegExp('^\\/' + lang + '(\\/|$)', 'i').test(explicitHref);
-            if (isMatchingLang) {
-                targetUrl = explicitHref;
+            var explicitPathOnly = explicitHref.split('?')[0].split('#')[0];
+            var isGenericHomeFallback = /^\/(?:(ar|fa|zh)\/)?$/i.test(explicitPathOnly);
+            var isMatchingLang = (lang === 'en') ? !/^\/(ar|fa|zh)(\/|$)/i.test(explicitPathOnly) : new RegExp('^\\/' + lang + '(\\/|$)', 'i').test(explicitPathOnly);
+            // Only honor explicitHref if it's NOT a static homepage fallback when we're on an internal page
+            if (isMatchingLang && !(isGenericHomeFallback && cleanPath !== '/')) {
+                targetUrl = explicitPathOnly;
             }
         }
 
@@ -1485,6 +1504,12 @@
             var dd = document.getElementById('lang-dropdown-menu');
             if (dd) dd.classList.add('hidden');
             return;
+        }
+
+        // Preserve campaign/UTM query parameters and hash across language switches
+        var preservedSuffix = getPreservedSearchAndHash();
+        if (preservedSuffix && targetUrl.indexOf('?') === -1 && targetUrl.indexOf('#') === -1) {
+            targetUrl += preservedSuffix;
         }
 
         // Navigate cleanly to the dedicated localized page!
