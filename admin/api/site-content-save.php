@@ -12,10 +12,20 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 requireAdminAuth();
 
-$payload = getJsonBody();
+$payload = [];
+if (!empty($_POST['payload'])) {
+    $dec = json_decode((string)$_POST['payload'], true);
+    if (is_array($dec)) $payload = $dec;
+}
+if (empty($payload)) {
+    $payload = getJsonBody();
+}
 $overrides = $payload['overrides'] ?? null;
 if (!is_array($overrides)) {
-    jsonResponse(['success' => false, 'error' => 'Invalid payload: overrides object is required.'], 400);
+    jsonResponse([
+        'success' => false,
+        'error'   => 'Invalid payload: overrides object is required. (method=' . ($_SERVER['REQUEST_METHOD'] ?? '') . ')'
+    ], 400);
 }
 
 // Merge with existing draft so partial page saves never wipe other pages

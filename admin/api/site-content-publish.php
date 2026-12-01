@@ -13,7 +13,20 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $adminUser = requireAdminAuth();
 $publisher = !empty($adminUser['name']) ? (string)$adminUser['name'] : 'Admin';
 
-$payload = getJsonBody();
+$payload = [];
+if (!empty($_POST['payload'])) {
+    $dec = json_decode((string)$_POST['payload'], true);
+    if (is_array($dec)) $payload = $dec;
+}
+if (empty($payload)) {
+    $payload = getJsonBody();
+}
+if (!is_array($payload) || (!isset($payload['overrides']) && !isset($payload['programs']))) {
+    jsonResponse([
+        'success' => false,
+        'error'   => 'Empty or missing publish payload on server (method=' . ($_SERVER['REQUEST_METHOD'] ?? '') . ').'
+    ], 400);
+}
 $note = isset($payload['note']) ? trim((string)$payload['note']) : 'Published from Site Content Editor';
 
 // Allow publishing either passed overrides or current saved draft

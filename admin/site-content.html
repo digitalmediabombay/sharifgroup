@@ -553,19 +553,28 @@
     return false;
   }
 
+  async function postFormPayload(url, payloadObj) {
+    const headers = {};
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    const body = new URLSearchParams();
+    body.set('payload', JSON.stringify(payloadObj));
+    return fetch(url, {
+      method: 'POST',
+      headers: headers,
+      credentials: 'include',
+      body: body
+    });
+  }
+
   async function executeSaveDraft() {
     try {
-      const res = await fetch('/admin/api/site-content-save.php', {
-        method: 'POST',
-        headers: authHeaders(),
-        credentials: 'include',
-        body: JSON.stringify({ overrides: state.draft })
-      });
+      const res = await postFormPayload('/admin/api/site-content-save.php', { overrides: state.draft });
       const data = await res.json();
       if (!res.ok || !data.success) {
         const detail = Array.isArray(data.details) ? ' ' + data.details[0] : '';
         throw new Error((data.error || 'Save failed') + detail);
       }
+      if (data.draft) state.draft = data.draft;
       showToast('Draft saved! (Click "Publish Live" to push to website)', false);
     } catch (e) {
       showToast(e.message, true);
@@ -576,12 +585,7 @@
     try {
       const payload = { overrides: state.draft, note: 'Published via Site Content Editor' };
       if (state.programsDirty) payload.programs = state.programs;
-      const res = await fetch('/admin/api/site-content-publish.php', {
-        method: 'POST',
-        headers: authHeaders(),
-        credentials: 'include',
-        body: JSON.stringify(payload)
-      });
+      const res = await postFormPayload('/admin/api/site-content-publish.php', payload);
       const data = await res.json();
       if (!res.ok || !data.success) {
         const detail = Array.isArray(data.details) ? ' ' + data.details[0] : '';
