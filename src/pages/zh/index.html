@@ -1601,7 +1601,14 @@ html[lang="ar"] .cd-lbl {
             const subSelect = document.getElementById('sub-service-choice');
             if (!subSelect) return;
 
-            subSelect.innerHTML = '<option value="" data-i18n="contact.selectSubProgram">Select Sub-Program</option>';
+            const curLang = (window.getCurrentLanguage ? window.getCurrentLanguage() : 'en');
+            const subDefault = (window.getTranslation ? window.getTranslation('contact.selectSubProgram', curLang) : null) || 'Select Sub-Program';
+            subSelect.innerHTML = '';
+            const defOpt = document.createElement('option');
+            defOpt.value = '';
+            defOpt.setAttribute('data-i18n', 'contact.selectSubProgram');
+            defOpt.textContent = subDefault;
+            subSelect.appendChild(defOpt);
 
             const optionsMap = {
                 citizenship: [

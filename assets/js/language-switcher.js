@@ -165,6 +165,9 @@
 
     window.getTranslation = function (keyPath, lang) {
         var l = normalizeLang(lang || currentLang);
+        if (hasSsrOverride(keyPath, l)) {
+            return window.SGCMS_SSR_OVERRIDES[keyPath];
+        }
         var data = translationsCache[l];
         if (!data) return null;
         return getNestedValue(data, keyPath);
@@ -178,6 +181,7 @@
 
         container.querySelectorAll('[data-i18n]').forEach(function (el) {
             var key = el.getAttribute('data-i18n');
+            if (hasSsrOverride(key, l)) return;
             var val = getNestedValue(data, key);
             if (l === 'fa' && key === 'nav.blog') {
                 val = 'بلاگ';
@@ -191,6 +195,7 @@
 
         container.querySelectorAll('[data-i18n-html]').forEach(function (el) {
             var key = el.getAttribute('data-i18n-html');
+            if (hasSsrOverride(key, l)) return;
             var val = getNestedValue(data, key);
             if (val !== null && val !== undefined) {
                 if (isMojibakeString(val)) return; // Never render mojibake strings!
@@ -329,7 +334,7 @@
                     try { localStorage.removeItem(storageKey); } catch (e) {}
                     parsedData = null;
                 } else {
-                    if (parsedData && parsedData.nav && parsedData.nav.blog === 'وبلاگ') {
+                    if (parsedData && parsedData.nav && parsedData.nav.blog === 'وبلاگ' && !hasSsrOverride('nav.blog', lang)) {
                         parsedData.nav.blog = 'بلاگ';
                     }
                     if (isEligibilityChecker && (!parsedData.pages || !parsedData.pages.eligibilityChecker)) {
@@ -1311,7 +1316,7 @@
 
         // 6b. Ensure footer address is translated across all pages and dynamically loaded footers
         var footerAddressVal = getNestedValue(data, 'footer.address');
-        if (footerAddressVal) {
+        if (footerAddressVal && !hasSsrOverride('footer.address', lang)) {
             var localizedFooterAddr = (lang === 'ar' || lang === 'fa') ? localizeNumbers(footerAddressVal, lang) : footerAddressVal;
             document.querySelectorAll('footer p, .footer p').forEach(function (p) {
                 if (p.querySelector('.fa-location-dot')) {

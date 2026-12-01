@@ -152,50 +152,14 @@ function sg_load_overrides(string $baseDir, string $lang, bool $isDraftPreview):
     return $dec[$lang];
 }
 
+require_once __DIR__ . '/src/lib/i18n_html.php';
+
 function sg_get_nested(array $data, string $dottedKey): ?string {
-    $cur = $data;
-    foreach (explode('.', $dottedKey) as $part) {
-        if (is_array($cur) && array_key_exists($part, $cur)) {
-            $cur = $cur[$part];
-        } else {
-            return null;
-        }
-    }
-    return is_string($cur) ? $cur : null;
+    return sg_i18n_get_nested($data, $dottedKey);
 }
 
 function sg_apply_i18n(string $html, array $localeData, array $overrides, bool $applyBase = false): string {
-    if (!$applyBase && empty($overrides)) {
-        return $html;
-    }
-    $pass = function (string $input) use ($localeData, $overrides, $applyBase): string {
-        return preg_replace_callback(
-            '/(<([a-zA-Z0-9]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)(.*?)(<\/\2>)/s',
-            function ($m) use ($localeData, $overrides, $applyBase) {
-                [$full, $openTag, $tag, $key, $inner, $closeTag] = $m;
-                $hasOverride = array_key_exists($key, $overrides) && trim((string)$overrides[$key]) !== '';
-                if (!$hasOverride && !$applyBase) {
-                    return $full;
-                }
-                $val = $hasOverride ? (string)$overrides[$key] : sg_get_nested($localeData, $key);
-                if ($val === null || trim($val) === '') {
-                    return $full;
-                }
-                // Preserve required-field asterisk span if present at end of label
-                $suffix = '';
-                if (strpos($inner, '<') !== false && strpos($inner, '>') !== false) {
-                    if (preg_match('/(<span[^>]*class="[^"]*text-red-500[^"]*"[^>]*>\s*\*\s*<\/span>)\s*$/s', $inner, $sm)) {
-                        $suffix = ' ' . $sm[1];
-                    } elseif (!$hasOverride) {
-                        return $full;
-                    }
-                }
-                return $openTag . htmlspecialchars($val, ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8') . $suffix . $closeTag;
-            },
-            $input
-        ) ?? $input;
-    };
-    return $pass($pass($html));
+    return sg_i18n_apply($html, $localeData, $overrides, $applyBase);
 }
 
 function sg_render_partial(string $rawHtml, string $lang, array $localeData, array $overrides): string {

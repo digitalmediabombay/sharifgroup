@@ -32,11 +32,12 @@ if ($selectedPage === null) {
 
 $locales = [];
 $pageKeysByLang = [];
+$isPartial = !empty($selectedPage['partial']);
 foreach (SG_SITE_LANGS as $lang) {
     $raw = sgSiteReadJsonFile(SG_SITE_LOCALES_DIR . '/' . $lang . '.json', []);
     $locales[$lang] = sgSiteFlattenLocale($raw);
 
-    if (!empty($selectedPage['partial'])) {
+    if ($isPartial) {
         $htmlPath = SG_SITE_ROOT . '/src/partials/' . $selectedPage['partial'];
     } else {
         $htmlPath = SG_SITE_ROOT . '/src/pages/' . $lang . '/' . $selectedPage['rel'];
@@ -48,11 +49,32 @@ foreach (SG_SITE_LANGS as $lang) {
     $pageKeysByLang[$lang] = $extracted;
 }
 
-// Fill any key present on the HTML page that wasn't in locales/{lang}.json
+// Include any keys present on AR/FA/ZH templates that EN didn't list so no editable copy is hidden
+if (!$isPartial) {
+    $seenKeys = array_flip($pageKeys);
+    foreach (['ar', 'fa', 'zh'] as $otherLang) {
+        foreach (array_keys($pageKeysByLang[$otherLang] ?? []) as $k) {
+            if (!isset($seenKeys[$k])) {
+                $seenKeys[$k] = true;
+                $pageKeys[] = $k;
+            }
+        }
+    }
+}
+
+// Align editor base copy with what visitors actually see on each rendered page:
+// - Partials (navbar/footer) are rendered in AR/FA/ZH via src/locales/{lang}.json.
+// - Full pages in src/pages/{lang}/ render their native HTML copy directly unless overridden.
 foreach ($pageKeys as $k) {
     foreach (SG_SITE_LANGS as $lang) {
-        if (!isset($locales[$lang][$k]) && isset($pageKeysByLang[$lang][$k])) {
-            $locales[$lang][$k] = $pageKeysByLang[$lang][$k];
+        if ($isPartial && $lang !== 'en') {
+            if (!isset($locales[$lang][$k]) && isset($pageKeysByLang[$lang][$k])) {
+                $locales[$lang][$k] = $pageKeysByLang[$lang][$k];
+            }
+        } else {
+            if (isset($pageKeysByLang[$lang][$k]) && $pageKeysByLang[$lang][$k] !== '') {
+                $locales[$lang][$k] = $pageKeysByLang[$lang][$k];
+            }
         }
     }
 }

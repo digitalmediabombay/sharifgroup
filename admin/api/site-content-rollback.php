@@ -13,7 +13,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $adminUser = requireAdminAuth();
 $publisher = !empty($adminUser['name']) ? (string)$adminUser['name'] : 'Admin';
 
-$payload = getJsonBody();
+$payload = [];
+if (!empty($_POST['payload'])) {
+    $dec = json_decode((string)$_POST['payload'], true);
+    if (is_array($dec)) $payload = $dec;
+}
+if (empty($payload)) {
+    $payload = getJsonBody();
+}
 $versionId = isset($payload['version_id']) ? trim((string)$payload['version_id']) : '';
 if ($versionId === '') {
     jsonResponse(['success' => false, 'error' => 'version_id is required.'], 400);

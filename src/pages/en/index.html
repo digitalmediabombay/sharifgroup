@@ -2242,7 +2242,7 @@
     <div id="sg-sticky-cta" role="complementary" aria-label="Book a free consultation">
         <a href="/contact/">
             <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
-            <span>Book Free Consultation</span>
+            <span data-i18n="hero.bookConsultation">Book Free Consultation</span>
         </a>
     </div>
     <script>
@@ -2302,7 +2302,14 @@
             const subSelect = document.getElementById('sub-service-choice');
             if (!subSelect) return;
 
-            subSelect.innerHTML = '<option value="" data-i18n="contact.selectSubProgram">Select Sub-Program</option>';
+            const curLang = (window.getCurrentLanguage ? window.getCurrentLanguage() : 'en');
+            const subDefault = (window.getTranslation ? window.getTranslation('contact.selectSubProgram', curLang) : null) || 'Select Sub-Program';
+            subSelect.innerHTML = '';
+            const defOpt = document.createElement('option');
+            defOpt.value = '';
+            defOpt.setAttribute('data-i18n', 'contact.selectSubProgram');
+            defOpt.textContent = subDefault;
+            subSelect.appendChild(defOpt);
 
             const optionsMap = {
                 citizenship: [

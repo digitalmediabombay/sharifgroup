@@ -660,17 +660,18 @@
   window._sgRestoreVersion = async function (versionId) {
     if (!confirm('Restore snapshot ' + versionId + ' to live website?')) return;
     try {
-      const res = await fetch('/admin/api/site-content-rollback.php', {
-        method: 'POST',
-        headers: authHeaders(),
-        credentials: 'include',
-        body: JSON.stringify({ version_id: versionId })
-      });
+      const res = await postFormPayload('/admin/api/site-content-rollback.php', { version_id: versionId });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.error || 'Rollback failed');
-      if (data.draft) state.draft = normalizeLangMap(data.draft);
+      if (data.draft) {
+        state.draft = normalizeLangMap(data.draft);
+        state.live = normalizeLangMap(data.draft);
+      }
+      state.programsDirty = false;
+      ['en', 'ar', 'fa', 'zh'].forEach(l => state.dirtyByLang[l].clear());
       state.history = data.history || state.history;
       document.getElementById('historyModal').classList.remove('open');
+      updateLangTabIndicators();
       renderFields();
       showToast('Restored ' + versionId + ' live!', false);
     } catch (e) {

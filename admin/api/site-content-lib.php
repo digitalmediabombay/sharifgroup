@@ -5,6 +5,7 @@
 
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/translate_sync.php';
+require_once dirname(dirname(__DIR__)) . '/src/lib/i18n_html.php';
 
 define('SG_SITE_ROOT', dirname(dirname(__DIR__)));
 define('SG_SITE_DATA_DIR', SG_SITE_ROOT . '/src/data');
@@ -366,16 +367,7 @@ function sgSiteGetPageCatalog(): array {
 function sgSiteExtractPageKeys(string $htmlPath): array {
     if (!is_file($htmlPath)) return [];
     $html = (string)file_get_contents($htmlPath);
-    $keys = [];
-    if (preg_match_all('/<([a-zA-Z0-9]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>(.*?)<\/\1>/s', $html, $matches, PREG_SET_ORDER)) {
-        foreach ($matches as $m) {
-            $k = trim($m[2]);
-            if ($k === '' || isset($keys[$k])) continue;
-            $text = trim(preg_replace('/\s+/', ' ', strip_tags($m[3])));
-            $keys[$k] = $text;
-        }
-    }
-    return $keys;
+    return sg_i18n_extract_keys($html);
 }
 
 /**
