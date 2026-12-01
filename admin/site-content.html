@@ -124,37 +124,14 @@
 
   .workspace {
     flex: 1;
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    min-height: 0;
-  }
-  @media (max-width: 1080px) {
-    .workspace { grid-template-columns: 1fr; }
-    .preview-pane { height: 520px; }
+    max-width: 980px;
+    width: 100%;
+    margin: 0 auto;
   }
   .editor-pane {
     padding: 20px 24px;
     overflow-y: auto;
-    max-height: calc(100vh - 122px);
-    border-right: 1px solid var(--border);
   }
-  .preview-pane {
-    display: flex;
-    flex-direction: column;
-    background: #111;
-    max-height: calc(100vh - 122px);
-  }
-  .preview-bar {
-    padding: 10px 16px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .preview-frame { flex: 1; width: 100%; border: none; background: #fff; }
 
   .field-card {
     background: var(--card);
@@ -278,15 +255,6 @@
   <section class="editor-pane" id="editorPane">
     <div style="color:var(--muted);font-size:13px;">Loading site content...</div>
   </section>
-  <aside class="preview-pane">
-    <div class="preview-bar">
-      <span id="previewUrlLabel">Preview: /?preview=draft</span>
-      <button class="btn" id="btnRefreshPreview" type="button" style="padding:5px 10px;font-size:11px;">
-        <i class="fa-solid fa-rotate-right"></i> Refresh Preview
-      </button>
-    </div>
-    <iframe class="preview-frame" id="previewFrame" src="/?preview=draft" title="Draft Preview"></iframe>
-  </aside>
 </div>
 
 <div class="status-toast" id="statusToast"></div>
@@ -341,8 +309,6 @@
   const editorPane = document.getElementById('editorPane');
   const sectionFilter = document.getElementById('sectionFilter');
   const searchInput = document.getElementById('searchInput');
-  const previewFrame = document.getElementById('previewFrame');
-  const previewUrlLabel = document.getElementById('previewUrlLabel');
 
   function showToast(msg, isErr) {
     const el = document.getElementById('statusToast');
@@ -516,13 +482,6 @@
     });
   }
 
-  function refreshPreview() {
-    const prefix = state.activeLang === 'en' ? '' : '/' + state.activeLang;
-    const url = prefix + '/?preview=draft&t=' + Date.now();
-    previewUrlLabel.textContent = 'Preview: ' + prefix + '/?preview=draft';
-    previewFrame.src = url;
-  }
-
   async function loadContent() {
     try {
       const res = await fetch('/admin/api/site-content-get.php', { headers: authHeaders(), credentials: 'include' });
@@ -569,8 +528,7 @@
         const detail = Array.isArray(data.details) ? ' ' + data.details[0] : '';
         throw new Error((data.error || 'Save failed') + detail);
       }
-      showToast('Draft saved! Preview updated.', false);
-      refreshPreview();
+      showToast('Draft saved successfully.', false);
     } catch (e) {
       showToast(e.message, true);
     }
@@ -597,7 +555,6 @@
       updateLangTabIndicators();
       renderFields();
       showToast('Published live! Snapshot: ' + data.version_id, false);
-      refreshPreview();
     } catch (e) {
       showToast(e.message, true);
     }
@@ -636,7 +593,6 @@
       state.history = data.history || state.history;
       document.getElementById('historyModal').classList.remove('open');
       renderFields();
-      refreshPreview();
       showToast('Restored ' + versionId + ' live!', false);
     } catch (e) {
       showToast(e.message, true);
@@ -650,12 +606,10 @@
     state.activeLang = btn.getAttribute('data-lang');
     updateLangTabIndicators();
     renderFields();
-    refreshPreview();
   });
 
   sectionFilter.addEventListener('change', renderFields);
   searchInput.addEventListener('input', renderFields);
-  document.getElementById('btnRefreshPreview').addEventListener('click', refreshPreview);
 
   document.getElementById('btnSaveDraft').addEventListener('click', () => {
     if (!checkCrossLangReminder('draft')) executeSaveDraft();
@@ -670,7 +624,6 @@
     state.activeLang = nextLang;
     updateLangTabIndicators();
     renderFields();
-    refreshPreview();
   });
 
   document.getElementById('btnProceedSingleLang').addEventListener('click', () => {
