@@ -372,7 +372,7 @@
             var url = candidates[index++];
             var fetchUrl = url + (url.indexOf('?') === -1 ? '?v=' + I18N_VERSION : '&v=' + I18N_VERSION);
             // Allow browser caching instead of forcing uncached roundtrip on every page
-            fetch(fetchUrl, { cache: 'default' })
+            fetch(fetchUrl + '&_=' + Date.now(), { cache: 'no-store' })
                 .then(function (res) {
                     if (!res.ok) throw new Error('HTTP ' + res.status);
                     return res.json();

@@ -247,6 +247,8 @@ $pageHtml = preg_replace_callback(
 // Apply server-side overrides across the entire page body (0ms flicker, SEO-ready)
 $pageHtml = sg_apply_i18n($pageHtml, $localeData, $overrides, false);
 
+$pageHtml = str_replace('</head>', "<script>window.SGCMS_SSR_ACTIVE=true;</script>\n</head>", $pageHtml);
+
 if ($isDraftPreview) {
     header('Cache-Control: no-store, no-cache, must-revalidate');
     $badge = '<div style="position:fixed;bottom:14px;left:14px;z-index:99999;background:#B38E5D;color:#111;font:700 11px/1 Inter,sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,0.35);letter-spacing:0.08em;">DRAFT PREVIEW</div>';

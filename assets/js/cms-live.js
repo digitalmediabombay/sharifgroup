@@ -1418,12 +1418,14 @@
       (!path.match(/\/citizenship|\/residency|\/programs|\/about|\/contact|\/blog|\/cookie|\/eligibility|\/realestate|\/educational|\/privacy|\/term|\/social|\/ali-sharif/))
     );
 
+    var isSsr = !!(typeof window !== 'undefined' && window.SGCMS_SSR_ACTIVE);
+
     if (isHome || document.getElementById('blog-slider-inner')) {
-      hydrateHomepage(l);
+      if (!isSsr) hydrateHomepage(l);
       hydrateHomepageBlogs(l);
-    } else if (path.indexOf('/about') !== -1 && path.indexOf('/programs') === -1) {
+    } else if (!isSsr && path.indexOf('/about') !== -1 && path.indexOf('/programs') === -1) {
       hydrateAboutUs(l);
-    } else if (path.indexOf('/contact') !== -1) {
+    } else if (!isSsr && path.indexOf('/contact') !== -1) {
       hydrateContact(l);
     } else if (path.indexOf('/blog') !== -1) {
       hydrateBlog(l);
@@ -1431,11 +1433,13 @@
 
     // Program pages or any page containing an insights/blog carousel
     hydrateProgramPageBlogs(l);
-    hydrateProgramPageFaqs(l);
-    hydrateProgramMinAmounts(l);
+    if (!isSsr) {
+      hydrateProgramPageFaqs(l);
+      hydrateProgramMinAmounts(l);
 
-    // DOM overrides apply to every page (programme pages etc.)
-    applyDomOverrides(l);
+      // DOM overrides apply to every page (programme pages etc.)
+      applyDomOverrides(l);
+    }
   }
 
   /* ── Global Hook (called by language-switcher.js) ── */
