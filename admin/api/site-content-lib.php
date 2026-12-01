@@ -126,11 +126,17 @@ function sgSiteValidateOverrides(array $overrides): array {
 }
 
 /**
- * Load overrides ('draft' or 'live') from MySQL if available, falling back to atomic JSON cache.
+ * Load overrides ('draft' or 'live') from atomic JSON cache first, falling back to MySQL.
+ * Prevents stale MySQL rows from masking freshly written atomic JSON files.
  */
 function sgSiteLoadOverrides(string $mode = 'live'): array {
     $file = ($mode === 'draft') ? SG_SITE_DRAFT_FILE : SG_SITE_LIVE_FILE;
     $col  = ($mode === 'draft') ? 'draft_data' : 'live_data';
+
+    $fromFile = sgSiteReadJsonFile($file, []);
+    if (!empty($fromFile)) {
+        return $fromFile;
+    }
 
     $pdo = getDb(true);
     if ($pdo) {
@@ -149,10 +155,6 @@ function sgSiteLoadOverrides(string $mode = 'live'): array {
         }
     }
 
-    $fromFile = sgSiteReadJsonFile($file, []);
-    if (!empty($fromFile)) {
-        return $fromFile;
-    }
     return ['en' => [], 'ar' => [], 'fa' => [], 'zh' => []];
 }
 

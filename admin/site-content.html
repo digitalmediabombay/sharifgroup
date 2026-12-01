@@ -588,6 +588,7 @@
         throw new Error((data.error || 'Publish failed') + detail);
       }
       state.programsDirty = false;
+      if (data.draft) state.draft = data.draft;
       state.history = data.history || state.history;
       ['en', 'ar', 'fa', 'zh'].forEach(l => state.dirtyByLang[l].clear());
       updateLangTabIndicators();
@@ -628,6 +629,7 @@
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.error || 'Rollback failed');
       state.draft = data.draft || state.draft;
+      if (data.draft) state.draft = data.draft;
       state.history = data.history || state.history;
       document.getElementById('historyModal').classList.remove('open');
       renderFields();

@@ -75,5 +75,6 @@ jsonResponse([
     'message'      => 'Site content published live.',
     'version_id'   => $versionId,
     'published_at' => date('Y-m-d H:i:s'),
+    'draft'        => $draft,
     'history'      => sgSiteListHistory()
 ]);
