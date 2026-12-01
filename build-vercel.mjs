@@ -300,16 +300,18 @@ function main() {
   const formRaw = readUtf8(path.join(BASE_DIR, 'src', 'partials', 'lead-form.html')).trim();
 
   let compiledCount = 0;
+  const renderedPartialsByLang = {};
   for (const lang of LANGS) {
     const langDir = path.join(BASE_DIR, 'src', 'pages', lang);
-    if (!fs.existsSync(langDir)) continue;
-
     const localeData = locales[lang] || {};
     const overrides = liveOverridesAll[lang] && typeof liveOverridesAll[lang] === 'object' ? liveOverridesAll[lang] : {};
 
     const navbarHtml = renderPartial(navbarRaw, lang, localeData, overrides);
     const footerHtml = renderPartial(footerRaw, lang, localeData, overrides);
     const formBase = renderPartial(formRaw, lang, localeData, overrides);
+    renderedPartialsByLang[lang] = { navbarHtml, footerHtml };
+
+    if (!fs.existsSync(langDir)) continue;
 
     const walkPages = (dir) => {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -357,6 +359,9 @@ function main() {
     if (!fs.existsSync(srcRoot)) continue;
     const localeData = locales[lang] || {};
     const overrides = liveOverridesAll[lang] && typeof liveOverridesAll[lang] === 'object' ? liveOverridesAll[lang] : {};
+    const { navbarHtml, footerHtml } = renderedPartialsByLang[lang];
+    const headerDrawerRe = /<header\b[^>]*\b(?:id="(?:main-header|siteHeader)"|class="[^"]*\bsite-header\b[^"]*")[^>]*>[\s\S]*?<\/header>(?:\s*<nav\b[^>]*\b(?:id="sgDrawer"|class="[^"]*\bsg-drawer\b[^"]*")[^>]*>[\s\S]*?<\/nav>)?/i;
+    const blogFooterRe = /<footer\b[^>]*\bclass="[^"]*\brelative\b[^"]*\btext-neutral-200\b[^"]*"[^>]*>[\s\S]*?<\/footer>/i;
 
     const walkEditorial = (dir) => {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -371,6 +376,18 @@ function main() {
         fs.mkdirSync(path.dirname(dstPath), { recursive: true });
         if (entry.name.endsWith('.html')) {
           let html = readUtf8(srcPath);
+          if (headerDrawerRe.test(html)) {
+            html = html.replace(headerDrawerRe, () => navbarHtml);
+          }
+          if (blogFooterRe.test(html)) {
+            html = html.replace(blogFooterRe, () => footerHtml);
+          }
+          if (!/navbar\.css/i.test(html) && /<\/head>/i.test(html)) {
+            html = html.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/css/navbar.css?v=20261201" />\n</head>');
+          }
+          if (!/navbar\.js/i.test(html) && /<\/body>/i.test(html)) {
+            html = html.replace(/<\/body>/i, '<script src="/assets/js/navbar.js?v=20261201"></script>\n</body>');
+          }
           html = applyI18n(html, localeData, overrides, false);
           html = injectSsrScript(html, lang, overrides);
           fs.writeFileSync(dstPath, html, 'utf8');

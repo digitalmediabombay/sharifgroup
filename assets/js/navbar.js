@@ -341,6 +341,13 @@
       if (el.querySelector('i, svg, span')) return;
       el.textContent = String(val);
     });
+    // Fallback for any pre-rendered nav link targeting /events/ if an older cached header omitted data-i18n="nav.webinars"
+    if (Object.prototype.hasOwnProperty.call(ssr, 'nav.webinars') && ssr['nav.webinars'] && String(ssr['nav.webinars']).trim() !== '') {
+      const evVal = String(ssr['nav.webinars']);
+      container.querySelectorAll('.sg-main-nav a[href$="/events/"] > span:not([data-i18n]), .sg-drawer-link-direct[href$="/events/"] > span:not([data-i18n])').forEach(el => {
+        el.textContent = evVal;
+      });
+    }
   }
   window.sgApplySsrOverrides = sgApplySsrOverrides;
 
@@ -1008,6 +1015,8 @@
     // Bind events & sync any data-i18n elements in header/drawer/footer
     sgApplySsrOverrides(headerEl);
     sgApplySsrOverrides(drawerEl);
+    const footerEl = document.querySelector('footer');
+    if (footerEl) sgApplySsrOverrides(footerEl);
     bindNavbarEvents(headerEl, drawerEl);
   }
 

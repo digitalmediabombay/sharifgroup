@@ -198,14 +198,14 @@ $isDraftPreview = sg_is_admin_preview($baseDir);
 $overrides      = sg_load_overrides($baseDir, $lang, $isDraftPreview);
 
 $pageHtml = (string)file_get_contents($pageFile);
-if (!$isStaticHtml) {
-    $navbarRaw = (string)file_get_contents($baseDir . '/src/partials/navbar.html');
-    $footerRaw = (string)file_get_contents($baseDir . '/src/partials/footer.html');
-    $formRaw   = (string)file_get_contents($baseDir . '/src/partials/lead-form.html');
+$navbarRaw = (string)file_get_contents($baseDir . '/src/partials/navbar.html');
+$footerRaw = (string)file_get_contents($baseDir . '/src/partials/footer.html');
+$navbarHtml = sg_render_partial(trim($navbarRaw), $lang, $localeData, $overrides);
+$footerHtml = sg_render_partial(trim($footerRaw), $lang, $localeData, $overrides);
 
-    $navbarHtml = sg_render_partial(trim($navbarRaw), $lang, $localeData, $overrides);
-    $footerHtml = sg_render_partial(trim($footerRaw), $lang, $localeData, $overrides);
-    $formBase   = sg_render_partial(trim($formRaw), $lang, $localeData, $overrides);
+if (!$isStaticHtml) {
+    $formRaw  = (string)file_get_contents($baseDir . '/src/partials/lead-form.html');
+    $formBase = sg_render_partial(trim($formRaw), $lang, $localeData, $overrides);
 
     $pageHtml = str_replace(['{{NAVBAR}}', '{{FOOTER}}'], [$navbarHtml, $footerHtml], $pageHtml);
     $pageHtml = preg_replace_callback(
@@ -213,6 +213,45 @@ if (!$isStaticHtml) {
         fn($m) => str_replace('{{FORM_ID}}', $m[1], $formBase),
         $pageHtml
     ) ?? $pageHtml;
+} else {
+    // Sync static blog/ and events/ pages with canonical shared navbar (and blog Tailwind footer)
+    // so live CRM overrides (e.g. nav.webinars) & menu updates apply uniformly even on cached/generated files.
+    $headerDrawerRe = '#<header\b[^>]*\b(?:id="(?:main-header|siteHeader)"|class="[^"]*\bsite-header\b[^"]*")[^>]*>.*?</header>(?:\s*<nav\b[^>]*\b(?:id="sgDrawer"|class="[^"]*\bsg-drawer\b[^"]*")[^>]*>.*?</nav>)?#is';
+    if (preg_match($headerDrawerRe, $pageHtml)) {
+        $pageHtml = preg_replace_callback(
+            $headerDrawerRe,
+            fn() => $navbarHtml,
+            $pageHtml,
+            1
+        ) ?? $pageHtml;
+    }
+
+    $blogFooterRe = '#<footer\b[^>]*\bclass="[^"]*\brelative\b[^"]*\btext-neutral-200\b[^"]*"[^>]*>.*?</footer>#is';
+    if (preg_match($blogFooterRe, $pageHtml)) {
+        $pageHtml = preg_replace_callback(
+            $blogFooterRe,
+            fn() => $footerHtml,
+            $pageHtml,
+            1
+        ) ?? $pageHtml;
+    }
+
+    if (stripos($pageHtml, 'navbar.css') === false && stripos($pageHtml, '</head>') !== false) {
+        $pageHtml = preg_replace(
+            '#</head>#i',
+            "<link rel=\"stylesheet\" href=\"/assets/css/navbar.css?v=20261201\" />\n</head>",
+            $pageHtml,
+            1
+        ) ?? $pageHtml;
+    }
+    if (stripos($pageHtml, 'navbar.js') === false && stripos($pageHtml, '</body>') !== false) {
+        $pageHtml = preg_replace(
+            '#</body>#i',
+            "<script src=\"/assets/js/navbar.js?v=20261201\"></script>\n</body>",
+            $pageHtml,
+            1
+        ) ?? $pageHtml;
+    }
 }
 
 // Apply server-side overrides across the entire page body (0ms flicker, SEO-ready)
