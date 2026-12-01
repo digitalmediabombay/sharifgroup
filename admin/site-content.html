@@ -593,7 +593,7 @@
       ['en', 'ar', 'fa', 'zh'].forEach(l => state.dirtyByLang[l].clear());
       updateLangTabIndicators();
       renderFields();
-      showToast('Published live! Snapshot: ' + data.version_id, false);
+      showToast('Published live! (' + (data.override_count ?? 0) + ' active overrides) · ' + data.version_id, false);
     } catch (e) {
       showToast(e.message, true);
     }

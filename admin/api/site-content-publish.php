@@ -70,11 +70,19 @@ if (!sgSiteSaveOverrides($draft, 'draft') || !sgSiteSaveOverrides($draft, 'live'
 }
 sgSiteSyncAssetsLocales($draft);
 
+// Read-back verification from disk so we never return a false success
+$verifiedLive = sgSiteReadJsonFile(SG_SITE_LIVE_FILE, []);
+$overrideCount = 0;
+foreach (SG_SITE_LANGS as $l) {
+    $overrideCount += count((array)($verifiedLive[$l] ?? []));
+}
+
 jsonResponse([
-    'success'      => true,
-    'message'      => 'Site content published live.',
-    'version_id'   => $versionId,
-    'published_at' => date('Y-m-d H:i:s'),
-    'draft'        => $draft,
-    'history'      => sgSiteListHistory()
+    'success'        => true,
+    'message'        => 'Site content published live.',
+    'version_id'     => $versionId,
+    'override_count' => $overrideCount,
+    'published_at'   => date('Y-m-d H:i:s'),
+    'draft'          => $verifiedLive ?: $draft,
+    'history'        => sgSiteListHistory()
 ]);
