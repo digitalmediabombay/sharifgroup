@@ -361,7 +361,7 @@
       editorPane.innerHTML = '<div style="color:var(--muted);font-size:13px;">No matching programs found.</div>';
       return;
     }
-    let html = '<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Edit canonical program pricing &amp; timelines (saved to <code>programs.json</code> on Publish Live).</div>';
+    let html = '<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Global program reference data (saved to <code>src/data/programs.json</code> on Publish Live). To edit page paragraphs, headings, or FAQ text on any country page, select that country page in the page dropdown above.</div>';
     filtered.forEach((p) => {
       const idx = list.indexOf(p);
       const minDisp = p.minInvestmentDisplay || '';
@@ -405,6 +405,9 @@
           }
         }
         state.programsDirty = true;
+        const card = this.closest('.field-card');
+        if (card) card.classList.add('is-dirty');
+        updateLangTabIndicators();
       });
     });
   }
@@ -608,7 +611,9 @@
         throw new Error((data.error || 'Save failed') + detail);
       }
       if (data.draft) state.draft = normalizeLangMap(data.draft);
-      showToast('Draft saved! (Click "Publish Live" to push to website)', false);
+      showToast(state.programsDirty
+        ? 'Text draft saved! Click "Publish Live" to save Programs & Pricing changes live.'
+        : 'Draft saved! (Click "Publish Live" to push to website)', false);
     } catch (e) {
       showToast(e.message, true);
     }

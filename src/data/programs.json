@@ -108,7 +108,10 @@
       "flag": "https://flagcdn.com/st.svg",
       "countryCode": "ST",
       "i18nKey": "services.cbi.saotome",
-      "i18nDescKey": "services.cbi.saotomeDesc"
+      "i18nDescKey": "services.cbi.saotomeDesc",
+      "minInvestmentUSD": 90000,
+      "minInvestmentDisplay": "USD 90,000",
+      "processingMonths": "1-2"
     },
     {
       "id": "nauru",
@@ -119,7 +122,10 @@
       "flag": "https://flagcdn.com/nr.svg",
       "countryCode": "NR",
       "i18nKey": "services.cbi.nauru",
-      "i18nDescKey": "services.cbi.nauruDesc"
+      "i18nDescKey": "services.cbi.nauruDesc",
+      "minInvestmentUSD": 115000,
+      "minInvestmentDisplay": "USD 115,000",
+      "processingMonths": "3-4"
     },
     {
       "id": "portugal",
@@ -130,7 +136,10 @@
       "flag": "https://flagcdn.com/pt.svg",
       "countryCode": "PT",
       "i18nKey": "services.rbi.portugal",
-      "i18nDescKey": "services.rbi.portugalDesc"
+      "i18nDescKey": "services.rbi.portugalDesc",
+      "minInvestmentEUR": 500000,
+      "minInvestmentDisplay": "EUR 500,000",
+      "processingMonths": "12-18"
     },
     {
       "id": "greece",
@@ -141,7 +150,10 @@
       "flag": "https://flagcdn.com/gr.svg",
       "countryCode": "GR",
       "i18nKey": "services.rbi.greece",
-      "i18nDescKey": "services.rbi.greeceDesc"
+      "i18nDescKey": "services.rbi.greeceDesc",
+      "minInvestmentEUR": 250000,
+      "minInvestmentDisplay": "EUR 250,000",
+      "processingMonths": "3-5"
     },
     {
       "id": "panama",
@@ -152,7 +164,10 @@
       "flag": "https://flagcdn.com/pa.svg",
       "countryCode": "PA",
       "i18nKey": "services.rbi.panama",
-      "i18nDescKey": "services.rbi.panamaDesc"
+      "i18nDescKey": "services.rbi.panamaDesc",
+      "minInvestmentUSD": 200000,
+      "minInvestmentDisplay": "USD 200,000",
+      "processingMonths": "1-3"
     },
     {
       "id": "uae",
@@ -165,7 +180,8 @@
       "i18nKey": "services.rbi.uae",
       "i18nDescKey": "services.rbi.uaeDesc",
       "minInvestmentAED": 2000000,
-      "minInvestmentDisplay": "AED 2,000,000"
+      "minInvestmentDisplay": "AED 2,000,000",
+      "processingMonths": "2-3"
     }
   ]
 }
