@@ -18,10 +18,13 @@ if (php_sapi_name() !== 'cli-server') {
 }
 
 // 1. When running under `php -S` built-in server, serve existing static files/dirs directly
+// (except blog/ and events/ HTML routes so local dev mirrors Apache .htaccess SSR routing)
 if (php_sapi_name() === 'cli-server') {
+    $isBlogOrEventsHtml = (bool)preg_match('#^/(?:(?:ar|fa|zh)/)?(?:blog|events)(?:/.*)?$#i', $uriPath)
+        && !preg_match('/\.(?:css|js|json|webp|png|jpe?g|gif|svg|ico|woff2?|ttf|mp4|xml|txt|php)$/i', $uriPath);
     $directFile = realpath($baseDir . str_replace('/', DIRECTORY_SEPARATOR, $uriPath));
     $realBase   = realpath($baseDir);
-    if ($uriPath !== '/' && $directFile !== false && $realBase !== false && strpos($directFile, $realBase) === 0) {
+    if ($uriPath !== '/' && !$isBlogOrEventsHtml && $directFile !== false && $realBase !== false && strpos($directFile, $realBase) === 0) {
         if (is_file($directFile)) {
             $ext = strtolower(pathinfo($directFile, PATHINFO_EXTENSION));
             if ($ext === 'php') {
@@ -83,17 +86,19 @@ if (!empty($segments) && in_array($segments[0], ['ar', 'fa', 'zh'], true)) {
 
 $subRoute = implode('/', $segments);
 
-// Support /events/<slug> and /{lang}/events/<slug> under php -S
-if (preg_match('#^events/.+#', $subRoute)) {
-    $eventsIndex = $baseDir . ($lang === 'en' ? '' : '/' . $lang) . '/events/index.html';
-    if (is_file($eventsIndex)) {
-        header('Content-Type: text/html; charset=UTF-8');
-        readfile($eventsIndex);
-        exit;
+// Route static blog/ and events/ HTML through SSR overrides, or resolve template from src/pages/
+$isStaticHtml = false;
+if (preg_match('#^(?:events|blog)(?:/.*)?$#', $subRoute)) {
+    $cleanSub  = preg_replace('#/index\.html$#', '', $subRoute);
+    $candidate = $baseDir . ($lang === 'en' ? '' : '/' . $lang) . '/' . $cleanSub . '/index.html';
+    if (!is_file($candidate) && strpos($cleanSub, 'events/') === 0) {
+        $candidate = $baseDir . ($lang === 'en' ? '' : '/' . $lang) . '/events/index.html';
     }
+    $pageFile = $candidate;
+    $isStaticHtml = true;
+} else {
+    $pageFile = $baseDir . '/src/pages/' . $lang . '/' . ($subRoute === '' ? 'index.html' : $subRoute . '/index.html');
 }
-
-$pageFile = $baseDir . '/src/pages/' . $lang . '/' . ($subRoute === '' ? 'index.html' : $subRoute . '/index.html');
 
 if (!is_file($pageFile)) {
     http_response_code(404);
@@ -192,21 +197,23 @@ function sg_render_partial(string $rawHtml, string $lang, array $localeData, arr
 $isDraftPreview = sg_is_admin_preview($baseDir);
 $overrides      = sg_load_overrides($baseDir, $lang, $isDraftPreview);
 
-$navbarRaw = (string)file_get_contents($baseDir . '/src/partials/navbar.html');
-$footerRaw = (string)file_get_contents($baseDir . '/src/partials/footer.html');
-$formRaw   = (string)file_get_contents($baseDir . '/src/partials/lead-form.html');
-
-$navbarHtml = sg_render_partial(trim($navbarRaw), $lang, $localeData, $overrides);
-$footerHtml = sg_render_partial(trim($footerRaw), $lang, $localeData, $overrides);
-$formBase   = sg_render_partial(trim($formRaw), $lang, $localeData, $overrides);
-
 $pageHtml = (string)file_get_contents($pageFile);
-$pageHtml = str_replace(['{{NAVBAR}}', '{{FOOTER}}'], [$navbarHtml, $footerHtml], $pageHtml);
-$pageHtml = preg_replace_callback(
-    '/\{\{LEAD_FORM:([a-zA-Z0-9_-]+)\}\}/',
-    fn($m) => str_replace('{{FORM_ID}}', $m[1], $formBase),
-    $pageHtml
-) ?? $pageHtml;
+if (!$isStaticHtml) {
+    $navbarRaw = (string)file_get_contents($baseDir . '/src/partials/navbar.html');
+    $footerRaw = (string)file_get_contents($baseDir . '/src/partials/footer.html');
+    $formRaw   = (string)file_get_contents($baseDir . '/src/partials/lead-form.html');
+
+    $navbarHtml = sg_render_partial(trim($navbarRaw), $lang, $localeData, $overrides);
+    $footerHtml = sg_render_partial(trim($footerRaw), $lang, $localeData, $overrides);
+    $formBase   = sg_render_partial(trim($formRaw), $lang, $localeData, $overrides);
+
+    $pageHtml = str_replace(['{{NAVBAR}}', '{{FOOTER}}'], [$navbarHtml, $footerHtml], $pageHtml);
+    $pageHtml = preg_replace_callback(
+        '/\{\{LEAD_FORM:([a-zA-Z0-9_-]+)\}\}/',
+        fn($m) => str_replace('{{FORM_ID}}', $m[1], $formBase),
+        $pageHtml
+    ) ?? $pageHtml;
+}
 
 // Apply server-side overrides across the entire page body (0ms flicker, SEO-ready)
 $pageHtml = sg_apply_i18n($pageHtml, $localeData, $overrides, false);

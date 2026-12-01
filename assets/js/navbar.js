@@ -269,13 +269,88 @@
     }[c]));
   }
 
+  const SSR_NAV_KEYS = {
+    citizenship: 'nav.citizenship',
+    residency: 'nav.residency',
+    moreServices: 'nav.otherServices',
+    aboutUs: 'nav.aboutUs',
+    contact: 'nav.contact',
+    blog: 'nav.blog',
+    webinars: 'nav.webinars',
+    eligibilityChecker: 'nav.eligibilityChecker',
+    bookConsultation: 'nav.bookConsultation',
+    cbiTitle: 'megaMenu.citizenshipTitle',
+    allCitizenship: 'megaMenu.allCitizenshipPrograms',
+    caribbeanPortfolios: 'megaMenu.caribbeanPortfolios',
+    globalPortfolios: 'megaMenu.globalPortfolios',
+    rbiTitle: 'megaMenu.residencyTitle',
+    allResidency: 'megaMenu.allResidencyPrograms',
+    europeanPortfolios: 'megaMenu.europeanPortfolios',
+    americasUAE: 'megaMenu.americasUAE',
+    viewAllServices: 'megaMenu.otherServices',
+    realEstate: 'megaMenu.realEstateAdvisory',
+    education: 'megaMenu.educationalAdvisory',
+    aboutSharif: 'footer.aboutSharif',
+    aboutFounder: 'footer.aboutAli',
+    socialResp: 'footer.socialResp',
+    becomePartner: 'footer.partnerWithUs',
+    ourStory: 'megaMenu.ourStory'
+  };
+  const SSR_CBI_KEYS = {
+    dominica: 'services.cbi.dominica',
+    kitts: 'services.cbi.kitts',
+    antigua: 'services.cbi.antigua',
+    lucia: 'services.cbi.lucia',
+    grenada: 'services.cbi.grenada',
+    vanuatu: 'services.cbi.vanuatu',
+    saotome: 'services.cbi.saotome',
+    nauru: 'services.cbi.nauru'
+  };
+  const SSR_RBI_KEYS = {
+    portugal: 'services.rbi.portugal',
+    greece: 'services.rbi.greece',
+    panama: 'services.rbi.panama',
+    uae: 'services.rbi.uae'
+  };
+
+  function resolveWithSsr(baseObj, keyMap, lang) {
+    const out = Object.assign({}, baseObj);
+    const ssr = (typeof window !== 'undefined' && window.SGCMS_SSR_OVERRIDES && typeof window.SGCMS_SSR_OVERRIDES === 'object')
+      ? window.SGCMS_SSR_OVERRIDES
+      : null;
+    if (!ssr || (window.SGCMS_SSR_LANG && window.SGCMS_SSR_LANG !== lang)) return out;
+    Object.keys(keyMap).forEach(k => {
+      const i18nKey = keyMap[k];
+      if (Object.prototype.hasOwnProperty.call(ssr, i18nKey) && ssr[i18nKey] !== null && String(ssr[i18nKey]).trim() !== '') {
+        out[k] = String(ssr[i18nKey]);
+      }
+    });
+    return out;
+  }
+
+  function sgApplySsrOverrides(container) {
+    if (!container || typeof window === 'undefined' || !window.SGCMS_SSR_OVERRIDES) return;
+    const lang = detectLang();
+    if (window.SGCMS_SSR_LANG && window.SGCMS_SSR_LANG !== lang) return;
+    const ssr = window.SGCMS_SSR_OVERRIDES;
+    container.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (!key || !Object.prototype.hasOwnProperty.call(ssr, key)) return;
+      const val = ssr[key];
+      if (val === null || String(val).trim() === '') return;
+      if (el.querySelector('i, svg, span')) return;
+      el.textContent = String(val);
+    });
+  }
+  window.sgApplySsrOverrides = sgApplySsrOverrides;
+
   // Generate Navigation Markup
   function renderNavbarHTML() {
     const lang = detectLang();
     const data = I18N[lang] || I18N.en;
-    const n = data.nav;
-    const cbi = data.cbi;
-    const rbi = data.rbi;
+    const n = resolveWithSsr(data.nav, SSR_NAV_KEYS, lang);
+    const cbi = resolveWithSsr(data.cbi, SSR_CBI_KEYS, lang);
+    const rbi = resolveWithSsr(data.rbi, SSR_RBI_KEYS, lang);
     const p = getLangPrefix(lang);
     const site = getRootSite();
     const homeUrl = site + p;
@@ -508,9 +583,9 @@
   function renderDrawerHTML() {
     const lang = detectLang();
     const data = I18N[lang] || I18N.en;
-    const n = data.nav;
-    const cbi = data.cbi;
-    const rbi = data.rbi;
+    const n = resolveWithSsr(data.nav, SSR_NAV_KEYS, lang);
+    const cbi = resolveWithSsr(data.cbi, SSR_CBI_KEYS, lang);
+    const rbi = resolveWithSsr(data.rbi, SSR_RBI_KEYS, lang);
     const p = getLangPrefix(lang);
     const site = getRootSite();
     const isPartnerDemo = checkIsPartnerDemo();
@@ -930,7 +1005,9 @@
       }
     }
 
-    // Bind events
+    // Bind events & sync any data-i18n elements in header/drawer/footer
+    sgApplySsrOverrides(headerEl);
+    sgApplySsrOverrides(drawerEl);
     bindNavbarEvents(headerEl, drawerEl);
   }
 

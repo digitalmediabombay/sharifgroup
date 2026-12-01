@@ -1473,6 +1473,9 @@
       </div>`;
     }
     $('#siteFooter').innerHTML = footerHTML();
+    if (typeof window.sgApplySsrOverrides === 'function') {
+      window.sgApplySsrOverrides(document.getElementById('siteFooter'));
+    }
     initFooterCanvas();
     if (typeof window.updateWhatsAppWidget === 'function') {
       try { window.updateWhatsAppWidget(); } catch (e) {}
