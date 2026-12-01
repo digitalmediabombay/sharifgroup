@@ -4,6 +4,7 @@
   "description": "Sharif Group Dubai - Citizenship by Investment & Golden Visa Portal",
   "private": true,
   "scripts": {
+    "build": "node build-vercel.mjs",
     "build:css": "tailwindcss -i assets/css/tailwind-input.css -o assets/css/tailwind.min.css --minify",
     "watch:css": "tailwindcss -i assets/css/tailwind-input.css -o assets/css/tailwind.min.css --watch"
   },

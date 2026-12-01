@@ -1,4 +1,8 @@
 {
+  "buildCommand": "node build-vercel.mjs",
+  "outputDirectory": "dist_vercel",
+  "installCommand": "",
+  "framework": null,
   "cleanUrls": true,
   "trailingSlash": true,
   "redirects": [
@@ -154,6 +158,22 @@
       "destination": "/404.html"
     },
     {
+      "source": "/src/:path*",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/ar/assets/:path*",
+      "destination": "/assets/:path*"
+    },
+    {
+      "source": "/fa/assets/:path*",
+      "destination": "/assets/:path*"
+    },
+    {
+      "source": "/zh/assets/:path*",
+      "destination": "/assets/:path*"
+    },
+    {
       "source": "/fa/events/(.+)",
       "destination": "/fa/events/"
     },
@@ -186,6 +206,22 @@
       "destination": "/events/"
     },
     {
+      "source": "/partners/thanks/",
+      "destination": "/partners/thanks/index.html"
+    },
+    {
+      "source": "/ar/partners/thanks/",
+      "destination": "/ar/partners/thanks/index.html"
+    },
+    {
+      "source": "/fa/partners/thanks/",
+      "destination": "/fa/partners/thanks/index.html"
+    },
+    {
+      "source": "/zh/partners/thanks/",
+      "destination": "/zh/partners/thanks/index.html"
+    },
+    {
       "source": "/fa/partners/(.+)",
       "destination": "/fa/partners/"
     },
@@ -200,42 +236,6 @@
     {
       "source": "/partners/(.+)",
       "destination": "/partners/"
-    },
-    {
-      "source": "/ar",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/ar/",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/zh",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/zh/",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/fa",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/fa/",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/ar/:path*",
-      "destination": "/:path*"
-    },
-    {
-      "source": "/zh/:path*",
-      "destination": "/:path*"
-    },
-    {
-      "source": "/fa/:path*",
-      "destination": "/:path*"
     }
   ],
   "headers": [

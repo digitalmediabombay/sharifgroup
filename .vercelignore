@@ -7,15 +7,23 @@ Sharif-Webinars-Demo_1/
 sharif-partners-demo/
 
 # Sensitive data files & internal storage
-data/
-data/*
+/data/
+/data/*
+/admin/api/
+/api/
+/clients/
+/docs/
+*.php
 admin/api/*.json
 admin/api/.auth_tokens.json
 
-# Local scratch and scripts
+# Local scratch, scripts, and build output
 scratch/
 scripts/
+dist_vercel/
 *.zip
+*.md
+.htaccess
 node_modules/
 .vscode/
 
