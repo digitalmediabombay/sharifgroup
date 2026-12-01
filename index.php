@@ -218,31 +218,6 @@ if (!$isStaticHtml) {
 // Apply server-side overrides across the entire page body (0ms flicker, SEO-ready)
 $pageHtml = sg_apply_i18n($pageHtml, $localeData, $overrides, false);
 
-// Sync canonical [data-cms-program-min] markers from programs.json when present
-if (strpos($pageHtml, 'data-cms-program-min=') !== false) {
-    $progFile = $baseDir . '/src/data/programs.json';
-    $progJson = is_file($progFile) ? json_decode((string)file_get_contents($progFile), true) : null;
-    if (is_array($progJson['programs'] ?? null)) {
-        $progMap = [];
-        foreach ($progJson['programs'] as $progItem) {
-            if (!empty($progItem['id']) && !empty($progItem['minInvestmentDisplay'])) {
-                $progMap[strtolower((string)$progItem['id'])] = (string)$progItem['minInvestmentDisplay'];
-            }
-        }
-        if (!empty($progMap)) {
-            $pageHtml = preg_replace_callback(
-                '/(<([a-zA-Z0-9]+)\b[^>]*\bdata-cms-program-min="([^"]+)"[^>]*>)(.*?)(<\/\2>)/s',
-                function ($m) use ($progMap) {
-                    $pid = strtolower(trim($m[3]));
-                    if (!isset($progMap[$pid])) return $m[0];
-                    return $m[1] . htmlspecialchars($progMap[$pid], ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8') . $m[5];
-                },
-                $pageHtml
-            ) ?? $pageHtml;
-        }
-    }
-}
-
 $ssrLangJson = json_encode($lang);
 $ssrOverridesJson = json_encode(
     (object)$overrides,

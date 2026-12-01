@@ -297,8 +297,6 @@
     locales: { en: {}, ar: {}, fa: {}, zh: {} },
     draft: { en: {}, ar: {}, fa: {}, zh: {} },
     live: { en: {}, ar: {}, fa: {}, zh: {} },
-    programs: { programs: [] },
-    programsDirty: false,
     history: [],
     activeLang: 'en',
     dirtyByLang: { en: new Set(), ar: new Set(), fa: new Set(), zh: new Set() },
@@ -353,65 +351,6 @@
     return true;
   }
 
-  function renderPrograms() {
-    const list = (state.programs && Array.isArray(state.programs.programs)) ? state.programs.programs : [];
-    const query = searchInput.value.trim().toLowerCase();
-    const filtered = list.filter(p => !query || (p.id || '').toLowerCase().includes(query) || (p.slug || '').toLowerCase().includes(query));
-    if (!filtered.length) {
-      editorPane.innerHTML = '<div style="color:var(--muted);font-size:13px;">No matching programs found.</div>';
-      return;
-    }
-    let html = '<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Global program reference data (saved to <code>src/data/programs.json</code> on Publish Live). To edit page paragraphs, headings, or FAQ text on any country page, select that country page in the page dropdown above.</div>';
-    filtered.forEach((p) => {
-      const idx = list.indexOf(p);
-      const minDisp = p.minInvestmentDisplay || '';
-      const proc = p.processingMonths ? p.processingMonths + ' months' : (p.processingDays ? p.processingDays + ' days' : '');
-      html += `
-        <div class="field-card ${state.programsDirty ? 'is-dirty' : ''}">
-          <div class="field-head">
-            <span class="field-label" style="text-transform:uppercase;">${escapeHtml(p.id)} (${escapeHtml(p.category || '')})</span>
-            <span class="field-key">${escapeHtml(p.path || '')}</span>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
-            <div>
-              <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px;">Min Investment Display</label>
-              <input type="text" class="field-input prog-input" data-idx="${idx}" data-field="minInvestmentDisplay" value="${escapeHtml(minDisp)}" placeholder="e.g. USD 200,000" />
-            </div>
-            <div>
-              <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px;">Processing Time</label>
-              <input type="text" class="field-input prog-input" data-idx="${idx}" data-field="processing" value="${escapeHtml(proc)}" placeholder="e.g. 3-6 months" />
-            </div>
-          </div>
-        </div>
-      `;
-    });
-    editorPane.innerHTML = html;
-    editorPane.querySelectorAll('.prog-input').forEach(inp => {
-      inp.addEventListener('input', function () {
-        const idx = Number(this.getAttribute('data-idx'));
-        const field = this.getAttribute('data-field');
-        const prog = state.programs.programs[idx];
-        if (!prog) return;
-        if (field === 'minInvestmentDisplay') {
-          prog.minInvestmentDisplay = this.value;
-        } else if (field === 'processing') {
-          const v = this.value.trim();
-          if (/day/i.test(v)) {
-            prog.processingDays = v.replace(/\s*days?/i, '').trim();
-            delete prog.processingMonths;
-          } else {
-            prog.processingMonths = v.replace(/\s*months?/i, '').trim();
-            delete prog.processingDays;
-          }
-        }
-        state.programsDirty = true;
-        const card = this.closest('.field-card');
-        if (card) card.classList.add('is-dirty');
-        updateLangTabIndicators();
-      });
-    });
-  }
-
   function populatePageSelector() {
     if (!pageSelector.options.length || pageSelector.options[0].textContent === 'Loading pages...') {
       const groups = {};
@@ -427,7 +366,6 @@
         });
         html += '</optgroup>';
       });
-      html += '<optgroup label="Global Data"><option value="programs-pricing">Programs &amp; Pricing (Global Numbers)</option></optgroup>';
       pageSelector.innerHTML = html;
     }
     pageSelector.value = state.pageId;
@@ -445,10 +383,6 @@
   }
 
   function renderFields() {
-    if (state.pageId === 'programs-pricing') {
-      renderPrograms();
-      return;
-    }
     const lang = state.activeLang;
     const query = searchInput.value.trim().toLowerCase();
     const isRtl = (lang === 'ar' || lang === 'fa');
@@ -521,7 +455,7 @@
   }
 
   function updateLangTabIndicators() {
-    let anyDirty = !!state.programsDirty;
+    let anyDirty = false;
     document.querySelectorAll('.lang-tab').forEach(btn => {
       const l = btn.getAttribute('data-lang');
       const dirty = state.dirtyByLang[l].size > 0;
@@ -549,14 +483,11 @@
       state.pageKeys = data.pageKeys || [];
       state.locales = data.locales || state.locales;
       // Preserve unsaved local draft edits across page switches
-      const hasDirty = state.programsDirty || ['en', 'ar', 'fa', 'zh'].some(l => state.dirtyByLang[l].size > 0);
+      const hasDirty = ['en', 'ar', 'fa', 'zh'].some(l => state.dirtyByLang[l].size > 0);
       if (!hasDirty) {
         state.draft = normalizeLangMap(data.draft);
       }
       state.live = normalizeLangMap(data.live);
-      if (!state.programsDirty) {
-        state.programs = data.programs || state.programs;
-      }
       state.history = data.history || [];
       populatePageSelector();
       renderFields();
@@ -611,9 +542,7 @@
         throw new Error((data.error || 'Save failed') + detail);
       }
       if (data.draft) state.draft = normalizeLangMap(data.draft);
-      showToast(state.programsDirty
-        ? 'Text draft saved! Click "Publish Live" to save Programs & Pricing changes live.'
-        : 'Draft saved! (Click "Publish Live" to push to website)', false);
+      showToast('Draft saved! (Click "Publish Live" to push to website)', false);
     } catch (e) {
       showToast(e.message, true);
     }
@@ -622,14 +551,12 @@
   async function executePublishLive() {
     try {
       const payload = { overrides: state.draft, note: 'Published via Site Content Editor' };
-      if (state.programsDirty) payload.programs = state.programs;
       const res = await postFormPayload('/admin/api/site-content-publish.php', payload);
       const data = await res.json();
       if (!res.ok || !data.success) {
         const detail = Array.isArray(data.details) ? ' ' + data.details[0] : '';
         throw new Error((data.error || 'Publish failed') + detail);
       }
-      state.programsDirty = false;
       if (data.draft) {
         state.draft = normalizeLangMap(data.draft);
         state.live = normalizeLangMap(data.draft);
@@ -672,7 +599,6 @@
         state.draft = normalizeLangMap(data.draft);
         state.live = normalizeLangMap(data.draft);
       }
-      state.programsDirty = false;
       ['en', 'ar', 'fa', 'zh'].forEach(l => state.dirtyByLang[l].clear());
       state.history = data.history || state.history;
       document.getElementById('historyModal').classList.remove('open');
@@ -695,14 +621,7 @@
   });
 
   pageSelector.addEventListener('change', () => {
-    const val = pageSelector.value;
-    if (val === 'programs-pricing') {
-      state.pageId = val;
-      updateLivePageLink();
-      renderFields();
-    } else {
-      loadContent(val);
-    }
+    loadContent(pageSelector.value);
   });
   searchInput.addEventListener('input', renderFields);
 

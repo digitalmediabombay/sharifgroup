@@ -25,7 +25,7 @@
       "minInvestmentUSD": 200000,
       "minInvestmentDisplay": "USD 200,000",
       "realEstateGovFee4PersonUSD": 100000,
-      "processingMonths": "3-6",
+      "processingMonths": "6-9",
       "ukVisaRequired": true,
       "mapVisaRequiredCodes": ["GB"]
     },
@@ -55,7 +55,7 @@
       "i18nDescKey": "services.cbi.antiguaDesc",
       "minInvestmentUSD": 230000,
       "minInvestmentDisplay": "USD 230,000",
-      "processingMonths": "4-6"
+      "processingMonths": "3-4"
     },
     {
       "id": "stlucia",
@@ -69,7 +69,7 @@
       "i18nDescKey": "services.cbi.luciaDesc",
       "minInvestmentUSD": 240000,
       "minInvestmentDisplay": "USD 240,000",
-      "processingMonths": "4-6"
+      "processingMonths": "3-4"
     },
     {
       "id": "grenada",
@@ -83,7 +83,7 @@
       "i18nDescKey": "services.cbi.grenadaDesc",
       "minInvestmentUSD": 235000,
       "minInvestmentDisplay": "USD 235,000",
-      "processingMonths": "4-6"
+      "processingMonths": "4-5"
     },
     {
       "id": "vanuatu",
@@ -97,7 +97,7 @@
       "i18nDescKey": "services.cbi.vanuatuDesc",
       "minInvestmentUSD": 130000,
       "minInvestmentDisplay": "USD 130,000",
-      "processingDays": "45"
+      "processingMonths": "3"
     },
     {
       "id": "saotome",
