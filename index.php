@@ -186,7 +186,7 @@ function sg_apply_i18n(string $html, array $localeData, array $overrides, bool $
                 if (strpos($inner, '<') !== false && strpos($inner, '>') !== false) {
                     if (preg_match('/(<span[^>]*class="[^"]*text-red-500[^"]*"[^>]*>\s*\*\s*<\/span>)\s*$/s', $inner, $sm)) {
                         $suffix = ' ' . $sm[1];
-                    } else {
+                    } elseif (!$hasOverride) {
                         return $full;
                     }
                 }

@@ -230,18 +230,13 @@
 
 <div class="toolbar">
   <div class="toolbar-filters">
-    <select id="sectionFilter" aria-label="Filter by section">
-      <option value="all">All Sections</option>
-      <option value="nav">Navbar &amp; Mega Menu</option>
-      <option value="footer">Footer &amp; Legal</option>
-      <option value="hero">Home Hero &amp; Stats</option>
-      <option value="services">Services &amp; Programs</option>
-      <option value="about">About Us &amp; Founder</option>
-      <option value="contact">Contact &amp; Forms</option>
-      <option value="pages">Inner Pages</option>
-      <option value="programs">Programs &amp; Pricing</option>
+    <select id="pageSelector" aria-label="Select page" style="min-width:240px;">
+      <option value="home">Loading pages...</option>
     </select>
-    <input type="text" id="searchInput" placeholder="Search text or key (e.g. Dominica, 200,000)..." style="min-width:270px;">
+    <input type="text" id="searchInput" placeholder="Search text on this page..." style="min-width:250px;">
+    <a id="btnOpenLivePage" href="/" target="_blank" rel="noopener" class="btn" style="text-decoration:none;padding:8px 12px;">
+      <i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Page
+    </a>
   </div>
   <div class="lang-tabs" id="langTabs">
     <button class="lang-tab active" data-lang="en" type="button">EN</button>
@@ -295,6 +290,9 @@
   };
 
   let state = {
+    catalog: [],
+    pageId: 'home',
+    pageKeys: [],
     locales: { en: {}, ar: {}, fa: {}, zh: {} },
     draft: { en: {}, ar: {}, fa: {}, zh: {} },
     live: { en: {}, ar: {}, fa: {}, zh: {} },
@@ -307,8 +305,9 @@
   };
 
   const editorPane = document.getElementById('editorPane');
-  const sectionFilter = document.getElementById('sectionFilter');
+  const pageSelector = document.getElementById('pageSelector');
   const searchInput = document.getElementById('searchInput');
+  const btnOpenLivePage = document.getElementById('btnOpenLivePage');
 
   function showToast(msg, isErr) {
     const el = document.getElementById('statusToast');
@@ -398,35 +397,64 @@
     });
   }
 
+  function populatePageSelector() {
+    if (!pageSelector.options.length || pageSelector.options[0].textContent === 'Loading pages...') {
+      const groups = {};
+      (state.catalog || []).forEach(p => {
+        if (!groups[p.group]) groups[p.group] = [];
+        groups[p.group].push(p);
+      });
+      let html = '';
+      Object.keys(groups).forEach(g => {
+        html += `<optgroup label="${escapeHtml(g)}">`;
+        groups[g].forEach(p => {
+          html += `<option value="${escapeHtml(p.id)}">${escapeHtml(p.label)}</option>`;
+        });
+        html += '</optgroup>';
+      });
+      html += '<optgroup label="Global Data"><option value="programs-pricing">Programs &amp; Pricing (Global Numbers)</option></optgroup>';
+      pageSelector.innerHTML = html;
+    }
+    pageSelector.value = state.pageId;
+    updateLivePageLink();
+  }
+
+  function updateLivePageLink() {
+    const prefix = state.activeLang === 'en' ? '' : '/' + state.activeLang;
+    const entry = (state.catalog || []).find(p => p.id === state.pageId);
+    let rel = '/';
+    if (entry && entry.rel) {
+      rel = '/' + entry.rel.replace(/index\.html$/, '');
+    }
+    btnOpenLivePage.href = prefix + rel;
+  }
+
   function renderFields() {
-    if (sectionFilter.value === 'programs') {
+    if (state.pageId === 'programs-pricing') {
       renderPrograms();
       return;
     }
     const lang = state.activeLang;
-    const section = sectionFilter.value;
     const query = searchInput.value.trim().toLowerCase();
     const isRtl = (lang === 'ar' || lang === 'fa');
-    const allKeys = Object.keys(state.locales.en || {}).sort();
+    const allKeys = Array.isArray(state.pageKeys) && state.pageKeys.length
+      ? state.pageKeys
+      : Object.keys(state.locales.en || {});
 
     const filtered = allKeys.filter(k => {
-      if (!matchesSection(k, section)) return false;
       if (!query) return true;
       const val = getValue(lang, k).toLowerCase();
       const enVal = getValue('en', k).toLowerCase();
       return k.toLowerCase().includes(query) || val.includes(query) || enVal.includes(query);
     });
 
-    const capped = filtered.slice(0, 120);
+    const capped = filtered;
     if (!capped.length) {
-      editorPane.innerHTML = '<div style="color:var(--muted);font-size:13px;">No matching fields found.</div>';
+      editorPane.innerHTML = '<div style="color:var(--muted);font-size:13px;">No matching fields found on this page.</div>';
       return;
     }
 
-    let html = '';
-    if (filtered.length > 120) {
-      html += `<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Showing first 120 of ${filtered.length} fields. Use Section or Search to narrow down.</div>`;
-    }
+    let html = `<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Showing <strong>${capped.length}</strong> editable fields for this page in <strong>${lang.toUpperCase()}</strong>.</div>`;
 
     const highlightSet = new Set();
     ['en', 'ar', 'fa', 'zh'].forEach(l => state.dirtyByLang[l].forEach(k => highlightSet.add(k)));
@@ -482,21 +510,31 @@
     });
   }
 
-  async function loadContent() {
+  async function loadContent(pageId) {
     try {
-      const res = await fetch('/admin/api/site-content-get.php', { headers: authHeaders(), credentials: 'include' });
+      const targetPage = pageId || state.pageId || 'home';
+      const url = '/admin/api/site-content-get.php?page=' + encodeURIComponent(targetPage) + '&t=' + Date.now();
+      const res = await fetch(url, { headers: authHeaders(), credentials: 'include' });
       if (res.status === 401 || res.status === 403) {
         window.location.href = '/admin/index.html';
         return;
       }
       const data = await res.json();
       if (!data.success) throw new Error(data.error || 'Failed to load content');
+      state.catalog = data.catalog || state.catalog;
+      state.pageId = data.pageId || targetPage;
+      state.pageKeys = data.pageKeys || [];
       state.locales = data.locales || state.locales;
-      state.draft = data.draft || state.draft;
+      // Preserve unsaved local draft edits across page switches
+      if (!Object.keys(state.draft.en).length && !Object.keys(state.draft.ar).length && !Object.keys(state.draft.fa).length && !Object.keys(state.draft.zh).length) {
+        state.draft = data.draft || state.draft;
+      }
       state.live = data.live || state.live;
-      state.programs = data.programs || state.programs;
-      state.programsDirty = false;
+      if (!state.programsDirty) {
+        state.programs = data.programs || state.programs;
+      }
       state.history = data.history || [];
+      populatePageSelector();
       renderFields();
       updateLangTabIndicators();
     } catch (e) {
@@ -605,10 +643,20 @@
     if (!btn) return;
     state.activeLang = btn.getAttribute('data-lang');
     updateLangTabIndicators();
+    updateLivePageLink();
     renderFields();
   });
 
-  sectionFilter.addEventListener('change', renderFields);
+  pageSelector.addEventListener('change', () => {
+    const val = pageSelector.value;
+    if (val === 'programs-pricing') {
+      state.pageId = val;
+      updateLivePageLink();
+      renderFields();
+    } else {
+      loadContent(val);
+    }
+  });
   searchInput.addEventListener('input', renderFields);
 
   document.getElementById('btnSaveDraft').addEventListener('click', () => {

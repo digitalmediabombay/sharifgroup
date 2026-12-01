@@ -312,3 +312,93 @@ function sgSiteFlattenLocale(array $arr, string $prefix = ''): array {
     }
     return $out;
 }
+
+/**
+ * Page catalog for Admin UI (maps clean page IDs to actual src/pages/ files).
+ */
+function sgSiteGetPageCatalog(): array {
+    return [
+        ['id' => 'home', 'group' => 'Core Pages', 'label' => 'Home Page', 'rel' => 'index.html'],
+        ['id' => 'navbar', 'group' => 'Shared Chrome', 'label' => 'Navbar & Mega Menu', 'partial' => 'navbar.html'],
+        ['id' => 'footer', 'group' => 'Shared Chrome', 'label' => 'Footer & Legal Links', 'partial' => 'footer.html'],
+        ['id' => 'cbi-all', 'group' => 'Citizenship Programs', 'label' => 'All Citizenship Programs', 'rel' => 'citizenshipbyinvestment/index.html'],
+        ['id' => 'cbi-dominica', 'group' => 'Citizenship Programs', 'label' => 'Dominica', 'rel' => 'programs/citizenshipbyinvestment/dominica/index.html'],
+        ['id' => 'cbi-stkitts', 'group' => 'Citizenship Programs', 'label' => 'St. Kitts & Nevis', 'rel' => 'programs/citizenshipbyinvestment/stkitts/index.html'],
+        ['id' => 'cbi-antigua', 'group' => 'Citizenship Programs', 'label' => 'Antigua & Barbuda', 'rel' => 'programs/citizenshipbyinvestment/antiguaandbarbuda/index.html'],
+        ['id' => 'cbi-stlucia', 'group' => 'Citizenship Programs', 'label' => 'Saint Lucia', 'rel' => 'programs/citizenshipbyinvestment/stlucia/index.html'],
+        ['id' => 'cbi-grenada', 'group' => 'Citizenship Programs', 'label' => 'Grenada', 'rel' => 'programs/citizenshipbyinvestment/grenada/index.html'],
+        ['id' => 'cbi-vanuatu', 'group' => 'Citizenship Programs', 'label' => 'Vanuatu', 'rel' => 'programs/citizenshipbyinvestment/vanuatu/index.html'],
+        ['id' => 'cbi-saotome', 'group' => 'Citizenship Programs', 'label' => 'São Tomé & Príncipe', 'rel' => 'programs/citizenshipbyinvestment/sao-tome-and-principe/index.html'],
+        ['id' => 'cbi-nauru', 'group' => 'Citizenship Programs', 'label' => 'Republic of Nauru', 'rel' => 'programs/citizenshipbyinvestment/nauru/index.html'],
+        ['id' => 'rbi-all', 'group' => 'Residency Programs', 'label' => 'All Residency Programs', 'rel' => 'residencybyinvestment/index.html'],
+        ['id' => 'rbi-portugal', 'group' => 'Residency Programs', 'label' => 'Portugal Golden Visa', 'rel' => 'programs/residencybyinvestment/portugal/index.html'],
+        ['id' => 'rbi-greece', 'group' => 'Residency Programs', 'label' => 'Greece Golden Visa', 'rel' => 'programs/residencybyinvestment/greece/index.html'],
+        ['id' => 'rbi-panama', 'group' => 'Residency Programs', 'label' => 'Panama Golden Visa', 'rel' => 'programs/residencybyinvestment/panama/index.html'],
+        ['id' => 'rbi-uae', 'group' => 'Residency Programs', 'label' => 'UAE Golden Visa', 'rel' => 'programs/residencybyinvestment/uae/index.html'],
+        ['id' => 'aboutus', 'group' => 'Company & Services', 'label' => 'About Us', 'rel' => 'aboutus/index.html'],
+        ['id' => 'about-founder', 'group' => 'Company & Services', 'label' => 'About Founder (Ali Sharif)', 'rel' => 'about-founder/index.html'],
+        ['id' => 'realestate', 'group' => 'Company & Services', 'label' => 'Real Estate Advisory', 'rel' => 'realestate/index.html'],
+        ['id' => 'educationaladvisory', 'group' => 'Company & Services', 'label' => 'Educational Advisory', 'rel' => 'educationaladvisory/index.html'],
+        ['id' => 'eligibilitychecker', 'group' => 'Company & Services', 'label' => 'Eligibility Checker', 'rel' => 'eligibilitychecker/index.html'],
+        ['id' => 'contact', 'group' => 'Company & Services', 'label' => 'Contact Us', 'rel' => 'contact/index.html'],
+        ['id' => 'partners', 'group' => 'Company & Services', 'label' => 'Become a Partner', 'rel' => 'partners/index.html'],
+        ['id' => 'socialresp', 'group' => 'Company & Services', 'label' => 'Social Responsibility', 'rel' => 'socialresponsibility/index.html'],
+        ['id' => 'privacy', 'group' => 'Legal Pages', 'label' => 'Privacy Policy', 'rel' => 'privacypolicy/index.html'],
+        ['id' => 'terms', 'group' => 'Legal Pages', 'label' => 'Terms of Use', 'rel' => 'termsofuse/index.html'],
+        ['id' => 'cookie', 'group' => 'Legal Pages', 'label' => 'Cookie Policy', 'rel' => 'cookiepolicy/index.html'],
+    ];
+}
+
+/**
+ * Extract ordered unique data-i18n keys + fallback inner text from an HTML template.
+ */
+function sgSiteExtractPageKeys(string $htmlPath): array {
+    if (!is_file($htmlPath)) return [];
+    $html = (string)file_get_contents($htmlPath);
+    $keys = [];
+    if (preg_match_all('/<([a-zA-Z0-9]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>(.*?)<\/\1>/s', $html, $matches, PREG_SET_ORDER)) {
+        foreach ($matches as $m) {
+            $k = trim($m[2]);
+            if ($k === '' || isset($keys[$k])) continue;
+            $text = trim(preg_replace('/\s+/', ' ', strip_tags($m[3])));
+            $keys[$k] = $text;
+        }
+    }
+    return $keys;
+}
+
+/**
+ * Set a dotted key inside a nested array.
+ */
+function sgSiteSetNested(array &$arr, string $dottedKey, string $val): void {
+    $parts = explode('.', $dottedKey);
+    $cur = &$arr;
+    $last = count($parts) - 1;
+    foreach ($parts as $i => $p) {
+        if ($i === $last) {
+            $cur[$p] = $val;
+        } else {
+            if (!isset($cur[$p]) || !is_array($cur[$p])) {
+                $cur[$p] = [];
+            }
+            $cur = &$cur[$p];
+        }
+    }
+}
+
+/**
+ * Merge live overrides into assets/locales/{lang}.json so client-side language-switcher.js
+ * stays 100% in sync with server-rendered HTML.
+ */
+function sgSiteSyncAssetsLocales(array $liveOverrides): void {
+    $assetsLocDir = SG_SITE_ROOT . '/assets/locales';
+    foreach (SG_SITE_LANGS as $lang) {
+        $baseLocale = sgSiteReadJsonFile(SG_SITE_LOCALES_DIR . '/' . $lang . '.json', []);
+        foreach ((array)($liveOverrides[$lang] ?? []) as $k => $v) {
+            if (is_string($v) && $v !== '') {
+                sgSiteSetNested($baseLocale, (string)$k, $v);
+            }
+        }
+        sgSiteAtomicWriteJson($assetsLocDir . '/' . $lang . '.json', $baseLocale);
+    }
+}

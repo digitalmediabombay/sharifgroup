@@ -68,6 +68,7 @@ if (!empty($payload['programs']) && is_array($payload['programs']) && isset($pay
 if (!sgSiteSaveOverrides($draft, 'draft') || !sgSiteSaveOverrides($draft, 'live')) {
     jsonResponse(['success' => false, 'error' => 'Failed to publish live site content.'], 500);
 }
+sgSiteSyncAssetsLocales($draft);
 
 jsonResponse([
     'success'      => true,

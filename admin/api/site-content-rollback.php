@@ -45,6 +45,7 @@ if (!empty($snapshot['programs']) && is_array($snapshot['programs'])) {
 if (!sgSiteSaveOverrides($restoredOverrides, 'draft') || !sgSiteSaveOverrides($restoredOverrides, 'live')) {
     jsonResponse(['success' => false, 'error' => 'Failed to restore snapshot.'], 500);
 }
+sgSiteSyncAssetsLocales($restoredOverrides);
 
 jsonResponse([
     'success'     => true,
