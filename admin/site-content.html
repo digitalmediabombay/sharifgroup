@@ -334,7 +334,8 @@
 
   function getValue(lang, key) {
     if (state.draft[lang] && Object.prototype.hasOwnProperty.call(state.draft[lang], key)) {
-      return state.draft[lang][key];
+      const v = state.draft[lang][key];
+      if (v !== null && v !== undefined) return v;
     }
     return (state.locales[lang] && state.locales[lang][key]) || '';
   }
@@ -471,7 +472,7 @@
 
     capped.forEach(k => {
       const val = getValue(lang, k);
-      const isOverridden = state.draft[lang] && Object.prototype.hasOwnProperty.call(state.draft[lang], k);
+      const isOverridden = state.draft[lang] && Object.prototype.hasOwnProperty.call(state.draft[lang], k) && state.draft[lang][k] !== null;
       const isDirty = state.dirtyByLang[lang].has(k) || isOverridden;
       const isHi = highlightSet.has(k) && !state.dirtyByLang[lang].has(k);
       const longText = val.length > 90 || val.includes('\n');
@@ -503,8 +504,9 @@
           state.draft[lang] = {};
         }
         if (this.value === baseVal) {
-          delete state.draft[lang][key];
-          state.dirtyByLang[lang].delete(key);
+          // Send explicit null so backend unsets any previously saved/live override
+          state.draft[lang][key] = null;
+          state.dirtyByLang[lang].add(key);
         } else {
           state.draft[lang][key] = this.value;
           state.dirtyByLang[lang].add(key);
