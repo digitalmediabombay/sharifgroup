@@ -566,7 +566,7 @@
         const detail = Array.isArray(data.details) ? ' ' + data.details[0] : '';
         throw new Error((data.error || 'Save failed') + detail);
       }
-      showToast('Draft saved successfully.', false);
+      showToast('Draft saved! (Click "Publish Live" to push to website)', false);
     } catch (e) {
       showToast(e.message, true);
     }

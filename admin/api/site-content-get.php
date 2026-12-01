@@ -6,6 +6,9 @@
 
 require_once __DIR__ . '/site-content-lib.php';
 
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     jsonResponse(['success' => false, 'error' => 'Method not allowed. Only GET is accepted.'], 405);
 }

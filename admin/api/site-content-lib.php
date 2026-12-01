@@ -188,7 +188,7 @@ function sgSiteSaveOverrides(array $overrides, string $mode = 'draft'): bool {
                 }
             } else {
                 $draftJson = $json;
-                $liveJson  = ($mode === 'live') ? $json : null;
+                $liveJson  = ($mode === 'live') ? $json : json_encode(['en' => [], 'ar' => [], 'fa' => [], 'zh' => []]);
                 $pubAt     = ($mode === 'live') ? date('Y-m-d H:i:s') : null;
                 $ins = $pdo->prepare("INSERT INTO cms_content (content_key, draft_data, live_data, published_at) VALUES (?, ?, ?, ?)");
                 $ins->execute([SG_SITE_CONTENT_KEY, $draftJson, $liveJson, $pubAt]);
