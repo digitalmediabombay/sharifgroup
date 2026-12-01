@@ -64,5 +64,5 @@ jsonResponse([
     'success'  => true,
     'message'  => 'Draft saved successfully.',
     'saved_at' => date('Y-m-d H:i:s'),
-    'draft'    => $currentDraft
+    'draft'    => sgSiteAsJsonObjects($currentDraft)
 ]);

@@ -51,6 +51,6 @@ jsonResponse([
     'success'     => true,
     'message'     => "Restored snapshot {$versionId} to draft and live.",
     'restored_id' => $versionId,
-    'draft'       => $restoredOverrides,
+    'draft'       => sgSiteAsJsonObjects($restoredOverrides),
     'history'     => sgSiteListHistory()
 ]);

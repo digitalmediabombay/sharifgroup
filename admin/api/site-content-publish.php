@@ -96,6 +96,6 @@ jsonResponse([
     'version_id'     => $versionId,
     'override_count' => $overrideCount,
     'published_at'   => date('Y-m-d H:i:s'),
-    'draft'          => $verifiedLive ?: $draft,
+    'draft'          => sgSiteAsJsonObjects(!empty($verifiedLive) ? $verifiedLive : $draft),
     'history'        => sgSiteListHistory()
 ]);

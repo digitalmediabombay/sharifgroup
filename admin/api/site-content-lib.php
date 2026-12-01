@@ -159,13 +159,22 @@ function sgSiteLoadOverrides(string $mode = 'live'): array {
 }
 
 /**
+ * Ensure every language map serializes as a JSON object ({}), never an empty JSON array ([]).
+ */
+function sgSiteAsJsonObjects(array $overrides): array {
+    $out = [];
+    foreach (SG_SITE_LANGS as $l) {
+        $map = is_array($overrides[$l] ?? null) ? $overrides[$l] : [];
+        $out[$l] = (object)$map;
+    }
+    return $out;
+}
+
+/**
  * Persist draft or live overrides to both MySQL and atomic JSON cache.
  */
 function sgSiteSaveOverrides(array $overrides, string $mode = 'draft'): bool {
-    $normalized = [];
-    foreach (SG_SITE_LANGS as $l) {
-        $normalized[$l] = is_array($overrides[$l] ?? null) ? $overrides[$l] : [];
-    }
+    $normalized = sgSiteAsJsonObjects($overrides);
 
     $file = ($mode === 'draft') ? SG_SITE_DRAFT_FILE : SG_SITE_LIVE_FILE;
     if (!sgSiteAtomicWriteJson($file, $normalized)) {

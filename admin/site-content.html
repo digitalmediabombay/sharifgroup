@@ -322,6 +322,16 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  function normalizeLangMap(raw) {
+    const out = { en: {}, ar: {}, fa: {}, zh: {} };
+    if (!raw || typeof raw !== 'object') return out;
+    ['en', 'ar', 'fa', 'zh'].forEach(l => {
+      const v = raw[l];
+      out[l] = (v && typeof v === 'object' && !Array.isArray(v)) ? Object.assign({}, v) : {};
+    });
+    return out;
+  }
+
   function getValue(lang, key) {
     if (state.draft[lang] && Object.prototype.hasOwnProperty.call(state.draft[lang], key)) {
       return state.draft[lang][key];
@@ -489,7 +499,9 @@
       inp.addEventListener('input', function () {
         const key = this.getAttribute('data-key');
         const baseVal = (state.locales[lang] && state.locales[lang][key]) || '';
-        if (!state.draft[lang]) state.draft[lang] = {};
+        if (!state.draft[lang] || Array.isArray(state.draft[lang])) {
+          state.draft[lang] = {};
+        }
         if (this.value === baseVal) {
           delete state.draft[lang][key];
           state.dirtyByLang[lang].delete(key);
@@ -527,9 +539,9 @@
       state.locales = data.locales || state.locales;
       // Preserve unsaved local draft edits across page switches
       if (!Object.keys(state.draft.en).length && !Object.keys(state.draft.ar).length && !Object.keys(state.draft.fa).length && !Object.keys(state.draft.zh).length) {
-        state.draft = data.draft || state.draft;
+        state.draft = normalizeLangMap(data.draft);
       }
-      state.live = data.live || state.live;
+      state.live = normalizeLangMap(data.live);
       if (!state.programsDirty) {
         state.programs = data.programs || state.programs;
       }
@@ -574,7 +586,7 @@
         const detail = Array.isArray(data.details) ? ' ' + data.details[0] : '';
         throw new Error((data.error || 'Save failed') + detail);
       }
-      if (data.draft) state.draft = data.draft;
+      if (data.draft) state.draft = normalizeLangMap(data.draft);
       showToast('Draft saved! (Click "Publish Live" to push to website)', false);
     } catch (e) {
       showToast(e.message, true);
@@ -592,7 +604,7 @@
         throw new Error((data.error || 'Publish failed') + detail);
       }
       state.programsDirty = false;
-      if (data.draft) state.draft = data.draft;
+      if (data.draft) state.draft = normalizeLangMap(data.draft);
       state.history = data.history || state.history;
       ['en', 'ar', 'fa', 'zh'].forEach(l => state.dirtyByLang[l].clear());
       updateLangTabIndicators();
@@ -632,8 +644,7 @@
       });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.error || 'Rollback failed');
-      state.draft = data.draft || state.draft;
-      if (data.draft) state.draft = data.draft;
+      if (data.draft) state.draft = normalizeLangMap(data.draft);
       state.history = data.history || state.history;
       document.getElementById('historyModal').classList.remove('open');
       renderFields();

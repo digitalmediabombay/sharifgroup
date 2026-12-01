@@ -69,8 +69,8 @@ jsonResponse([
     'pageId'    => $pageId,
     'pageKeys'  => $pageKeys,
     'locales'   => $locales,
-    'draft'     => $draft,
-    'live'      => $live,
+    'draft'     => sgSiteAsJsonObjects($draft),
+    'live'      => sgSiteAsJsonObjects($live),
     'programs'  => $programs,
     'history'   => $history
 ]);
