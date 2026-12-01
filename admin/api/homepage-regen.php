@@ -235,10 +235,10 @@ function regenerateHomepage($rootDir = null, $publishedSnapshot = null) {
     // 1. REGENERATE HOMEPAGE (index.html, ar/index.html, etc.)
     // ─────────────────────────────────────────────────────────────
     $homeFiles = [
-        'en' => $rootDir . '/index.html',
-        'ar' => $rootDir . '/ar/index.html',
-        'fa' => $rootDir . '/fa/index.html',
-        'zh' => $rootDir . '/zh/index.html',
+        'en' => $rootDir . '/src/pages/en/index.html',
+        'ar' => $rootDir . '/src/pages/ar/index.html',
+        'fa' => $rootDir . '/src/pages/fa/index.html',
+        'zh' => $rootDir . '/src/pages/zh/index.html',
     ];
 
     foreach ($homeFiles as $lang => $filePath) {
@@ -550,10 +550,10 @@ function regenerateHomepage($rootDir = null, $publishedSnapshot = null) {
     // ─────────────────────────────────────────────────────────────
     if (!empty($aboutData) && is_array($aboutData)) {
         $aboutFiles = [
-            'en' => $rootDir . '/aboutus/index.html',
-            'ar' => $rootDir . '/ar/aboutus/index.html',
-            'fa' => $rootDir . '/fa/aboutus/index.html',
-            'zh' => $rootDir . '/zh/aboutus/index.html',
+            'en' => $rootDir . '/src/pages/en/aboutus/index.html',
+            'ar' => $rootDir . '/src/pages/ar/aboutus/index.html',
+            'fa' => $rootDir . '/src/pages/fa/aboutus/index.html',
+            'zh' => $rootDir . '/src/pages/zh/aboutus/index.html',
         ];
 
         foreach ($aboutFiles as $lang => $filePath) {
@@ -599,10 +599,10 @@ function regenerateHomepage($rootDir = null, $publishedSnapshot = null) {
     // ─────────────────────────────────────────────────────────────
     if (!empty($contactData) && is_array($contactData)) {
         $contactFiles = [
-            'en' => $rootDir . '/contact/index.html',
-            'ar' => $rootDir . '/ar/contact/index.html',
-            'fa' => $rootDir . '/fa/contact/index.html',
-            'zh' => $rootDir . '/zh/contact/index.html',
+            'en' => $rootDir . '/src/pages/en/contact/index.html',
+            'ar' => $rootDir . '/src/pages/ar/contact/index.html',
+            'fa' => $rootDir . '/src/pages/fa/contact/index.html',
+            'zh' => $rootDir . '/src/pages/zh/contact/index.html',
         ];
 
         foreach ($contactFiles as $lang => $filePath) {

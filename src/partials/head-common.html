@@ -1,0 +1,58 @@
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="alternate icon" href="/favicon.ico">
+
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-WQV73SMP');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script>
+        (function () {
+            try {
+                var p = (window.location && window.location.pathname) ? window.location.pathname : '';
+                var segs = p.split('/').filter(Boolean);
+                var first = segs.length > 0 ? segs[0].toLowerCase() : '';
+                if (first === 'ar' || first === 'fa') {
+                    document.documentElement.dir = 'rtl';
+                    document.documentElement.lang = first;
+                } else if (first === 'zh') {
+                    document.documentElement.dir = 'ltr';
+                    document.documentElement.lang = 'zh';
+                } else {
+                    document.documentElement.dir = 'ltr';
+                    document.documentElement.lang = 'en';
+                    document.documentElement.classList.remove('i18n-pending');
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <!-- Favicon & App Icons -->
+    <link href="/assets/images/Group-427321463.svg?v=20261109" rel="icon" type="image/svg+xml" />
+    <link href="/assets/images/shariftrip-logo-1.svg?v=20261109" rel="alternate icon" type="image/x-icon" />
+    <link href="/assets/images/Group-427321463.svg?v=20261109" rel="apple-touch-icon" sizes="180x180" />
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="/assets/css/tailwind.min.css?v=20261017_v3" />
+
+    <!-- Google Fonts & Icon Libraries -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <!-- Multilingual & Navbar Styles + Core Scripts -->
+    <link href="/assets/css/multilingual.css?v=20261017_v4" rel="stylesheet" />
+    <link href="/assets/css/navbar.css?v=20261117_fix2" rel="stylesheet" />
+    <script defer="" src="/assets/js/language-switcher.js?v=20261117_fix2"></script>
+    <script defer="" src="/assets/js/navbar.js?v=20261117_fix2"></script>

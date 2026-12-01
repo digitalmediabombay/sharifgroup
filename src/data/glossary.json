@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "description": "Locked bilingual/multilingual terminology glossary to prevent translation drift (SHG-002 to SHG-050).",
+  "terms": {
+    "brand_name": {
+      "en": "Sharif Group",
+      "zh": "谢里夫集团",
+      "forbidden_zh": ["沙里夫集团", "谢里夫集团（谢里夫集团）"]
+    },
+    "office_building": {
+      "en": "The Binary Tower",
+      "zh": "拜纳里大厦",
+      "forbidden_zh": ["双子塔"]
+    },
+    "residency": {
+      "en": "Residency",
+      "zh": "居留权",
+      "forbidden_zh": ["住院医师"]
+    },
+    "investment_costs": {
+      "en": "Investment Costs",
+      "zh": "投资费用",
+      "forbidden_zh": ["学费标准"]
+    },
+    "cookie_policy": {
+      "en": "Cookie Policy",
+      "zh": "Cookie 政策",
+      "forbidden_zh": ["信息记录程序政策"]
+    }
+  }
+}

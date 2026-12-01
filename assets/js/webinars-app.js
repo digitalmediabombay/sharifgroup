@@ -129,7 +129,7 @@
   const ROOT_PATH = isFile ? (window.location.pathname.includes('/webinars') ? '../' : '') : '/';
   const LOGO = isFile ? (window.location.pathname.includes('/webinars') ? '../assets/images/logo.svg' : 'assets/images/logo.svg') : '/assets/images/logo.svg';
   const FOOTER_LOGO = ROOT_PATH + 'assets/images/vector_2d09c4bb.svg';
-  const IMC_LOGO = ROOT_PATH + 'imclogo.webp';
+  const IMC_LOGO = ROOT_PATH + '/assets/images/imclogo.webp';
   const FOOTER_VIDEO = ROOT_PATH + 'assets/videos/footer_bg_e58bba71.mp4';
   const imgRel = path => (window.location.protocol === 'file:' ? 'assets/images/' : '/assets/images/') + path;
 
@@ -1131,7 +1131,7 @@
                   <span class="mm-card-title caps">${esc(N.aboutSharif)}</span>
                 </a>
                 <a class="mm-card" href="${SITE + p}about-founder/">
-                  <img src="${imgRel('founder-ali-sharif.webp')}" alt="Ali Sharif">
+                  <img src="${imgRel('/assets/images/founder-ali-sharif.webp')}" alt="Ali Sharif">
                   <div class="mm-card-overlay"></div>
                   <span class="mm-card-title caps">${esc(N.aboutFounder)}</span>
                 </a>

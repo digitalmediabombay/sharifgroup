@@ -1,0 +1,171 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-01",
+  "categories": {
+    "cbi": {
+      "slug": "citizenshipbyinvestment",
+      "i18nTitle": "nav.citizenship"
+    },
+    "rbi": {
+      "slug": "residencybyinvestment",
+      "i18nTitle": "nav.residency"
+    }
+  },
+  "programs": [
+    {
+      "id": "dominica",
+      "category": "cbi",
+      "region": "caribbean",
+      "slug": "dominica",
+      "path": "/programs/citizenshipbyinvestment/dominica/",
+      "flag": "https://flagcdn.com/dm.svg",
+      "countryCode": "DM",
+      "i18nKey": "services.cbi.dominica",
+      "i18nDescKey": "services.cbi.dominicaDesc",
+      "minInvestmentUSD": 200000,
+      "minInvestmentDisplay": "USD 200,000",
+      "realEstateGovFee4PersonUSD": 100000,
+      "processingMonths": "3-6",
+      "ukVisaRequired": true,
+      "mapVisaRequiredCodes": ["GB"]
+    },
+    {
+      "id": "stkitts",
+      "category": "cbi",
+      "region": "caribbean",
+      "slug": "stkitts",
+      "path": "/programs/citizenshipbyinvestment/stkitts/",
+      "flag": "https://flagcdn.com/kn.svg",
+      "countryCode": "KN",
+      "i18nKey": "services.cbi.kitts",
+      "i18nDescKey": "services.cbi.kittsDesc",
+      "minInvestmentUSD": 250000,
+      "minInvestmentDisplay": "USD 250,000",
+      "processingMonths": "4-6"
+    },
+    {
+      "id": "antigua",
+      "category": "cbi",
+      "region": "caribbean",
+      "slug": "antiguaandbarbuda",
+      "path": "/programs/citizenshipbyinvestment/antiguaandbarbuda/",
+      "flag": "https://flagcdn.com/ag.svg",
+      "countryCode": "AG",
+      "i18nKey": "services.cbi.antigua",
+      "i18nDescKey": "services.cbi.antiguaDesc",
+      "minInvestmentUSD": 230000,
+      "minInvestmentDisplay": "USD 230,000",
+      "processingMonths": "4-6"
+    },
+    {
+      "id": "stlucia",
+      "category": "cbi",
+      "region": "caribbean",
+      "slug": "stlucia",
+      "path": "/programs/citizenshipbyinvestment/stlucia/",
+      "flag": "https://flagcdn.com/lc.svg",
+      "countryCode": "LC",
+      "i18nKey": "services.cbi.lucia",
+      "i18nDescKey": "services.cbi.luciaDesc",
+      "minInvestmentUSD": 240000,
+      "minInvestmentDisplay": "USD 240,000",
+      "processingMonths": "4-6"
+    },
+    {
+      "id": "grenada",
+      "category": "cbi",
+      "region": "caribbean",
+      "slug": "grenada",
+      "path": "/programs/citizenshipbyinvestment/grenada/",
+      "flag": "https://flagcdn.com/gd.svg",
+      "countryCode": "GD",
+      "i18nKey": "services.cbi.grenada",
+      "i18nDescKey": "services.cbi.grenadaDesc",
+      "minInvestmentUSD": 235000,
+      "minInvestmentDisplay": "USD 235,000",
+      "processingMonths": "4-6"
+    },
+    {
+      "id": "vanuatu",
+      "category": "cbi",
+      "region": "global",
+      "slug": "vanuatu",
+      "path": "/programs/citizenshipbyinvestment/vanuatu/",
+      "flag": "https://flagcdn.com/vu.svg",
+      "countryCode": "VU",
+      "i18nKey": "services.cbi.vanuatu",
+      "i18nDescKey": "services.cbi.vanuatuDesc",
+      "minInvestmentUSD": 130000,
+      "minInvestmentDisplay": "USD 130,000",
+      "processingDays": "45"
+    },
+    {
+      "id": "saotome",
+      "category": "cbi",
+      "region": "global",
+      "slug": "sao-tome-and-principe",
+      "path": "/programs/citizenshipbyinvestment/sao-tome-and-principe/",
+      "flag": "https://flagcdn.com/st.svg",
+      "countryCode": "ST",
+      "i18nKey": "services.cbi.saotome",
+      "i18nDescKey": "services.cbi.saotomeDesc"
+    },
+    {
+      "id": "nauru",
+      "category": "cbi",
+      "region": "global",
+      "slug": "nauru",
+      "path": "/programs/citizenshipbyinvestment/nauru/",
+      "flag": "https://flagcdn.com/nr.svg",
+      "countryCode": "NR",
+      "i18nKey": "services.cbi.nauru",
+      "i18nDescKey": "services.cbi.nauruDesc"
+    },
+    {
+      "id": "portugal",
+      "category": "rbi",
+      "region": "europe",
+      "slug": "portugal",
+      "path": "/programs/residencybyinvestment/portugal/",
+      "flag": "https://flagcdn.com/pt.svg",
+      "countryCode": "PT",
+      "i18nKey": "services.rbi.portugal",
+      "i18nDescKey": "services.rbi.portugalDesc"
+    },
+    {
+      "id": "greece",
+      "category": "rbi",
+      "region": "europe",
+      "slug": "greece",
+      "path": "/programs/residencybyinvestment/greece/",
+      "flag": "https://flagcdn.com/gr.svg",
+      "countryCode": "GR",
+      "i18nKey": "services.rbi.greece",
+      "i18nDescKey": "services.rbi.greeceDesc"
+    },
+    {
+      "id": "panama",
+      "category": "rbi",
+      "region": "americas_uae",
+      "slug": "panama",
+      "path": "/programs/residencybyinvestment/panama/",
+      "flag": "https://flagcdn.com/pa.svg",
+      "countryCode": "PA",
+      "i18nKey": "services.rbi.panama",
+      "i18nDescKey": "services.rbi.panamaDesc"
+    },
+    {
+      "id": "uae",
+      "category": "rbi",
+      "region": "americas_uae",
+      "slug": "uae",
+      "path": "/programs/residencybyinvestment/uae/",
+      "flag": "https://flagcdn.com/ae.svg",
+      "countryCode": "AE",
+      "i18nKey": "services.rbi.uae",
+      "i18nDescKey": "services.rbi.uaeDesc",
+      "minInvestmentAED": 2000000,
+      "minInvestmentDisplay": "AED 2,000,000"
+    }
+  ]
+}

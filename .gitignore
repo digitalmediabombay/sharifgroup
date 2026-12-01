@@ -1,6 +1,11 @@
-website.zip
+﻿.DS_Store
+Thumbs.db
+node_modules/
 *.zip
-scratch/
-.vscode/
+*.log
+.env
+.env.*
+admin/api/.auth_tokens.json
 data/inquiries.json
 data/event_registrations.json
+data/leads_status.json

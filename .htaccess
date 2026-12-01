@@ -36,8 +36,9 @@ ErrorDocument 410 /404.html
     RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
     RewriteRule ^ https://sharifgroup.ae%{REQUEST_URI} [R=301,L,NE]
 
-    # 0a. Block direct public HTTP access to sensitive data directory, drafts, manifests, and documentation
+    # 0a. Block direct public HTTP access to sensitive data, source templates, docs, and manifests
     RewriteRule ^data(/.*)?$ - [F,L,NC]
+    RewriteRule ^(?:src|docs)(?:/.*)?$ - [F,L,NC]
     RewriteRule ^(?:inquiries|event_registrations)\.json$ - [F,L,NC]
     RewriteRule ^admin/api/(.*)\.json$ - [F,L,NC]
     RewriteRule ^package\.json$ - [F,L,NC]
@@ -132,38 +133,15 @@ ErrorDocument 410 /404.html
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^(ar|fa|zh)/webinars/(.+)$ /$1/events/$2 [R=301,L]
 
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^(ar|fa|zh)/partners/(.+)$ /$1/partners/index.html [L,QSA]
-
-    # 10. Clean Language Paths (/ar/, /fa/, /zh/)
-    # Serve physical localized directories and files directly (zero redirection)
+    # 10. Clean Language Paths & Front Controller Routing (index.php)
+    # Serve existing files, or directories that have their own index.html/index.php (blog/, events/, admin/)
     RewriteCond %{REQUEST_FILENAME} -f [OR]
-    RewriteCond %{REQUEST_FILENAME} -d
-    RewriteRule ^(ar|fa|zh)(?:/.*)?$ - [L]
+    RewriteCond %{REQUEST_FILENAME}/index.html -f [OR]
+    RewriteCond %{REQUEST_FILENAME}/index.php -f
+    RewriteRule ^ - [L]
 
-    # Fallback only if physical file/folder does not exist on disk
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^(ar|fa|zh)/?$ /index.html [L,QSA]
-
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^(ar|fa|zh)/(.*)$ /$2 [L,QSA]
-
-    # 11. Events & Partners slug fallback
-
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^events/(.+)$ /events/index.html [L,QSA]
-
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^webinars/(.+)$ /events/$1 [R=301,L]
-
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^partners/(.+)$ /partners/index.html [L,QSA]
+    # Route all clean page URLs (EN, AR, FA, ZH, Partners, Programs, etc.) through index.php
+    RewriteRule ^ index.php [L,QSA]
 </IfModule>
 
 # ------------------------------------------------------------------------------

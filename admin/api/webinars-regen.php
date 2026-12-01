@@ -334,10 +334,10 @@ if (!function_exists('regenerateWebinars')) {
 
             // 4. PRE-RENDER INTO index.html AND MULTILINGUAL EDITIONS (/fa/, /ar/, /zh/)
             $indexFiles = [
-                'en' => $rootDir . '/index.html',
-                'fa' => $rootDir . '/fa/index.html',
-                'ar' => $rootDir . '/ar/index.html',
-                'zh' => $rootDir . '/zh/index.html'
+                'en' => $rootDir . '/src/pages/en/index.html',
+                'fa' => $rootDir . '/src/pages/fa/index.html',
+                'ar' => $rootDir . '/src/pages/ar/index.html',
+                'zh' => $rootDir . '/src/pages/zh/index.html'
             ];
 
             foreach ($indexFiles as $lang => $idxPath) {
