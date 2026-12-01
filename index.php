@@ -254,4 +254,7 @@ if ($isDraftPreview) {
 }
 
 header('Content-Type: text/html; charset=UTF-8');
+if (!$isDraftPreview) {
+    header('Cache-Control: no-cache, must-revalidate');
+}
 echo $pageHtml;

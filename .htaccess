@@ -5,6 +5,7 @@
 
 # Disable directory indexing across the entire website
 Options -Indexes
+DirectoryIndex index.php index.html
 
 # Custom 404 & 410 Error Documents
 ErrorDocument 404 /404.html
@@ -266,10 +267,12 @@ ErrorDocument 410 /404.html
         Header set Expires 0
     </FilesMatch>
 
-    # Static JSON Locales
+    # Static JSON Locales (must revalidate so CRM Publish updates appear immediately)
     <FilesMatch "(ar|en|fa|zh)\.json$">
         Header set Content-Type "application/json; charset=utf-8"
-        Header set Cache-Control "max-age=604800, public, must-revalidate"
+        Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
     </FilesMatch>
 
     # Enable Keep-Alive for persistent connections
