@@ -222,6 +222,7 @@
     <div class="page-title">Site Content Editor</div>
   </div>
   <div class="topbar-actions">
+    <span id="unsavedIndicator" style="display:none;font-size:11px;font-weight:700;color:var(--gold);background:rgba(197,168,128,0.12);border:1px solid rgba(197,168,128,0.35);padding:5px 10px;border-radius:999px;">Unsaved changes</span>
     <button class="btn" id="btnHistory" type="button"><i class="fa-solid fa-clock-rotate-left"></i> History</button>
     <button class="btn btn-green" id="btnSaveDraft" type="button"><i class="fa-solid fa-floppy-disk"></i> Save Draft</button>
     <button class="btn btn-gold" id="btnPublish" type="button"><i class="fa-solid fa-rocket"></i> Publish Live</button>
@@ -257,13 +258,13 @@
 <!-- Cross-Language Reminder Modal -->
 <div class="modal-backdrop" id="langReminderModal">
   <div class="modal">
-    <h3><i class="fa-solid fa-language" style="color:var(--gold);margin-right:8px;"></i>Update Other Languages?</h3>
+    <h3><i class="fa-solid fa-language" style="color:var(--gold);margin-right:8px;"></i><span id="langReminderTitle">Publish Single Language?</span></h3>
     <p id="langReminderText">
-      You edited <strong id="editedLangLabel">EN</strong>. Do you also want to update the same fields in the other languages before publishing?
+      You edited <strong id="editedLangLabel">EN</strong> only. Update the same fields in the other languages (EN / AR / FA / ZH), or publish <strong id="editedLangLabel2">EN</strong> now?
     </p>
     <div class="modal-actions">
-      <button class="btn" id="btnReviewOtherLangs" type="button">Review Other Languages</button>
-      <button class="btn btn-gold" id="btnProceedSingleLang" type="button">Proceed Anyway</button>
+      <button class="btn" id="btnReviewOtherLangs" type="button">Cancel &amp; Edit Other Languages</button>
+      <button class="btn btn-gold" id="btnProceedSingleLang" type="button">Publish Now</button>
     </div>
   </div>
 </div>
@@ -517,11 +518,16 @@
   }
 
   function updateLangTabIndicators() {
+    let anyDirty = !!state.programsDirty;
     document.querySelectorAll('.lang-tab').forEach(btn => {
       const l = btn.getAttribute('data-lang');
+      const dirty = state.dirtyByLang[l].size > 0;
+      if (dirty) anyDirty = true;
       btn.classList.toggle('active', l === state.activeLang);
-      btn.classList.toggle('has-edits', state.dirtyByLang[l].size > 0);
+      btn.classList.toggle('has-edits', dirty);
     });
+    const ind = document.getElementById('unsavedIndicator');
+    if (ind) ind.style.display = anyDirty ? 'inline-block' : 'none';
   }
 
   async function loadContent(pageId) {
@@ -540,7 +546,8 @@
       state.pageKeys = data.pageKeys || [];
       state.locales = data.locales || state.locales;
       // Preserve unsaved local draft edits across page switches
-      if (!Object.keys(state.draft.en).length && !Object.keys(state.draft.ar).length && !Object.keys(state.draft.fa).length && !Object.keys(state.draft.zh).length) {
+      const hasDirty = state.programsDirty || ['en', 'ar', 'fa', 'zh'].some(l => state.dirtyByLang[l].size > 0);
+      if (!hasDirty) {
         state.draft = normalizeLangMap(data.draft);
       }
       state.live = normalizeLangMap(data.live);
@@ -560,7 +567,19 @@
     const editedLangs = ['en', 'ar', 'fa', 'zh'].filter(l => state.dirtyByLang[l].size > 0);
     if (editedLangs.length === 1) {
       state.pendingAction = actionType;
-      document.getElementById('editedLangLabel').textContent = editedLangs[0].toUpperCase();
+      const code = editedLangs[0].toUpperCase();
+      document.getElementById('editedLangLabel').textContent = code;
+      const lbl2 = document.getElementById('editedLangLabel2');
+      if (lbl2) lbl2.textContent = code;
+      const titleEl = document.getElementById('langReminderTitle');
+      const proceedBtn = document.getElementById('btnProceedSingleLang');
+      if (actionType === 'publish') {
+        if (titleEl) titleEl.textContent = 'Publish ' + code + ' Live?';
+        if (proceedBtn) proceedBtn.textContent = 'Publish ' + code + ' Live Now';
+      } else {
+        if (titleEl) titleEl.textContent = 'Save ' + code + ' Draft?';
+        if (proceedBtn) proceedBtn.textContent = 'Save ' + code + ' Draft';
+      }
       document.getElementById('langReminderModal').classList.add('open');
       return true;
     }
@@ -606,7 +625,10 @@
         throw new Error((data.error || 'Publish failed') + detail);
       }
       state.programsDirty = false;
-      if (data.draft) state.draft = normalizeLangMap(data.draft);
+      if (data.draft) {
+        state.draft = normalizeLangMap(data.draft);
+        state.live = normalizeLangMap(data.draft);
+      }
       state.history = data.history || state.history;
       ['en', 'ar', 'fa', 'zh'].forEach(l => state.dirtyByLang[l].clear());
       updateLangTabIndicators();
@@ -687,9 +709,11 @@
 
   document.getElementById('btnReviewOtherLangs').addEventListener('click', () => {
     document.getElementById('langReminderModal').classList.remove('open');
+    state.pendingAction = null;
     const nextLang = ['en', 'ar', 'fa', 'zh'].find(l => state.dirtyByLang[l].size === 0) || 'ar';
     state.activeLang = nextLang;
     updateLangTabIndicators();
+    updateLivePageLink();
     renderFields();
   });
 

@@ -247,7 +247,19 @@ $pageHtml = preg_replace_callback(
 // Apply server-side overrides across the entire page body (0ms flicker, SEO-ready)
 $pageHtml = sg_apply_i18n($pageHtml, $localeData, $overrides, false);
 
-$pageHtml = str_replace('</head>', "<script>window.SGCMS_SSR_ACTIVE=true;</script>\n</head>", $pageHtml);
+$ssrLangJson = json_encode($lang);
+$ssrOverridesJson = json_encode(
+    (object)$overrides,
+    JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+);
+if ($ssrOverridesJson === false) {
+    $ssrOverridesJson = '{}';
+}
+$pageHtml = str_replace(
+    '</head>',
+    "<script>window.SGCMS_SSR_ACTIVE=true;window.SGCMS_SSR_LANG={$ssrLangJson};window.SGCMS_SSR_OVERRIDES={$ssrOverridesJson};</script>\n</head>",
+    $pageHtml
+);
 
 if ($isDraftPreview) {
     header('Cache-Control: no-store, no-cache, must-revalidate');
@@ -257,6 +269,6 @@ if ($isDraftPreview) {
 
 header('Content-Type: text/html; charset=UTF-8');
 if (!$isDraftPreview) {
-    header('Cache-Control: no-cache, must-revalidate');
+    header('Cache-Control: no-cache, no-store, must-revalidate');
 }
 echo $pageHtml;

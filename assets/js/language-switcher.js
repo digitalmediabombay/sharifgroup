@@ -319,8 +319,9 @@
         } catch (e) {}
 
         // 3. Check persistent localStorage cache for instant 0ms zero-network retrieval
+        // Bypass stale browser cache when PHP SSR is active so published CMS edits show immediately
         try {
-            var cachedJson = localStorage.getItem(storageKey);
+            var cachedJson = window.SGCMS_SSR_ACTIVE ? null : localStorage.getItem(storageKey);
             if (cachedJson) {
                 var parsedData = JSON.parse(cachedJson);
                 if (hasAnyMojibake(parsedData)) {
@@ -1033,6 +1034,20 @@
         return null;
     }
 
+    function hasSsrOverride(key, lang) {
+        if (!key || !window.SGCMS_SSR_OVERRIDES || typeof window.SGCMS_SSR_OVERRIDES !== 'object') {
+            return false;
+        }
+        if (window.SGCMS_SSR_LANG && lang && window.SGCMS_SSR_LANG !== lang) {
+            return false;
+        }
+        return (
+            Object.prototype.hasOwnProperty.call(window.SGCMS_SSR_OVERRIDES, key) &&
+            window.SGCMS_SSR_OVERRIDES[key] !== null &&
+            window.SGCMS_SSR_OVERRIDES[key] !== ''
+        );
+    }
+
     function translateConsultationForms(lang) {
         var curLang = lang || 'en';
 
@@ -1044,7 +1059,7 @@
             );
             fInputs.forEach(function(inputEl) {
                 var label = findFieldLabel(inputEl);
-                if (label) {
+                if (label && !hasSsrOverride(label.getAttribute('data-i18n'), curLang)) {
                     var text = cfg[curLang] || cfg['en'];
                     if (cfg.required) {
                         label.innerHTML = text + ' <span class="text-red-500">*</span>';
@@ -1059,6 +1074,7 @@
         document.querySelectorAll('select[name="preferredLanguage"]').forEach(function(sel) {
             for (var i = 0; i < sel.options.length; i++) {
                 var opt = sel.options[i];
+                if (hasSsrOverride(opt.getAttribute('data-i18n'), curLang)) continue;
                 var val = (opt.value || '').toLowerCase().trim();
                 if (PREFERRED_LANG_MAP[val] && PREFERRED_LANG_MAP[val][curLang]) {
                     opt.textContent = PREFERRED_LANG_MAP[val][curLang];
@@ -1070,6 +1086,7 @@
         document.querySelectorAll('select[name="preferredMethod"]').forEach(function(sel) {
             for (var i = 0; i < sel.options.length; i++) {
                 var opt = sel.options[i];
+                if (hasSsrOverride(opt.getAttribute('data-i18n'), curLang)) continue;
                 var val = (opt.value || '').toLowerCase().trim();
                 if (METHOD_OPTIONS_MAP[val] && METHOD_OPTIONS_MAP[val][curLang]) {
                     opt.textContent = METHOD_OPTIONS_MAP[val][curLang];
@@ -1082,6 +1099,7 @@
             sel.setAttribute('dir', 'ltr');
             for (var i = 0; i < sel.options.length; i++) {
                 var opt = sel.options[i];
+                if (hasSsrOverride(opt.getAttribute('data-i18n'), curLang)) continue;
                 var val = (opt.value || '').trim();
                 if (!val) {
                     opt.textContent = TIMEZONE_FIRST_OPTION[curLang] || 'Select Time Zone';
@@ -1095,6 +1113,7 @@
         document.querySelectorAll('select[name="targetProgram"]').forEach(function(sel) {
             for (var i = 0; i < sel.options.length; i++) {
                 var opt = sel.options[i];
+                if (hasSsrOverride(opt.getAttribute('data-i18n'), curLang)) continue;
                 var val = (opt.value || '').trim();
                 if (!val) {
                     opt.textContent = SELECT_PROGRAM_FIRST_OPTION[curLang] || 'Select Option';
@@ -1105,7 +1124,7 @@
         });
 
         document.querySelectorAll('select[name="subProgram"], select#sub-service-choice, select#sub-service-choice-standalone').forEach(function(sel) {
-            if (sel.options && sel.options.length > 0 && (!sel.options[0].value || sel.options[0].value === '')) {
+            if (sel.options && sel.options.length > 0 && (!sel.options[0].value || sel.options[0].value === '') && !hasSsrOverride(sel.options[0].getAttribute('data-i18n'), curLang)) {
                 sel.options[0].textContent = SELECT_SUBPROGRAM_FIRST_OPTION[curLang] || 'Select Sub-Program';
             }
         });
@@ -1114,6 +1133,7 @@
         for (var fName in FORM_PLACEHOLDER_MAP) {
             var fields = document.querySelectorAll('input[name="' + fName + '"], textarea[name="' + fName + '"]');
             fields.forEach(function(fEl) {
+                if (hasSsrOverride(fEl.getAttribute('data-i18n-placeholder'), curLang)) return;
                 if (FORM_PLACEHOLDER_MAP[fName][curLang]) {
                     fEl.setAttribute('placeholder', FORM_PLACEHOLDER_MAP[fName][curLang]);
                 }
@@ -1231,6 +1251,7 @@
         var i18nElements = document.querySelectorAll('[data-i18n]');
         i18nElements.forEach(function (el) {
             var key = el.getAttribute('data-i18n');
+            if (hasSsrOverride(key, lang)) return;
             var val = getNestedValue(data, key);
             if (val !== null && val !== undefined) {
                 var localized = (lang === 'ar' || lang === 'fa') ? localizeNumbers(val, lang) : val;
@@ -1268,6 +1289,7 @@
         var i18nHtmlElements = document.querySelectorAll('[data-i18n-html]');
         i18nHtmlElements.forEach(function (el) {
             var key = el.getAttribute('data-i18n-html');
+            if (hasSsrOverride(key, lang)) return;
             var val = getNestedValue(data, key);
             if (val !== null && val !== undefined) {
                 el.innerHTML = decodeHtmlEntities(val);
@@ -1278,6 +1300,7 @@
         var i18nPlaceholders = document.querySelectorAll('[data-i18n-placeholder]');
         i18nPlaceholders.forEach(function (el) {
             var key = el.getAttribute('data-i18n-placeholder');
+            if (hasSsrOverride(key, lang)) return;
             var val = getNestedValue(data, key);
             if (val !== null && val !== undefined) {
                 var isTel = el.type === 'tel' || el.getAttribute('type') === 'tel';
@@ -1340,6 +1363,7 @@
         navMenus.forEach(function (container) {
             container.querySelectorAll('[data-i18n]').forEach(function (el) {
                 var key = el.getAttribute('data-i18n');
+                if (hasSsrOverride(key, lang)) return;
                 var val = getNestedValue(data, key);
                 if (val !== null && val !== undefined) {
                     var localized = (lang === 'ar' || lang === 'fa') ? localizeNumbers(val, lang) : val;
@@ -1348,6 +1372,7 @@
             });
             container.querySelectorAll('[data-i18n-html]').forEach(function (el) {
                 var key = el.getAttribute('data-i18n-html');
+                if (hasSsrOverride(key, lang)) return;
                 var val = getNestedValue(data, key);
                 if (val !== null && val !== undefined) {
                     el.innerHTML = val;
