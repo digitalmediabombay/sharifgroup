@@ -35,6 +35,13 @@ INCLUDE_DIRS = [
 ]
 
 INCLUDE_EXACT_FILES = [
+    "admin/dashboard.html",
+    "admin/site-content.html",
+    "admin/api/site-content-lib.php",
+    "admin/api/site-content-get.php",
+    "admin/api/site-content-save.php",
+    "admin/api/site-content-publish.php",
+    "admin/api/site-content-rollback.php",
     "admin/api/webinars-regen.php",
     "admin/api/homepage-regen.php",
 ]

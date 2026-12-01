@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Content Editor | Sharif Group Admin</title>
+<base href="/admin/">
+<link rel="icon" href="/assets/images/shariftrip-logo-1.svg?v=20261117" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #B38E5D;
+    --gold-hover: #9C7744;
+    --bg: #0E0F12;
+    --surface: #161820;
+    --card: #1A1C22;
+    --border: rgba(179, 142, 93, 0.22);
+    --text: #ECEAE6;
+    --muted: #9A9490;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+  }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    height: 64px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 14px; }
+  .back-btn {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    transition: 0.2s;
+  }
+  .back-btn:hover { color: var(--text); border-color: var(--gold); }
+  .page-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; }
+  .topbar-actions { display: flex; align-items: center; gap: 10px; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: 0.2s;
+  }
+  .btn:hover { border-color: var(--gold); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-gold { background: var(--gold); color: #111; border-color: var(--gold); }
+  .btn-gold:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
+  .btn-green { background: rgba(34,197,94,0.15); color: #86efac; border-color: rgba(34,197,94,0.4); }
+  .btn-green:hover { background: rgba(34,197,94,0.25); }
+
+  .toolbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .toolbar-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  select, input[type="text"], input[type="number"], textarea {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  select:focus, input:focus, textarea:focus { outline: none; border-color: var(--gold); }
+  .lang-tabs { display: flex; gap: 6px; }
+  .lang-tab {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .lang-tab.active { background: var(--gold); color: #111; border-color: var(--gold); }
+  .lang-tab.has-edits::after {
+    content: ' •';
+    color: var(--amber);
+  }
+  .lang-tab.active.has-edits::after { color: #111; }
+
+  .workspace {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    min-height: 0;
+  }
+  @media (max-width: 1080px) {
+    .workspace { grid-template-columns: 1fr; }
+    .preview-pane { height: 520px; }
+  }
+  .editor-pane {
+    padding: 20px 24px;
+    overflow-y: auto;
+    max-height: calc(100vh - 122px);
+    border-right: 1px solid var(--border);
+  }
+  .preview-pane {
+    display: flex;
+    flex-direction: column;
+    background: #111;
+    max-height: calc(100vh - 122px);
+  }
+  .preview-bar {
+    padding: 10px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .preview-frame { flex: 1; width: 100%; border: none; background: #fff; }
+
+  .field-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .field-card.is-dirty { border-color: var(--amber); }
+  .field-card.is-highlighted { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(179,142,93,0.25); }
+  .field-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .field-label { font-size: 12px; font-weight: 600; color: var(--text); }
+  .field-key { font-size: 11px; color: var(--muted); font-family: monospace; }
+  .badge-dirty {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(245,158,11,0.18);
+    color: #fcd34d;
+  }
+  .field-input { width: 100%; resize: vertical; }
+
+  .status-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 60;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    display: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  }
+  .status-toast.ok { background: #14532d; color: #dcfce7; border: 1px solid #22c55e; }
+  .status-toast.err { background: #7f1d1d; color: #fee2e2; border: 1px solid #ef4444; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 80;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    max-width: 520px;
+    width: 100%;
+    padding: 24px;
+  }
+  .modal h3 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 10px; }
+  .modal p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+  .history-list { max-height: 320px; overflow-y: auto; margin-bottom: 16px; }
+  .history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    background: var(--card);
+  }
+  .history-meta { font-size: 12px; }
+  .history-meta small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a href="/admin/dashboard.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+    <div class="page-title">Site Content Editor</div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn" id="btnHistory" type="button"><i class="fa-solid fa-clock-rotate-left"></i> History</button>
+    <button class="btn btn-green" id="btnSaveDraft" type="button"><i class="fa-solid fa-floppy-disk"></i> Save Draft</button>
+    <button class="btn btn-gold" id="btnPublish" type="button"><i class="fa-solid fa-rocket"></i> Publish Live</button>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-filters">
+    <select id="sectionFilter" aria-label="Filter by section">
+      <option value="all">All Sections</option>
+      <option value="nav">Navbar &amp; Mega Menu</option>
+      <option value="footer">Footer &amp; Legal</option>
+      <option value="hero">Home Hero &amp; Stats</option>
+      <option value="services">Services &amp; Programs</option>
+      <option value="about">About Us &amp; Founder</option>
+      <option value="contact">Contact &amp; Forms</option>
+      <option value="pages">Inner Pages</option>
+      <option value="programs">Programs &amp; Pricing</option>
+    </select>
+    <input type="text" id="searchInput" placeholder="Search text or key (e.g. Dominica, 200,000)..." style="min-width:270px;">
+  </div>
+  <div class="lang-tabs" id="langTabs">
+    <button class="lang-tab active" data-lang="en" type="button">EN</button>
+    <button class="lang-tab" data-lang="ar" type="button">AR</button>
+    <button class="lang-tab" data-lang="fa" type="button">FA</button>
+    <button class="lang-tab" data-lang="zh" type="button">ZH</button>
+  </div>
+</div>
+
+<div class="workspace">
+  <section class="editor-pane" id="editorPane">
+    <div style="color:var(--muted);font-size:13px;">Loading site content...</div>
+  </section>
+  <aside class="preview-pane">
+    <div class="preview-bar">
+      <span id="previewUrlLabel">Preview: /?preview=draft</span>
+      <button class="btn" id="btnRefreshPreview" type="button" style="padding:5px 10px;font-size:11px;">
+        <i class="fa-solid fa-rotate-right"></i> Refresh Preview
+      </button>
+    </div>
+    <iframe class="preview-frame" id="previewFrame" src="/?preview=draft" title="Draft Preview"></iframe>
+  </aside>
+</div>
+
+<div class="status-toast" id="statusToast"></div>
+
+<!-- Cross-Language Reminder Modal -->
+<div class="modal-backdrop" id="langReminderModal">
+  <div class="modal">
+    <h3><i class="fa-solid fa-language" style="color:var(--gold);margin-right:8px;"></i>Update Other Languages?</h3>
+    <p id="langReminderText">
+      You edited <strong id="editedLangLabel">EN</strong>. Do you also want to update the same fields in the other languages before publishing?
+    </p>
+    <div class="modal-actions">
+      <button class="btn" id="btnReviewOtherLangs" type="button">Review Other Languages</button>
+      <button class="btn btn-gold" id="btnProceedSingleLang" type="button">Proceed Anyway</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rollback History Modal -->
+<div class="modal-backdrop" id="historyModal">
+  <div class="modal">
+    <h3><i class="fa-solid fa-clock-rotate-left" style="color:var(--gold);margin-right:8px;"></i>Publish History &amp; Rollback</h3>
+    <p>Restore any previous live snapshot with one click.</p>
+    <div class="history-list" id="historyList"></div>
+    <div class="modal-actions">
+      <button class="btn" id="btnCloseHistory" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const token = localStorage.getItem('sgcms_token') || sessionStorage.getItem('sgcms_token') || '';
+  const authHeaders = () => {
+    const h = { 'Content-Type': 'application/json' };
+    if (token) h['Authorization'] = 'Bearer ' + token;
+    return h;
+  };
+
+  let state = {
+    locales: { en: {}, ar: {}, fa: {}, zh: {} },
+    draft: { en: {}, ar: {}, fa: {}, zh: {} },
+    live: { en: {}, ar: {}, fa: {}, zh: {} },
+    programs: { programs: [] },
+    programsDirty: false,
+    history: [],
+    activeLang: 'en',
+    dirtyByLang: { en: new Set(), ar: new Set(), fa: new Set(), zh: new Set() },
+    pendingAction: null
+  };
+
+  const editorPane = document.getElementById('editorPane');
+  const sectionFilter = document.getElementById('sectionFilter');
+  const searchInput = document.getElementById('searchInput');
+  const previewFrame = document.getElementById('previewFrame');
+  const previewUrlLabel = document.getElementById('previewUrlLabel');
+
+  function showToast(msg, isErr) {
+    const el = document.getElementById('statusToast');
+    el.textContent = msg;
+    el.className = 'status-toast ' + (isErr ? 'err' : 'ok');
+    el.style.display = 'block';
+    clearTimeout(window._sgToastTimer);
+    window._sgToastTimer = setTimeout(() => { el.style.display = 'none'; }, 4000);
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function getValue(lang, key) {
+    if (state.draft[lang] && Object.prototype.hasOwnProperty.call(state.draft[lang], key)) {
+      return state.draft[lang][key];
+    }
+    return (state.locales[lang] && state.locales[lang][key]) || '';
+  }
+
+  function matchesSection(key, section) {
+    if (section === 'all') return true;
+    if (section === 'nav') return key.startsWith('nav.') || key.startsWith('megaMenu.');
+    if (section === 'footer') return key.startsWith('footer.');
+    if (section === 'hero') return key.startsWith('hero.') || key.startsWith('stats.');
+    if (section === 'services') return key.startsWith('services.');
+    if (section === 'about') return key.startsWith('about.') || key.startsWith('socialResp.');
+    if (section === 'contact') return key.startsWith('contact.');
+    if (section === 'pages') return key.startsWith('pages.');
+    return true;
+  }
+
+  function renderPrograms() {
+    const list = (state.programs && Array.isArray(state.programs.programs)) ? state.programs.programs : [];
+    const query = searchInput.value.trim().toLowerCase();
+    const filtered = list.filter(p => !query || (p.id || '').toLowerCase().includes(query) || (p.slug || '').toLowerCase().includes(query));
+    if (!filtered.length) {
+      editorPane.innerHTML = '<div style="color:var(--muted);font-size:13px;">No matching programs found.</div>';
+      return;
+    }
+    let html = '<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Edit canonical program pricing &amp; timelines (saved to <code>programs.json</code> on Publish Live).</div>';
+    filtered.forEach((p) => {
+      const idx = list.indexOf(p);
+      const minDisp = p.minInvestmentDisplay || '';
+      const proc = p.processingMonths ? p.processingMonths + ' months' : (p.processingDays ? p.processingDays + ' days' : '');
+      html += `
+        <div class="field-card ${state.programsDirty ? 'is-dirty' : ''}">
+          <div class="field-head">
+            <span class="field-label" style="text-transform:uppercase;">${escapeHtml(p.id)} (${escapeHtml(p.category || '')})</span>
+            <span class="field-key">${escapeHtml(p.path || '')}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
+            <div>
+              <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px;">Min Investment Display</label>
+              <input type="text" class="field-input prog-input" data-idx="${idx}" data-field="minInvestmentDisplay" value="${escapeHtml(minDisp)}" placeholder="e.g. USD 200,000" />
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px;">Processing Time</label>
+              <input type="text" class="field-input prog-input" data-idx="${idx}" data-field="processing" value="${escapeHtml(proc)}" placeholder="e.g. 3-6 months" />
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    editorPane.innerHTML = html;
+    editorPane.querySelectorAll('.prog-input').forEach(inp => {
+      inp.addEventListener('input', function () {
+        const idx = Number(this.getAttribute('data-idx'));
+        const field = this.getAttribute('data-field');
+        const prog = state.programs.programs[idx];
+        if (!prog) return;
+        if (field === 'minInvestmentDisplay') {
+          prog.minInvestmentDisplay = this.value;
+        } else if (field === 'processing') {
+          const v = this.value.trim();
+          if (/day/i.test(v)) {
+            prog.processingDays = v.replace(/\s*days?/i, '').trim();
+            delete prog.processingMonths;
+          } else {
+            prog.processingMonths = v.replace(/\s*months?/i, '').trim();
+            delete prog.processingDays;
+          }
+        }
+        state.programsDirty = true;
+      });
+    });
+  }
+
+  function renderFields() {
+    if (sectionFilter.value === 'programs') {
+      renderPrograms();
+      return;
+    }
+    const lang = state.activeLang;
+    const section = sectionFilter.value;
+    const query = searchInput.value.trim().toLowerCase();
+    const isRtl = (lang === 'ar' || lang === 'fa');
+    const allKeys = Object.keys(state.locales.en || {}).sort();
+
+    const filtered = allKeys.filter(k => {
+      if (!matchesSection(k, section)) return false;
+      if (!query) return true;
+      const val = getValue(lang, k).toLowerCase();
+      const enVal = getValue('en', k).toLowerCase();
+      return k.toLowerCase().includes(query) || val.includes(query) || enVal.includes(query);
+    });
+
+    const capped = filtered.slice(0, 120);
+    if (!capped.length) {
+      editorPane.innerHTML = '<div style="color:var(--muted);font-size:13px;">No matching fields found.</div>';
+      return;
+    }
+
+    let html = '';
+    if (filtered.length > 120) {
+      html += `<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Showing first 120 of ${filtered.length} fields. Use Section or Search to narrow down.</div>`;
+    }
+
+    const highlightSet = new Set();
+    ['en', 'ar', 'fa', 'zh'].forEach(l => state.dirtyByLang[l].forEach(k => highlightSet.add(k)));
+
+    capped.forEach(k => {
+      const val = getValue(lang, k);
+      const isOverridden = state.draft[lang] && Object.prototype.hasOwnProperty.call(state.draft[lang], k);
+      const isDirty = state.dirtyByLang[lang].has(k) || isOverridden;
+      const isHi = highlightSet.has(k) && !state.dirtyByLang[lang].has(k);
+      const longText = val.length > 90 || val.includes('\n');
+      const dirAttr = isRtl ? 'dir="rtl"' : 'dir="ltr"';
+
+      html += `
+        <div class="field-card ${isDirty ? 'is-dirty' : ''} ${isHi ? 'is-highlighted' : ''}">
+          <div class="field-head">
+            <span class="field-label">${escapeHtml(k.replace(/\./g, ' › '))}</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              ${isDirty ? '<span class="badge-dirty">Modified</span>' : ''}
+              <span class="field-key">${escapeHtml(k)}</span>
+            </div>
+          </div>
+          ${longText
+            ? `<textarea class="field-input" rows="3" data-key="${escapeHtml(k)}" ${dirAttr}>${escapeHtml(val)}</textarea>`
+            : `<input type="text" class="field-input" data-key="${escapeHtml(k)}" value="${escapeHtml(val)}" ${dirAttr} />`
+          }
+        </div>
+      `;
+    });
+
+    editorPane.innerHTML = html;
+    editorPane.querySelectorAll('.field-input').forEach(inp => {
+      inp.addEventListener('input', function () {
+        const key = this.getAttribute('data-key');
+        const baseVal = (state.locales[lang] && state.locales[lang][key]) || '';
+        if (!state.draft[lang]) state.draft[lang] = {};
+        if (this.value === baseVal) {
+          delete state.draft[lang][key];
+          state.dirtyByLang[lang].delete(key);
+        } else {
+          state.draft[lang][key] = this.value;
+          state.dirtyByLang[lang].add(key);
+        }
+        updateLangTabIndicators();
+      });
+    });
+  }
+
+  function updateLangTabIndicators() {
+    document.querySelectorAll('.lang-tab').forEach(btn => {
+      const l = btn.getAttribute('data-lang');
+      btn.classList.toggle('active', l === state.activeLang);
+      btn.classList.toggle('has-edits', state.dirtyByLang[l].size > 0);
+    });
+  }
+
+  function refreshPreview() {
+    const prefix = state.activeLang === 'en' ? '' : '/' + state.activeLang;
+    const url = prefix + '/?preview=draft&t=' + Date.now();
+    previewUrlLabel.textContent = 'Preview: ' + prefix + '/?preview=draft';
+    previewFrame.src = url;
+  }
+
+  async function loadContent() {
+    try {
+      const res = await fetch('/admin/api/site-content-get.php', { headers: authHeaders(), credentials: 'include' });
+      if (res.status === 401 || res.status === 403) {
+        window.location.href = '/admin/index.html';
+        return;
+      }
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || 'Failed to load content');
+      state.locales = data.locales || state.locales;
+      state.draft = data.draft || state.draft;
+      state.live = data.live || state.live;
+      state.programs = data.programs || state.programs;
+      state.programsDirty = false;
+      state.history = data.history || [];
+      renderFields();
+      updateLangTabIndicators();
+    } catch (e) {
+      showToast(e.message, true);
+    }
+  }
+
+  function checkCrossLangReminder(actionType) {
+    const editedLangs = ['en', 'ar', 'fa', 'zh'].filter(l => state.dirtyByLang[l].size > 0);
+    if (editedLangs.length === 1) {
+      state.pendingAction = actionType;
+      document.getElementById('editedLangLabel').textContent = editedLangs[0].toUpperCase();
+      document.getElementById('langReminderModal').classList.add('open');
+      return true;
+    }
+    return false;
+  }
+
+  async function executeSaveDraft() {
+    try {
+      const res = await fetch('/admin/api/site-content-save.php', {
+        method: 'POST',
+        headers: authHeaders(),
+        credentials: 'include',
+        body: JSON.stringify({ overrides: state.draft })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        const detail = Array.isArray(data.details) ? ' ' + data.details[0] : '';
+        throw new Error((data.error || 'Save failed') + detail);
+      }
+      showToast('Draft saved! Preview updated.', false);
+      refreshPreview();
+    } catch (e) {
+      showToast(e.message, true);
+    }
+  }
+
+  async function executePublishLive() {
+    try {
+      const payload = { overrides: state.draft, note: 'Published via Site Content Editor' };
+      if (state.programsDirty) payload.programs = state.programs;
+      const res = await fetch('/admin/api/site-content-publish.php', {
+        method: 'POST',
+        headers: authHeaders(),
+        credentials: 'include',
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        const detail = Array.isArray(data.details) ? ' ' + data.details[0] : '';
+        throw new Error((data.error || 'Publish failed') + detail);
+      }
+      state.programsDirty = false;
+      state.history = data.history || state.history;
+      ['en', 'ar', 'fa', 'zh'].forEach(l => state.dirtyByLang[l].clear());
+      updateLangTabIndicators();
+      renderFields();
+      showToast('Published live! Snapshot: ' + data.version_id, false);
+      refreshPreview();
+    } catch (e) {
+      showToast(e.message, true);
+    }
+  }
+
+  function openHistoryModal() {
+    const list = document.getElementById('historyList');
+    if (!state.history.length) {
+      list.innerHTML = '<div style="color:var(--muted);font-size:13px;">No publish snapshots yet.</div>';
+    } else {
+      list.innerHTML = state.history.map(h => `
+        <div class="history-item">
+          <div class="history-meta">
+            <strong>${escapeHtml(h.version_id)}</strong> — ${escapeHtml(h.publisher || 'Admin')}
+            <small>${escapeHtml(h.created_at || '')} · ${escapeHtml(h.note || '')}</small>
+          </div>
+          <button class="btn" type="button" onclick="window._sgRestoreVersion('${escapeHtml(h.version_id)}')">Restore</button>
+        </div>
+      `).join('');
+    }
+    document.getElementById('historyModal').classList.add('open');
+  }
+
+  window._sgRestoreVersion = async function (versionId) {
+    if (!confirm('Restore snapshot ' + versionId + ' to live website?')) return;
+    try {
+      const res = await fetch('/admin/api/site-content-rollback.php', {
+        method: 'POST',
+        headers: authHeaders(),
+        credentials: 'include',
+        body: JSON.stringify({ version_id: versionId })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'Rollback failed');
+      state.draft = data.draft || state.draft;
+      state.history = data.history || state.history;
+      document.getElementById('historyModal').classList.remove('open');
+      renderFields();
+      refreshPreview();
+      showToast('Restored ' + versionId + ' live!', false);
+    } catch (e) {
+      showToast(e.message, true);
+    }
+  };
+
+  // Event listeners
+  document.getElementById('langTabs').addEventListener('click', e => {
+    const btn = e.target.closest('.lang-tab');
+    if (!btn) return;
+    state.activeLang = btn.getAttribute('data-lang');
+    updateLangTabIndicators();
+    renderFields();
+    refreshPreview();
+  });
+
+  sectionFilter.addEventListener('change', renderFields);
+  searchInput.addEventListener('input', renderFields);
+  document.getElementById('btnRefreshPreview').addEventListener('click', refreshPreview);
+
+  document.getElementById('btnSaveDraft').addEventListener('click', () => {
+    if (!checkCrossLangReminder('draft')) executeSaveDraft();
+  });
+  document.getElementById('btnPublish').addEventListener('click', () => {
+    if (!checkCrossLangReminder('publish')) executePublishLive();
+  });
+
+  document.getElementById('btnReviewOtherLangs').addEventListener('click', () => {
+    document.getElementById('langReminderModal').classList.remove('open');
+    const nextLang = ['en', 'ar', 'fa', 'zh'].find(l => state.dirtyByLang[l].size === 0) || 'ar';
+    state.activeLang = nextLang;
+    updateLangTabIndicators();
+    renderFields();
+    refreshPreview();
+  });
+
+  document.getElementById('btnProceedSingleLang').addEventListener('click', () => {
+    document.getElementById('langReminderModal').classList.remove('open');
+    if (state.pendingAction === 'publish') executePublishLive();
+    else executeSaveDraft();
+    state.pendingAction = null;
+  });
+
+  document.getElementById('btnHistory').addEventListener('click', openHistoryModal);
+  document.getElementById('btnCloseHistory').addEventListener('click', () => {
+    document.getElementById('historyModal').classList.remove('open');
+  });
+
+  loadContent();
+})();
+</script>
+</body>
+</html>

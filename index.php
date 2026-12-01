@@ -106,11 +106,50 @@ if (!is_file($pageFile)) {
     exit;
 }
 
-// 3. Load locale & partials
+// 3. Load locale, CRM overrides (live or authenticated ?preview=draft), & partials
 $localePath = $baseDir . '/src/locales/' . $lang . '.json';
 $localeData = is_file($localePath) ? json_decode((string)file_get_contents($localePath), true) : [];
 if (!is_array($localeData)) {
     $localeData = [];
+}
+
+function sg_is_admin_preview(string $baseDir): bool {
+    if (($_GET['preview'] ?? '') !== 'draft') {
+        return false;
+    }
+    if (session_status() === PHP_SESSION_NONE) {
+        @session_start();
+    }
+    if (!empty($_SESSION['sgcms_user']) && is_array($_SESSION['sgcms_user'])) {
+        return true;
+    }
+    $tok = $_SERVER['HTTP_X_CMS_TOKEN'] ?? $_SERVER['HTTP_X_AUTH_TOKEN'] ?? '';
+    if (!$tok && !empty($_SERVER['HTTP_AUTHORIZATION']) && preg_match('/Bearer\s+(.*)$/i', $_SERVER['HTTP_AUTHORIZATION'], $m)) {
+        $tok = trim($m[1]);
+    }
+    if ($tok !== '') {
+        $tokenFile = $baseDir . '/admin/api/.auth_tokens.json';
+        if (is_file($tokenFile)) {
+            $tokens = json_decode((string)file_get_contents($tokenFile), true);
+            if (is_array($tokens) && isset($tokens[$tok])) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+function sg_load_overrides(string $baseDir, string $lang, bool $isDraftPreview): array {
+    $file = $baseDir . '/src/data/' . ($isDraftPreview ? 'site_overrides_draft.json' : 'site_overrides_live.json');
+    if (!is_file($file)) {
+        return [];
+    }
+    $raw = ltrim((string)file_get_contents($file), "\xEF\xBB\xBF");
+    $dec = json_decode($raw, true);
+    if (!is_array($dec) || !is_array($dec[$lang] ?? null)) {
+        return [];
+    }
+    return $dec[$lang];
 }
 
 function sg_get_nested(array $data, string $dottedKey): ?string {
@@ -125,7 +164,41 @@ function sg_get_nested(array $data, string $dottedKey): ?string {
     return is_string($cur) ? $cur : null;
 }
 
-function sg_render_partial(string $rawHtml, string $lang, array $localeData): string {
+function sg_apply_i18n(string $html, array $localeData, array $overrides, bool $applyBase = false): string {
+    if (!$applyBase && empty($overrides)) {
+        return $html;
+    }
+    $pass = function (string $input) use ($localeData, $overrides, $applyBase): string {
+        return preg_replace_callback(
+            '/(<([a-zA-Z0-9]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)(.*?)(<\/\2>)/s',
+            function ($m) use ($localeData, $overrides, $applyBase) {
+                [$full, $openTag, $tag, $key, $inner, $closeTag] = $m;
+                $hasOverride = array_key_exists($key, $overrides) && trim((string)$overrides[$key]) !== '';
+                if (!$hasOverride && !$applyBase) {
+                    return $full;
+                }
+                $val = $hasOverride ? (string)$overrides[$key] : sg_get_nested($localeData, $key);
+                if ($val === null || trim($val) === '') {
+                    return $full;
+                }
+                // Preserve required-field asterisk span if present at end of label
+                $suffix = '';
+                if (strpos($inner, '<') !== false && strpos($inner, '>') !== false) {
+                    if (preg_match('/(<span[^>]*class="[^"]*text-red-500[^"]*"[^>]*>\s*\*\s*<\/span>)\s*$/s', $inner, $sm)) {
+                        $suffix = ' ' . $sm[1];
+                    } else {
+                        return $full;
+                    }
+                }
+                return $openTag . htmlspecialchars($val, ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8') . $suffix . $closeTag;
+            },
+            $input
+        ) ?? $input;
+    };
+    return $pass($pass($html));
+}
+
+function sg_render_partial(string $rawHtml, string $lang, array $localeData, array $overrides): string {
     $prefix = $lang === 'en' ? '' : '/' . $lang;
     $out = str_replace(
         ['{{LANG_PREFIX}}', '{{LANG_CODE_UPPER}}'],
@@ -149,37 +222,19 @@ function sg_render_partial(string $rawHtml, string $lang, array $localeData): st
         $out
     ) ?? $out;
 
-    if ($lang !== 'en') {
-        $applyI18n = function (string $html) use ($localeData): string {
-            return preg_replace_callback(
-                '/(<([a-zA-Z0-9]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)(.*?)(<\/\2>)/s',
-                function ($m) use ($localeData) {
-                    [$full, $openTag, $tag, $key, $inner, $closeTag] = $m;
-                    if (strpos($inner, '<') !== false && strpos($inner, '>') !== false) {
-                        return $full;
-                    }
-                    $val = sg_get_nested($localeData, $key);
-                    if ($val === null || trim($val) === '') {
-                        return $full;
-                    }
-                    return $openTag . htmlspecialchars($val, ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8') . $closeTag;
-                },
-                $html
-            ) ?? $html;
-        };
-        $out = $applyI18n($applyI18n($out));
-    }
-
-    return $out;
+    return sg_apply_i18n($out, $localeData, $overrides, $lang !== 'en');
 }
+
+$isDraftPreview = sg_is_admin_preview($baseDir);
+$overrides      = sg_load_overrides($baseDir, $lang, $isDraftPreview);
 
 $navbarRaw = (string)file_get_contents($baseDir . '/src/partials/navbar.html');
 $footerRaw = (string)file_get_contents($baseDir . '/src/partials/footer.html');
 $formRaw   = (string)file_get_contents($baseDir . '/src/partials/lead-form.html');
 
-$navbarHtml = sg_render_partial(trim($navbarRaw), $lang, $localeData);
-$footerHtml = sg_render_partial(trim($footerRaw), $lang, $localeData);
-$formBase   = sg_render_partial(trim($formRaw), $lang, $localeData);
+$navbarHtml = sg_render_partial(trim($navbarRaw), $lang, $localeData, $overrides);
+$footerHtml = sg_render_partial(trim($footerRaw), $lang, $localeData, $overrides);
+$formBase   = sg_render_partial(trim($formRaw), $lang, $localeData, $overrides);
 
 $pageHtml = (string)file_get_contents($pageFile);
 $pageHtml = str_replace(['{{NAVBAR}}', '{{FOOTER}}'], [$navbarHtml, $footerHtml], $pageHtml);
@@ -188,6 +243,15 @@ $pageHtml = preg_replace_callback(
     fn($m) => str_replace('{{FORM_ID}}', $m[1], $formBase),
     $pageHtml
 ) ?? $pageHtml;
+
+// Apply server-side overrides across the entire page body (0ms flicker, SEO-ready)
+$pageHtml = sg_apply_i18n($pageHtml, $localeData, $overrides, false);
+
+if ($isDraftPreview) {
+    header('Cache-Control: no-store, no-cache, must-revalidate');
+    $badge = '<div style="position:fixed;bottom:14px;left:14px;z-index:99999;background:#B38E5D;color:#111;font:700 11px/1 Inter,sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,0.35);letter-spacing:0.08em;">DRAFT PREVIEW</div>';
+    $pageHtml = str_replace('</body>', $badge . "\n</body>", $pageHtml);
+}
 
 header('Content-Type: text/html; charset=UTF-8');
 echo $pageHtml;

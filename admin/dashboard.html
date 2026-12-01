@@ -220,17 +220,13 @@
   /* ── CARDS GRID ── */
   .cards-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 24px;
     animation: fadeUp 0.6s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 760px) {
     .cards-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
-  }
-  @media (max-width: 1024px) and (min-width: 861px) {
-    .cards-grid { grid-template-columns: repeat(2, 1fr); max-width: 680px; margin: 0 auto; }
-    .cards-grid > :last-child { grid-column: 1 / -1; max-width: 320px; justify-self: center; }
   }
 
   /* ── MODULE CARD ── */
@@ -526,6 +522,27 @@
 
       <div class="card-cta">
         <span class="cta-label">View Leads</span>
+        <div class="cta-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+    </a>
+
+    <!-- ── SITE CONTENT ── -->
+    <a href="/admin/site-content.html" class="module-card" id="siteContentCard">
+      <div class="card-icon-wrap">
+        <i class="fa-solid fa-sliders"></i>
+      </div>
+
+      <div class="card-body">
+        <div class="card-title">Site Content</div>
+        <div class="card-desc">Edit page text, navbar, footer, and translations across EN, AR, FA &amp; ZH with draft preview.</div>
+        <div class="card-stat">
+          <i class="fa-solid fa-globe" style="font-size:11px"></i>
+          <span>4 Languages · Rollback</span>
+        </div>
+      </div>
+
+      <div class="card-cta">
+        <span class="cta-label">Edit Content</span>
         <div class="cta-arrow"><i class="fa-solid fa-arrow-right"></i></div>
       </div>
     </a>
