@@ -217,7 +217,7 @@ html[lang="zh"] .contact-hero-glow {
 }
 
 .session-scope-item .service-bg-img {
-  opacity: 0.3;
+  opacity: 0.45;
   transform: scale(1);
   transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
               transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
@@ -260,8 +260,49 @@ html[lang="zh"] .contact-hero-glow {
 }
 
 .session-scope-item.is-active .service-bg-img {
-  opacity: 0.7 !important;
+  opacity: 0.72 !important;
   transform: scale(1.05);
+}
+
+/* Events Hero, Featured Session & Watermark Layers */
+.events-featured-card .events-featured-bg {
+  opacity: 0.48;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s ease;
+}
+
+.events-featured-card:hover .events-featured-bg {
+  opacity: 0.62;
+}
+
+.events-featured-scrim {
+  background: linear-gradient(90deg, rgba(5, 11, 20, 0.78) 0%, rgba(7, 14, 26, 0.56) 52%, rgba(5, 11, 20, 0.42) 100%);
+}
+
+[dir="rtl"] .events-featured-scrim {
+  background: linear-gradient(270deg, rgba(5, 11, 20, 0.78) 0%, rgba(7, 14, 26, 0.56) 52%, rgba(5, 11, 20, 0.42) 100%);
+}
+
+.events-accordion-scrim {
+  background: linear-gradient(90deg, rgba(5, 11, 20, 0.80) 0%, rgba(9, 18, 34, 0.58) 55%, rgba(5, 11, 20, 0.36) 100%);
+}
+
+[dir="rtl"] .events-accordion-scrim {
+  background: linear-gradient(270deg, rgba(5, 11, 20, 0.80) 0%, rgba(9, 18, 34, 0.58) 55%, rgba(5, 11, 20, 0.36) 100%);
+}
+
+.events-timeline-logo {
+  opacity: 0.085;
+  filter: sepia(0.15) contrast(0.9);
+}
+
+.events-cta-map {
+  opacity: 0.095;
+  filter: sepia(0.18) contrast(0.82);
+}
+
+.events-cta-map-fade {
+  background: linear-gradient(to bottom, #FAF6EE 0%, rgba(250, 246, 238, 0.25) 35%, rgba(250, 246, 238, 0.25) 65%, #FAF6EE 100%);
 }
 
 .session-scope-item.is-active .service-details {

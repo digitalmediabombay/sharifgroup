@@ -550,7 +550,7 @@ if (!function_exists('sgWebWriteHistorySnapshot')) {
 }
 
 if (!function_exists('sgWebGenerateSessionHtmlShell')) {
-    function sgWebGenerateSessionHtmlShell(string $lang, string $dir, string $title, string $description, string $slug, string $skipText, string $assetVersion = '20261202_events2'): string {
+    function sgWebGenerateSessionHtmlShell(string $lang, string $dir, string $title, string $description, string $slug, string $skipText, string $assetVersion = '20261202_events3'): string {
         $localePrefix = ($lang === 'en') ? '' : ('/' . $lang);
         $canonicalUrl = "https://sharifgroup.ae{$localePrefix}/events/{$slug}/";
         return <<<HTML
