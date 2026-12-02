@@ -1068,7 +1068,7 @@
                 </p>
             </div>
 
-            <div class="space-y-4 max-w-5xl mx-auto" id="partner-services-accordion">
+            <div class="space-y-4 max-w-5xl mx-auto" id="who-accordion-container">
                 ${[
                   { id: 1, key: 'agency', icon: 'fa-building-columns', bg: WHO_BG_IMAGES.agency, data: cards.agency },
                   { id: 2, key: 'firm', icon: 'fa-briefcase', bg: WHO_BG_IMAGES.firm, data: cards.firm },
@@ -1948,7 +1948,7 @@
       }
     }
 
-    const accWrap = $('#partner-services-accordion');
+    const accWrap = $('#who-accordion-container, #partner-services-accordion');
     if (accWrap && accWrap.dataset.bound !== '1') {
       accWrap.dataset.bound = '1';
       accWrap.addEventListener('mouseleave', () => {
@@ -1960,6 +1960,7 @@
       if (card.dataset.bound === '1') return;
       card.dataset.bound = '1';
       card.addEventListener('mouseenter', () => activateScope(card));
+      card.addEventListener('mouseleave', () => deactivateCard(card));
       card.addEventListener('click', e => {
         if (e.target.closest('button, a')) return;
         const wasActive = card.classList.contains('is-active');
