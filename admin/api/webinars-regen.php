@@ -117,7 +117,9 @@ if (!function_exists('regenerateWebinars')) {
             if (file_exists($webinarsJson)) {
                 $rawW = @file_get_contents($webinarsJson);
                 $decW = json_decode($rawW, true);
-                if (!empty($decW) && is_array($decW)) {
+                if (!empty($decW['sgcms_webinars']) && is_array($decW['sgcms_webinars'])) {
+                    $webinars = $decW['sgcms_webinars'];
+                } elseif (!empty($decW) && is_array($decW)) {
                     $webinars = $decW;
                 }
             }
@@ -170,6 +172,9 @@ if (!function_exists('regenerateWebinars')) {
                     $sData = $schedule['sessions'][$sNum];
                     if (!empty($sData['start_utc'])) $wItem['start_utc'] = $sData['start_utc'];
                     if (isset($sData['join_url'])) $wItem['join_url'] = trim($sData['join_url']);
+                    if (isset($sData['event_status'])) $wItem['event_status'] = $sData['event_status'];
+                    if (isset($sData['join_visibility'])) $wItem['join_visibility'] = $sData['join_visibility'];
+                    if (isset($sData['duration_min'])) $wItem['duration_min'] = (int)$sData['duration_min'];
                     if (isset($sData['reg_status'])) {
                         $wItem['reg_status'] = $sData['reg_status'];
                         $wItem['registration_open'] = ($sData['reg_status'] === 'open');
@@ -218,9 +223,16 @@ if (!function_exists('regenerateWebinars')) {
             $updatedFiles[] = $webinarsJsFile;
         }
 
+        $catalogJson = json_encode(['sgcms_webinars' => $webinars], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $webinarsJsonFile = $rootDir . '/data/sgcms_webinars.json';
         if (is_dir($rootDir . '/data')) {
-            @file_put_contents($webinarsJsonFile, json_encode($webinars, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+            @file_put_contents($webinarsJsonFile, $catalogJson, LOCK_EX);
+        }
+
+        $pubDataDir = $rootDir . '/assets/data';
+        if (!is_dir($pubDataDir)) @mkdir($pubDataDir, 0755, true);
+        if (@file_put_contents($pubDataDir . '/webinars.json', $catalogJson, LOCK_EX) !== false) {
+            $updatedFiles[] = $pubDataDir . '/webinars.json';
         }
 
         $demoJsFile = $rootDir . '/Sharif-Webinars-Demo_1/sharif-webinars-demo/assets/js/webinars-data.js';

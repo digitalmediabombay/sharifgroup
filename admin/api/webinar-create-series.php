@@ -116,6 +116,25 @@ $defaultAgendaFa = [
     ['time' => '۶۰–۶۵', 'topic' => 'جمع‌بندی و معرفی جلسه بعد', 'speaker' => '']
 ];
 
+$parseParas = function($rawVal) {
+    if (is_string($rawVal)) {
+        return array_values(array_filter(array_map('trim', preg_split('/\r?\n\s*\r?\n/', $rawVal) ?: [])));
+    }
+    if (is_array($rawVal)) {
+        return array_values(array_filter(array_map('trim', $rawVal)));
+    }
+    return [];
+};
+$parseLines = function($rawVal) {
+    if (is_string($rawVal)) {
+        return array_values(array_filter(array_map('trim', preg_split('/\r?\n/', $rawVal) ?: [])));
+    }
+    if (is_array($rawVal)) {
+        return array_values(array_filter(array_map('trim', $rawVal)));
+    }
+    return [];
+};
+
 foreach ($sessionsInput as $idx => $sInput) {
     $sNo = $idx + 1;
     $sId = 'WEB' . str_pad((string)$sNo, 2, '0', STR_PAD_LEFT);
@@ -167,39 +186,23 @@ foreach ($sessionsInput as $idx => $sInput) {
     $joinUrl = trim($sInput['join_url'] ?? '');
     $regOpen = isset($sInput['registration_open']) ? (bool)$sInput['registration_open'] : true;
 
-    // Excerpt & Body
-    $excerptPrimary = trim($sInput['excerpt'] ?? ($sInput['excerpt_fa'] ?? ''));
-    $excerptEn = trim($sInput['excerpt_en'] ?? $excerptPrimary);
-    if (empty($excerptPrimary)) {
-        $excerptPrimary = "جلسه آنلاین و رایگان درباره {$seriesName}.";
+    // Excerpt
+    $excerptEn = trim($sInput['excerpt_en'] ?? ($primaryLang === 'en' ? ($sInput['excerpt'] ?? '') : ''));
+    $excerptFa = trim($sInput['excerpt_fa'] ?? ($primaryLang === 'fa' ? ($sInput['excerpt'] ?? '') : ''));
+    if (empty($excerptEn) && !empty($excerptFa)) {
+        $excerptEn = $excerptFa;
     }
     if (empty($excerptEn)) {
         $excerptEn = "Free online session on {$seriesName}.";
     }
+    $excerptPrimary = $excerptFa ?: ($primaryLang !== 'fa' && !empty($sInput['excerpt']) ? trim($sInput['excerpt']) : "جلسه آنلاین و رایگان درباره {$seriesName}.");
 
     // Body
-    $bodyRaw = $sInput['body'] ?? ($sInput['body_fa'] ?? []);
-    if (is_string($bodyRaw)) {
-        $bodyParas = array_values(array_filter(array_map('trim', explode("\n\n", $bodyRaw))));
-    } elseif (is_array($bodyRaw)) {
-        $bodyParas = array_values(array_filter(array_map('trim', $bodyRaw)));
-    } else {
-        $bodyParas = [];
-    }
-    if (empty($bodyParas)) {
-        $bodyParas = [
-          "برنامه سرمایه‌گذاری {$seriesName} یکی از گزینه‌های برجسته برای متقاضیان بین‌المللی است.",
-          "در این وبینار جامع، کارشناسان ارشد شریف گروپ کلیه جزئیات، مراحل و هزینه‌ها را تشریح خواهند کرد."
-        ];
-    }
-
-    $bodyEnRaw = $sInput['body_en'] ?? [];
-    if (is_string($bodyEnRaw)) {
-        $bodyEnParas = array_values(array_filter(array_map('trim', explode("\n\n", $bodyEnRaw))));
-    } elseif (is_array($bodyEnRaw)) {
-        $bodyEnParas = array_values(array_filter(array_map('trim', $bodyEnRaw)));
-    } else {
-        $bodyEnParas = [];
+    $bodyFallbackRaw = $parseParas($sInput['body'] ?? []);
+    $bodyEnParas = $parseParas($sInput['body_en'] ?? ($primaryLang === 'en' ? $bodyFallbackRaw : []));
+    $bodyFaParas = $parseParas($sInput['body_fa'] ?? ($primaryLang === 'fa' ? $bodyFallbackRaw : []));
+    if (empty($bodyEnParas) && !empty($bodyFaParas)) {
+        $bodyEnParas = $bodyFaParas;
     }
     if (empty($bodyEnParas)) {
         $bodyEnParas = [
@@ -207,33 +210,21 @@ foreach ($sessionsInput as $idx => $sInput) {
             "In this session, Sharif Group specialists provide full details on requirements, timelines, and costs."
         ];
     }
+    $bodyParas = !empty($bodyFaParas)
+        ? $bodyFaParas
+        : (($primaryLang !== 'fa' && !empty($bodyFallbackRaw))
+            ? $bodyFallbackRaw
+            : [
+                "برنامه سرمایه‌گذاری {$seriesName} یکی از گزینه‌های برجسته برای متقاضیان بین‌المللی است.",
+                "در این وبینار جامع، کارشناسان ارشد شریف گروپ کلیه جزئیات، مراحل و هزینه‌ها را تشریح خواهند کرد."
+            ]);
 
     // Outcomes
-    $outcomesRaw = $sInput['outcomes'] ?? ($sInput['outcomes_fa'] ?? []);
-    if (is_string($outcomesRaw)) {
-        $outcomes = array_values(array_filter(array_map('trim', explode("\n", $outcomesRaw))));
-    } elseif (is_array($outcomesRaw)) {
-        $outcomes = array_values(array_filter(array_map('trim', $outcomesRaw)));
-    } else {
-        $outcomes = [];
-    }
-    if (empty($outcomes)) {
-        $outcomes = [
-            "آشنایی با قوانین و شرایط برنامه",
-            "بررسی گزینه‌های سرمایه‌گذاری و جدول هزینه‌ها",
-            "شرایط افزودن افراد وابسته و اعضای خانواده",
-            "مراحل گام‌به‌گام از ثبت پرونده تا دریافت نتیجه",
-            "پرسش و پاسخ زنده با مشاوران ارشد"
-        ];
-    }
-
-    $outcomesEnRaw = $sInput['outcomes_en'] ?? [];
-    if (is_string($outcomesEnRaw)) {
-        $outcomesEn = array_values(array_filter(array_map('trim', explode("\n", $outcomesEnRaw))));
-    } elseif (is_array($outcomesEnRaw)) {
-        $outcomesEn = array_values(array_filter(array_map('trim', $outcomesEnRaw)));
-    } else {
-        $outcomesEn = [];
+    $outcomesFallbackRaw = $parseLines($sInput['outcomes'] ?? []);
+    $outcomesEn = $parseLines($sInput['outcomes_en'] ?? ($primaryLang === 'en' ? $outcomesFallbackRaw : []));
+    $outcomesFa = $parseLines($sInput['outcomes_fa'] ?? ($primaryLang === 'fa' ? $outcomesFallbackRaw : []));
+    if (empty($outcomesEn) && !empty($outcomesFa)) {
+        $outcomesEn = $outcomesFa;
     }
     if (empty($outcomesEn)) {
         $outcomesEn = [
@@ -244,14 +235,38 @@ foreach ($sessionsInput as $idx => $sInput) {
             "Live interactive Q&A with Senior Consultants"
         ];
     }
+    $outcomes = !empty($outcomesFa)
+        ? $outcomesFa
+        : (($primaryLang !== 'fa' && !empty($outcomesFallbackRaw))
+            ? $outcomesFallbackRaw
+            : [
+                "آشنایی با قوانین و شرایط برنامه",
+                "بررسی گزینه‌های سرمایه‌گذاری و جدول هزینه‌ها",
+                "شرایط افزودن افراد وابسته و اعضای خانواده",
+                "مراحل گام‌به‌گام از ثبت پرونده تا دریافت نتیجه",
+                "پرسش و پاسخ زنده با مشاوران ارشد"
+            ]);
 
     // Speakers
-    $speakers = !empty($sInput['speakers']) && is_array($sInput['speakers'])
-        ? $sInput['speakers']
-        : $defaultSpeakers;
+    $customSpeakers = [];
+    if (!empty($sInput['speakers']) && is_array($sInput['speakers'])) {
+        foreach ($sInput['speakers'] as $spRaw) {
+            if (!is_array($spRaw)) continue;
+            $spName = trim((string)($spRaw['name'] ?? ''));
+            if ($spName === '') continue;
+            $customSpeakers[] = [
+                'name'        => $spName,
+                'title'       => trim((string)($spRaw['title'] ?? '')) ?: 'Senior Consultant, Caribbean Citizenship Programs',
+                'affiliation' => trim((string)($spRaw['affiliation'] ?? '')) ?: 'Sharif Group Dubai',
+            ];
+        }
+    }
+    $hasCustomSpeakers = !empty($customSpeakers);
+    $speakers = $hasCustomSpeakers ? $customSpeakers : $defaultSpeakers;
 
     // Agenda
-    $agenda = !empty($sInput['agenda']) && is_array($sInput['agenda'])
+    $hasCustomAgenda = !empty($sInput['agenda']) && is_array($sInput['agenda']);
+    $agenda = $hasCustomAgenda
         ? $sInput['agenda']
         : ($primaryLang === 'fa' ? $defaultAgendaFa : $defaultAgenda);
 
@@ -285,8 +300,8 @@ foreach ($sessionsInput as $idx => $sInput) {
             'excerpt'           => $primaryLang === 'fa' ? $excerptPrimary : $excerptEn,
             'body'              => $bodyParas,
             'outcomes'          => $outcomes,
-            'speakers'          => $defaultSpeakersFa,
-            'agenda'            => $defaultAgendaFa,
+            'speakers'          => $hasCustomSpeakers ? $speakers : $defaultSpeakersFa,
+            'agenda'            => $hasCustomAgenda ? $agenda : $defaultAgendaFa,
             'series_tag'        => trim($seriesInput['series_tag'] ?? ('Series ' . str_pad((string)$sNo, 2, '0', STR_PAD_LEFT) . ' · ' . ucfirst($subcategory))),
         ],
         'en' => [
@@ -294,8 +309,8 @@ foreach ($sessionsInput as $idx => $sInput) {
             'excerpt'           => $excerptEn,
             'body'              => $bodyEnParas,
             'outcomes'          => $outcomesEn,
-            'speakers'          => $defaultSpeakers,
-            'agenda'            => $defaultAgenda,
+            'speakers'          => $speakers,
+            'agenda'            => $hasCustomAgenda ? $agenda : $defaultAgenda,
             'series_tag'        => trim($seriesInput['series_tag'] ?? ('Series ' . str_pad((string)$sNo, 2, '0', STR_PAD_LEFT) . ' · ' . ucfirst($subcategory))),
         ],
         'ar' => [
@@ -303,8 +318,8 @@ foreach ($sessionsInput as $idx => $sInput) {
             'excerpt'           => $excerptEn,
             'body'              => $bodyEnParas,
             'outcomes'          => $outcomesEn,
-            'speakers'          => $defaultSpeakers,
-            'agenda'            => $defaultAgenda,
+            'speakers'          => $speakers,
+            'agenda'            => $hasCustomAgenda ? $agenda : $defaultAgenda,
             'series_tag'        => trim($seriesInput['series_tag'] ?? ('Series ' . str_pad((string)$sNo, 2, '0', STR_PAD_LEFT) . ' · ' . ucfirst($subcategory))),
         ],
         'zh' => [
@@ -312,8 +327,8 @@ foreach ($sessionsInput as $idx => $sInput) {
             'excerpt'           => $excerptEn,
             'body'              => $bodyEnParas,
             'outcomes'          => $outcomesEn,
-            'speakers'          => $defaultSpeakers,
-            'agenda'            => $defaultAgenda,
+            'speakers'          => $speakers,
+            'agenda'            => $hasCustomAgenda ? $agenda : $defaultAgenda,
             'series_tag'        => trim($seriesInput['series_tag'] ?? ('Series ' . str_pad((string)$sNo, 2, '0', STR_PAD_LEFT) . ' · ' . ucfirst($subcategory))),
         ]
     ];
@@ -338,6 +353,7 @@ if (file_exists($catalogFile)) {
 $seriesMeta = [
     'series_id'        => $seriesId,
     'series_name'      => $seriesName,
+    'series_tag'       => trim($seriesInput['series_tag'] ?? ''),
     'category'         => $category,
     'subcategory'      => $subcategory,
     'primary_language' => $primaryLang,
@@ -439,8 +455,16 @@ if ($action === 'activate') {
     $jsonEncoded = json_encode($livePayload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     @file_put_contents($currentJson, $jsonEncoded, LOCK_EX);
 
+    // B2. Write public feed assets/data/webinars.json (consumed live by webinars-app.js & homepage widgets)
+    $pubDataDir = $rootDir . '/assets/data';
+    if (!is_dir($pubDataDir)) {
+        @mkdir($pubDataDir, 0755, true);
+    }
+    @file_put_contents($pubDataDir . '/webinars.json', $jsonEncoded, LOCK_EX);
+
     // C. Write assets/js/webinars-data.js
     $jsContent = "/* Auto-generated by Sharif Group CMS */\n";
+    $jsContent .= "window.SGCMS_DATA_VERSION = " . time() . ";\n";
     $jsContent .= "window.SGCMS_WEBINARS = " . json_encode($processedSessions, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ";\n";
     $jsContent .= "window.SGCMS_ACTIVE_SERIES = " . json_encode($seriesId) . ";\n";
     $jsContent .= "window.SGCMS_HERO_SESSION_NO = 1;\n";
@@ -465,8 +489,21 @@ if ($action === 'activate') {
                     'updated_at'        => $nowIso,
                     'sessions'          => []
                 ];
-                @file_put_contents($snapPath, json_encode($decSnap, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+                $snapEnc = json_encode($decSnap, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                @file_put_contents($snapPath, $snapEnc, LOCK_EX);
+                if ($fSnap === 'published_content.json') {
+                    @file_put_contents($pubDataDir . '/published_content.json', $snapEnc, LOCK_EX);
+                }
             }
+        }
+    }
+
+    // E2. Regenerate homepage countdowns and localized metadata if available
+    $regenScript = __DIR__ . '/webinars-regen.php';
+    if (file_exists($regenScript)) {
+        require_once $regenScript;
+        if (function_exists('regenerateWebinarArtifacts')) {
+            @regenerateWebinarArtifacts($processedSessions, 1);
         }
     }
 
@@ -476,8 +513,12 @@ if ($action === 'activate') {
         $sSlug = $s['slug'];
         $titleSafe = htmlspecialchars($s['en']['title'], ENT_QUOTES, 'UTF-8');
         $descSafe = htmlspecialchars($s['en']['excerpt'], ENT_QUOTES, 'UTF-8');
-        $titleFaSafe = htmlspecialchars($s['fa']['title'], ENT_QUOTES, 'UTF-8');
-        $descFaSafe = htmlspecialchars($s['fa']['excerpt'], ENT_QUOTES, 'UTF-8');
+        $titleFaSafe = htmlspecialchars($s['fa']['title'] ?? $s['en']['title'], ENT_QUOTES, 'UTF-8');
+        $descFaSafe = htmlspecialchars($s['fa']['excerpt'] ?? $s['en']['excerpt'], ENT_QUOTES, 'UTF-8');
+        $titleArSafe = htmlspecialchars($s['ar']['title'] ?? $s['en']['title'], ENT_QUOTES, 'UTF-8');
+        $descArSafe = htmlspecialchars($s['ar']['excerpt'] ?? $s['en']['excerpt'], ENT_QUOTES, 'UTF-8');
+        $titleZhSafe = htmlspecialchars($s['zh']['title'] ?? $s['en']['title'], ENT_QUOTES, 'UTF-8');
+        $descZhSafe = htmlspecialchars($s['zh']['excerpt'] ?? $s['en']['excerpt'], ENT_QUOTES, 'UTF-8');
 
         // 1. Root /events/<slug>/index.html
         $dirEn = $rootDir . '/events/' . $sSlug;
@@ -500,7 +541,7 @@ if ($action === 'activate') {
         if (!is_dir($dirAr)) {
             @mkdir($dirAr, 0755, true);
         }
-        $htmlAr = generateSessionHtmlShell('ar', 'rtl', $titleSafe, $descSafe, $sSlug, 'الانتقال إلى المحتوى');
+        $htmlAr = generateSessionHtmlShell('ar', 'rtl', $titleArSafe, $descArSafe, $sSlug, 'الانتقال إلى المحتوى');
         @file_put_contents($dirAr . '/index.html', $htmlAr, LOCK_EX);
 
         // 4. /zh/events/<slug>/index.html
@@ -508,7 +549,7 @@ if ($action === 'activate') {
         if (!is_dir($dirZh)) {
             @mkdir($dirZh, 0755, true);
         }
-        $htmlZh = generateSessionHtmlShell('zh', 'ltr', $titleSafe, $descSafe, $sSlug, '跳转到主要内容');
+        $htmlZh = generateSessionHtmlShell('zh', 'ltr', $titleZhSafe, $descZhSafe, $sSlug, '跳转到主要内容');
         @file_put_contents($dirZh . '/index.html', $htmlZh, LOCK_EX);
     }
 }
@@ -538,9 +579,11 @@ jsonResponse([
 ]);
 
 /**
- * Helper to generate the exact 56-line HTML shell for session landing pages
+ * Helper to generate the canonical HTML shell for session landing pages
  */
 function generateSessionHtmlShell($lang, $dir, $title, $description, $slug, $skipText) {
+    $localePrefix = ($lang === 'en') ? '' : ('/' . $lang);
+    $canonicalUrl = "https://sharifgroup.ae{$localePrefix}/events/{$slug}/";
     return <<<HTML
 <!DOCTYPE html>
 <html class="scroll-smooth" lang="{$lang}" dir="{$dir}">
@@ -557,7 +600,7 @@ function generateSessionHtmlShell($lang, $dir, $title, $description, $slug, $ski
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{$title} | Sharif Group Dubai</title>
   <meta name="description" content="{$description}">
-  <link rel="canonical" href="https://sharifgroup.ae/events/{$slug}/">
+  <link rel="canonical" href="{$canonicalUrl}">
   <link rel="alternate" hreflang="en" href="https://sharifgroup.ae/events/{$slug}/">
   <link rel="alternate" hreflang="fa" href="https://sharifgroup.ae/fa/events/{$slug}/">
   <link rel="alternate" hreflang="ar" href="https://sharifgroup.ae/ar/events/{$slug}/">
@@ -573,10 +616,13 @@ function generateSessionHtmlShell($lang, $dir, $title, $description, $slug, $ski
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/assets/css/webinars.css?v=20261029c">
-  <link rel="stylesheet" href="/assets/css/navbar.css?v=20261117">
+  <link rel="stylesheet" href="/assets/css/tailwind.min.css?v=20261202_events">
+  <link rel="stylesheet" href="/assets/css/multilingual.css?v=20261202_events">
+  <link rel="stylesheet" href="/assets/css/webinars.css?v=20261202_events">
+  <link rel="stylesheet" href="/assets/css/events.css?v=20261202_events">
+  <link rel="stylesheet" href="/assets/css/navbar.css?v=20261202_events">
 </head>
-<body>
+<body class="font-sans antialiased events-detail-view lang-{$lang}">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQV73SMP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
@@ -586,15 +632,15 @@ function generateSessionHtmlShell($lang, $dir, $title, $description, $slug, $ski
   <header class="site-header" id="main-header"></header>
   <nav class="drawer" id="drawer" aria-label="Mobile Navigation"></nav>
   <main id="main" tabindex="-1"></main>
-  <footer class="site-footer" id="siteFooter"></footer>
+  <footer class="relative text-neutral-200 pt-32 pb-8 overflow-hidden z-10" id="siteFooter"></footer>
   <button class="demo-fab" id="demoFab" type="button" style="display:none" aria-label="Demo controls"></button>
   <div class="demo-panel" id="demoPanel" role="dialog" aria-label="Demo controls" style="display:none"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/js/webinars-i18n.js?v=20261029c"></script>
-  <script src="/assets/js/webinars-data.js?v=20261029c"></script>
-  <script src="/assets/js/navbar.js?v=20261117"></script>
-  <script src="/assets/js/webinars-app.js?v=20261117"></script>
+  <script src="/assets/js/webinars-i18n.js?v=20261202_events"></script>
+  <script src="/assets/js/webinars-data.js?v=20261202_events"></script>
+  <script src="/assets/js/navbar.js?v=20261202_events"></script>
+  <script src="/assets/js/webinars-app.js?v=20261202_events"></script>
   <script defer src="/assets/js/whatsapp-widget.js"></script>
 </body>
 </html>

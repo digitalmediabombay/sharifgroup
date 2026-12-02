@@ -7,6 +7,7 @@
 
   const urlParams = new URLSearchParams(window.location.search);
   const DEMO = urlParams.get('demo') === '1';
+  let lastSubmittedPartnerName = '';
     const PRIMARY_CRM_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzNChoriTzyurl89bGCiTsJW1BX9SB1gaIWLF7cxhJw-LvCoGj55idtWEoSQe_yG32d/exec";
   const UNIFIED_CRM_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzNChoriTzyurl89bGCiTsJW1BX9SB1gaIWLF7cxhJw-LvCoGj55idtWEoSQe_yG32d/exec";
   const CRM_WEBHOOK_URL = PRIMARY_CRM_WEBHOOK_URL;
@@ -1761,6 +1762,7 @@
         }
 
         if (confirmed || DEMO) {
+          lastSubmittedPartnerName = name;
           // T32: Store sanitized reference without raw PII, with 48h TTL
           const safeAppRecord = {
             application_id: rec.application_id,
@@ -1813,7 +1815,7 @@
       document.title = `${t('thanks.eyebrow') || 'Application received'} | Sharif Group`;
       const rawSteps = t('thanks.steps') || t('steps.items');
       const stepsList = Array.isArray(rawSteps) ? rawSteps : [];
-      const applicantName = rec ? (rec.fullName || rec.name || '') : '';
+      const applicantName = lastSubmittedPartnerName || (rec ? (rec.fullName || rec.name || '') : '');
       const thanksTitle = applicantName
         ? (t('thanks.title', { name: applicantName }) || `Thank you, ${applicantName}!`)
         : (t('thanks.titleAnonymous') || { en: 'Thank you!', fa: 'با تشکر از شما!', ar: 'شكراً لك!', zh: '谢谢您！' }[lang] || 'Thank you!');

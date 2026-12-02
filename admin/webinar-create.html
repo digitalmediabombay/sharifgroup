@@ -1230,11 +1230,11 @@
           <div class="form-group">
             <label for="sExcerpt">Lead Excerpt / Summary <span class="tip">1–2 sentences for card & hero</span></label>
             <textarea class="input-textarea" id="sExcerpt" rows="2"
-              placeholder="خلاصه کوتاه جلسه جهت نمایش در کارت وبینار..."></textarea>
+              placeholder="Concise session summary displayed on the events list card and hero..."></textarea>
           </div>
           <div class="form-group">
             <label for="sBody">About / Description <span class="tip">2 paragraphs detailing the program</span></label>
-            <textarea class="input-textarea" id="sBody" rows="4" placeholder="توضیحات کامل جلسه..."></textarea>
+            <textarea class="input-textarea" id="sBody" rows="4" placeholder="Full session overview and key topics (separate paragraphs with a blank line)..."></textarea>
           </div>
         </div>
 
@@ -1446,7 +1446,7 @@
           date: dateStr,
           time: '19:30',
           timezone: 'Asia/Dubai',
-          start_utc: '',
+          start_utc: computeStartUtc(dateStr, '19:30', 'Asia/Dubai'),
           duration_min: 65,
           capacity: 100,
           join_visibility: 'public',
@@ -1454,10 +1454,10 @@
           excerpt: '',
           body: '',
           outcomes: [
-            'آشنایی با شرایط و هزینه‌های سرمایه‌گذاری',
-            'مدارک هویتی و نحوه اثبات منبع سرمایه',
-            'مراحل اداری از ثبت پرونده تا صدور گذرنامه',
-            'پرسش و پاسخ زنده با مشاوران ارشد'
+            'Program overview and eligibility criteria',
+            'Investment options and complete cost breakdown',
+            'Required documents, passport, and source of funds proof',
+            'Live interactive Q&A with Senior Consultants'
           ],
           speakers: [
             { name: 'Mohammad Borsalani', title: 'Senior Consultant, Caribbean Citizenship Programs', affiliation: 'Sharif Group Dubai' },
@@ -1485,7 +1485,12 @@
       async function loadActiveSeries() {
         try {
           const res = await fetch('/admin/api/webinar-list-series.php', {
-            headers: { 'Authorization': `Bearer ${token}` }
+            credentials: 'include',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'X-CMS-Token': token,
+              'X-Auth-Token': token
+            }
           });
           if (res.status === 401) {
             window.location.replace('/admin/index.html');
@@ -1518,14 +1523,17 @@
 
       // ── 5. STEP SWITCHING ───────────────────────────────────────────────
       window.switchStep = function (step) {
-        if (step === 2) {
-          if (!validateStep1()) return;
+        if (step !== 1 && !validateStep1()) {
+          if (currentStep !== 1) switchStep(1);
+          return;
+        }
+        if (currentStep === 2 && step !== 2) {
           saveCurrentSessionFromUI();
+        }
+        if (step === 2) {
           renderSessionTabs();
           loadSessionToUI(currentSessionIdx);
         } else if (step === 3) {
-          if (!validateStep1()) { switchStep(1); return; }
-          saveCurrentSessionFromUI();
           renderReviewMatrix();
         }
 
@@ -1549,7 +1557,6 @@
       };
 
       window.goToStep3 = function () {
-        saveCurrentSessionFromUI();
         switchStep(3);
       };
 
@@ -1651,6 +1658,11 @@
         $('sTitle').value = s.title || '';
         $('sTitleEn').value = s.title_en || '';
         $('sSlug').value = s.slug || '';
+        if (s.slugCustom) {
+          $('sSlug').dataset.custom = '1';
+        } else {
+          delete $('sSlug').dataset.custom;
+        }
         $('sDate').value = s.date || '';
         $('sTime').value = s.time || '19:30';
         $('sTimezone').value = s.timezone || 'Asia/Dubai';
@@ -1664,6 +1676,13 @@
         updatePermalinkPreview();
         updateTimezoneClocks();
         renderOutcomes(s.outcomes || []);
+
+        const sp1 = (s.speakers && s.speakers[0]) || {};
+        const sp2 = (s.speakers && s.speakers[1]) || {};
+        $('sp1Name').value = sp1.name || '';
+        $('sp1Title').value = sp1.title || '';
+        $('sp2Name').value = sp2.name || '';
+        $('sp2Title').value = sp2.title || '';
       }
 
       function saveCurrentSessionFromUI() {
@@ -1690,6 +1709,28 @@
           if (v) s.outcomes.push(v);
         });
 
+        // Collect speakers per session
+        const spList = [];
+        const sp1Name = $('sp1Name').value.trim();
+        const sp1Title = $('sp1Title').value.trim();
+        const sp2Name = $('sp2Name').value.trim();
+        const sp2Title = $('sp2Title').value.trim();
+        if (sp1Name) {
+          spList.push({
+            name: sp1Name,
+            title: sp1Title || 'Senior Consultant, Caribbean Citizenship Programs',
+            affiliation: (s.speakers && s.speakers[0] && s.speakers[0].affiliation) || 'Sharif Group Dubai'
+          });
+        }
+        if (sp2Name) {
+          spList.push({
+            name: sp2Name,
+            title: sp2Title || 'Passport Program Specialist',
+            affiliation: (s.speakers && s.speakers[1] && s.speakers[1].affiliation) || 'Sharif Group Dubai'
+          });
+        }
+        s.speakers = spList;
+
         // Compute UTC timestamp
         s.start_utc = computeStartUtc(s.date, s.time, s.timezone);
       }
@@ -1705,7 +1746,15 @@
       });
 
       $('sSlug').addEventListener('input', () => {
-        $('sSlug').dataset.custom = '1';
+        const hasVal = $('sSlug').value.trim().length > 0;
+        if (hasVal) {
+          $('sSlug').dataset.custom = '1';
+        } else {
+          delete $('sSlug').dataset.custom;
+        }
+        if (sessionsData[currentSessionIdx]) {
+          sessionsData[currentSessionIdx].slugCustom = hasVal;
+        }
         updatePermalinkPreview();
       });
 
@@ -1714,15 +1763,45 @@
         $('previewUrlText').textContent = `https://sharifgroup.ae/events/${slug}/`;
       }
 
-      // Timezone computation & live converter
+      // Timezone computation & live converter (OS-timezone independent via Intl IANA parts)
+      function getTzWallMs(utcMs, timeZone) {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hourCycle: 'h23'
+        }).formatToParts(new Date(utcMs));
+        const map = {};
+        for (const p of parts) {
+          if (p.type !== 'literal') map[p.type] = parseInt(p.value, 10);
+        }
+        return Date.UTC(map.year, (map.month || 1) - 1, map.day || 1, map.hour || 0, map.minute || 0, map.second || 0);
+      }
+
       function computeStartUtc(dateStr, timeStr, tzName) {
         if (!dateStr || !timeStr) return '';
         try {
-          // Build ISO string in chosen timezone
-          const dtStr = `${dateStr}T${timeStr}:00`;
-          // Use Intl to calculate UTC offset accurately
-          const testDate = new Date(`${dtStr}Z`);
-          return testDate.toISOString();
+          const dParts = dateStr.split('-').map(Number);
+          const tParts = timeStr.split(':').map(Number);
+          if (dParts.length !== 3 || tParts.length < 2 || dParts.some(Number.isNaN) || tParts.some(Number.isNaN)) {
+            return '';
+          }
+          const tz = tzName || 'UTC';
+          const utcGuess = Date.UTC(dParts[0], dParts[1] - 1, dParts[2], tParts[0], tParts[1], 0);
+          if (tz === 'UTC' || tz === 'Etc/UTC') {
+            return new Date(utcGuess).toISOString().replace(/\.\d{3}Z$/, 'Z');
+          }
+          const offset1 = getTzWallMs(utcGuess, tz) - utcGuess;
+          let utcMs = utcGuess - offset1;
+          const offset2 = getTzWallMs(utcMs, tz) - utcMs;
+          if (offset2 !== offset1) {
+            utcMs = utcGuess - offset2;
+          }
+          return new Date(utcMs).toISOString().replace(/\.\d{3}Z$/, 'Z');
         } catch (e) {
           return '';
         }
@@ -1731,11 +1810,13 @@
       function updateTimezoneClocks() {
         const d = $('sDate').value;
         const tm = $('sTime').value;
-        const tz = $('sTimezone').value;
+        const tz = $('sTimezone').value || 'Asia/Dubai';
         if (!d || !tm) return;
 
         try {
-          const dt = new Date(`${d}T${tm}:00`);
+          const utcIso = computeStartUtc(d, tm, tz);
+          if (!utcIso) return;
+          const dt = new Date(utcIso);
           const fmt = (tzId, suff) => {
             try {
               const str = new Intl.DateTimeFormat('en-GB', {
@@ -1762,10 +1843,10 @@
         const c = $('outcomesContainer');
         c.innerHTML = '';
         if (!list || !list.length) {
-          list = ['آشنایی با شرایط و هزینه‌های سرمایه‌گذاری'];
+          list = ['Program overview and eligibility criteria'];
         }
         list.forEach((item, idx) => {
-          addOutcomeField(item);
+          window.addOutcomeField(item);
         });
       }
 
@@ -1774,7 +1855,7 @@
         const div = document.createElement('div');
         div.className = 'outcome-item';
         div.innerHTML = `
-        <input type="text" class="input-text" value="${escapeHtml(val)}" placeholder="e.g. سرمایه‌گذاری و هزینه‌ها...">
+        <input type="text" class="input-text" value="${escapeHtml(val)}" placeholder="e.g. Investment options and cost breakdown...">
         <button type="button" class="btn-remove-outcome" title="Remove bullet" onclick="this.parentElement.remove()">
           <i class="fa-solid fa-xmark"></i>
         </button>
@@ -1878,8 +1959,12 @@
               join_url: s.join_url || '',
               registration_open: true,
               excerpt: s.excerpt || '',
-              body: s.body ? s.body.split('\n\n') : [],
-              outcomes: s.outcomes || []
+              excerpt_en: s.excerpt || '',
+              body: s.body ? s.body.split(/\r?\n\s*\r?\n/) : [],
+              body_en: s.body ? s.body.split(/\r?\n\s*\r?\n/) : [],
+              outcomes: s.outcomes || [],
+              outcomes_en: s.outcomes || [],
+              speakers: Array.isArray(s.speakers) ? s.speakers : []
             };
           })
         };
@@ -1892,6 +1977,7 @@
         try {
           const res = await fetch('/admin/api/webinar-create-series.php', {
             method: 'POST',
+            credentials: 'include',
             headers: {
               'Content-Type': 'application/json',
               'Authorization': `Bearer ${token}`,
@@ -1937,7 +2023,11 @@
         if (confirm('Are you sure you want to reset this creation form? Any unsaved changes will be cleared.')) {
           $('seriesTitle').value = '';
           $('seriesId').value = '';
-          initSessionsStore(3);
+          delete $('seriesId').dataset.custom;
+          delete $('seriesTag').dataset.custom;
+          updateSeriesTagSuggestion();
+          sessionsData = [];
+          currentSessionIdx = 0;
           setSessionCount(3);
           switchStep(1);
           showToast('Form reset to default.');
@@ -1946,6 +2036,7 @@
 
       // Initial setup
       initSessionsStore(3);
+      loadSessionToUI(0);
       loadActiveSeries();
     })();
   </script>

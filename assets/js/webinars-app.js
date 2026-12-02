@@ -129,7 +129,7 @@
   const ROOT_PATH = isFile ? (window.location.pathname.includes('/webinars') ? '../' : '') : '/';
   const LOGO = isFile ? (window.location.pathname.includes('/webinars') ? '../assets/images/logo.svg' : 'assets/images/logo.svg') : '/assets/images/logo.svg';
   const FOOTER_LOGO = ROOT_PATH + 'assets/images/vector_2d09c4bb.svg';
-  const IMC_LOGO = ROOT_PATH + '/assets/images/imclogo.webp';
+  const IMC_LOGO = ROOT_PATH + 'assets/images/imclogo.webp';
   const FOOTER_VIDEO = ROOT_PATH + 'assets/videos/footer_bg_e58bba71.mp4';
   const imgRel = path => (window.location.protocol === 'file:' ? 'assets/images/' : '/assets/images/') + path;
 
@@ -744,9 +744,9 @@
 
   function webinars() {
     let sourceList = null;
-    if (typeof window.SGCMS_WEBINARS !== 'undefined' && Array.isArray(window.SGCMS_WEBINARS) && window.SGCMS_WEBINARS.length >= 3) {
+    if (typeof window.SGCMS_WEBINARS !== 'undefined' && Array.isArray(window.SGCMS_WEBINARS) && window.SGCMS_WEBINARS.length >= 1) {
       sourceList = window.SGCMS_WEBINARS;
-    } else if (Array.isArray(BASE) && BASE.length >= 3) {
+    } else if (Array.isArray(BASE) && BASE.length >= 1) {
       sourceList = BASE;
     }
     if (!sourceList) {
@@ -754,7 +754,7 @@
         const liveStr = localStorage.getItem('sgcms_webinars_live') || localStorage.getItem('sgcms_webinars');
         if (liveStr) {
           const parsed = JSON.parse(liveStr);
-          if (Array.isArray(parsed) && parsed.length >= 3 && parsed[0].en && parsed[0].en.title) {
+          if (Array.isArray(parsed) && parsed.length >= 1 && parsed[0].en && parsed[0].en.title) {
             sourceList = parsed;
           }
         }
@@ -821,18 +821,23 @@
         w.reg_status = w.registration_open ? 'open' : 'soon';
       }
 
-      // 2. Compute dynamic time status & 2-Hour Auto-Expiry Lifecycle (T30: preserve cancelled/postponed)
+      // 2. Compute dynamic time status & Auto-Expiry Lifecycle (preserve manual cancelled/postponed/ended)
+      const liveWindow = Math.max(TWO_HOURS, (Number(w.duration_min) || 60) * 60000);
       if (w.event_status === 'cancelled' || w.event_status === 'postponed' || w.status === 'cancelled' || w.status === 'postponed') {
         w.event_status = w.event_status || w.status;
-      } else {
+        if (w.event_status === 'cancelled') w.join_url = '';
+      } else if (w.event_status === 'ended' || w.status === 'ended') {
+        w.event_status = 'ended';
+        w.join_url = '';
+      } else if (!(DEMO && w.id === 'WEB01' && w.event_status === 'live')) {
         const startMs = Date.parse(w.start_utc);
         if (!isNaN(startMs)) {
-          if (now > (startMs + TWO_HOURS)) {
-            // Rule: After 2 hours, link is automatically removed from public website
+          if (now > (startMs + liveWindow)) {
+            // Rule: After session window (min 2 hours), link is automatically removed from public website
             w.event_status = 'ended';
             w.join_url = '';
-          } else if (now >= startMs && now <= (startMs + TWO_HOURS)) {
-            // Rule: During 2-hour window, session is live
+          } else if (now >= startMs || w.event_status === 'live') {
+            // Rule: During window, or when admin manually starts room early, session is live
             w.event_status = 'live';
           } else {
             // Upcoming
@@ -840,26 +845,26 @@
           }
         }
       }
+      w._statusComputed = true;
 
       return w;
     });
 
     // Automatic Sequential Transition & Registration Opening Cascade:
-    // When Session N concludes (ended), Session N+1 automatically opens its registration form!
-    // The earliest upcoming session always has registration open automatically.
+    // When active/previous session concludes (ended), the next upcoming session opens registration automatically.
     for (let i = 0; i < list.length; i++) {
       const curr = list[i];
       const prev = i > 0 ? list[i - 1] : null;
 
       if (curr.event_status === 'upcoming') {
-        const isEarliestUpcoming = !list.slice(0, i).some(s => s.event_status === 'upcoming');
-        if (isEarliestUpcoming || (prev && prev.event_status === 'ended')) {
+        const hasPriorActive = list.slice(0, i).some(s => s.event_status === 'upcoming' || s.event_status === 'live');
+        if (!hasPriorActive || (prev && prev.event_status === 'ended')) {
           if (curr.reg_status !== 'closed') {
             curr.registration_open = true;
             curr.reg_status = 'open';
           }
         }
-      } else if (curr.event_status === 'ended') {
+      } else if (curr.event_status === 'ended' || curr.event_status === 'cancelled' || curr.event_status === 'postponed') {
         curr.registration_open = false;
         curr.reg_status = 'closed';
       }
@@ -872,11 +877,14 @@
   /* held (ended) | locked | soon | ready | cancelled | postponed */
   const linkState = w => {
     if (w.event_status === 'cancelled' || w.event_status === 'postponed') return w.event_status;
-    const now = Date.now();
-    const stTime = startOf(w).getTime();
-    const TWO_HOURS = 2 * 60 * 60 * 1000;
-    if (w.event_status === 'ended' || (!isNaN(stTime) && now > (stTime + TWO_HOURS))) return 'held';
-    if (w.join_visibility !== 'public' && Number(w.session_no) > 1) return 'locked';
+    if (w.event_status === 'ended') return 'held';
+    if (!w._statusComputed) {
+      const now = Date.now();
+      const stTime = startOf(w).getTime();
+      const liveWindow = Math.max(2 * 60 * 60 * 1000, (Number(w.duration_min) || 60) * 60000);
+      if (!isNaN(stTime) && now > (stTime + liveWindow)) return 'held';
+    }
+    if (w.join_visibility !== 'public') return 'locked';
     return (w.join_url && String(w.join_url).trim()) ? 'ready' : 'soon';
   };
   const DEFAULT_OUTCOMES = {
@@ -1131,7 +1139,7 @@
                   <span class="mm-card-title caps">${esc(N.aboutSharif)}</span>
                 </a>
                 <a class="mm-card" href="${SITE + p}about-founder/">
-                  <img src="${imgRel('/assets/images/founder-ali-sharif.webp')}" alt="Ali Sharif">
+                  <img src="${imgRel('founder-ali-sharif.webp')}" alt="Ali Sharif">
                   <div class="mm-card-overlay"></div>
                   <span class="mm-card-title caps">${esc(N.aboutFounder)}</span>
                 </a>
@@ -1175,7 +1183,8 @@
     const v1 = document.getElementById("footer-hidden-video");
     const v2 = document.getElementById("footer-hidden-video-2");
     const canvas = document.getElementById("footer-seamless-canvas");
-    if (!v1 || !v2 || !canvas) return;
+    if (!v1 || !v2 || !canvas || canvas._hasCanvasEngine) return;
+    canvas._hasCanvasEngine = true;
     const ctx = canvas.getContext("2d", { alpha: false });
 
     let activeVideo = v1;
@@ -1224,11 +1233,38 @@
       footerCanvasAnimId = requestAnimationFrame(renderFrame);
     }
 
+    function hydrateFooterVideos() {
+      [v1, v2].forEach(v => {
+        if (!v || v._videoHydrated) return;
+        v._videoHydrated = true;
+        v.classList.remove('hidden');
+        v.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;opacity:0.001;pointer-events:none;z-index:-100;';
+        v.muted = true;
+        v.playsInline = true;
+        v.setAttribute('muted', '');
+        v.setAttribute('playsinline', '');
+        v.setAttribute('webkit-playsinline', '');
+        v.preload = 'auto';
+        const srcEl = v.querySelector('source');
+        let rawSrc = srcEl ? (srcEl.getAttribute('src') || srcEl.getAttribute('data-src') || '') : (v.getAttribute('src') || v.getAttribute('data-src') || '');
+        if (!rawSrc || rawSrc === 'none') rawSrc = FOOTER_VIDEO;
+        if (srcEl) {
+          srcEl.src = rawSrc;
+          srcEl.setAttribute('src', rawSrc);
+        }
+        if (!v.src || !v.src.endsWith(rawSrc.replace(/^\//, ''))) {
+          v.src = rawSrc;
+        }
+        try { v.load(); } catch (_) {}
+      });
+    }
+
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           isFooterVisible = entry.isIntersecting;
           if (isFooterVisible) {
+            hydrateFooterVideos();
             activeVideo.play().catch(() => {});
             if (!footerCanvasAnimId) renderFrame();
           } else {
@@ -1244,6 +1280,7 @@
       observer.observe(canvas.parentElement || canvas);
     } else {
       isFooterVisible = true;
+      hydrateFooterVideos();
       activeVideo.play().catch(() => {});
       renderFrame();
     }
@@ -1375,7 +1412,8 @@
     const M = L().meta, F = L().footer, N = L().nav, p = prefix();
     document.documentElement.lang = lang;
     document.documentElement.dir = M.dir;
-    document.body.className = 'lang-' + lang;
+    document.body.classList.remove('lang-en', 'lang-ar', 'lang-fa', 'lang-zh');
+    document.body.classList.add('font-sans', 'antialiased', 'lang-' + lang);
     if ($('#demoBar')) {
       if (DEMO) {
         $('#demoBar').style.display = 'block';
@@ -1384,9 +1422,10 @@
         $('#demoBar').style.display = 'none';
       }
     }
-    $('.skip').textContent = t('common.skip');
+    const skipEl = $('.skip');
+    if (skipEl) skipEl.textContent = t('common.skip');
     if (typeof window.mountUniversalNavbar === 'function') {
-      window.mountUniversalNavbar('#siteHeader');
+      window.mountUniversalNavbar('#main-header, #siteHeader');
       if ($('#drawer')) $('#drawer').style.display = 'none';
     } else if ($('#siteHeader')) {
       $('#siteHeader').innerHTML = headerHTML(false);
@@ -1472,16 +1511,23 @@
         <p>+971 4 357 8737 • contact@sharifgroup.ae</p>
       </div>`;
     }
-    $('#siteFooter').innerHTML = footerHTML();
-    if (typeof window.sgApplySsrOverrides === 'function') {
-      window.sgApplySsrOverrides(document.getElementById('siteFooter'));
+    const footerEl = document.getElementById('siteFooter') || document.querySelector('footer');
+    if (footerEl) {
+      const hasSsrFooter = !!footerEl.querySelector('.max-w-7xl, [data-i18n="footer.quickLinks"]');
+      if (!hasSsrFooter) {
+        footerEl.innerHTML = footerHTML();
+      }
+      if (typeof window.sgApplySsrOverrides === 'function') {
+        window.sgApplySsrOverrides(footerEl);
+      }
     }
     initFooterCanvas();
     if (typeof window.updateWhatsAppWidget === 'function') {
       try { window.updateWhatsAppWidget(); } catch (e) {}
     }
     document.title = (routeName() === 'list' ? M.title : document.title);
-    $('meta[name="description"]').setAttribute('content', M.description);
+    const metaDescEl = $('meta[name="description"]');
+    if (metaDescEl) metaDescEl.setAttribute('content', M.description);
     bindShell();
     renderDemoPanel();
   }
@@ -1615,7 +1661,7 @@
     if (w.reg_status === 'closed') {
       return `<span class="badge badge--muted" style="border-color:rgba(239,68,68,0.3);color:#ef4444;background:rgba(239,68,68,0.08)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline-block;vertical-align:middle;margin-right:4px"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>${esc(t('status.regClosed') || 'Registration closed')}</span>`;
     }
-    if (w.reg_status === 'open' || w.registration_open || w.join_visibility === 'public') {
+    if (w.reg_status === 'open' || w.registration_open) {
       return `<a href="${pageUrl(w)}#register" class="badge badge--gold badge--link" title="${esc(t('status.regOpen'))}">${esc(t('status.regOpen'))}</a>`;
     }
     return `<span class="badge badge--muted">${esc(t('status.soon'))}</span>`;
@@ -1658,8 +1704,8 @@
   function joinAction(w, light) {
     const st = linkState(w), live = w.event_status === 'live';
     const opens = new Date(startOf(w).getTime() - w.room_opens_min_before * 60000);
-    if (st === 'cancelled') return `<div class="held${light ? ' held--light' : ''}"><div class="notice-ico"><i class="fa-solid fa-ban text-red-500"></i></div><div><strong>${esc(t('status.cancelled') || 'Cancelled')}</strong><p class="notice-desc">This session has been cancelled.</p></div></div>`;
-    if (st === 'postponed') return `<div class="held${light ? ' held--light' : ''}"><div class="notice-ico"><i class="fa-solid fa-clock text-amber-500"></i></div><div><strong>${esc(t('status.postponed') || 'Postponed')}</strong><p class="notice-desc">This session has been postponed to a future date.</p></div></div>`;
+    if (st === 'cancelled') return `<div class="held${light ? ' held--light' : ''}"><div class="notice-ico"><i class="fa-solid fa-ban text-red-500"></i></div><div><strong>${esc(t('status.cancelled') || 'Cancelled')}</strong><p class="notice-desc">${esc(t('status.cancelledNote') || 'This session has been cancelled.')}</p></div></div>`;
+    if (st === 'postponed') return `<div class="held${light ? ' held--light' : ''}"><div class="notice-ico"><i class="fa-solid fa-clock text-amber-500"></i></div><div><strong>${esc(t('status.postponed') || 'Postponed')}</strong><p class="notice-desc">${esc(t('status.postponedNote') || 'This session has been postponed to a future date.')}</p></div></div>`;
     if (st === 'held') return `<div class="held${light ? ' held--light' : ''}"><div class="notice-ico"><i class="fa-regular fa-circle-check"></i></div><div><strong>${esc(t('detail.heldTitle'))}</strong><p class="notice-desc">${esc(t('detail.heldText'))}</p></div></div>`;
     if (st === 'locked') return `<div class="locked${light ? ' locked--light' : ''}"><div class="notice-ico"><i class="fa-solid fa-lock"></i></div><div><strong>${esc(t('detail.lockedTitle'))}</strong><p class="notice-desc">${esc(t('detail.lockedText'))}</p></div></div>`;
     if (st === 'soon') return `<div class="soon-wrap"><span class="btn btn--soon${light ? ' btn--soon-light' : ''} btn--block" role="status"><i class="fa-regular fa-clock"></i><span>${esc(t('detail.linkSoon'))}</span></span><p class="note"><i class="fa-solid fa-link"></i><span>${esc(t('detail.linkSoonNote'))}</span></p></div>`;
@@ -1712,7 +1758,95 @@
     }, 4500);
   }
 
-  /* ---------- LIST PAGE ---------- */
+  /* ---------- LIST PAGE (Luxury Redesign + Dynamic Admin Data) ---------- */
+  const SESSION_LANG_LABELS = {
+    fa: { en: 'Persian', fa: 'فارسی', ar: 'الفارسية', zh: '波斯语' },
+    en: { en: 'English', fa: 'انگلیسی', ar: 'الإنجليزية', zh: '英语' },
+    ar: { en: 'Arabic', fa: 'عربی', ar: 'العربية', zh: '阿拉伯语' },
+    zh: { en: 'Chinese', fa: 'چینی', ar: 'الصينية', zh: '中文' }
+  };
+  function sessionLanguageLabel(w) {
+    const code = String((w && w.language_code) || 'fa').toLowerCase();
+    return (SESSION_LANG_LABELS[code] && SESSION_LANG_LABELS[code][lang]) || t('common.lang');
+  }
+  function humanizeSeriesId(seriesId) {
+    return String(seriesId || '')
+      .replace(/[-_]+/g, ' ')
+      .replace(/\b\w/g, ch => ch.toUpperCase())
+      .trim();
+  }
+  function splitEditorialTitle(rawTitle) {
+    const str = String(rawTitle || '').trim();
+    const colonIdx = str.search(/[:：]/);
+    if (colonIdx > 2 && colonIdx < str.length - 3) {
+      const head = str.slice(0, colonIdx + 1);
+      const sub = str.slice(colonIdx + 1).trim();
+      return `${esc(head)} <br /><span class="italic text-[#C5A880] font-serif font-normal">${esc(sub)}</span>`;
+    }
+    return esc(str);
+  }
+  function renderEmHeading(rawHtml, tone) {
+    const cls = tone === 'light'
+      ? 'italic text-[#786142] font-serif font-normal'
+      : 'italic text-[#C5A880] font-serif font-normal';
+    const str = String(rawHtml || '');
+    return str.replace(/([\s\S]*?)<em>([\s\S]*?)<\/em>([\s\S]*)/i, (_, before, inner, after) =>
+      `${esc(before)}<span class="${cls}">${esc(inner)}</span>${esc(after)}`
+    ).replace(/^(?![\s\S]*<span)([\s\S]+)$/, (_, plain) => esc(plain));
+  }
+  function eventStatusPill(w, asHeroLink) {
+    const s = w.event_status;
+    if (s === 'live') {
+      return `<span class="px-3.5 py-1 rounded-full bg-red-500/20 border border-red-400/50 text-red-200 text-[10px] font-bold uppercase tracking-widest inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-400 animate-pulse"></span>${esc(t('status.live'))}</span>`;
+    }
+    if (s === 'ended') {
+      return `<span class="px-4 py-1.5 rounded-full border border-white/15 text-neutral-300 bg-white/5 text-[10px] font-bold uppercase tracking-widest">${esc(t('status.ended'))}</span>`;
+    }
+    if (s === 'postponed' || s === 'cancelled') {
+      return `<span class="px-4 py-1.5 rounded-full border border-amber-400/35 text-amber-200 bg-amber-500/10 text-[10px] font-bold uppercase tracking-widest">${esc(t('status.' + s))}</span>`;
+    }
+    if (w.reg_status === 'closed') {
+      return `<span class="px-4 py-1.5 rounded-full border border-red-400/35 text-red-200 bg-red-500/10 text-[10px] font-bold uppercase tracking-widest">${esc(t('status.regClosed') || 'Registration closed')}</span>`;
+    }
+    if (w.reg_status === 'open' || w.registration_open) {
+      const label = `<i class="fa-solid fa-circle text-[7px] me-1.5 align-middle animate-pulse"></i>${esc(t('status.regOpen'))}`;
+      if (asHeroLink) {
+        return `<a href="${pageUrl(w)}#register" class="px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-widest hover:bg-emerald-500 hover:text-neutral-950 transition-colors" title="${esc(t('status.regOpen'))}">${label}</a>`;
+      }
+      return `<span class="service-view-badge px-4 py-2 rounded-full border border-luxury-gold text-luxury-gold bg-luxury-gold/15 text-[10px] font-bold uppercase tracking-widest transition-all duration-300">${label}</span>`;
+    }
+    return `<span class="service-view-badge px-4 py-2 rounded-full border border-white/15 text-neutral-400 text-[10px] font-bold uppercase tracking-widest transition-all duration-300">${esc(t('status.soon'))}</span>`;
+  }
+  function renderListCountdown(w) {
+    return `<div class="grid grid-cols-4 gap-2.5" id="event-countdown" data-cd="${esc(w.start_utc)}" aria-label="${esc(t('list.startsIn'))}">
+      ${['d', 'h', 'm', 's'].map(u => `<div class="bg-[#050B14]/80 border border-luxury-gold/30 rounded-xl p-3 text-center">
+        <span class="cd-num block font-serif text-xl sm:text-2xl font-bold text-white" data-u="${u}">--</span>
+        <span class="block text-[9px] uppercase tracking-wider text-luxury-gold font-semibold mt-0.5">${esc(t('cd.' + u))}</span>
+      </div>`).join('')}
+    </div>`;
+  }
+  function renderListTimezones(w) {
+    const d = startOf(w);
+    const rows = [['kabul', TZ.kabul], ['dubai', TZ.dubai], ['istanbul', TZ.istanbul]];
+    const known = Object.values(TZ).includes(userTZ);
+    let h = rows.map(([k, z]) => {
+      const isYou = z === userTZ;
+      return `<div class="flex items-center justify-between text-xs py-2 px-3.5 rounded-xl ${isYou ? 'bg-luxury-gold/15 border border-luxury-gold/40' : 'bg-white/[0.03] border border-white/10'}">
+        <span class="${isYou ? 'text-white font-semibold' : 'text-neutral-300 font-medium'}"><i class="fa-regular fa-clock text-luxury-gold me-2"></i>${esc(t('tz.' + k))}${isYou ? ' · ' + esc(t('tz.you')) : ''}</span>
+        <span class="font-mono font-bold ${isYou ? 'text-luxury-gold' : 'text-white'} ltr">${tm(d, z)}</span>
+      </div>`;
+    }).join('');
+    if (userTZ && !known) {
+      h += `<div class="flex items-center justify-between text-xs py-2.5 px-3.5 rounded-xl bg-luxury-gold/15 border border-luxury-gold/40">
+        <span class="text-white font-semibold"><i class="fa-solid fa-location-dot text-luxury-gold me-2"></i>${esc(t('tz.you'))} <small class="text-luxury-gold font-normal ltr">(${esc(formatTzCityName(userTZ))})</small></span>
+        <span class="font-mono font-bold text-luxury-gold ltr">${tm(d, userTZ)} · ${esc(dShort(d, userTZ))}</span>
+      </div>`;
+    }
+    return `<div class="space-y-2 pt-1">
+      <span class="block text-[9px] uppercase font-bold tracking-[0.25em] text-neutral-400 mb-2">${esc(t('list.localTimesLabel') || 'LOCAL SESSION TIMES')}</span>
+      ${h}
+    </div>`;
+  }
   function viewList() {
     const all = webinars();
     const f = featured();
@@ -1723,211 +1857,539 @@
     const live = f.event_status === 'live';
     const isSeriesConcluded = Boolean(f.all_ended);
 
-    // Dynamic series resolver (Phase 3D: works for any series without hardcoding)
+    // Dynamic series resolver (works cleanly for any series/session count from Admin)
     const activeSeriesId = f.series || (typeof window.SGCMS_ACTIVE_SERIES === 'string' ? window.SGCMS_ACTIVE_SERIES : (all[0] && all[0].series) || 'dominica-pilot');
     let series = all.filter(w => !w.series || w.series === activeSeriesId);
     if (!series.length) series = all;
+
+    const solarSuffix = lang === 'fa' ? ` · ${dSolar(d, TZ.kabul)}` : '';
+    const dateMainText = `${dLong(d, TZ.kabul)}${solarSuffix}`;
+    const featImg = f.image || webinarImg(f.session_no);
+    const featLangLabel = sessionLanguageLabel(f);
+    const seriesTagDisplay = fc.series_tag || t('list.seriesTag');
+    const seriesTitleDisplay = f.series_title || (activeSeriesId === 'dominica-pilot' ? t('list.seriesTitle') : (fc.series_tag || humanizeSeriesId(activeSeriesId)));
+    const seriesSubText = activeSeriesId === 'dominica-pilot'
+      ? `${t('list.seriesText')} ${t('list.seriesPrompt') || ''}`.trim()
+      : `${esc(seriesTagDisplay)} · ${t('list.seriesPrompt') || ''}`.trim();
+
     document.title = L().meta.title;
     return `
-    <section class="hero">
-      ${heroSlideshowHTML()}
-      <div class="container hero-inner">
-        <span class="eyebrow caps">${I.video}${esc(t('list.eyebrow'))}</span>
-        <h1 class="display h-xl" style="margin-top:14px">${esc(t('list.title'))}</h1>
-        <p class="hero-sub caps">${esc(t('list.sub'))}</p>
-        <p class="lede">${esc(t('list.lede'))}</p>
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[55vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 bg-neutral-950 border-b border-neutral-800 overflow-hidden pt-36 pb-24">
+      <div class="absolute inset-0 z-0">
+        ${HERO_BG_IMAGES.map((img, i) => `
+          <div class="hero-slide contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000${i === 0 ? ' is-active' : ''}"
+            style="background-image: linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('${imgRel(img)}');"></div>
+        `).join('')}
       </div>
-    </section>
+      <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/95 via-transparent to-neutral-950/60 z-0 pointer-events-none"></div>
 
-    <section class="feature"><div class="container">
-      <article class="feature-card">
-        <div class="feature-main">
-          ${isSeriesConcluded
-            ? `
-            <div class="btn-row" style="gap:8px;align-items:center">
-              <span class="eyebrow caps" style="color:var(--muted);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline-block;vertical-align:middle;margin-right:4px"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Series Completed · ${series.length} of ${series.length} Sessions Concluded</span>
-              <span class="badge" style="background:rgba(120,97,66,0.2);color:#C5A880;">All Sessions Finished</span>
-            </div>
-            <h2 class="display h-md on-light">${esc(fc.title || 'Webinar Series Concluded')}</h2>
-            <p>${esc(fc.excerpt || 'All scheduled sessions of this webinar series have ended. You can review session notes below or schedule a private consultation with our citizenship advisory team.')}</p>
-            <div class="chips">
-              <span class="chip">${I.checkCircle}Full Series Complete</span>
-              <span class="chip">${I.mic}${esc(t('common.lang'))}</span>
-              <span class="chip">${I.phone}Private Advisory Available</span>
-            </div>
-            <div class="btn-row">
-              <a class="btn btn--bronze font-bold" href="${SITE + prefix()}contact/"><i class="fa-solid fa-comments"></i> <span>Book Private Consultation</span></a>
-              <a class="btn btn--ghost" href="${pageUrl(f)}">${esc(t('list.details'))}${I.arrow}</a>
-            </div>
-            `
-            : `
-            <div class="btn-row" style="gap:8px;align-items:center">
-              <span class="eyebrow eyebrow--bronze caps">${I.spark}${esc(t('list.nextEyebrow'))} · ${esc(t('common.sessionN', { n: pad2(f.session_no) }))}</span>
-              ${statusBadge(f)}
-            </div>
-            <h2 class="display h-md on-light">${esc(fc.title)}</h2>
-            <p>${esc(fc.excerpt)}</p>
-            <div class="chips">
-              <span class="chip">${I.clock}${esc(t('common.min', { n: n(f.duration_min) }))}</span>
-              <span class="chip">${I.mic}${esc(t('common.lang'))}</span>
-              <span class="chip">${I.phone}${esc(t('list.noInstall'))}</span>
-              <span class="chip">${I.checkCircle}${esc(t('common.free'))}</span>
-              ${f.join_visibility === 'public' ? `<span class="chip">${I.link}${esc(t('status.publicLink'))}</span>` : ''}
-            </div>
-            <div class="btn-row">
-              ${st === 'held' ? `<span class="btn btn--soon btn--soon-light" style="border-color:rgba(239,68,68,0.3);color:#ef4444;background:rgba(239,68,68,0.08)" role="status"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline-block;vertical-align:middle;margin-right:4px"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>${esc(t('detail.heldTitle') || 'Session Ended')}</span>` : ''}
-              ${st === 'ready' ? `<a class="btn btn--bronze" href="${esc(f.join_url)}" data-join target="_blank" rel="noopener">${I.video}${esc(live ? (t('detail.joinNow') || 'Join Live Session Now') : (t('list.join') || 'Join Live Session'))}</a>` : ''}
-              ${st === 'soon' ? `<span class="btn btn--soon btn--soon-light" role="status">${I.clock}${esc(t('detail.linkSoon') || 'Link will be posted soon')}</span>` : ''}
-              ${f.registration_open && st !== 'held' ? `<a class="btn btn--bronze font-bold" href="${pageUrl(f)}#register" style="font-weight:700"><span>${esc(t('detail.registerNowBtn'))}</span><i class="fa-solid fa-arrow-right"></i></a>` : ''}
-              <a class="btn ${st === 'ready' || st === 'soon' || f.registration_open ? 'btn--ghost' : 'btn--bronze'}" href="${pageUrl(f)}">${esc(t('list.details'))}${I.arrow}</a>
-            </div>
-            `
-          }
+      <div class="relative z-10 max-w-4xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-900/80 border border-luxury-gold/40 text-luxury-gold text-[10px] uppercase font-bold tracking-[0.25em] shadow-lg">
+          <i class="fa-solid fa-video text-xs"></i> <span>${esc(t('list.eyebrow'))}</span>
         </div>
-        <aside class="feature-side">
-          ${isSeriesConcluded
-            ? `
-            <div style="background:rgba(120,97,66,0.12);border:1px solid rgba(120,97,66,0.3);border-radius:10px;padding:16px;">
-              <div class="side-label caps" style="color:#C5A880;font-weight:700;margin-bottom:6px;">Series Concluded</div>
-              <p style="font-size:12.5px;color:var(--muted);margin:0;line-height:1.45;">All scheduled sessions of this series have concluded. Stay tuned for our next citizenship series or speak directly with our licensed advisors.</p>
-            </div>
-            `
-            : `
-            <div><div class="side-label caps">${esc(t('list.whenTitle'))}</div>${dateLine(f)}</div>
-            ${st === 'held'
-              ? `<div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:10px;padding:12px 14px;margin:8px 0 14px"><div class="side-label caps" style="margin-bottom:4px;color:#ef4444;font-weight:700">${esc(t('detail.heldTitle') || 'Session Ended')}</div><p style="font-size:12px;opacity:0.85;margin:0;line-height:1.4">${esc(t('detail.heldText') || 'This session has concluded.')}</p></div>`
-              : (live
-                  ? `<div><span class="badge badge--live"><span class="dot"></span>${esc(t('detail.liveBanner'))}</span></div>`
-                  : `<div><div class="side-label caps" style="margin-bottom:10px">${esc(t('list.startsIn'))}</div>${countdownHTML(f)}</div>`
-                )
-            }
-            ${tzHTML(f)}
-            `
-          }
-        </aside>
-      </article>
-    </div></section>
-
-    <section class="section section--navy" style="margin-top:96px">
-      <div class="container">
-        <div class="section-head center">
-          <span class="eyebrow caps">${I.spark}${esc(fc.series_tag || t('list.seriesTag'))}</span>
-          <h2 class="display h-lg">${t('list.upTitle')}</h2>
-        </div>
-        <div class="series-card">
-          <div class="series-top">
-            <div class="series-id"><div class="series-icon">${I.passport}</div>
-              <div><span class="series-tag caps">${esc(fc.series_tag || t('list.seriesTag'))}</span><h3 class="display h-sm">${esc(t('list.seriesTitle'))}</h3></div></div>
-            <span class="badge badge--gold caps">${esc(t('common.free'))} · ${esc(t('common.online'))}</span>
-          </div>
-          <p>${esc(t('list.seriesText'))}</p>
-          ${series.map(w => sessionRow(w)).join('')}
+        <h1 class="font-serif text-white font-normal tracking-tight drop-shadow-xl text-5xl sm:text-7xl md:text-8xl py-1 sm:py-2">
+          <span class="contact-hero-glow font-serif text-5xl sm:text-7xl md:text-8xl">${esc(t('list.title'))}</span>
+        </h1>
+        <p class="founder-hero-subtitle font-serif text-base sm:text-xl text-neutral-300 italic font-normal mt-2 sm:mt-3">
+          ${esc(t('list.heroSub') || t('list.sub'))}
+        </p>
+        <p class="founder-hero-desc text-xs sm:text-sm text-neutral-300 font-light max-w-2xl mx-auto leading-relaxed pt-2">
+          ${esc(t('list.lede'))}
+        </p>
+        <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" data-scroll-target="next-session"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900/85 border border-luxury-gold/50 text-luxury-gold text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-luxury-gold hover:text-neutral-950 transition-all duration-300 shadow-lg cursor-pointer">
+            <span>${esc(t('list.nextSessionBtn') || t('list.nextEyebrow'))}</span> <i class="fa-solid fa-arrow-down text-xs"></i>
+          </button>
+          <button type="button" data-scroll-target="upcoming-sessions"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/15 text-neutral-200 text-[11px] font-bold uppercase tracking-[0.22em] hover:border-luxury-gold hover:text-luxury-gold transition-all duration-300 shadow-lg cursor-pointer">
+            <span>${esc(t('list.allSessionsBtn') || 'View Series')}</span> <i class="fa-solid fa-calendar-days text-xs"></i>
+          </button>
         </div>
       </div>
     </section>
 
-    <section class="section section--sand how-to-join-sec timeline-section relative overflow-hidden">
-      <div class="timeline-logo-bg pointer-events-none select-none" aria-hidden="true">
-        <img src="${LOGO}" alt="" class="w-full h-auto">
+    <!-- SECTION 1: FEATURED NEXT LIVE SESSION -->
+    <section class="py-20 px-4 sm:px-6 bg-white border-b border-neutral-200/60 scroll-mt-24" id="next-session">
+      <div class="max-w-7xl mx-auto">
+        <article class="relative rounded-[2.5rem] overflow-hidden border border-white/10 bg-[#070E1A] shadow-2xl p-8 sm:p-12 lg:p-14 neon-card-hover group">
+          <div class="absolute inset-0 bg-cover bg-center opacity-25 transition-transform duration-700 group-hover:scale-105 pointer-events-none"
+            style="background-image: url('${esc(featImg)}');"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#050B14]/98 via-[#070E1A]/92 to-[#050B14]/80 pointer-events-none"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left Column -->
+            <div class="lg:col-span-7 space-y-6 text-left rtl:text-right">
+              ${isSeriesConcluded
+                ? `
+                <div class="flex flex-wrap items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-luxury-gold/20 text-luxury-gold border border-luxury-gold/40 flex items-center justify-center text-sm shadow-md icon-hover-box">
+                    <i class="fa-regular fa-clock"></i>
+                  </div>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-luxury-gold">
+                    ${esc(t('list.concludedEyebrow', { n: n(series.length), total: n(series.length) }))}
+                  </span>
+                  <span class="px-3.5 py-1 rounded-full border border-luxury-gold/40 bg-luxury-gold/15 text-luxury-gold text-[10px] font-bold uppercase tracking-widest">
+                    ${esc(t('list.concludedBadge'))}
+                  </span>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl xl:text-5xl font-bold text-white leading-tight">
+                  ${splitEditorialTitle(fc.title || t('list.concludedTitle'))}
+                </h2>
+                <div class="w-16 h-[2px] bg-[#C5A880]"></div>
+                <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-2xl">
+                  ${esc(fc.excerpt || t('list.concludedDesc'))}
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                  <div class="about-feature-box px-3.5 py-3 rounded-xl backdrop-blur-md flex items-center gap-2.5">
+                    <div class="feature-icon-pill w-8 h-8 rounded-lg bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-circle-check"></i></div>
+                    <span class="text-xs text-white font-medium">${esc(t('list.concludedCompleteChip'))}</span>
+                  </div>
+                  <div class="about-feature-box px-3.5 py-3 rounded-xl backdrop-blur-md flex items-center gap-2.5">
+                    <div class="feature-icon-pill w-8 h-8 rounded-lg bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-microphone"></i></div>
+                    <span class="text-xs text-white font-medium">${esc(featLangLabel)}</span>
+                  </div>
+                  <div class="about-feature-box px-3.5 py-3 rounded-xl backdrop-blur-md flex items-center gap-2.5">
+                    <div class="feature-icon-pill w-8 h-8 rounded-lg bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-headset"></i></div>
+                    <span class="text-xs text-white font-medium">${esc(t('list.concludedAdvisoryChip'))}</span>
+                  </div>
+                </div>
+                <div class="pt-2 flex flex-wrap items-center gap-4">
+                  <a href="${SITE + prefix()}contact/"
+                    class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#786142] text-white text-xs font-bold uppercase tracking-widest hover:bg-luxury-gold transition duration-300 shadow-xl cursor-pointer">
+                    <i class="fa-solid fa-comments text-xs"></i>
+                    <span>${esc(t('list.concludedConsultBtn'))}</span>
+                  </a>
+                  <a href="${pageUrl(f)}"
+                    class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/5 border border-white/20 text-white text-xs font-bold uppercase tracking-widest hover:border-luxury-gold hover:text-luxury-gold transition duration-300 cursor-pointer">
+                    <span>${esc(t('list.details'))}</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs rtl-flip"></i>
+                  </a>
+                </div>
+                `
+                : `
+                <div class="flex flex-wrap items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-luxury-gold/20 text-luxury-gold border border-luxury-gold/40 flex items-center justify-center text-sm shadow-md icon-hover-box">
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-luxury-gold">
+                    ${esc(t('list.nextEyebrow'))} · ${esc(t('common.sessionN', { n: pad2(f.session_no) }))}
+                  </span>
+                  ${eventStatusPill(f, true)}
+                </div>
+
+                <h2 class="font-serif text-3xl sm:text-4xl xl:text-5xl font-bold text-white leading-tight">
+                  ${splitEditorialTitle(fc.title)}
+                </h2>
+
+                <div class="w-16 h-[2px] bg-[#C5A880]"></div>
+
+                <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-2xl">
+                  ${esc(fc.excerpt)}
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                  <div class="about-feature-box px-3.5 py-3 rounded-xl backdrop-blur-md flex items-center gap-2.5">
+                    <div class="feature-icon-pill w-8 h-8 rounded-lg bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-xs shrink-0">
+                      <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <span class="text-xs text-white font-medium">${esc(t('common.min', { n: n(f.duration_min) }))}</span>
+                  </div>
+                  <div class="about-feature-box px-3.5 py-3 rounded-xl backdrop-blur-md flex items-center gap-2.5">
+                    <div class="feature-icon-pill w-8 h-8 rounded-lg bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-xs shrink-0">
+                      <i class="fa-solid fa-microphone"></i>
+                    </div>
+                    <span class="text-xs text-white font-medium">${esc(featLangLabel)}</span>
+                  </div>
+                  <div class="about-feature-box px-3.5 py-3 rounded-xl backdrop-blur-md flex items-center gap-2.5">
+                    <div class="feature-icon-pill w-8 h-8 rounded-lg bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-xs shrink-0">
+                      <i class="fa-solid fa-mobile-screen"></i>
+                    </div>
+                    <span class="text-xs text-white font-medium">${esc(t('list.noInstall'))}</span>
+                  </div>
+                  <div class="about-feature-box px-3.5 py-3 rounded-xl backdrop-blur-md flex items-center gap-2.5">
+                    <div class="feature-icon-pill w-8 h-8 rounded-lg bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-xs shrink-0">
+                      <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <span class="text-xs text-white font-medium">${esc(t('common.free'))}</span>
+                  </div>
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center gap-4">
+                  ${st === 'ready' ? `<a href="${esc(f.join_url)}" data-join target="_blank" rel="noopener"
+                    class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-emerald-600 text-white text-xs font-bold uppercase tracking-widest hover:bg-emerald-500 transition duration-300 shadow-xl cursor-pointer">
+                    <i class="fa-solid fa-video text-xs"></i>
+                    <span>${esc(live ? (t('detail.joinNow') || t('list.join')) : t('list.join'))}</span>
+                  </a>` : ''}
+                  ${st === 'soon' && !f.registration_open ? `<span class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/5 border border-dashed border-luxury-gold/50 text-luxury-gold text-xs font-bold uppercase tracking-wider" role="status">
+                    <i class="fa-regular fa-clock"></i><span>${esc(t('detail.linkSoon'))}</span>
+                  </span>` : ''}
+                  ${st === 'held' ? `<span class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-red-500/10 border border-red-400/35 text-red-300 text-xs font-bold uppercase tracking-wider" role="status">
+                    <i class="fa-regular fa-circle-xmark"></i><span>${esc(t('detail.heldTitle'))}</span>
+                  </span>` : ''}
+                  ${st === 'cancelled' || st === 'postponed' ? `<span class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl ${st === 'cancelled' ? 'bg-red-500/10 border border-red-400/35 text-red-300' : 'bg-amber-500/10 border border-amber-400/35 text-amber-200'} text-xs font-bold uppercase tracking-wider" role="status">
+                    <i class="fa-solid ${st === 'cancelled' ? 'fa-ban' : 'fa-clock'}"></i><span>${esc(t('status.' + st))}</span>
+                  </span>` : ''}
+                  ${f.registration_open && st !== 'held' && st !== 'cancelled' && st !== 'postponed' ? `<a href="${pageUrl(f)}#register"
+                    class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#786142] text-white text-xs font-bold uppercase tracking-widest hover:bg-luxury-gold transition duration-300 shadow-xl cursor-pointer">
+                    <span>${esc(t('detail.registerNowBtn'))}</span>
+                    <i class="fa-solid fa-arrow-right text-xs rtl-flip"></i>
+                  </a>` : ''}
+                  <a href="${pageUrl(f)}"
+                    class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/5 border border-white/20 text-white text-xs font-bold uppercase tracking-widest hover:border-luxury-gold hover:text-luxury-gold transition duration-300 cursor-pointer">
+                    <span>${esc(t('list.details'))}</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs rtl-flip"></i>
+                  </a>
+                </div>
+                `
+              }
+            </div>
+
+            <!-- Right Column: Date, Countdown & Timezones Panel -->
+            <div class="lg:col-span-5">
+              <div class="about-feature-box event-schedule-panel p-6 sm:p-8 rounded-3xl backdrop-blur-md space-y-6 text-left rtl:text-right">
+                ${isSeriesConcluded
+                  ? `
+                  <div class="space-y-3">
+                    <span class="block text-[9px] uppercase font-bold tracking-[0.25em] text-luxury-gold">${esc(t('list.concludedSideTitle'))}</span>
+                    <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">${esc(t('list.concludedSideDesc'))}</p>
+                  </div>
+                  `
+                  : `
+                  <div class="border-b border-white/10 pb-4 space-y-1">
+                    <span class="block text-[9px] uppercase font-bold tracking-[0.25em] text-luxury-gold">${esc(t('list.whenTitle'))}</span>
+                    <p class="font-serif text-xl sm:text-2xl font-bold text-white">${esc(dateMainText)}</p>
+                    <p class="text-xs text-neutral-400 font-light">${esc(t('list.liveWebinarDesc'))}</p>
+                  </div>
+                  ${st === 'cancelled' || st === 'postponed'
+                    ? `<div class="rounded-xl ${st === 'cancelled' ? 'bg-red-500/10 border border-red-400/30' : 'bg-amber-500/10 border border-amber-400/30'} p-4 space-y-1">
+                        <span class="block text-[10px] font-bold uppercase tracking-widest ${st === 'cancelled' ? 'text-red-300' : 'text-amber-300'}">${esc(t('status.' + st))}</span>
+                        <p class="text-xs text-neutral-300 leading-relaxed">${esc(t('status.' + st + 'Note') || '')}</p>
+                      </div>`
+                    : st === 'held'
+                      ? `<div class="rounded-xl bg-red-500/10 border border-red-400/30 p-4 space-y-1">
+                          <span class="block text-[10px] font-bold uppercase tracking-widest text-red-300">${esc(t('detail.heldTitle'))}</span>
+                          <p class="text-xs text-neutral-300 leading-relaxed">${esc(t('detail.heldText'))}</p>
+                        </div>`
+                      : (live
+                          ? `<div class="rounded-xl bg-red-500/15 border border-red-400/40 p-4 flex items-center gap-3">
+                              <span class="w-3 h-3 rounded-full bg-red-400 animate-pulse shrink-0"></span>
+                              <span class="text-xs font-bold uppercase tracking-widest text-white">${esc(t('detail.liveBanner'))}</span>
+                            </div>`
+                          : `<div class="space-y-2.5">
+                              <span class="block text-[9px] uppercase font-bold tracking-[0.25em] text-luxury-gold">${esc(t('list.startsIn'))}</span>
+                              ${renderListCountdown(f)}
+                            </div>`
+                        )
+                  }
+                  ${st === 'cancelled' || st === 'postponed' ? '' : renderListTimezones(f)}
+                  `
+                }
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
-      <div class="container relative z-10">
-        <div class="section-head section-head--centered mb-12">
-          <span class="eyebrow caps"><i class="fa-regular fa-clock text-[10px]"></i> <span>${esc(t('list.timelineEyebrow') || 'TIMELINE')}</span></span>
-          <h2 class="display h-lg on-light">${t('list.howTitle')}</h2>
-          <div class="section-gold-line"></div>
-          <p class="section-sub">${esc(t('list.howSub'))}</p>
+    </section>
+
+    <!-- SECTION 2: UPCOMING SESSIONS (HOVER/TAP EXPAND ACCORDION CARDS) -->
+    <section class="py-24 px-6 bg-[#050B14] border-b border-neutral-800 scroll-mt-24" id="upcoming-sessions">
+      <div class="max-w-6xl mx-auto space-y-12">
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <span class="text-xs font-bold uppercase tracking-[0.3em] text-[#C5A880] flex items-center justify-center gap-2">
+            <i class="fa-solid fa-sparkles text-[10px]"></i>
+            <span>${esc(seriesTagDisplay)}</span>
+          </span>
+          <h2 class="font-serif text-3xl md:text-5xl font-bold text-white leading-tight">
+            ${renderEmHeading(t('list.upTitle'), 'dark')}
+          </h2>
+          <div class="w-16 h-[2px] bg-[#C5A880] mx-auto mt-2"></div>
+          <p class="text-xs md:text-sm text-neutral-400 font-light leading-relaxed">
+            ${esc(seriesSubText)}
+          </p>
         </div>
 
-        <div class="timeline-track" id="timeline-track">
-          <!-- Central Track Line -->
-          <div class="timeline-central-line"></div>
+        <div class="max-w-5xl mx-auto rounded-2xl bg-[#091222] border border-luxury-gold/30 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-luxury-gold/15 border border-luxury-gold/40 text-luxury-gold flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-passport"></i>
+            </div>
+            <div class="text-left rtl:text-right">
+              <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-luxury-gold">${esc(seriesTagDisplay)}</span>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-white">${esc(seriesTitleDisplay)}</h3>
+            </div>
+          </div>
+          <span class="px-4 py-1.5 rounded-full bg-luxury-gold/15 border border-luxury-gold/40 text-luxury-gold text-[10px] font-bold uppercase tracking-widest shrink-0">
+            ${esc(t('common.free'))} · ${esc(t('common.online'))} · ${esc(featLangLabel)}
+          </span>
+        </div>
 
-          <!-- Animated Central Floating Tracker Card -->
-          <div id="central-passport-node">
-            <div class="timeline-node-card">
-              <div class="timeline-node-icon"><i class="fa-solid fa-play"></i></div>
-              <span class="timeline-node-badge">${esc(lang === 'zh' ? '直播' : (lang === 'ar' ? 'مباشر' : (lang === 'fa' ? 'زنده' : 'LIVE')))}</span>
+        <div class="space-y-4 max-w-5xl mx-auto" id="sessions-accordion-container">
+          ${series.map((w, idx) => sessionAccordionCard(w, idx)).join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HOW TO JOIN LIVE (SCROLL-SYNCED TIMELINE + PRIVACY STRIP) -->
+    <section class="py-24 px-6 bg-[#FAF6EE] relative overflow-hidden border-b border-neutral-200/60 scroll-mt-36" id="sec-timeline">
+      <div class="absolute inset-0 opacity-10 pointer-events-none bg-no-repeat bg-center bg-contain"
+        style="background-image: url('${imgRel('World_map_-_low_resolution.svg')}'); filter: sepia(0.2) contrast(0.8);"></div>
+
+      <div class="max-w-5xl mx-auto space-y-16 relative z-10">
+        <div class="text-center space-y-4 relative">
+          <span class="text-xs font-bold uppercase tracking-[0.3em] text-luxury-gold flex items-center justify-center gap-2">
+            <i class="fa-regular fa-clock"></i> <span>${esc(t('list.howItWorksBadge') || t('list.timelineEyebrow'))}</span>
+          </span>
+          <h2 class="font-serif text-3xl md:text-5xl font-bold text-neutral-900 leading-tight">
+            ${renderEmHeading(t('list.howTitle'), 'light')}
+          </h2>
+          <div class="w-16 h-[2px] bg-[#C5A880] mx-auto"></div>
+          <p class="text-xs md:text-sm text-neutral-600 font-light max-w-xl mx-auto leading-relaxed">
+            ${esc(t('list.howSub'))}
+          </p>
+        </div>
+
+        <div class="relative pt-8 pb-12" id="timeline-track">
+          <div id="timeline-central-line" class="absolute left-1/2 top-0 w-[2px] bg-[#786142]/30 transform -translate-x-1/2 block"></div>
+
+          <div class="flex absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 transition-all duration-150 ease-out pointer-events-none items-center justify-center top-0"
+            id="central-passport-node">
+            <div class="w-12 h-12 rounded-full overflow-hidden shadow-2xl border-2 border-amber-400 bg-neutral-900 ring-4 ring-amber-400/30 flex items-center justify-center text-luxury-gold text-base">
+              <i class="fa-solid fa-play ms-0.5"></i>
             </div>
           </div>
 
-          <!-- Steps 1 to 4 -->
-          <div class="timeline-steps-list">
+          <div class="space-y-24 relative z-10">
             ${t('list.steps').map((s, i) => {
               const stepNum = i + 1;
               const isOdd = (stepNum % 2 !== 0);
               const stepTips = t('list.stepTips') || [];
               const tipText = stepTips[i] || '';
               const stepPrefix = t('list.stepPrefix') || 'STEP';
+              const stepLabel = lang === 'zh' ? `${stepPrefix} ${pad2(stepNum)} 步` : `${stepPrefix} ${pad2(stepNum)}`;
+              const contentHtml = `
+                <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block">${esc(stepLabel)}</span>
+                <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight">${esc(s.t)}</h4>
+                <p class="text-[11px] sm:text-sm text-neutral-600 font-light leading-relaxed">${esc(s.d)}</p>`;
+              const tipHtml = `<p class="text-[11px] sm:text-xs text-neutral-500 font-light italic leading-relaxed">${esc(tipText)}</p>`;
 
               return `
-                <div class="timeline-step" data-step="${stepNum}">
-                  <!-- Left Side -->
-                  <div class="timeline-side timeline-side-left">
-                    ${isOdd ? `
-                      <div class="timeline-step-content">
-                        <span class="timeline-step-kicker">${esc(stepPrefix)} ${pad2(stepNum)}</span>
-                        <h4 class="timeline-step-title">${esc(s.t)}</h4>
-                        <p class="timeline-step-desc">${esc(s.d)}</p>
-                      </div>
-                    ` : `
-                      <div class="timeline-step-tip">
-                        <p class="timeline-step-note">${esc(tipText)}</p>
-                      </div>
-                    `}
+                <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="${stepNum}">
+                  <div class="col-span-5 text-right rtl:text-left pe-2 sm:pe-10 space-y-1.5 sm:space-y-2">
+                    ${isOdd ? contentHtml : tipHtml}
                   </div>
-
-                  <!-- Center Badge -->
-                  <div class="timeline-side-center">
-                    <div class="step-badge" id="step-badge-${stepNum}" data-badge="${stepNum}">
-                      <span>${stepNum}</span>
-                    </div>
+                  <div class="col-span-2 flex justify-center relative">
+                    <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300" id="step-badge-${stepNum}" data-badge="${stepNum}">${n(stepNum)}</div>
                   </div>
-
-                  <!-- Right Side -->
-                  <div class="timeline-side-right">
-                    ${!isOdd ? `
-                      <div class="timeline-step-content">
-                        <span class="timeline-step-kicker">${esc(stepPrefix)} ${pad2(stepNum)}</span>
-                        <h4 class="timeline-step-title">${esc(s.t)}</h4>
-                        <p class="timeline-step-desc">${esc(s.d)}</p>
-                      </div>
-                    ` : `
-                      <div class="timeline-step-tip">
-                        <p class="timeline-step-note">${esc(tipText)}</p>
-                      </div>
-                    `}
+                  <div class="col-span-5 ps-2 sm:ps-10 space-y-1.5 sm:space-y-2 text-left rtl:text-right">
+                    ${isOdd ? tipHtml : contentHtml}
                   </div>
-                </div>
-              `;
+                </div>`;
             }).join('')}
-          </div>
 
-          <!-- Step 5: Final Milestone (Checkmark Badge & Celebration) -->
-          <div class="timeline-step timeline-step-5" data-step="5">
-            <div class="timeline-side-center">
-              <div class="step-badge step-badge--final" id="step-badge-5" data-badge="5">
-                <i class="fa-solid fa-check"></i>
+            <!-- STEP 5: Final Milestone -->
+            <div class="timeline-step grid grid-cols-12 gap-8 items-center relative" data-step="5">
+              <div class="col-span-12 flex flex-col items-center justify-center text-center pt-4 sm:pt-6">
+                <div id="final-check-badge" class="step-badge w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-lg sm:text-2xl flex items-center justify-center shadow-2xl z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-500">✓</div>
+                <div class="mt-4 sm:mt-6 space-y-2 sm:space-y-2.5">
+                  <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.3em] text-neutral-500 block transition-colors duration-300"
+                    id="congrats-label">${esc(t('list.finalKicker'))}</span>
+                  <h4 class="font-serif text-lg sm:text-3xl font-bold text-neutral-900">${esc(t('list.finalTitle'))}</h4>
+                  <p class="text-[11px] sm:text-sm text-neutral-600 font-light max-w-lg mx-auto px-4 leading-relaxed">${esc(t('list.finalDesc'))}</p>
+                </div>
               </div>
-            </div>
-            <div class="timeline-final-content">
-              <span class="timeline-final-kicker text-neutral-500" id="congrats-label">${esc(t('list.finalKicker') || 'JOIN OUR NEXT LIVE SESSION')}</span>
-              <h3 class="timeline-final-title">${esc(t('list.finalTitle') || "You're All Set to Experience Sharif Group Live!")}</h3>
-              <p class="timeline-final-desc">${esc(t('list.finalDesc') || "Enjoy direct access to licensed immigration lawyers, bespoke investment advisory, and live Q&A in your preferred language.")}</p>
             </div>
           </div>
         </div>
 
-        <div class="privacy-strip mt-16">
-          <div class="privacy-strip-ico"><i class="fa-solid fa-shield-halved"></i></div>
-          <div>
-            <h3>${esc(t('list.privacyTitle'))}</h3>
-            <p>${esc(t('list.privacyText'))}</p>
+        <!-- Privacy Protection Strip (Dark Navy Luxury Card) -->
+        <div class="max-w-4xl mx-auto rounded-3xl bg-[#070E1A] border border-luxury-gold/30 p-6 sm:p-8 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center gap-5 neon-card-hover group">
+          <div class="w-14 h-14 rounded-2xl bg-luxury-gold/15 border border-luxury-gold/40 text-luxury-gold flex items-center justify-center text-2xl shrink-0 icon-hover-box">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div class="space-y-1 text-left rtl:text-right">
+            <span class="block text-[9px] uppercase font-bold tracking-[0.25em] text-luxury-gold">${esc(t('list.privacyBadge') || '100% ANONYMOUS PARTICIPATION')}</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">${esc(t('list.privacyTitle'))}</h3>
+            <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">${esc(t('list.privacyText'))}</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--cream section--tight"><div class="container">${ctaBand()}</div></section>`;
+    <!-- SECTION 4: PRIVATE CONSULTATION CTA BAND -->
+    <section class="py-20 px-6 bg-white relative overflow-hidden">
+      <div class="max-w-6xl mx-auto">
+        <div class="rounded-[2.5rem] bg-gradient-to-r from-[#050B14] via-[#0B1528] to-[#050B14] border border-luxury-gold/35 p-8 sm:p-12 md:p-14 shadow-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 neon-card-hover group">
+          <div class="space-y-3 max-w-2xl text-left rtl:text-right">
+            <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-luxury-gold flex items-center gap-2">
+              <i class="fa-solid fa-headset"></i>
+              <span>${esc(t('list.ctaBadge') || 'PRIVATE 1-ON-1 ADVISORY')}</span>
+            </span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
+              ${t('list.ctaTitlePrefix') && t('list.ctaTitleAccent')
+                ? `${esc(t('list.ctaTitlePrefix'))} <span class="italic text-[#C5A880] font-serif font-normal">${esc(t('list.ctaTitleAccent'))}</span>`
+                : esc(t('list.ctaTitle'))}
+            </h2>
+            <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">${esc(t('list.ctaText'))}</p>
+          </div>
+          <div class="shrink-0">
+            <a href="${SITE + prefix()}contact/"
+              class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#786142] hover:bg-luxury-gold text-white text-xs font-bold uppercase tracking-widest transition duration-300 shadow-xl cursor-pointer">
+              <span>${esc(t('list.ctaBtn'))}</span>
+              <i class="fa-solid fa-arrow-right text-xs rtl-flip"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function sessionAccordionCard(w, idx) {
+    const c = C(w), d = startOf(w), st = linkState(w);
+    const live = w.event_status === 'live';
+    const imgSrc = w.image || webinarImg(w.session_no);
+    const titleStr = c.title || ('Session ' + w.session_no);
+    const sessionLang = sessionLanguageLabel(w);
+    const eyebrowDate = `${t('common.sessionN', { n: pad2(w.session_no) })} · ${dShort(d, TZ.kabul)} · ${tm(d, TZ.kabul)} ${t('tz.kabul')}`;
+    const cardId = `session-scope-${w.session_no || (idx + 1)}`;
+
+    return `
+    <article class="session-scope-item session-accordion-card relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer"
+      id="${esc(cardId)}" data-session-no="${esc(w.session_no || (idx + 1))}" tabindex="0" aria-expanded="false" aria-label="${esc(titleStr)}">
+      <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+        style="background-image: url('${esc(imgSrc)}');"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none"></div>
+      <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center font-serif font-bold text-xl shrink-0 transition-all duration-500 shadow-md">
+              <span>${pad2(w.session_no)}</span>
+            </div>
+            <div class="text-left rtl:text-right min-w-0">
+              <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1">${esc(eyebrowDate)}</span>
+              <h3 class="font-serif italic font-normal text-xl sm:text-2xl md:text-3xl text-white tracking-wide leading-tight">${esc(titleStr)}</h3>
+            </div>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 shrink-0">
+            ${eventStatusPill(w, false)}
+          </div>
+        </div>
+
+        <div class="service-details grid transition-all duration-500 ease-in-out">
+          <div class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-4">
+                <div class="relative rounded-2xl overflow-hidden border border-white/15 aspect-video bg-neutral-900">
+                  <img src="${esc(imgSrc)}" alt="${esc(titleStr)}" class="w-full h-full object-cover" loading="lazy" />
+                  <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                    <span class="w-10 h-10 rounded-full bg-luxury-gold text-white flex items-center justify-center text-xs shadow-lg">
+                      <i class="fa-solid fa-play ms-0.5"></i>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-8 space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+                <p>${esc(c.excerpt || '')}</p>
+                <div class="flex flex-wrap items-center gap-4 text-[11px] text-luxury-gold font-medium">
+                  <span><i class="fa-regular fa-calendar-check me-1.5"></i>${esc(dShort(d, TZ.kabul))} · ${tm(d, TZ.kabul)} ${esc(t('tz.kabul'))}</span>
+                  <span><i class="fa-regular fa-clock me-1.5"></i>${esc(t('common.min', { n: n(w.duration_min) }))}</span>
+                  <span><i class="fa-solid fa-microphone me-1.5"></i>${esc(sessionLang)}</span>
+                </div>
+                <div class="pt-1 flex flex-wrap gap-3">
+                  ${st === 'ready' ? `<a href="${esc(w.join_url)}" data-join target="_blank" rel="noopener"
+                    class="px-5 py-2.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold uppercase tracking-wider hover:bg-emerald-500 transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-video text-[10px]"></i>
+                    <span>${esc(live ? (t('detail.joinNow') || t('list.join')) : t('list.join'))}</span>
+                  </a>` : ''}
+                  ${w.registration_open && st !== 'held' ? `<a href="${pageUrl(w)}#register"
+                    class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                    <span>${esc(t('detail.registerNowBtn'))}</span>
+                    <i class="fa-solid fa-arrow-right text-[10px] rtl-flip"></i>
+                  </a>` : ''}
+                  <a href="${pageUrl(w)}"
+                    class="${w.registration_open && st !== 'held' ? 'px-5 py-2.5 rounded-full bg-white/10 text-white text-[11px] font-bold uppercase tracking-wider hover:bg-white/20 transition-all inline-flex items-center gap-2 cursor-pointer' : 'px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer'}">
+                    <span>${esc(t('list.details'))}</span>
+                    <i class="fa-solid fa-arrow-right text-[10px] rtl-flip"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function bindSessionAccordions() {
+    const accWrap = $('#sessions-accordion-container');
+    if (!accWrap) return;
+    const cards = $$('.session-accordion-card', accWrap);
+    if (!cards.length) return;
+
+    const activateCard = (target) => {
+      cards.forEach(c => {
+        const active = c === target;
+        c.classList.toggle('is-active', active);
+        c.setAttribute('aria-expanded', active ? 'true' : 'false');
+      });
+    };
+    const deactivateCard = (card) => {
+      if (!card) return;
+      card.classList.remove('is-active');
+      card.setAttribute('aria-expanded', 'false');
+    };
+    const deactivateAll = () => cards.forEach(deactivateCard);
+
+    if (accWrap.dataset.bound !== '1') {
+      accWrap.dataset.bound = '1';
+      accWrap.addEventListener('mouseleave', deactivateAll);
+    }
+
+    cards.forEach(card => {
+      if (card.dataset.bound === '1') return;
+      card.dataset.bound = '1';
+      card.addEventListener('mouseenter', () => {
+        if ((window.innerWidth || 1024) >= 768) {
+          activateCard(card);
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        if ((window.innerWidth || 1024) >= 768) {
+          deactivateCard(card);
+        }
+      });
+      card.addEventListener('click', e => {
+        if (e.target.closest('a, button')) return;
+        const wasActive = card.classList.contains('is-active');
+        if (wasActive) deactivateCard(card);
+        else activateCard(card);
+      });
+      card.addEventListener('keydown', e => {
+        if (e.target.closest('a, button')) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const wasActive = card.classList.contains('is-active');
+          if (wasActive) deactivateCard(card);
+          else activateCard(card);
+        }
+      });
+    });
+  }
+
+  function bindHeroScrollButtons() {
+    $$('[data-scroll-target]').forEach(btn => {
+      if (btn.dataset.scrollBound === '1') return;
+      btn.dataset.scrollBound = '1';
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.scrollTarget);
+        if (target) {
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
   }
   function sessionRow(w) {
     const c = C(w), d = startOf(w);
@@ -2058,7 +2520,7 @@
           <span>${I.globe} <span>${esc(t('common.lang'))}</span></span>
           <span>${I.checkCircle} <span>${esc(t('common.free'))} · ${esc(t('common.min', { n: n(w.duration_min) }))}</span></span>
         </div>
-        ${w.registration_open && w.event_status !== 'ended' ? `
+        ${w.registration_open && w.event_status !== 'ended' && w.event_status !== 'cancelled' && w.event_status !== 'postponed' ? `
         <div class="hero-actions">
           <a class="hero-reg-btn" href="#register">
             <span>${esc(t('detail.registerNowBtn'))}</span>
@@ -2100,31 +2562,31 @@
     <section class="section section--cream section--tight"><div class="container">${ctaBand()}</div></section>`;
   }
   function joinCard(w) {
-    const st = linkState(w), live = w.event_status === 'live', held = st === 'held';
+    const st = linkState(w), live = w.event_status === 'live', held = st === 'held', inactive = held || st === 'cancelled' || st === 'postponed';
     return `<div class="card card--dark join-card-luxury">
-      <div class="join-head">${statusBadge(w)}${w.join_visibility === 'public' && !held ? `<span class="badge badge--gold"><i class="fa-solid fa-link" style="font-size:11px"></i>${esc(t('status.publicLink'))}</span>` : ''}</div>
-      ${held ? '' : `<h3 class="join-card-title">${esc(t('detail.joinTitle'))}</h3>`}
-      ${held ? '' : `<p class="sub">${esc(w.join_visibility === 'public' ? t('detail.joinPublic') : t('form.subPrivate'))}</p>`}
+      <div class="join-head">${statusBadge(w)}${w.join_visibility === 'public' && !inactive ? `<span class="badge badge--gold"><i class="fa-solid fa-link" style="font-size:11px"></i>${esc(t('status.publicLink'))}</span>` : ''}</div>
+      ${inactive ? '' : `<h3 class="join-card-title">${esc(t('detail.joinTitle'))}</h3>`}
+      ${inactive ? '' : `<p class="sub">${esc(w.join_visibility === 'public' ? t('detail.joinPublic') : t('form.subPrivate'))}</p>`}
       <div style="margin-bottom:18px">${dateLine(w)}</div>
-      ${live || held ? '' : `<div style="margin-bottom:18px">${countdownHTML(w)}</div>`}
-      ${held ? '' : `<div style="margin-bottom:20px">${tzHTML(w)}</div>`}
+      ${live || inactive ? '' : `<div style="margin-bottom:18px">${countdownHTML(w)}</div>`}
+      ${inactive ? '' : `<div style="margin-bottom:20px">${tzHTML(w)}</div>`}
       ${joinAction(w)}
-      ${w.registration_open && !held ? `<a class="join-reg-btn" href="#register">
+      ${w.registration_open && !inactive ? `<a class="join-reg-btn" href="#register">
         <i class="fa-solid fa-pen-to-square"></i>
         <span>${esc(t('detail.registerNowBtn'))}</span>
         <i class="fa-solid fa-arrow-down" style="font-size:12px;"></i>
       </a>` : ''}
-      ${held ? `<a class="btn btn--bronze btn--block" style="margin-top:16px" href="${SITE + prefix()}contact/"><span>${esc(t('detail.consultBtn'))}</span><i class="fa-solid fa-arrow-right"></i></a>` : `<div class="mini-links">
+      ${inactive ? `<a class="btn btn--bronze btn--block" style="margin-top:16px" href="${SITE + prefix()}contact/"><span>${esc(t('detail.consultBtn'))}</span><i class="fa-solid fa-arrow-right"></i></a>` : `<div class="mini-links">
         ${st === 'ready' ? `<button class="btn btn--ghost-light btn--sm" type="button" data-copy="${esc(w.join_url)}"><i class="fa-regular fa-copy"></i><span>${esc(t('common.copy'))}</span></button>` : ''}
         <button class="btn btn--ghost-light btn--sm" type="button" data-ics="${w.id}"><i class="fa-regular fa-calendar-plus"></i><span>${esc(t('detail.addCal'))}</span></button>
         <a class="btn btn--ghost-light btn--sm" href="${waShare(w)}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>${esc(t('detail.shareWa'))}</span></a>
       </div>`}
-      ${w.registration_open && st !== 'locked' && !held ? `<p class="note"><i class="fa-brands fa-whatsapp text-emerald-400"></i><a href="#register" style="text-decoration:underline;text-underline-offset:3px">${esc(t('list.remind'))}</a></p>` : ''}
+      ${w.registration_open && st !== 'locked' && !inactive ? `<p class="note"><i class="fa-brands fa-whatsapp text-emerald-400"></i><a href="#register" style="text-decoration:underline;text-underline-offset:3px">${esc(t('list.remind'))}</a></p>` : ''}
     </div>`;
   }
   function formCard(w) {
     const pub = w.join_visibility === 'public';
-    if (w.event_status === 'ended') return '';
+    if (w.event_status === 'ended' || w.event_status === 'cancelled' || w.event_status === 'postponed') return '';
     if (w.reg_status === 'closed') {
       return `<div class="card card--form">
         <div class="form-header-badge"><span class="badge badge--live" style="background:rgba(239,68,68,0.12);color:#dc2626;border-color:rgba(239,68,68,0.25)"><i class="fa-solid fa-lock"></i> ${esc(t('status.regClosed'))}</span></div>
@@ -2133,7 +2595,7 @@
       </div>`;
     }
     if (w.reg_status === 'soon' || !w.registration_open) {
-      const msg = w.event_status === 'upcoming' ? t('detail.notOpen', { n: n(w.session_no - 1) }) : t('form.closed');
+      const msg = (w.event_status === 'upcoming' && Number(w.session_no) > 1) ? t('detail.notOpen', { n: n(w.session_no - 1) }) : (w.event_status === 'upcoming' ? t('status.soon') : t('form.closed'));
       return `<div class="card card--form">
         <div class="form-header-badge"><span class="badge badge--gold"><i class="fa-regular fa-clock"></i> ${esc(t('status.soon'))}</span></div>
         <h3 class="form-card-title">${esc(t('form.title'))}</h3>
@@ -2174,6 +2636,7 @@
   }
 
   /* ---------- registration logic ---------- */
+  let lastRegisteredName = '';
   const toLatin = s => String(s || '').replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c));
   const normPhone = s => toLatin(s).replace(/[^\d]/g, '').replace(/^0+/, '');
   function bindForm() {
@@ -2329,6 +2792,7 @@
         }
 
         if (confirmed || DEMO) {
+          lastRegisteredName = name;
           // T32: Store sanitized reference without raw PII, with 48h TTL
           const safeRegRecord = {
             registration_id: rec.registration_id,
@@ -2383,12 +2847,21 @@
     const rec = last && store.get(K.regs, []).find(r => r.registration_id === last.id && r.webinar_id === w.id);
     const c = C(w), d = startOf(w);
     document.title = `${t('thanks.title')} | Sharif Group`;
-    const name = rec ? rec.fullName : '—';
+    const name = lastRegisteredName || (rec && rec.fullName) || '';
+    const greetingText = (() => {
+      if (last && last.dup) return t('thanks.already');
+      if (name) return t('thanks.text', { name });
+      return String(t('thanks.text', { name: '__EMPTY__' }) || '')
+        .replace(/__EMPTY__\s*عزیز[،,]?\s*/u, '')
+        .replace(/[,،]?\s*__EMPTY__/u, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    })();
     return `<div class="container"><div class="thanks">
       <div class="thanks-icon">${I.check}</div>
       <span class="eyebrow eyebrow--bronze caps">${esc(t('thanks.eyebrow'))}</span>
       <h1 class="display h-lg on-light" style="margin:10px 0 12px">${esc(t('thanks.title'))}</h1>
-      <p class="lede" style="color:var(--text)">${last && last.dup ? esc(t('thanks.already')) : esc(t('thanks.text', { name }))}</p>
+      <p class="lede" style="color:var(--text)">${esc(greetingText)}</p>
       ${rec ? `<p style="font-size:13px;color:var(--muted)">${esc(t('thanks.ref'))}: <span class="ref">${esc(rec.registration_id)}</span></p>` : ''}
       <div class="summary-card">
         <div class="summary-top"><span class="eyebrow caps">${esc(t('common.sessionN', { n: pad2(w.session_no) }))} · ${esc(t('common.lang'))}</span><h2>${esc(c.title)}</h2>
@@ -2555,7 +3028,7 @@
     if (ic) { const w = webinars().find(x => x.id === ic.dataset.ics); if (w) ics(w); return; }
     const tt = e.target.closest('[data-toast]');
     if (tt) { toast(t('demo.' + tt.dataset.toast)); return; }
-    if (e.target.closest('a[href^="#/"]')) { $('#drawer').classList.remove('open'); }
+    if (e.target.closest('a[href^="#/"]') && $('#drawer')) { $('#drawer').classList.remove('open'); }
     const wLink = e.target.closest('a');
     if (wLink && window.location.protocol !== 'file:') {
       const href = wLink.getAttribute('href');
@@ -2566,7 +3039,7 @@
         if (href.startsWith(baseEvents) || href.startsWith('/events') || href.startsWith(baseWebinars) || href.startsWith('/webinars')) {
           if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
             e.preventDefault();
-            $('#drawer').classList.remove('open');
+            if ($('#drawer')) $('#drawer').classList.remove('open');
             if (location.pathname !== href && (location.pathname + '/') !== href && location.pathname !== (href + '/')) {
               try {
                 history.pushState(null, '', href);
@@ -2586,19 +3059,21 @@
   $('#demoFab') && $('#demoFab').addEventListener('click', () => $('#demoPanel').classList.toggle('open'));
 
   let cdTimer = null;
+  const expiredCdHandled = new Set();
   function tickCountdowns() {
     const now = Date.now();
     let hasExpired = false;
     $$('[data-cd]').forEach(el => {
-      let ms = Math.max(0, Date.parse(el.dataset.cd) - now);
-      if (ms === 0 && !el.dataset.expiredHandled) {
-        el.dataset.expiredHandled = '1';
+      const cdKey = String(el.dataset.cd || '');
+      let ms = Math.max(0, Date.parse(cdKey) - now);
+      if (ms === 0 && cdKey && !expiredCdHandled.has(cdKey)) {
+        expiredCdHandled.add(cdKey);
         hasExpired = true;
       }
       const v = { d: Math.floor(ms / 864e5), h: Math.floor(ms / 36e5) % 24, m: Math.floor(ms / 6e4) % 60, s: Math.floor(ms / 1e3) % 60 };
       Object.entries(v).forEach(([u, x]) => { const c = $(`[data-u="${u}"]`, el); if (c) c.textContent = pad2(x); });
     });
-    // Real-time lifecycle auto-advancement: If countdown expires, micro-advance view
+    // Real-time lifecycle auto-advancement: If countdown expires, micro-advance view once
     if (hasExpired) {
       setTimeout(() => { route(); }, 1800);
     }
@@ -2657,10 +3132,10 @@
     if (!passportNode || !track || steps.length === 0) return;
 
     const trackRect = track.getBoundingClientRect();
-    const isMobile = window.innerWidth < 768;
-    const viewportCenter = window.innerHeight * (isMobile ? 0.45 : 0.5);
+    const isMobile = window.innerWidth < 640;
+    const viewportCenter = window.innerHeight * 0.5;
 
-    // Calculate max downward travel bound (stops precisely at Step 5 badge)
+    // Calculate max downward travel bound (stops precisely at Step 5 final badge center)
     const finalStep = steps[steps.length - 1];
     let maxTravel = trackRect.height;
     if (finalStep) {
@@ -2671,24 +3146,22 @@
       }
     }
 
-    // Terminate central line precisely at the center of the final milestone badge
-    const centralLine = track.querySelector(".timeline-central-line");
+    // Terminate central line precisely behind the final checkmark badge
+    const centralLine = document.getElementById("timeline-central-line") || track.querySelector(".timeline-central-line");
     if (centralLine && maxTravel > 0) {
-      centralLine.style.setProperty("bottom", "auto", "important");
-      centralLine.style.setProperty("height", `${maxTravel}px`, "important");
+      centralLine.style.height = `${maxTravel}px`;
     }
 
-    // Calculate travel relative to track container & clamp precisely
+    // Clamp travel relative to track container & move floating node smoothly
     let relativeY = viewportCenter - trackRect.top;
     relativeY = Math.max(0, Math.min(relativeY, maxTravel));
-
-    // Move passport node smoothly
     passportNode.style.top = `${relativeY}px`;
 
-    // Proximity threshold adapted for mobile vs desktop screens
-    const proximityThreshold = isMobile ? 70 : 110;
+    // Actual center Y coordinate of floating play icon
+    const nodeCenterY = trackRect.top + relativeY;
+    const proximityThreshold = isMobile ? 80 : 110;
+    const arriveThreshold = 28;
 
-    // Check proximity to light up badges step by step
     steps.forEach((step) => {
       const badge = step.querySelector(".step-badge");
       if (!badge) return;
@@ -2696,40 +3169,36 @@
       const badgeRect = badge.getBoundingClientRect();
       const badgeCenter = badgeRect.top + badgeRect.height / 2;
       const stepNum = step.dataset.step;
+      const label = document.getElementById("congrats-label");
 
-      if (Math.abs(viewportCenter - badgeCenter) < proximityThreshold) {
-        // Active Light-Up State (Yellow/Golden Glow)
-        badge.classList.remove("bg-neutral-200", "text-neutral-600", "badge-passed-green");
-        badge.classList.add("bg-amber-500", "text-neutral-950", "ring-4", "scale-110", "shadow-xl");
-
-        if (stepNum === "5") {
-          const label = document.getElementById("congrats-label");
+      if (stepNum === "5") {
+        if (nodeCenterY >= badgeCenter - arriveThreshold) {
+          badge.classList.remove("bg-neutral-200", "text-neutral-600", "bg-amber-500", "text-neutral-950", "ring-amber-300/60");
+          badge.classList.add("badge-passed-green", "ring-4", "ring-emerald-300/60", "scale-110", "shadow-xl");
           if (label) {
-            label.classList.remove("text-neutral-500");
-            label.classList.add("text-amber-600");
+            label.classList.remove("text-neutral-500", "text-amber-600");
+            label.classList.add("text-emerald-600");
           }
-        }
-      } else if (badgeCenter < viewportCenter) {
-        // Passed State
-        badge.classList.remove("bg-neutral-200", "text-neutral-600", "bg-amber-500", "ring-4", "scale-110", "shadow-xl");
-
-        if (stepNum === "5") {
-          badge.classList.add("bg-amber-500", "text-neutral-950");
         } else {
-          badge.classList.add("badge-passed-green");
-        }
-      } else {
-        // Upcoming State
-        badge.classList.remove("bg-amber-500", "badge-passed-green", "text-white", "text-neutral-950", "ring-4", "scale-110", "shadow-xl");
-        badge.classList.add("bg-neutral-200", "text-neutral-600");
-
-        if (stepNum === "5") {
-          const label = document.getElementById("congrats-label");
+          badge.classList.remove("badge-passed-green", "bg-amber-500", "text-white", "text-neutral-950", "ring-4", "ring-emerald-300/60", "ring-amber-300/60", "scale-110", "shadow-xl");
+          badge.classList.add("bg-neutral-200", "text-neutral-600");
           if (label) {
-            label.classList.remove("text-amber-600");
+            label.classList.remove("text-emerald-600", "text-amber-600");
             label.classList.add("text-neutral-500");
           }
         }
+        return;
+      }
+
+      if (Math.abs(nodeCenterY - badgeCenter) < proximityThreshold) {
+        badge.classList.remove("bg-neutral-200", "text-neutral-600", "badge-passed-green");
+        badge.classList.add("bg-amber-500", "text-neutral-950", "ring-4", "ring-amber-300/60", "scale-110", "shadow-xl");
+      } else if (badgeCenter < nodeCenterY) {
+        badge.classList.remove("bg-neutral-200", "text-neutral-600", "bg-amber-500", "ring-4", "ring-amber-300/60", "scale-110", "shadow-xl");
+        badge.classList.add("badge-passed-green");
+      } else {
+        badge.classList.remove("bg-amber-500", "badge-passed-green", "text-white", "text-neutral-950", "ring-4", "ring-amber-300/60", "scale-110", "shadow-xl");
+        badge.classList.add("bg-neutral-200", "text-neutral-600");
       }
     });
   }
@@ -2755,15 +3224,37 @@
   function render() {
     const r = parseRoute();
     const main = $('#main');
+    document.body.classList.remove(
+      'events-list-view', 'events-detail-view', 'events-thanks-view',
+      'events-admin-view', 'events-integration-view', 'events-notfound-view',
+      'bg-neutral-950', 'text-white'
+    );
     let html;
-    if (r.page === 'list') html = viewList();
-    else if (r.page === 'thanks') html = viewThanks(r.slug);
-    else if (r.page === 'detail') html = viewDetail(r.slug);
-    else if (r.page === 'admin' && DEMO) html = viewAdmin();
-    else if (r.page === 'integration' && DEMO) html = viewIntegration();
-    else html = viewNotFound();
+    if (r.page === 'list') {
+      document.body.classList.add('events-list-view', 'bg-neutral-950', 'text-white');
+      html = viewList();
+    } else if (r.page === 'thanks') {
+      document.body.classList.add('events-thanks-view');
+      html = viewThanks(r.slug);
+    } else if (r.page === 'detail') {
+      document.body.classList.add('events-detail-view');
+      html = viewDetail(r.slug);
+    } else if (r.page === 'admin' && DEMO) {
+      document.body.classList.add('events-admin-view');
+      html = viewAdmin();
+    } else if (r.page === 'integration' && DEMO) {
+      document.body.classList.add('events-integration-view');
+      html = viewIntegration();
+    } else {
+      document.body.classList.add('events-notfound-view');
+      html = viewNotFound();
+    }
     main.innerHTML = html;
     bindForm(); if (r.page === 'admin') bindAdmin();
+    if (r.page === 'list') {
+      bindSessionAccordions();
+      bindHeroScrollButtons();
+    }
     initHeroSlideshow();
     initTimelineAnimation();
     clearInterval(cdTimer); tickCountdowns(); if ($('[data-cd]')) cdTimer = setInterval(tickCountdowns, 1000);
@@ -2783,8 +3274,8 @@
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
   }
-  window.addEventListener('hashchange', () => { $('#drawer').classList.remove('open'); route(); $('#main').focus({ preventScroll: true }); });
-  window.addEventListener('popstate', () => { $('#drawer').classList.remove('open'); route(); });
+  window.addEventListener('hashchange', () => { if ($('#drawer')) $('#drawer').classList.remove('open'); route(); if ($('#main')) $('#main').focus({ preventScroll: true }); });
+  window.addEventListener('popstate', () => { if ($('#drawer')) $('#drawer').classList.remove('open'); route(); });
   window.addEventListener('storage', e => {
     if (e.key === 'sgcms_webinars' || e.key === 'sgcms_webinars_live' || e.key === 'sgcms_webinars_data' || e.key === 'sgcms_webinar_schedule') {
       route();
@@ -2806,9 +3297,17 @@
       .then(feed => {
         if (!feed) return;
         const list = Array.isArray(feed) ? feed : (feed && feed.sgcms_webinars);
-        if (Array.isArray(list) && list.length >= 3) {
+        if (Array.isArray(list) && list.length >= 1 && list[0] && (list[0].slug || list[0].id)) {
+          let prevSig = '';
+          let nextSig = '';
+          try {
+            prevSig = JSON.stringify(window.SGCMS_WEBINARS || null);
+            nextSig = JSON.stringify(list);
+          } catch (_) {}
           window.SGCMS_WEBINARS = list;
-          route();
+          if (!prevSig || prevSig !== nextSig) {
+            route();
+          }
         }
       })
       .catch(() => {});

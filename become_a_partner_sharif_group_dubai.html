@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Partner - Sharif Group Dubai</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Playfair Display (High-Contrast Luxury Serif) & Inter (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Configuration matching Sharif Group Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'luxury-gold': '#C5A880',
+                        'luxury-goldhover': '#b3956c',
+                        'luxury-sectionCopper': '#FAF6EE',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Exact CSS from Reference Pages */
+        .neon-card-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @media (min-width: 768px) {
+            .neon-card-hover:hover {
+                border-color: #C5A880 !important;
+                box-shadow: 0 0 25px rgba(197, 168, 128, 0.45) !important;
+                transform: translateY(-3px);
+            }
+        }
+
+        .icon-hover-box {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @media (min-width: 768px) {
+            .neon-card-hover:hover .icon-hover-box {
+                background-color: #C5A880 !important;
+                color: #ffffff !important;
+                border-color: #C5A880 !important;
+                box-shadow: 0 0 18px rgba(197, 168, 128, 0.7);
+                transform: scale(1.15) rotate(12deg);
+            }
+        }
+
+        .contact-hero-glow {
+            font-family: 'Playfair Display', Georgia, serif !important;
+            font-weight: 700 !important;
+            font-style: normal !important;
+            letter-spacing: -0.02em !important;
+            color: #ffffff !important;
+            text-shadow:
+                0 0 8px rgba(197, 168, 128, 0.8),
+                0 0 18px rgba(197, 168, 128, 0.5),
+                0 0 32px rgba(197, 168, 128, 0.3);
+            transition: transform 0.4s ease, text-shadow 0.4s ease;
+            display: inline-block;
+        }
+
+        @media (min-width: 768px) {
+            .contact-hero-glow:hover {
+                transform: scale(1.04);
+                text-shadow:
+                    0 0 12px rgba(197, 168, 128, 1),
+                    0 0 25px rgba(197, 168, 128, 0.8),
+                    0 0 45px rgba(197, 168, 128, 0.6);
+            }
+        }
+
+        .founder-hero-subtitle {
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+        }
+
+        .founder-hero-desc {
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+        }
+
+        .about-feature-box {
+            position: relative;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .about-feature-box .feature-icon-pill {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .neon-card-hover:hover .about-feature-box {
+            background: rgba(255, 255, 255, 0.08) !important;
+            border-color: #C5A880 !important;
+            box-shadow: 0 0 20px rgba(197, 168, 128, 0.4), inset 0 0 10px rgba(197, 168, 128, 0.15) !important;
+            transform: translateY(-3px);
+        }
+
+        .neon-card-hover:hover .about-feature-box .feature-icon-pill {
+            background-color: #C5A880 !important;
+            color: #ffffff !important;
+            border-color: #C5A880 !important;
+            box-shadow: 0 0 20px rgba(197, 168, 128, 0.85);
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        /* Blinking / pulse effect for green passed timeline badges (Exact match from Real Estate Page) */
+        @keyframes pulse-green {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+        }
+        .badge-passed-green {
+            background-color: #10B981 !important;
+            color: #ffffff !important;
+            animation: pulse-green 1.8s infinite ease-in-out;
+        }
+
+        /* Custom Country Dial Code Dropdown */
+        .custom-select-wrapper {
+            position: relative;
+        }
+        .custom-select-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 50;
+            width: 300px;
+            max-height: 250px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid #d4d4d4;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+            margin-top: 4px;
+        }
+        .custom-select-dropdown.active {
+            display: block;
+        }
+
+        /* Radio Type Card Active Highlight */
+        .partner-type-radio:checked + .partner-type-box {
+            border-color: #786142;
+            background-color: rgba(197, 168, 128, 0.12);
+            box-shadow: 0 4px 15px rgba(120, 97, 66, 0.15);
+        }
+        .partner-type-radio:checked + .partner-type-box .partner-type-icon {
+            background-color: #786142;
+            color: #ffffff;
+            border-color: #786142;
+        }
+    </style>
+</head>
+<body class="bg-neutral-950 text-white font-sans antialiased">
+
+    <!-- HERO SECTION: BECOME A PARTNER -->
+    <section
+        class="relative min-h-[55vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 bg-neutral-950 border-b border-neutral-800 overflow-hidden pt-36 pb-24">
+        
+        <!-- Background Image Slideshow with Dark Gradient Overlay -->
+        <div class="absolute inset-0 z-0">
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 1; background-image: linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/partner-1.webp');">
+            </div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/partner-2.webp')">
+            </div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/partner-3.webp')">
+            </div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/partner-4.webp')">
+            </div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/partner-5.webp')">
+            </div>
+        </div>
+
+        <!-- Bottom & Top Vignette Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/95 via-transparent to-neutral-950/60 z-0">
+        </div>
+
+        <!-- Hero Content Container -->
+        <div class="relative z-10 max-w-4xl mx-auto space-y-4">
+            <!-- Tagline Badge -->
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-900/80 border border-luxury-gold/40 text-luxury-gold text-[10px] uppercase font-bold tracking-[0.25em] shadow-lg">
+                <i class="fa-solid fa-handshake text-xs"></i> <span data-i18n="pages.partners.badge">PARTNERSHIP</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1
+                class="font-serif text-white font-normal tracking-tight drop-shadow-xl text-5xl sm:text-7xl md:text-8xl py-1 sm:py-2">
+                <span class="contact-hero-glow font-serif text-5xl sm:text-7xl md:text-8xl cursor-pointer"
+                    data-i18n="pages.partners.heroTitle">Become A Partner</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="founder-hero-subtitle font-serif text-base sm:text-xl text-neutral-300 italic font-normal mt-2 sm:mt-3"
+                data-i18n="pages.partners.heroP1">
+                Sharif Group Dubai • Global Network • High Commissions
+            </p>
+
+            <!-- Simple & Clear Description -->
+            <p class="founder-hero-desc text-xs sm:text-sm text-neutral-300 font-light max-w-2xl mx-auto leading-relaxed pt-2"
+                data-i18n="pages.partners.heroP2">
+                Work with Sharif Group in Dubai to offer trusted second passports and residency visas to your clients. We welcome immigration agencies, professional firms, and individuals with a network—giving you full legal support, fast 4-day onboarding, and high referral commissions.
+            </p>
+
+            <!-- Action Button -->
+            <div class="pt-4">
+                <button type="button" onclick="scrollToPartnerSection('apply')" id="partnerApplyBtn"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900/85 border border-luxury-gold/50 text-luxury-gold text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-luxury-gold hover:text-neutral-950 transition-all duration-300 shadow-lg cursor-pointer">
+                    <span data-i18n="pages.partners.applyBtn">Apply Now</span> <i class="fa-solid fa-arrow-down text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNERSHIP OVERVIEW BANNER -->
+    <section class="py-20 px-4 sm:px-6 bg-white border-b border-neutral-200/60" id="overview">
+        <div class="max-w-7xl mx-auto">
+            <!-- Main Glassmorphism Panoramic Card Container -->
+            <div
+                class="relative rounded-[2.5rem] overflow-hidden border border-white/10 bg-[#070E1A] shadow-2xl p-8 sm:p-12 lg:p-14 neon-card-hover group cursor-pointer">
+                <!-- Background Dark Image & Luxury Gradient Overlay -->
+                <div class="absolute inset-0 bg-cover bg-center opacity-30 transition-transform duration-700 group-hover:scale-105 pointer-events-none"
+                    style="background-image: url('/assets/images/dubai-office-2.webp');"></div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-[#050B14]/98 via-[#070E1A]/92 to-[#050B14]/75 pointer-events-none">
+                </div>
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Left Column: Simple Narrative -->
+                    <div class="lg:col-span-5 space-y-6 text-left rtl:text-right">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-luxury-gold/20 text-luxury-gold border border-luxury-gold/40 flex items-center justify-center text-sm shadow-md icon-hover-box">
+                                <i class="fa-solid fa-handshake"></i>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-luxury-gold"
+                                data-i18n="pages.partners.overview_badge">PARTNERSHIP OVERVIEW</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl xl:text-5xl font-bold text-white leading-tight"
+                            data-i18n-html="pages.partners.overview_title">Partnership Overview: <br />
+                            <span class="italic text-[#C5A880] font-serif font-normal">Sharif Group</span>
+                        </h2>
+                        <div class="w-16 h-[2px] bg-[#C5A880]"></div>
+                        <div class="space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+                            <p data-i18n="pages.partners.overview_desc">Partner with Sharif Group to expand your business horizon. We empower agents, professional firms, and individuals to offer high-demand citizenship and residency programs, backed with expert support.</p>
+                        </div>
+                        <div class="pt-2">
+                            <button type="button" onclick="scrollToPartnerSection('apply')"
+                                class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#786142] text-white text-xs font-bold uppercase tracking-widest hover:bg-luxury-gold transition duration-300 shadow-xl cursor-pointer"
+                                data-i18n="pages.partners.overview_cta">
+                                <span>Apply As Partner</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: 2x2 Grid of Feature Highlight Cards -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left rtl:text-right">
+                        <!-- Card 1: Global Network -->
+                        <div class="about-feature-box p-5 rounded-2xl backdrop-blur-md flex items-center gap-4">
+                            <div
+                                class="feature-icon-pill w-12 h-12 rounded-xl bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-earth-americas"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="block text-[9px] uppercase font-bold tracking-widest text-luxury-gold"
+                                    data-i18n="pages.partners.overview_card1_title">Global Network</span>
+                                <p class="text-xs text-white font-medium leading-snug"
+                                    data-i18n="pages.partners.overview_card1_desc">Gain access to our vast network of international clients, agents, and legal partners.</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Secure Programs -->
+                        <div class="about-feature-box p-5 rounded-2xl backdrop-blur-md flex items-center gap-4">
+                            <div
+                                class="feature-icon-pill w-12 h-12 rounded-xl bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-passport"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="block text-[9px] uppercase font-bold tracking-widest text-luxury-gold"
+                                    data-i18n="pages.partners.overview_card2_title">Secure Programs</span>
+                                <p class="text-xs text-white font-medium leading-snug"
+                                    data-i18n="pages.partners.overview_card2_desc">Provide your clients with second passports and residency visas with full compliance.</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Expert Support -->
+                        <div class="about-feature-box p-5 rounded-2xl backdrop-blur-md flex items-center gap-4">
+                            <div
+                                class="feature-icon-pill w-12 h-12 rounded-xl bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-certificate"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="block text-[9px] uppercase font-bold tracking-widest text-luxury-gold"
+                                    data-i18n="pages.partners.overview_card3_title">Expert Support</span>
+                                <p class="text-xs text-white font-medium leading-snug"
+                                    data-i18n="pages.partners.overview_card3_desc">Dedicated support for document processing, legal checks, and client onboarding.</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: High Commissions -->
+                        <div class="about-feature-box p-5 rounded-2xl backdrop-blur-md flex items-center gap-4">
+                            <div
+                                class="feature-icon-pill w-12 h-12 rounded-xl bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-handshake"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="block text-[9px] uppercase font-bold tracking-widest text-luxury-gold"
+                                    data-i18n="pages.partners.overview_card4_title">High Commissions</span>
+                                <p class="text-xs text-white font-medium leading-snug"
+                                    data-i18n="pages.partners.overview_card4_desc">Enjoy lucrative referral commissions and exclusive benefits as a partner.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: WHO WE WORK WITH (3 HOVER-EXPAND ACCORDION CARDS) -->
+    <section class="py-24 px-6 bg-[#050B14] border-b border-neutral-800" id="who">
+        <div class="max-w-6xl mx-auto space-y-12">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span
+                    class="text-xs font-bold uppercase tracking-[0.3em] text-[#C5A880] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-handshake text-[10px]"></i>
+                    <span data-i18n="pages.partners.who_badge">SHARIF GROUP PARTNERS</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-white leading-tight"
+                    data-i18n-html="pages.partners.who_title">Who We <span
+                        class="italic text-[#C5A880] font-serif font-normal">Work With</span></h2>
+                <div class="w-16 h-[2px] bg-[#C5A880] mx-auto mt-2"></div>
+                <p class="text-xs md:text-sm text-neutral-400 font-light leading-relaxed"
+                    data-i18n="pages.partners.who_desc">Sharif Group Dubai partners with trusted agencies, professional firms, and well-connected individuals around the world. Hover over any partner category below to see how we can grow together.</p>
+            </div>
+
+            <!-- 3 Hover Accordion Container -->
+            <div class="space-y-4 max-w-5xl mx-auto" id="who-accordion-container" onmouseleave="resetPartnerAccordions()">
+                <!-- Partner 1: Immigration Agencies & Consultancies -->
+                <div class="partner-scope-item relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer"
+                    id="partner-scope-1" data-partner-type="agency" onmouseenter="activatePartnerScope(1)">
+                    <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+                        style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200');">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none">
+                    </div>
+                    <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center text-xl shrink-0 transition-all duration-500 shadow-md">
+                                    <i class="fa-solid fa-building transition-transform duration-500"></i>
+                                </div>
+                                <div class="text-left rtl:text-right">
+                                    <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1"
+                                        data-i18n="pages.partners.who_item1_pillar">PORTFOLIO 01 • AGENTS</span>
+                                    <h3 class="font-serif italic font-normal text-xl sm:text-3xl text-white tracking-wide leading-tight"
+                                        data-i18n="pages.partners.who_item1_title">Immigration Agencies &amp; Consultancies</h3>
+                                </div>
+                            </div>
+                            <div class="hidden sm:flex items-center gap-2 shrink-0">
+                                <span
+                                    class="service-view-badge px-4 py-2 rounded-full border border-white/15 text-neutral-400 text-[10px] font-bold uppercase tracking-widest transition-all duration-300"
+                                    data-i18n="pages.partners.who_hover_badge">Hover to Expand</span>
+                            </div>
+                        </div>
+                        <!-- Expandable Details -->
+                        <div class="service-details grid transition-all duration-500 ease-in-out"
+                            style="grid-template-rows: 0fr; opacity: 0; margin-top: 0;">
+                            <div
+                                class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+                                <div
+                                    class="space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-4xl">
+                                    <p data-i18n="pages.partners.who_item1_p1">Offer more official second citizenship and residency programmes to your clients without extra office overhead. We give your agency direct access to 8 Citizenship by Investment countries and 4 Golden Visa pathways.</p>
+                                    <p data-i18n="pages.partners.who_item1_p2">Our Dubai desk handles all government submissions, legal checks, and document processing behind the scenes, while you keep full control of your client relationships and earn high referral commissions.</p>
+                                </div>
+                                <div class="pt-1">
+                                    <button type="button" onclick="selectPartnerCategoryAndScroll('agency')"
+                                        class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                        <span data-i18n="pages.partners.who_item1_btn">Apply as: Immigration Agencies &amp; Consultancies</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Partner 2: Professional Firms -->
+                <div class="partner-scope-item relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer"
+                    id="partner-scope-2" data-partner-type="firm" onmouseenter="activatePartnerScope(2)">
+                    <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+                        style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200');">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none">
+                    </div>
+                    <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center text-xl shrink-0 transition-all duration-500 shadow-md">
+                                    <i class="fa-solid fa-briefcase transition-transform duration-500"></i>
+                                </div>
+                                <div class="text-left rtl:text-right">
+                                    <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1"
+                                        data-i18n="pages.partners.who_item2_pillar">PORTFOLIO 02 • FIRMS</span>
+                                    <h3 class="font-serif italic font-normal text-xl sm:text-3xl text-white tracking-wide leading-tight"
+                                        data-i18n="pages.partners.who_item2_title">Professional Firms</h3>
+                                </div>
+                            </div>
+                            <div class="hidden sm:flex items-center gap-2 shrink-0">
+                                <span
+                                    class="service-view-badge px-4 py-2 rounded-full border border-white/15 text-neutral-400 text-[10px] font-bold uppercase tracking-widest transition-all duration-300"
+                                    data-i18n="pages.partners.who_hover_badge">Hover to Expand</span>
+                            </div>
+                        </div>
+                        <!-- Expandable Details -->
+                        <div class="service-details grid transition-all duration-500 ease-in-out"
+                            style="grid-template-rows: 0fr; opacity: 0; margin-top: 0;">
+                            <div
+                                class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+                                <div
+                                    class="space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-4xl">
+                                    <p data-i18n="pages.partners.who_item2_p1">Designed for law firms, accounting practices, wealth managers, real estate agencies, and luxury travel companies whose clients ask about global mobility, UAE Golden Visas, or second passports.</p>
+                                    <p data-i18n="pages.partners.who_item2_p2">Add a trusted, high-value service to your firm under a clear UAE legal agreement, backed by our IMC-certified advisors and dedicated case managers in Dubai.</p>
+                                </div>
+                                <div class="pt-1">
+                                    <button type="button" onclick="selectPartnerCategoryAndScroll('firm')"
+                                        class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                        <span data-i18n="pages.partners.who_item2_btn">Apply as: Professional Firms</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Partner 3: Individuals with a Network -->
+                <div class="partner-scope-item relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer"
+                    id="partner-scope-3" data-partner-type="individual" onmouseenter="activatePartnerScope(3)">
+                    <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+                        style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=1200');">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none">
+                    </div>
+                    <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center text-xl shrink-0 transition-all duration-500 shadow-md">
+                                    <i class="fa-solid fa-user-tie transition-transform duration-500"></i>
+                                </div>
+                                <div class="text-left rtl:text-right">
+                                    <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1"
+                                        data-i18n="pages.partners.who_item3_pillar">PORTFOLIO 03 • NETWORK</span>
+                                    <h3 class="font-serif italic font-normal text-xl sm:text-3xl text-white tracking-wide leading-tight"
+                                        data-i18n="pages.partners.who_item3_title">Individuals with a Network</h3>
+                                </div>
+                            </div>
+                            <div class="hidden sm:flex items-center gap-2 shrink-0">
+                                <span
+                                    class="service-view-badge px-4 py-2 rounded-full border border-white/15 text-neutral-400 text-[10px] font-bold uppercase tracking-widest transition-all duration-300"
+                                    data-i18n="pages.partners.who_hover_badge">Hover to Expand</span>
+                            </div>
+                        </div>
+                        <!-- Expandable Details -->
+                        <div class="service-details grid transition-all duration-500 ease-in-out"
+                            style="grid-template-rows: 0fr; opacity: 0; margin-top: 0;">
+                            <div
+                                class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+                                <div
+                                    class="space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-4xl">
+                                    <p data-i18n="pages.partners.who_item3_p1">Know business owners, families, or investors looking for a second passport, UAE residency, or Dubai property? Introduce them to Sharif Group and let our experienced team guide them from start to finish.</p>
+                                    <p data-i18n="pages.partners.who_item3_p2">No company license is required to join as an individual partner—you get onboarded in 4 days, receive full transparency on every referral, and earn fast, generous commissions on every completed file.</p>
+                                </div>
+                                <div class="pt-1">
+                                    <button type="button" onclick="selectPartnerCategoryAndScroll('individual')"
+                                        class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                        <span data-i18n="pages.partners.who_item3_btn">Apply as: Individuals with a Network</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 2: PARTNERSHIP ROADMAP & STEPS (EXACT 2-SIDED ALTERNATING PATTERN & EFFECTS)
+         ========================================================================= -->
+    <section class="py-24 px-6 bg-[#FAF6EE] relative overflow-hidden border-b border-neutral-200/60 scroll-mt-36" id="sec-timeline">
+        <!-- Background Subtle Watermark Map / Emblem (Matching Reference) -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none bg-no-repeat bg-center bg-contain"
+            style="background-image: url('/assets/images/World_map_-_low_resolution.svg'); filter: sepia(0.2) contrast(0.8);"></div>
+
+        <div class="max-w-5xl mx-auto space-y-16 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center space-y-4 relative">
+                <span class="text-xs font-bold uppercase tracking-[0.3em] text-luxury-gold flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-clock"></i> <span data-i18n="pages.partners.timeline_badge">TIMELINE</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-neutral-900 leading-tight"
+                    data-i18n-html="pages.partners.timeline_title">
+                    Partnership <span class="italic text-[#786142] font-serif font-normal">Roadmap &amp; Steps</span>
+                </h2>
+                <p class="text-xs md:text-sm text-neutral-600 font-light max-w-xl mx-auto"
+                    data-i18n="pages.partners.timeline_desc">
+                    Become an authorized Sharif Group partner in 3 simple steps over 4 days.
+                </p>
+            </div>
+
+            <!-- Interactive Vertical Timeline Track -->
+            <div class="relative pt-8 pb-12" id="timeline-track">
+                <!-- Central Track Line (Dynamically sized in JS to end precisely at the center of the final ✓ badge) -->
+                <div id="timeline-central-line" class="absolute left-1/2 top-0 w-[2px] bg-[#786142]/30 transform -translate-x-1/2 block"></div>
+
+                <!-- Floating Center Tracker Node (Scroll-Synced Icon Badge) -->
+                <div class="flex absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 transition-all duration-150 ease-out pointer-events-none items-center justify-center top-0"
+                    id="central-passport-node">
+                    <div class="w-12 h-12 rounded-full overflow-hidden shadow-2xl border-2 border-amber-400 bg-neutral-900 ring-4 ring-amber-400/30 flex items-center justify-center text-luxury-gold text-base">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                </div>
+
+                <div class="space-y-24 relative z-10">
+                    <!-- STEP 01 -->
+                    <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="1">
+                        <!-- Side A: Content Left -->
+                        <div class="col-span-5 text-right rtl:text-left pr-2 sm:pr-10 space-y-1.5 sm:space-y-2">
+                            <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block"
+                                data-i18n="pages.partners.step1_phase">PHASE 01 • DAY 1</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight"
+                                data-i18n="pages.partners.step1_title">Submit Partnership Application</h4>
+                            <p class="text-[10px] sm:text-xs text-neutral-600 font-light leading-relaxed"
+                                data-i18n="pages.partners.step1_desc">Fill in the short partner application form with your details or firm profile.</p>
+                        </div>
+                        <!-- Central Circle Number -->
+                        <div class="col-span-2 flex justify-center relative">
+                            <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300">1</div>
+                        </div>
+                        <!-- Side B: Single Italic Line Right -->
+                        <div class="col-span-5 pl-2 sm:pl-10 text-left rtl:text-right">
+                            <p class="text-[10px] sm:text-xs text-neutral-500 font-light italic leading-relaxed"
+                                data-i18n="pages.partners.step1_note">Takes under 2 minutes. Our Dubai onboarding desk reviews your profile within 24 hours.</p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 02 -->
+                    <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="2">
+                        <!-- Side B: Single Italic Line Left -->
+                        <div class="col-span-5 text-right rtl:text-left pr-2 sm:pr-10">
+                            <p class="text-[10px] sm:text-xs text-neutral-500 font-light italic leading-relaxed"
+                                data-i18n="pages.partners.step2_note">Compliance review and direct consultation with our Head of Global Partnerships in Dubai.</p>
+                        </div>
+                        <!-- Central Circle Number -->
+                        <div class="col-span-2 flex justify-center relative">
+                            <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300">2</div>
+                        </div>
+                        <!-- Side A: Content Right -->
+                        <div class="col-span-5 pl-2 sm:pl-10 space-y-1.5 sm:space-y-2 text-left rtl:text-right">
+                            <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block"
+                                data-i18n="pages.partners.step2_phase">PHASE 02 • DAYS 2-3</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight"
+                                data-i18n="pages.partners.step2_title">Introductory Call &amp; Due Diligence</h4>
+                            <p class="text-[10px] sm:text-xs text-neutral-600 font-light leading-relaxed"
+                                data-i18n="pages.partners.step2_desc">We connect via video call or at our Dubai office to discuss commission structures, client profiles, and program options.</p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 03 -->
+                    <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="3">
+                        <!-- Side A: Content Left -->
+                        <div class="col-span-5 text-right rtl:text-left pr-2 sm:pr-10 space-y-1.5 sm:space-y-2">
+                            <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block"
+                                data-i18n="pages.partners.step3_phase">PHASE 03 • DAY 4</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight"
+                                data-i18n="pages.partners.step3_title">Partnership Agreement &amp; Portal Access</h4>
+                            <p class="text-[10px] sm:text-xs text-neutral-600 font-light leading-relaxed"
+                                data-i18n="pages.partners.step3_desc">Sign the official agency agreement and get direct access to dedicated case managers and priority client tracking.</p>
+                        </div>
+                        <!-- Central Circle Number -->
+                        <div class="col-span-2 flex justify-center relative">
+                            <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300">3</div>
+                        </div>
+                        <!-- Side B: Single Italic Line Right -->
+                        <div class="col-span-5 pl-2 sm:pl-10 text-left rtl:text-right">
+                            <p class="text-[10px] sm:text-xs text-neutral-500 font-light italic leading-relaxed"
+                                data-i18n="pages.partners.step3_note">Official agreement protectively structured under UAE law with prompt, transparent commission payouts.</p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 04 (Final Celebration Milestone Checkmark ✓) -->
+                    <div class="timeline-step grid grid-cols-12 gap-8 items-center relative" data-step="4">
+                        <div class="col-span-12 flex flex-col items-center justify-center text-center pt-4 sm:pt-6">
+                            <div id="final-check-badge" class="step-badge w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-lg sm:text-2xl flex items-center justify-center shadow-2xl z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-500">✓</div>
+                            <div class="mt-4 sm:mt-6 space-y-2 sm:space-y-2.5">
+                                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.3em] text-neutral-500 block transition-colors duration-300"
+                                    id="congrats-label" data-i18n="pages.partners.congrats_label">CONGRATULATIONS • PARTNERSHIP ACTIVE</span>
+                                <h4 class="font-serif text-lg sm:text-3xl font-bold text-neutral-900"
+                                    data-i18n="pages.partners.congrats_title">Start Referring Clients &amp; Earning High-Tier Commissions</h4>
+                                <p class="text-[11px] sm:text-sm text-neutral-600 font-light max-w-lg mx-auto px-4"
+                                    data-i18n="pages.partners.congrats_desc">Full legal, processing, and private client desk support across 8 Citizenship and 4 Residency programs.</p>
+                                <div class="pt-3">
+                                    <button type="button" onclick="scrollToPartnerSection('apply')"
+                                        class="inline-flex items-center gap-2 px-7 py-3 bg-[#786142] hover:bg-neutral-900 text-white text-xs uppercase tracking-widest font-bold rounded-xl transition duration-300 shadow-md cursor-pointer">
+                                        <span data-i18n="pages.partners.applyBtn">Apply Now</span>
+                                        <i class="fa-solid fa-arrow-down text-[10px]"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 3: PARTNERSHIP APPLICATION FORM (EXACT REAL ESTATE FORM DESIGN & STYLING)
+         ========================================================================= -->
+    <section class="py-24 px-6 bg-[#FAF6EE] relative overflow-hidden border-t border-neutral-200/80 scroll-mt-24 text-neutral-900" id="apply">
+        <!-- Subtle World Map Watermark Background -->
+        <div class="absolute inset-0 z-0 pointer-events-none bg-no-repeat bg-center bg-contain opacity-6"
+            style="background-image: url('/assets/images/World_map_-_low_resolution.svg'); filter: sepia(0.1) saturate(0.8) brightness(1.5) contrast(0.5);"></div>
+        <div class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-b from-[#FAF6EE] via-[#FAF6EE]/90 to-[#FAF6EE]"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10 space-y-10">
+            <!-- Section Heading -->
+            <div class="text-center space-y-3 max-w-3xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-[0.3em] text-[#786142] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-file-signature text-[10px]"></i>
+                    <span data-i18n="pages.partners.formBadge">APPLY NOW</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-neutral-900 leading-tight"
+                    data-i18n-html="pages.partners.formHeading">
+                    Partnership <span class="italic text-[#786142] font-serif font-normal">Application</span>
+                </h2>
+                <div class="w-16 h-[2px] bg-[#786142] mx-auto my-2"></div>
+                <p class="text-xs md:text-sm text-neutral-600 font-light max-w-2xl mx-auto leading-relaxed"
+                    data-i18n="pages.partners.formDesc">
+                    Leave your details below. Our Dubai global partnerships desk will evaluate your profile and reach out within 24 business hours.
+                </p>
+            </div>
+
+            <!-- Form Container -->
+            <form class="space-y-6 max-w-5xl mx-auto" id="partnerForm" onsubmit="handlePartnerFormSubmit(event)" novalidate>
+                <!-- Validation Alert Banner -->
+                <div id="partner-form-alert" role="alert"
+                    class="hidden text-xs text-red-700 font-bold text-center bg-red-50 p-3.5 rounded-xl border border-red-200 shadow-sm">
+                    Please complete all required fields highlighted below before submitting.
+                </div>
+
+                <!-- Row 1: Full Name, Email Address, WhatsApp / Mobile Number -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-name">
+                            <span data-i18n="pages.partners.form_label_name">Full Name</span> <span class="text-red-500">*</span>
+                        </label>
+                        <input id="f-name" name="fullName" autocomplete="name"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="John Doe" maxlength="80" required type="text" />
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block">Please enter your full name.</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-email">
+                            <span data-i18n="pages.partners.form_label_email">Email Address</span> <span class="text-red-500">*</span>
+                        </label>
+                        <input id="f-email" name="email" autocomplete="email"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="name@domain.com" required type="email" dir="ltr" />
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block">Please enter a valid email address.</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-phone">
+                            <span data-i18n="pages.partners.form_label_phone">WhatsApp / Mobile Number</span> <span class="text-red-500">*</span>
+                        </label>
+                        <div class="flex" dir="ltr">
+                            <div class="custom-select-wrapper w-32 overflow-visible shrink-0">
+                                <button type="button" onclick="togglePartnerCountryDropdown(this)"
+                                    class="w-full bg-white/95 border border-neutral-300 rounded-l-xl px-2.5 py-3 text-left text-xs text-neutral-900 focus:outline-none flex justify-between items-center whitespace-nowrap shadow-sm cursor-pointer">
+                                    <span class="selected-country-span">🇦🇪 +971</span>
+                                    <i class="fa-solid fa-chevron-down text-[8px] text-neutral-500 ml-1"></i>
+                                </button>
+                                <div class="custom-select-dropdown p-2 bg-white border border-neutral-300 shadow-xl">
+                                    <input type="text" oninput="filterPartnerCountryCode(this)"
+                                        class="w-full p-2 mb-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-neutral-900 focus:outline-none"
+                                        placeholder="Search code or country..." autocomplete="off" />
+                                    <div class="country-list-container max-h-40 overflow-y-auto"></div>
+                                </div>
+                            </div>
+                            <input type="hidden" name="dialCode" id="f-dial" class="dial-code-hidden-value" value="+971" />
+                            <input id="f-phone" name="phone" autocomplete="tel-national"
+                                class="w-full bg-white/95 border-y border-r border-neutral-300 rounded-r-xl px-3 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                                placeholder="50 123 4567" required type="tel" dir="ltr" />
+                        </div>
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block">Please enter a valid WhatsApp number.</span>
+                    </div>
+                </div>
+
+                <!-- Row 2: Company Name, Job Title / Designation, Website or LinkedIn URL -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div id="company-field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-company">
+                            <span data-i18n="pages.partners.form_label_company">Company Name</span> <span id="company-req-star" class="text-red-500">*</span>
+                        </label>
+                        <input id="f-company" name="company" autocomplete="organization"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="e.g. Legal Partners LLC" maxlength="120" type="text" />
+                        <span class="text-[10px] text-neutral-500 font-light mt-1 block">Not needed if applying as an individual.</span>
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-0.5 block">Please enter your company name.</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-job">
+                            <span data-i18n="pages.partners.form_label_job">Job Title / Designation</span>
+                        </label>
+                        <input id="f-job" name="job_title"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="e.g. Managing Partner, Director" maxlength="80" type="text" />
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-web">
+                            <span data-i18n="pages.partners.form_label_web">Website or LinkedIn URL</span>
+                        </label>
+                        <input id="f-web" name="website"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="https://linkedin.com/in/yourprofile" maxlength="120" type="text" dir="ltr" />
+                    </div>
+                </div>
+
+                <!-- Row 3: Country, City, Preferred Language -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-country">
+                            <span data-i18n="pages.partners.form_label_country">Country</span> <span class="text-red-500">*</span>
+                        </label>
+                        <input id="f-country" name="country" autocomplete="country-name"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="e.g. UAE, Saudi Arabia, UK" maxlength="60" required type="text" />
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block">Please enter your country.</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-city">
+                            <span data-i18n="pages.partners.form_label_city">City</span>
+                        </label>
+                        <input id="f-city" name="city"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="e.g. Dubai, Riyadh, London" maxlength="60" type="text" />
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-preflang">
+                            <span data-i18n="pages.partners.form_label_lang">Preferred Language</span>
+                        </label>
+                        <select id="f-preflang" name="preferredLanguage"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="english" selected>English</option>
+                            <option value="arabic">Arabic</option>
+                            <option value="farsi">Persian (Farsi)</option>
+                            <option value="russian">Russian</option>
+                            <option value="french">French</option>
+                            <option value="hindi">Hindi / Urdu</option>
+                            <option value="spanish">Spanish</option>
+                            <option value="chinese">Chinese (Mandarin)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 4: Programmes of Interest, Estimated Annual Referrals, How Did You Hear About Us -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-programmes">
+                            <span data-i18n="pages.partners.form_label_programmes">Programmes of Interest</span>
+                        </label>
+                        <select id="f-programmes" name="programmes"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="all" selected>All Programmes (Citizenship &amp; Residency)</option>
+                            <option value="cbi">Citizenship By Investment (Caribbean &amp; Vanuatu)</option>
+                            <option value="rbi">Residency &amp; Golden Visas (UAE, Greece, Portugal)</option>
+                            <option value="realestate">Dubai Real Estate Investment</option>
+                            <option value="education">Global Educational Advisory</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-referrals">
+                            <span data-i18n="pages.partners.form_label_referrals">Estimated Annual Referrals</span>
+                        </label>
+                        <select id="f-referrals" name="referrals_per_year"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="1-5">1 – 5 Clients / Year</option>
+                            <option value="5-15" selected>5 – 15 Clients / Year</option>
+                            <option value="15-30">15 – 30 Clients / Year</option>
+                            <option value="30+">30+ Clients / Year</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-heard">
+                            <span data-i18n="pages.partners.form_label_heard">How Did You Hear About Us?</span>
+                        </label>
+                        <select id="f-heard" name="heard_from"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="search">Google / Online Search</option>
+                            <option value="social" selected>LinkedIn / Social Media</option>
+                            <option value="referral">Referral / Industry Colleague</option>
+                            <option value="event">Webinar / Event / Conference</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 5: Partner Category Selection ("I Am Applying As") -->
+                <div id="f-type-wrap" class="space-y-2">
+                    <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold">
+                        <span data-i18n="pages.partners.form_label_type">I Am Applying As</span> <span class="text-red-500">*</span>
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Option 1: Agency / Consultancy -->
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="partner_type" value="agency" class="sr-only partner-type-radio" onchange="handlePartnerTypeChange(this.value)" />
+                            <div class="partner-type-box bg-white/95 border border-neutral-300 hover:border-[#786142] rounded-xl p-4 flex items-center gap-3.5 transition-all duration-300 shadow-sm">
+                                <div class="partner-type-icon w-10 h-10 rounded-lg bg-luxury-gold/15 border border-luxury-gold/30 text-[#786142] flex items-center justify-center text-sm shrink-0 transition-colors">
+                                    <i class="fa-solid fa-building"></i>
+                                </div>
+                                <span class="text-xs font-bold text-neutral-900">Agency / Consultancy</span>
+                            </div>
+                        </label>
+
+                        <!-- Option 2: Company / Firm -->
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="partner_type" value="firm" class="sr-only partner-type-radio" onchange="handlePartnerTypeChange(this.value)" />
+                            <div class="partner-type-box bg-white/95 border border-neutral-300 hover:border-[#786142] rounded-xl p-4 flex items-center gap-3.5 transition-all duration-300 shadow-sm">
+                                <div class="partner-type-icon w-10 h-10 rounded-lg bg-luxury-gold/15 border border-luxury-gold/30 text-[#786142] flex items-center justify-center text-sm shrink-0 transition-colors">
+                                    <i class="fa-solid fa-briefcase"></i>
+                                </div>
+                                <span class="text-xs font-bold text-neutral-900">Company / Firm</span>
+                            </div>
+                        </label>
+
+                        <!-- Option 3: Individual With A Network -->
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="partner_type" value="individual" class="sr-only partner-type-radio" onchange="handlePartnerTypeChange(this.value)" />
+                            <div class="partner-type-box bg-white/95 border border-neutral-300 hover:border-[#786142] rounded-xl p-4 flex items-center gap-3.5 transition-all duration-300 shadow-sm">
+                                <div class="partner-type-icon w-10 h-10 rounded-lg bg-luxury-gold/15 border border-luxury-gold/30 text-[#786142] flex items-center justify-center text-sm shrink-0 transition-colors">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <span class="text-xs font-bold text-neutral-900">Individual With A Network</span>
+                            </div>
+                        </label>
+                    </div>
+                    <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block">Please choose one partner category.</span>
+                </div>
+
+                <!-- Row 6: Confidential Notes / Network Summary -->
+                <div>
+                    <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-msg">
+                        <span data-i18n="pages.partners.form_label_msg">Tell Us Briefly About Your Network Or Business</span>
+                        <span class="font-normal text-neutral-500 normal-case ml-1">(optional)</span>
+                    </label>
+                    <textarea id="f-msg" name="message" maxlength="1000" rows="3"
+                        class="w-full bg-white/95 border border-neutral-300 rounded-xl p-4 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                        placeholder="Detail any specific partnership parameters, portfolio size, or questions..."></textarea>
+                </div>
+
+                <!-- Honeypot Field -->
+                <div class="hidden" aria-hidden="true">
+                    <label>Company Website<input name="hp_url" tabindex="-1" autocomplete="off" /></label>
+                </div>
+
+                <!-- Row 7: Consent Checkbox -->
+                <div id="consent-field" class="space-y-2 pt-2 border-t border-neutral-300/60">
+                    <label class="flex items-start space-x-3 rtl:space-x-reverse cursor-pointer">
+                        <input id="f-consent" name="consent" value="yes" required type="checkbox"
+                            class="mt-0.5 rounded border-neutral-300 text-[#786142] focus:ring-[#786142]" />
+                        <span class="text-xs text-neutral-600 font-light leading-relaxed"
+                            data-i18n-html="pages.partners.form_consent">
+                            I agree that Sharif Group may contact me about this partnership application in accordance with the <a href="/privacypolicy/" class="text-[#786142] underline font-bold">Privacy Policy</a>. <span class="text-red-500">*</span>
+                        </span>
+                    </label>
+                    <span class="field-error hidden text-[10px] text-red-600 font-medium block">Please confirm that we may contact you.</span>
+                </div>
+
+                <!-- Row 8: Submit Button -->
+                <div class="pt-2 text-center">
+                    <button type="submit"
+                        class="px-12 py-4 bg-[#786142] text-white text-xs uppercase tracking-widest font-bold hover:bg-neutral-900 transition duration-300 rounded-xl shadow-lg cursor-pointer"
+                        data-i18n="pages.partners.form_submit_btn">
+                        Submit Application →
+                    </button>
+                </div>
+
+                <!-- Confidentiality Footer Note -->
+                <p class="text-center text-xs text-neutral-500 font-light flex items-center justify-center gap-2 pt-1">
+                    <i class="fa-solid fa-shield-halved text-[#786142]"></i>
+                    <span>Partnership terms are shared after review, in a written agreement. Your details are used only to review your application and contact you.</span>
+                </p>
+
+                <!-- Success Message Banner -->
+                <div id="partner-form-success"
+                    class="hidden text-xs text-green-700 font-bold text-center mt-3 bg-green-50 p-4 rounded-xl border border-green-200 shadow-sm"
+                    data-i18n="pages.partners.form_success_msg">
+                    Thank you. Your partnership application has been received successfully. Our Dubai onboarding team will reach out within 24 business hours.
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- SCRIPTS: HERO SLIDESHOW, ACCORDION, TIMELINE SCROLL ANIMATION, DIAL CODES & FORM VALIDATION -->
+    <script>
+        // Smooth Scroll Helper
+        function scrollToPartnerSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const offset = 80;
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - offset;
+                window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+            }
+        }
+
+        // Pre-select Partner Category from "Who We Work With" CTA & scroll to form
+        function selectPartnerCategoryAndScroll(type) {
+            const radio = document.querySelector(`input[name="partner_type"][value="${type}"]`);
+            if (radio) {
+                radio.checked = true;
+                handlePartnerTypeChange(type);
+            }
+            scrollToPartnerSection('apply');
+        }
+
+        // Toggle Company Name required indicator when "Individual" is selected
+        function handlePartnerTypeChange(type) {
+            const reqStar = document.getElementById('company-req-star');
+            const companyInput = document.getElementById('f-company');
+            if (!reqStar || !companyInput) return;
+
+            if (type === 'individual') {
+                reqStar.classList.add('hidden');
+                companyInput.removeAttribute('required');
+            } else {
+                reqStar.classList.remove('hidden');
+                companyInput.setAttribute('required', 'required');
+            }
+        }
+
+        // Hover Accordion Controls for "Who We Work With"
+        function activatePartnerScope(activeIndex) {
+            for (let i = 1; i <= 3; i++) {
+                const card = document.getElementById(`partner-scope-${i}`);
+                if (!card) continue;
+
+                const details = card.querySelector('.service-details');
+                const iconBox = card.querySelector('.service-icon-box');
+                const icon = iconBox ? iconBox.querySelector('i') : null;
+                const badge = card.querySelector('.service-view-badge');
+                const bgImg = card.querySelector('.service-bg-img');
+
+                if (i === activeIndex) {
+                    card.classList.remove('border-white/10');
+                    card.style.borderColor = '#C5A880';
+                    card.style.boxShadow = '0 0 35px rgba(197, 168, 128, 0.5), inset 0 0 15px rgba(197, 168, 128, 0.15)';
+                    card.style.transform = 'translateY(-3px)';
+
+                    if (bgImg) {
+                        bgImg.classList.remove('opacity-30');
+                        bgImg.classList.add('opacity-75', 'scale-105');
+                    }
+                    if (details) {
+                        details.style.gridTemplateRows = '1fr';
+                        details.style.opacity = '1';
+                        details.style.marginTop = '1.25rem';
+                    }
+                    if (iconBox) {
+                        iconBox.classList.remove('bg-white/5', 'text-neutral-400', 'border-white/10');
+                        iconBox.classList.add('bg-luxury-gold', 'text-white', 'border-luxury-gold');
+                        iconBox.style.boxShadow = '0 0 20px rgba(197, 168, 128, 0.8)';
+                        iconBox.style.transform = 'scale(1.15)';
+                    }
+                    if (icon) {
+                        icon.style.transform = 'rotate(12deg)';
+                    }
+                    if (badge) {
+                        badge.innerText = 'Active Unit';
+                        badge.classList.remove('border-white/15', 'text-neutral-400');
+                        badge.classList.add('border-luxury-gold', 'text-luxury-gold', 'bg-luxury-gold/15');
+                    }
+                } else {
+                    card.classList.add('border-white/10');
+                    card.style.borderColor = '';
+                    card.style.boxShadow = 'none';
+                    card.style.transform = 'none';
+
+                    if (bgImg) {
+                        bgImg.classList.remove('opacity-75', 'scale-105');
+                        bgImg.classList.add('opacity-30');
+                    }
+                    if (details) {
+                        details.style.gridTemplateRows = '0fr';
+                        details.style.opacity = '0';
+                        details.style.marginTop = '0';
+                    }
+                    if (iconBox) {
+                        iconBox.classList.remove('bg-luxury-gold', 'text-white', 'border-luxury-gold');
+                        iconBox.classList.add('bg-white/5', 'text-neutral-400', 'border-white/10');
+                        iconBox.style.boxShadow = 'none';
+                        iconBox.style.transform = 'none';
+                    }
+                    if (icon) {
+                        icon.style.transform = 'none';
+                    }
+                    if (badge) {
+                        badge.innerText = 'Hover to Expand';
+                        badge.classList.remove('border-luxury-gold', 'text-luxury-gold', 'bg-luxury-gold/15');
+                        badge.classList.add('border-white/15', 'text-neutral-400');
+                    }
+                }
+            }
+        }
+
+        function resetPartnerAccordions() {
+            for (let i = 1; i <= 3; i++) {
+                const card = document.getElementById(`partner-scope-${i}`);
+                if (!card) continue;
+
+                const details = card.querySelector('.service-details');
+                const iconBox = card.querySelector('.service-icon-box');
+                const icon = iconBox ? iconBox.querySelector('i') : null;
+                const badge = card.querySelector('.service-view-badge');
+                const bgImg = card.querySelector('.service-bg-img');
+
+                card.classList.add('border-white/10');
+                card.style.borderColor = '';
+                card.style.boxShadow = 'none';
+                card.style.transform = 'none';
+
+                if (bgImg) {
+                    bgImg.classList.remove('opacity-75', 'scale-105');
+                    bgImg.classList.add('opacity-30');
+                }
+                if (details) {
+                    details.style.gridTemplateRows = '0fr';
+                    details.style.opacity = '0';
+                    details.style.marginTop = '0';
+                }
+                if (iconBox) {
+                    iconBox.classList.remove('bg-luxury-gold', 'text-white', 'border-luxury-gold');
+                    iconBox.classList.add('bg-white/5', 'text-neutral-400', 'border-white/10');
+                    iconBox.style.boxShadow = 'none';
+                    iconBox.style.transform = 'none';
+                }
+                if (icon) {
+                    icon.style.transform = 'none';
+                }
+                if (badge) {
+                    badge.innerText = 'Hover to Expand';
+                    badge.classList.remove('border-luxury-gold', 'text-luxury-gold', 'bg-luxury-gold/15');
+                    badge.classList.add('border-white/15', 'text-neutral-400');
+                }
+            }
+        }
+
+        // Scroll-Tracked Timeline Animation
+        function updatePartnerTimeline() {
+            const passportNode = document.getElementById("central-passport-node");
+            const track = document.getElementById("timeline-track");
+            const centralLine = document.getElementById("timeline-central-line");
+            const steps = document.querySelectorAll(".timeline-step");
+
+            if (!passportNode || !track || steps.length === 0) return;
+
+            const trackRect = track.getBoundingClientRect();
+            const viewportCenter = window.innerHeight / 2;
+
+            // Calculate max downward travel bound (stops precisely at Step 4 final badge)
+            const finalStep = steps[steps.length - 1];
+            let maxTravel = trackRect.height;
+            if (finalStep) {
+                const finalBadge = finalStep.querySelector(".step-badge");
+                if (finalBadge) {
+                    const badgeRect = finalBadge.getBoundingClientRect();
+                    maxTravel = badgeRect.top + (badgeRect.height / 2) - trackRect.top;
+                }
+            }
+
+            // Ensure the central vertical line terminates strictly behind the final ✓ tick mark
+            if (centralLine && maxTravel > 0) {
+                centralLine.style.height = `${maxTravel}px`;
+            }
+
+            // Clamp travel smoothly along central track
+            let relativeY = viewportCenter - trackRect.top;
+            relativeY = Math.max(0, Math.min(relativeY, maxTravel));
+            passportNode.style.top = `${relativeY}px`;
+
+            // Actual center Y coordinate of the floating handshake icon on screen
+            const nodeCenterY = trackRect.top + relativeY;
+            const proximityThreshold = window.innerWidth < 640 ? 80 : 110;
+            const arriveThreshold = 28; // Tight contact threshold so ✓ turns green only when the floating icon lands on it
+
+            steps.forEach((step) => {
+                const badge = step.querySelector(".step-badge");
+                if (!badge) return;
+
+                const badgeRect = badge.getBoundingClientRect();
+                const badgeCenter = badgeRect.top + badgeRect.height / 2;
+                const stepNum = step.dataset.step;
+                const label = document.getElementById("congrats-label");
+
+                if (stepNum === "4") {
+                    // Turn the final ✓ tick mark green ONLY when the floating handshake icon physically reaches it
+                    if (nodeCenterY >= badgeCenter - arriveThreshold) {
+                        badge.classList.remove("bg-neutral-200", "text-neutral-600", "bg-amber-500", "text-neutral-950", "ring-amber-300/60");
+                        badge.classList.add("badge-passed-green", "ring-4", "ring-emerald-300/60", "scale-110", "shadow-xl");
+                        if (label) {
+                            label.classList.remove("text-neutral-500", "text-amber-600");
+                            label.classList.add("text-emerald-600");
+                        }
+                    } else {
+                        badge.classList.remove("badge-passed-green", "bg-amber-500", "text-white", "text-neutral-950", "ring-4", "ring-emerald-300/60", "ring-amber-300/60", "scale-110", "shadow-xl");
+                        badge.classList.add("bg-neutral-200", "text-neutral-600");
+                        if (label) {
+                            label.classList.remove("text-emerald-600", "text-amber-600");
+                            label.classList.add("text-neutral-500");
+                        }
+                    }
+                    return;
+                }
+
+                if (Math.abs(nodeCenterY - badgeCenter) < proximityThreshold) {
+                    // Active Light-Up State (Yellow/Golden Glow)
+                    badge.classList.remove("bg-neutral-200", "text-neutral-600", "badge-passed-green");
+                    badge.classList.add("bg-amber-500", "text-neutral-950", "ring-4", "ring-amber-300/60", "scale-110", "shadow-xl");
+                } else if (badgeCenter < nodeCenterY) {
+                    // Passed State (Pulsing Green)
+                    badge.classList.remove("bg-neutral-200", "text-neutral-600", "bg-amber-500", "ring-4", "ring-amber-300/60", "scale-110", "shadow-xl");
+                    badge.classList.add("badge-passed-green");
+                } else {
+                    // Upcoming State (Default Gray)
+                    badge.classList.remove("bg-amber-500", "badge-passed-green", "text-white", "text-neutral-950", "ring-4", "ring-amber-300/60", "scale-110", "shadow-xl");
+                    badge.classList.add("bg-neutral-200", "text-neutral-600");
+                }
+            });
+        }
+
+        // Country Dial Code Picker Logic
+        const partnerCountryCodes = [
+            { code: "+93", flag: "🇦🇫", name: "Afghanistan" },
+            { code: "+355", flag: "🇦🇱", name: "Albania" },
+            { code: "+213", flag: "🇩🇿", name: "Algeria" },
+            { code: "+376", flag: "🇦🇩", name: "Andorra" },
+            { code: "+244", flag: "🇦🇴", name: "Angola" },
+            { code: "+1-268", flag: "🇦🇬", name: "Antigua and Barbuda" },
+            { code: "+54", flag: "🇦🇷", name: "Argentina" },
+            { code: "+374", flag: "🇦🇲", name: "Armenia" },
+            { code: "+61", flag: "🇦🇺", name: "Australia" },
+            { code: "+43", flag: "🇦🇹", name: "Austria" },
+            { code: "+994", flag: "🇦🇿", name: "Azerbaijan" },
+            { code: "+1-242", flag: "🇧🇸", name: "Bahamas" },
+            { code: "+973", flag: "🇧🇭", name: "Bahrain" },
+            { code: "+880", flag: "🇧🇩", name: "Bangladesh" },
+            { code: "+1-246", flag: "🇧🇧", name: "Barbados" },
+            { code: "+375", flag: "🇧🇾", name: "Belarus" },
+            { code: "+32", flag: "🇧🇪", name: "Belgium" },
+            { code: "+501", flag: "🇧🇿", name: "Belize" },
+            { code: "+229", flag: "🇧🇯", name: "Benin" },
+            { code: "+975", flag: "🇧🇹", name: "Bhutan" },
+            { code: "+591", flag: "🇧🇴", name: "Bolivia" },
+            { code: "+387", flag: "🇧🇦", name: "Bosnia and Herzegovina" },
+            { code: "+267", flag: "🇧🇼", name: "Botswana" },
+            { code: "+55", flag: "🇧🇷", name: "Brazil" },
+            { code: "+673", flag: "🇧🇳", name: "Brunei" },
+            { code: "+359", flag: "🇧🇬", name: "Bulgaria" },
+            { code: "+226", flag: "🇧🇫", name: "Burkina Faso" },
+            { code: "+257", flag: "🇧🇮", name: "Burundi" },
+            { code: "+238", flag: "🇨🇻", name: "Cabo Verde" },
+            { code: "+855", flag: "🇰🇭", name: "Cambodia" },
+            { code: "+237", flag: "🇨🇲", name: "Cameroon" },
+            { code: "+1", flag: "🇨🇦", name: "Canada" },
+            { code: "+236", flag: "🇨🇫", name: "Central African Republic" },
+            { code: "+235", flag: "🇹🇩", name: "Chad" },
+            { code: "+56", flag: "🇨🇱", name: "Chile" },
+            { code: "+86", flag: "🇨🇳", name: "China" },
+            { code: "+57", flag: "🇨🇴", name: "Colombia" },
+            { code: "+269", flag: "🇰🇲", name: "Comoros" },
+            { code: "+242", flag: "🇨🇬", name: "Congo" },
+            { code: "+506", flag: "🇨🇷", name: "Costa Rica" },
+            { code: "+385", flag: "🇭🇷", name: "Croatia" },
+            { code: "+53", flag: "🇨🇺", name: "Cuba" },
+            { code: "+357", flag: "🇨🇾", name: "Cyprus" },
+            { code: "+420", flag: "🇨🇿", name: "Czechia" },
+            { code: "+45", flag: "🇩🇰", name: "Denmark" },
+            { code: "+253", flag: "🇩🇯", name: "Djibouti" },
+            { code: "+1-767", flag: "🇩🇲", name: "Dominica" },
+            { code: "+1-809", flag: "🇩🇴", name: "Dominican Republic" },
+            { code: "+593", flag: "🇪🇨", name: "Ecuador" },
+            { code: "+20", flag: "🇪🇬", name: "Egypt" },
+            { code: "+503", flag: "🇸🇻", name: "El Salvador" },
+            { code: "+372", flag: "🇪🇪", name: "Estonia" },
+            { code: "+251", flag: "🇪🇹", name: "Ethiopia" },
+            { code: "+358", flag: "🇫🇮", name: "Finland" },
+            { code: "+33", flag: "🇫🇷", name: "France" },
+            { code: "+995", flag: "🇬🇪", name: "Georgia" },
+            { code: "+49", flag: "🇩🇪", name: "Germany" },
+            { code: "+233", flag: "🇬🇭", name: "Ghana" },
+            { code: "+30", flag: "🇬🇷", name: "Greece" },
+            { code: "+1-473", flag: "🇬🇩", name: "Grenada" },
+            { code: "+852", flag: "🇭🇰", name: "Hong Kong" },
+            { code: "+36", flag: "🇭🇺", name: "Hungary" },
+            { code: "+354", flag: "🇮🇸", name: "Iceland" },
+            { code: "+91", flag: "🇮🇳", name: "India" },
+            { code: "+62", flag: "🇮🇩", name: "Indonesia" },
+            { code: "+98", flag: "🇮🇷", name: "Iran" },
+            { code: "+964", flag: "🇮🇶", name: "Iraq" },
+            { code: "+353", flag: "🇮🇪", name: "Ireland" },
+            { code: "+39", flag: "🇮🇹", name: "Italy" },
+            { code: "+81", flag: "🇯🇵", name: "Japan" },
+            { code: "+962", flag: "🇯🇴", name: "Jordan" },
+            { code: "+7", flag: "🇰🇿", name: "Kazakhstan" },
+            { code: "+254", flag: "🇰🇪", name: "Kenya" },
+            { code: "+965", flag: "🇰🇼", name: "Kuwait" },
+            { code: "+961", flag: "🇱🇧", name: "Lebanon" },
+            { code: "+218", flag: "🇱🇾", name: "Libya" },
+            { code: "+352", flag: "🇱🇺", name: "Luxembourg" },
+            { code: "+60", flag: "🇲🇾", name: "Malaysia" },
+            { code: "+960", flag: "🇲🇻", name: "Maldives" },
+            { code: "+356", flag: "🇲🇹", name: "Malta" },
+            { code: "+52", flag: "🇲🇽", name: "Mexico" },
+            { code: "+377", flag: "🇲🇨", name: "Monaco" },
+            { code: "+212", flag: "🇲🇦", name: "Morocco" },
+            { code: "+977", flag: "🇳🇵", name: "Nepal" },
+            { code: "+31", flag: "🇳🇱", name: "Netherlands" },
+            { code: "+64", flag: "🇳🇿", name: "New Zealand" },
+            { code: "+234", flag: "🇳🇬", name: "Nigeria" },
+            { code: "+47", flag: "🇳🇴", name: "Norway" },
+            { code: "+968", flag: "🇴🇲", name: "Oman" },
+            { code: "+92", flag: "🇵🇰", name: "Pakistan" },
+            { code: "+507", flag: "🇵🇦", name: "Panama" },
+            { code: "+63", flag: "🇵🇭", name: "Philippines" },
+            { code: "+48", flag: "🇵🇱", name: "Poland" },
+            { code: "+351", flag: "🇵🇹", name: "Portugal" },
+            { code: "+974", flag: "🇶🇦", name: "Qatar" },
+            { code: "+40", flag: "🇷🇴", name: "Romania" },
+            { code: "+7", flag: "🇷🇺", name: "Russia" },
+            { code: "+966", flag: "🇸🇦", name: "Saudi Arabia" },
+            { code: "+65", flag: "🇸🇬", name: "Singapore" },
+            { code: "+27", flag: "🇿🇦", name: "South Africa" },
+            { code: "+82", flag: "🇰🇷", name: "South Korea" },
+            { code: "+34", flag: "🇪🇸", name: "Spain" },
+            { code: "+94", flag: "🇱🇰", name: "Sri Lanka" },
+            { code: "+46", flag: "🇸🇪", name: "Sweden" },
+            { code: "+41", flag: "🇨🇭", name: "Switzerland" },
+            { code: "+963", flag: "🇸🇾", name: "Syria" },
+            { code: "+66", flag: "🇹🇭", name: "Thailand" },
+            { code: "+216", flag: "🇹🇳", name: "Tunisia" },
+            { code: "+90", flag: "🇹🇷", name: "Turkey" },
+            { code: "+380", flag: "🇺🇦", name: "Ukraine" },
+            { code: "+971", flag: "🇦🇪", name: "United Arab Emirates" },
+            { code: "+44", flag: "🇬🇧", name: "United Kingdom" },
+            { code: "+1", flag: "🇺🇸", name: "United States of America" },
+            { code: "+998", flag: "🇺🇿", name: "Uzbekistan" },
+            { code: "+678", flag: "🇻🇺", name: "Vanuatu" },
+            { code: "+84", flag: "🇻🇳", name: "Vietnam" },
+            { code: "+967", flag: "🇾🇪", name: "Yemen" }
+        ];
+
+        function togglePartnerCountryDropdown(btn) {
+            const dropdown = btn.nextElementSibling;
+            dropdown.classList.toggle('active');
+        }
+
+        function selectPartnerCountryCode(item, code, flag) {
+            const dropdown = item.closest('.custom-select-dropdown');
+            const btn = dropdown.previousElementSibling;
+            btn.querySelector('.selected-country-span').innerText = `${flag} ${code}`;
+            item.closest('.custom-select-wrapper').nextElementSibling.value = code;
+            dropdown.classList.remove('active');
+        }
+
+        function filterPartnerCountryCode(input) {
+            const filter = input.value.toLowerCase();
+            const container = input.nextElementSibling;
+            const items = container.querySelectorAll('.country-item');
+            items.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                item.style.display = text.includes(filter) ? 'flex' : 'none';
+            });
+        }
+
+        function initPartnerCountryPickers() {
+            document.querySelectorAll('.country-list-container').forEach(container => {
+                container.innerHTML = '';
+                partnerCountryCodes.forEach(c => {
+                    const div = document.createElement('div');
+                    div.className = 'country-item flex items-center space-x-2 p-2 hover:bg-neutral-100 cursor-pointer text-xs text-neutral-900 whitespace-nowrap rounded-lg';
+                    div.onclick = function() { selectPartnerCountryCode(div, c.code, c.flag); };
+                    div.innerHTML = `
+                        <span>${c.flag}</span>
+                        <span class="text-neutral-500 font-semibold">${c.code}</span>
+                        <span class="text-neutral-900 truncate">${c.name}</span>
+                    `;
+                    container.appendChild(div);
+                });
+            });
+        }
+
+        // Form Validation & Submission Handler
+        function handlePartnerFormSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const alertBox = document.getElementById('partner-form-alert');
+            const successBox = document.getElementById('partner-form-success');
+
+            // Reset errors
+            form.querySelectorAll('.field-error').forEach(el => el.classList.add('hidden'));
+            form.querySelectorAll('input, select, textarea').forEach(el => el.classList.remove('border-red-500'));
+            if (alertBox) alertBox.classList.add('hidden');
+            if (successBox) successBox.classList.add('hidden');
+
+            // Honeypot check
+            const hp = form.querySelector('input[name="hp_url"]');
+            if (hp && hp.value.trim() !== '') return;
+
+            let isValid = true;
+
+            // Validate Full Name
+            const nameInput = document.getElementById('f-name');
+            if (!nameInput.value.trim()) {
+                isValid = false;
+                nameInput.classList.add('border-red-500');
+                nameInput.nextElementSibling.classList.remove('hidden');
+            }
+
+            // Validate Email
+            const emailInput = document.getElementById('f-email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailInput.value.trim())) {
+                isValid = false;
+                emailInput.classList.add('border-red-500');
+                emailInput.nextElementSibling.classList.remove('hidden');
+            }
+
+            // Validate Phone
+            const phoneInput = document.getElementById('f-phone');
+            if (phoneInput.value.replace(/\D/g, '').length < 6) {
+                isValid = false;
+                phoneInput.classList.add('border-red-500');
+                phoneInput.closest('div').nextElementSibling.classList.remove('hidden');
+            }
+
+            // Validate Partner Type
+            const selectedType = form.querySelector('input[name="partner_type"]:checked');
+            const typeWrap = document.getElementById('f-type-wrap');
+            if (!selectedType) {
+                isValid = false;
+                typeWrap.querySelector('.field-error').classList.remove('hidden');
+            }
+
+            // Validate Company Name (required if not Individual)
+            const companyInput = document.getElementById('f-company');
+            if ((!selectedType || selectedType.value !== 'individual') && !companyInput.value.trim()) {
+                isValid = false;
+                companyInput.classList.add('border-red-500');
+                companyInput.parentElement.querySelector('.field-error').classList.remove('hidden');
+            }
+
+            // Validate Country
+            const countryInput = document.getElementById('f-country');
+            if (!countryInput.value.trim()) {
+                isValid = false;
+                countryInput.classList.add('border-red-500');
+                countryInput.nextElementSibling.classList.remove('hidden');
+            }
+
+            // Validate Consent
+            const consentInput = document.getElementById('f-consent');
+            const consentField = document.getElementById('consent-field');
+            if (!consentInput.checked) {
+                isValid = false;
+                consentField.querySelector('.field-error').classList.remove('hidden');
+            }
+
+            if (!isValid) {
+                if (alertBox) {
+                    alertBox.classList.remove('hidden');
+                    alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
+            // Success Submission
+            if (successBox) {
+                successBox.classList.remove('hidden');
+                successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            form.reset();
+            const reqStar = document.getElementById('company-req-star');
+            if (reqStar) reqStar.classList.remove('hidden');
+        }
+
+        // Close country dropdown on outside click
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.custom-select-wrapper')) {
+                document.querySelectorAll('.custom-select-dropdown.active').forEach(dd => dd.classList.remove('active'));
+            }
+        });
+
+        window.addEventListener("scroll", updatePartnerTimeline, { passive: true });
+        window.addEventListener("resize", updatePartnerTimeline, { passive: true });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initPartnerCountryPickers();
+            updatePartnerTimeline();
+
+            // Hero Slideshow
+            const slides = document.querySelectorAll('.contact-hero-slide');
+            let currentSlide = 0;
+            if (slides.length > 1) {
+                setInterval(() => {
+                    slides[currentSlide].style.opacity = '0';
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    const nextSlide = slides[currentSlide];
+                    if (nextSlide.dataset.bg && !nextSlide.style.backgroundImage) {
+                        nextSlide.style.backgroundImage = nextSlide.dataset.bg;
+                    }
+                    nextSlide.style.opacity = '1';
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>

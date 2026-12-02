@@ -1360,6 +1360,18 @@
         <!-- Session cards rendered by JS -->
       </div>
 
+      <!-- 3B. STAGED DRAFTS QUEUE -->
+      <div id="stagedSeriesSection" style="display:none; margin-top:30px;">
+        <div class="section-title-row">
+          <div class="section-title-lg">
+            <i class="fa-solid fa-layer-group"></i>
+            Staged Draft Series
+          </div>
+          <div style="font-size:12.5px; color:var(--muted);">Ready to launch whenever you activate</div>
+        </div>
+        <div class="sessions-pipeline" id="stagedSeriesContainer"></div>
+      </div>
+
       <!-- 4. SERIES TRANSITION NOTICE -->
       <div class="transition-card">
         <div class="transition-icon">
@@ -1929,6 +1941,130 @@
         }
 
         if (refreshIco) refreshIco.classList.remove('fa-spin');
+        loadStagedSeries();
+      };
+
+      let cachedStagedSeries = [];
+      async function loadStagedSeries() {
+        const sec = document.getElementById('stagedSeriesSection');
+        const box = document.getElementById('stagedSeriesContainer');
+        if (!sec || !box) return;
+        try {
+          const res = await fetch('/admin/api/webinar-list-series.php', {
+            credentials: 'include',
+            headers: {
+              'Authorization': 'Bearer ' + token,
+              'X-CMS-Token': token,
+              'X-Auth-Token': token
+            }
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          const staged = (data && Array.isArray(data.staged_series)) ? data.staged_series : [];
+          cachedStagedSeries = staged;
+          if (!staged.length) {
+            sec.style.display = 'none';
+            box.innerHTML = '';
+            return;
+          }
+          sec.style.display = 'block';
+          box.innerHTML = staged.map(function (item) {
+            const cnt = item.session_count || (item.sessions ? item.sessions.length : 0);
+            const dt = item.updated_at ? item.updated_at.slice(0, 10) : '';
+            return '' +
+              '<div class="session-card">' +
+                '<div class="session-num-badge"><div class="num-text">' + pad2(cnt) + '</div></div>' +
+                '<div class="session-main-info">' +
+                  '<div class="session-eyebrow-row">' +
+                    '<span class="series-chip"><i class="fa-solid fa-clock"></i> STAGED DRAFT</span>' +
+                    '<span style="font-size:11px; color:var(--muted); margin-left:8px;">' + escapeHtml(item.series_id || '') + '</span>' +
+                  '</div>' +
+                  '<div class="session-title-en">' + escapeHtml(item.series_name || 'Draft Series') + '</div>' +
+                  '<div class="session-timing-meta">' +
+                    '<span>' + escapeHtml((item.category || 'Citizenship') + ' · ' + (item.subcategory || '')) + '</span>' +
+                    '<div class="timing-dot"></div>' +
+                    '<span>' + cnt + ' Sessions</span>' +
+                    (dt ? '<div class="timing-dot"></div><span>Updated ' + escapeHtml(dt) + '</span>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="session-right-actions">' +
+                  '<button type="button" class="btn-create-series" onclick="activateStagedSeries(\'' + escapeHtml(item.series_id || '') + '\')">' +
+                    '<i class="fa-solid fa-rocket"></i> <span>Activate Live</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>';
+          }).join('');
+        } catch (_) {}
+      }
+
+      window.activateStagedSeries = async function (seriesId) {
+        const item = cachedStagedSeries.find(function (x) { return x.series_id === seriesId; });
+        if (!item) return;
+        if (!confirm('Activate "' + (item.series_name || seriesId) + '" live on /events/? The current live series will be safely archived.')) {
+          return;
+        }
+        const rawSessions = Array.isArray(item.full_sessions) && item.full_sessions.length ? item.full_sessions : (item.sessions || []);
+        const mappedSessions = rawSessions.map(function (s, idx) {
+          const en = s.en || {};
+          const fa = s.fa || {};
+          return {
+            session_no: s.session_no || (idx + 1),
+            title: en.title || s.title || ('Session ' + (idx + 1)),
+            title_en: en.title || s.title || ('Session ' + (idx + 1)),
+            title_fa: fa.title || '',
+            slug: s.slug || '',
+            start_utc: s.start_utc || '',
+            duration_min: s.duration_min || 65,
+            capacity: s.capacity || 100,
+            join_visibility: s.join_visibility || 'public',
+            join_url: s.join_url || '',
+            registration_open: typeof s.registration_open === 'boolean' ? s.registration_open : true,
+            excerpt: en.excerpt || s.excerpt || '',
+            excerpt_en: en.excerpt || s.excerpt || '',
+            excerpt_fa: fa.excerpt || '',
+            body: en.body || s.body || [],
+            body_en: en.body || s.body || [],
+            body_fa: fa.body || [],
+            outcomes: en.outcomes || s.outcomes || [],
+            outcomes_en: en.outcomes || s.outcomes || [],
+            outcomes_fa: fa.outcomes || [],
+            speakers: Array.isArray(s.speakers) ? s.speakers : []
+          };
+        });
+        try {
+          const res = await fetch('/admin/api/webinar-create-series.php', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + token,
+              'X-CMS-Token': token,
+              'X-Auth-Token': token
+            },
+            body: JSON.stringify({
+              action: 'activate',
+              series: {
+                series_id: item.series_id,
+                series_name: item.series_name,
+                series_tag: item.series_tag || '',
+                category: item.category || 'Citizenship',
+                subcategory: item.subcategory || 'dominica',
+                primary_language: item.primary_language || 'en',
+                session_count: mappedSessions.length
+              },
+              sessions: mappedSessions
+            })
+          });
+          const data = await res.json();
+          if (res.ok && data && data.success) {
+            showToast(data.message || 'Staged series activated live!', 'success');
+            await loadActiveSeries();
+          } else {
+            showToast((data && data.error) ? data.error : 'Failed to activate staged series.', 'error');
+          }
+        } catch (err) {
+          showToast('Network error activating staged series.', 'error');
+        }
       };
 
       // ── 6. RENDER DASHBOARD ─────────────────────────────────────────────

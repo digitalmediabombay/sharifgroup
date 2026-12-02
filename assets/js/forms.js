@@ -839,10 +839,20 @@ function autoInitStandaloneForms() {
     document.querySelectorAll('form').forEach(f => {
       f.querySelectorAll('label').forEach((lbl, idx) => {
         if (!lbl.getAttribute('for')) {
-          const container = lbl.closest('div') || lbl.parentElement;
+          const ownCtrl = lbl.querySelector('input:not([type="hidden"]), select, textarea');
+          if (ownCtrl) {
+            if (!ownCtrl.id) {
+              const name = ownCtrl.name || ownCtrl.type || 'input';
+              ownCtrl.id = (f.id ? f.id + '-' : 'form-') + name + '-' + idx;
+            }
+            lbl.setAttribute('for', ownCtrl.id);
+            return;
+          }
+          const container = lbl.closest('.field') || lbl.parentElement;
           if (container) {
-            const ctrl = container.querySelector('input:not([type="hidden"]), select, textarea');
-            if (ctrl) {
+            const ctrls = container.querySelectorAll('input:not([type="hidden"]), select, textarea');
+            if (ctrls.length === 1) {
+              const ctrl = ctrls[0];
               if (!ctrl.id) {
                 const name = ctrl.name || ctrl.type || 'input';
                 ctrl.id = (f.id ? f.id + '-' : 'form-') + name + '-' + idx;

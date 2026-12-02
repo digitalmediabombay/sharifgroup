@@ -1,0 +1,369 @@
+/* ==========================================================================
+   Sharif Group — Events Redesign Stylesheet (Luxury Obsidian / Gold)
+   Layers cleanly with /assets/css/tailwind.min.css, multilingual.css,
+   webinars.css (Detail/Form/Thanks), and navbar.css.
+   ========================================================================== */
+
+:root {
+  --ink: #111111;
+  --ink-2: #171717;
+  --text: #404040;
+  --muted: #737373;
+  --line: #e5e5e5;
+  --line-2: #d4d4d4;
+  --paper: #fdfcfb;
+  --cream: #faf6ee;
+  --bronze: #786142;
+  --bronze-2: #a3845b;
+  --gold: #c5a880;
+  --navy: #070e1a;
+  --navy-deep: #050b14;
+  --ok: #3f7d5a;
+  --radius-btn: 12px;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+html[lang="fa"] {
+  --font-sans: 'Vazirmatn', system-ui, 'Segoe UI', Tahoma, sans-serif;
+  --font-serif: 'Vazirmatn', system-ui, Tahoma, sans-serif;
+}
+html[lang="ar"] {
+  --font-sans: 'Cairo', system-ui, 'Segoe UI', Tahoma, sans-serif;
+  --font-serif: 'Cairo', system-ui, Tahoma, sans-serif;
+}
+html[lang="zh"] {
+  --font-sans: 'Noto Sans SC', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-serif: 'Noto Sans SC', 'Songti SC', serif;
+}
+
+/* ---------- View Ground Contrast Guard (List Dark vs Detail Light) ---------- */
+body.events-list-view {
+  background-color: #0a0a0a;
+  color: #ffffff;
+}
+body.events-detail-view,
+body.events-thanks-view,
+body.events-admin-view,
+body.events-notfound-view {
+  background-color: var(--paper, #fdfcfb);
+  color: var(--ink, #111111);
+}
+
+/* ---------- Utility & Accessibility Helpers ---------- */
+.skip {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: -60px;
+  z-index: 200;
+  background: #111111;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+.skip:focus { top: 12px; }
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+.caps { text-transform: uppercase; letter-spacing: .1em; }
+html[lang="fa"] .caps,
+html[lang="ar"] .caps { text-transform: none; letter-spacing: 0; }
+html[lang="zh"] .caps { letter-spacing: .06em; }
+
+/* Custom Scrollbar matching luxury theme */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #FDFCFB; }
+::-webkit-scrollbar-thumb { background: #C5A880; border-radius: 3px; }
+
+/* Global suppression of 'New' badges */
+.sg-badge-new,
+.nav-new-badge,
+.nav-new,
+[data-i18n="nav.newBadge"],
+.foot-new-row .nav-new-badge {
+  display: none !important;
+}
+
+/* ==========================================================================
+   EVENTS REDESIGN MICRO-INTERACTIONS (Exact parity with Become a Partner)
+   ========================================================================== */
+
+.neon-card-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 768px) {
+  .neon-card-hover:hover {
+    border-color: #C5A880 !important;
+    box-shadow: 0 0 25px rgba(197, 168, 128, 0.45) !important;
+    transform: translateY(-3px);
+  }
+}
+
+.icon-hover-box {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@media (min-width: 768px) {
+  .neon-card-hover:hover .icon-hover-box {
+    background-color: #C5A880 !important;
+    color: #ffffff !important;
+    border-color: #C5A880 !important;
+    box-shadow: 0 0 18px rgba(197, 168, 128, 0.7);
+    transform: scale(1.15) rotate(12deg);
+  }
+}
+
+.contact-hero-glow {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  letter-spacing: -0.02em !important;
+  color: #ffffff !important;
+  text-shadow:
+    0 0 8px rgba(197, 168, 128, 0.8),
+    0 0 18px rgba(197, 168, 128, 0.5),
+    0 0 32px rgba(197, 168, 128, 0.3);
+  transition: transform 0.4s ease, text-shadow 0.4s ease;
+  display: inline-block;
+}
+
+html[lang="fa"] .contact-hero-glow {
+  font-family: 'Vazirmatn', system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+html[lang="ar"] .contact-hero-glow {
+  font-family: 'Cairo', system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+html[lang="zh"] .contact-hero-glow {
+  font-family: 'Noto Sans SC', system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+
+@media (min-width: 768px) {
+  .contact-hero-glow:hover {
+    transform: scale(1.04);
+    text-shadow:
+      0 0 12px rgba(197, 168, 128, 1),
+      0 0 25px rgba(197, 168, 128, 0.8),
+      0 0 45px rgba(197, 168, 128, 0.6);
+  }
+}
+
+.founder-hero-subtitle {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.founder-hero-desc {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+.about-feature-box {
+  position: relative;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-feature-box .feature-icon-pill {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.neon-card-hover:hover .about-feature-box {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: #C5A880 !important;
+  box-shadow: 0 0 20px rgba(197, 168, 128, 0.4), inset 0 0 10px rgba(197, 168, 128, 0.15) !important;
+  transform: translateY(-3px);
+}
+
+.neon-card-hover:hover .about-feature-box .feature-icon-pill {
+  background-color: #C5A880 !important;
+  color: #ffffff !important;
+  border-color: #C5A880 !important;
+  box-shadow: 0 0 20px rgba(197, 168, 128, 0.85);
+  transform: scale(1.15) rotate(10deg);
+}
+
+/* Pulsing emerald green effect for passed timeline badges */
+@keyframes pulse-green {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+}
+
+.badge-passed-green {
+  background-color: #10B981 !important;
+  color: #ffffff !important;
+  animation: pulse-green 1.8s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   SESSION ACCORDION CARDS (Dynamic Hover / Tap Expand-Collapse)
+   ========================================================================== */
+
+.session-scope-item {
+  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.session-scope-item .service-bg-img {
+  opacity: 0.3;
+  transform: scale(1);
+  transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.session-scope-item .service-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.4s ease,
+              margin-top 0.4s ease;
+}
+
+.session-scope-item.is-active {
+  border-color: #C5A880 !important;
+  box-shadow: 0 0 35px rgba(197, 168, 128, 0.45), inset 0 0 15px rgba(197, 168, 128, 0.14);
+  transform: translateY(-3px);
+}
+
+.session-scope-item.is-active .service-bg-img {
+  opacity: 0.7 !important;
+  transform: scale(1.05);
+}
+
+.session-scope-item.is-active .service-details {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 1.25rem;
+}
+
+.session-scope-item.is-active .service-icon-box {
+  background-color: #C5A880 !important;
+  color: #ffffff !important;
+  border-color: #C5A880 !important;
+  box-shadow: 0 0 20px rgba(197, 168, 128, 0.8);
+  transform: scale(1.1);
+}
+
+.session-scope-item.is-active .service-view-badge {
+  border-color: #C5A880;
+  color: #C5A880;
+  background-color: rgba(197, 168, 128, 0.15);
+}
+
+/* ==========================================================================
+   COUNTDOWN TABULAR NUMERALS & RTL SUPPORT
+   ========================================================================== */
+
+/* Override legacy .cd-num (!important) in multilingual.css cleanly on Event hero card */
+#event-countdown .cd-num {
+  font-family: var(--font-serif) !important;
+  font-size: 1.25rem !important;
+  line-height: 1.75rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Override multilingual.css [dir="rtl"] .about-feature-box row-flex rule on the vertical schedule panel & centered countdown tiles */
+[dir="rtl"] #next-session .about-feature-box.space-y-6,
+[dir="rtl"] #next-session .event-schedule-panel {
+  display: block !important;
+}
+
+[dir="rtl"] #next-session .event-schedule-panel > * + * {
+  margin-top: 1.5rem !important;
+}
+
+[dir="rtl"] #next-session #event-countdown,
+[dir="rtl"] #next-session #event-countdown > div,
+[dir="rtl"] #next-session #event-countdown span {
+  text-align: center !important;
+}
+
+[dir="rtl"] #next-session .about-feature-box.flex {
+  gap: 0.625rem !important;
+}
+
+@media (min-width: 640px) {
+  #event-countdown .cd-num {
+    font-size: 1.5rem !important;
+    line-height: 2rem !important;
+  }
+}
+
+html[lang="fa"] #event-countdown .cd-num,
+html[lang="ar"] #event-countdown .cd-num,
+html[lang="fa"] #sec-timeline .step-badge,
+html[lang="ar"] #sec-timeline .step-badge {
+  font-family: var(--font-sans) !important;
+  font-weight: 800;
+}
+
+html[lang="fa"] #upcoming-sessions .italic,
+html[lang="ar"] #upcoming-sessions .italic,
+html[lang="zh"] #upcoming-sessions .italic,
+html[lang="fa"] #next-session .italic,
+html[lang="ar"] #next-session .italic,
+html[lang="zh"] #next-session .italic {
+  font-style: normal !important;
+}
+
+/* RTL Timeline Horizontal Symmetry (exclude final full-width centered Step 5) */
+[dir="rtl"] #sec-timeline .timeline-step:not([data-step="5"]) > div:first-child {
+  text-align: left !important;
+  padding-right: 0;
+  padding-left: 0.5rem;
+}
+[dir="rtl"] #sec-timeline .timeline-step:not([data-step="5"]) > div:last-child {
+  text-align: right !important;
+  padding-left: 0;
+  padding-right: 0.5rem;
+}
+@media (min-width: 640px) {
+  [dir="rtl"] #sec-timeline .timeline-step:not([data-step="5"]) > div:first-child {
+    padding-left: 2.5rem;
+  }
+  [dir="rtl"] #sec-timeline .timeline-step:not([data-step="5"]) > div:last-child {
+    padding-right: 2.5rem;
+  }
+}
+
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-card-hover,
+  .icon-hover-box,
+  .about-feature-box,
+  .about-feature-box .feature-icon-pill,
+  .session-scope-item,
+  .session-scope-item .service-bg-img,
+  .session-scope-item .service-details,
+  .badge-passed-green {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  #main-header,
+  .site-header,
+  footer,
+  .site-footer,
+  .demo-bar,
+  .demo-fab,
+  .demo-panel {
+    display: none !important;
+  }
+}

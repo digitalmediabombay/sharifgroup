@@ -26,558 +26,398 @@
 
   <!-- Typography & Styling -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/assets/css/webinars.css?v=20261029c">
-  <link rel="stylesheet" href="/assets/css/navbar.css?v=20261117">
+  <link rel="stylesheet" href="/assets/css/tailwind.min.css?v=20261202_events">
+  <link rel="stylesheet" href="/assets/css/multilingual.css?v=20261202_events">
+  <link rel="stylesheet" href="/assets/css/webinars.css?v=20261202_events">
+  <link rel="stylesheet" href="/assets/css/events.css?v=20261202_events">
+  <link rel="stylesheet" href="/assets/css/navbar.css?v=20261202_events">
 </head>
-<body>
+<body class="bg-neutral-950 text-white font-sans antialiased events-list-view lang-en">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQV73SMP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
   <a class="skip" href="#main">Skip to content</a>
   <div class="demo-bar" id="demoBar" style="display:none"></div>
-  <header class="site-header" id="main-header">
-        <div class="sg-header-inner">
-            <!-- Left: Logo & Menu -->
-            <div class="sg-brand-group">
-                <a class="sg-brand" href="/" aria-label="Sharif Group Home">
-                    <img src="/assets/images/vector_b5a81734.svg"
-                        onerror="if(this.src.indexOf('vector_b5a81734')!==-1){this.src='/assets/images/logo.svg';}else if(this.src.indexOf('logo.svg')!==-1){this.src='/assets/images/vector_2d09c4bb.svg';}"
-                        alt="Sharif Group Logo" id="nav-logo" width="50" height="56" loading="lazy" decoding="async">
-                </a>
-                <span class="sg-brand-sep" aria-hidden="true">|</span>
-
-                <nav class="sg-main-nav" aria-label="Main Navigation">
-                    <!-- 1. Citizenship with Mega Menu -->
-                    <div class="sg-nav-item" data-sg-dd="cbi">
-                        <a class="sg-nav-link" href="/citizenshipbyinvestment/">
-                            <span data-i18n="nav.citizenship">Citizenship</span>
-                            <i class="fa-solid fa-chevron-down sg-chev"></i>
-                        </a>
-                        <div class="sg-mega-menu">
-                            <div class="sg-mm-inner">
-                                <div class="sg-mm-side">
-                                    <p class="sg-mm-title" data-i18n="megaMenu.citizenshipTitle">Citizenship By Investment</p>
-                                    <a class="sg-mm-all-btn" href="/citizenshipbyinvestment/" data-i18n="megaMenu.allCitizenshipPrograms">All Citizenship Programs</a>
-                                </div>
-                                <div>
-                                    <span class="sg-mm-col-head" data-i18n="megaMenu.caribbeanPortfolios">Caribbean Portfolios</span>
-                                    <ul class="sg-mm-list">
-                                        <li><a href="/programs/citizenshipbyinvestment/dominica/"><img
-                                                    src="https://flagcdn.com/dm.svg" alt="Dominica" class="sg-flag-icon"
-                                                    width="24" height="18" loading="lazy"
-                                                    decoding="async"><span data-i18n="services.cbi.dominica">Dominica | Passport</span></a></li>
-                                        <li><a href="/programs/citizenshipbyinvestment/stkitts/"><img
-                                                    src="https://flagcdn.com/kn.svg" alt="St. Kitts & Nevis"
-                                                    class="sg-flag-icon" width="24" height="18" loading="lazy"
-                                                    decoding="async"><span data-i18n="services.cbi.kitts">St. Kitts &amp; Nevis | Passport</span></a></li>
-                                        <li><a href="/programs/citizenshipbyinvestment/antiguaandbarbuda/"><img
-                                                    src="https://flagcdn.com/ag.svg" alt="Antigua & Barbuda"
-                                                    class="sg-flag-icon" width="24" height="18" loading="lazy"
-                                                    decoding="async"><span data-i18n="services.cbi.antigua">Antigua &amp; Barbuda | Passport</span></a></li>
-                                        <li><a href="/programs/citizenshipbyinvestment/stlucia/"><img
-                                                    src="https://flagcdn.com/lc.svg" alt="Saint Lucia"
-                                                    class="sg-flag-icon" width="24" height="18" loading="lazy"
-                                                    decoding="async"><span data-i18n="services.cbi.lucia">Saint Lucia | Passport</span></a></li>
-                                        <li><a href="/programs/citizenshipbyinvestment/grenada/"><img
-                                                    src="https://flagcdn.com/gd.svg" alt="Grenada" class="sg-flag-icon"
-                                                    width="24" height="18" loading="lazy" decoding="async"><span data-i18n="services.cbi.grenada">Grenada | Passport</span></a></li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <span class="sg-mm-col-head sg-mm-col-head--alt" data-i18n="megaMenu.globalPortfolios">Global Portfolios</span>
-                                    <ul class="sg-mm-list">
-                                        <li><a href="/programs/citizenshipbyinvestment/vanuatu/"><img
-                                                    src="https://flagcdn.com/vu.svg" alt="Vanuatu" class="sg-flag-icon"
-                                                    width="24" height="18" loading="lazy" decoding="async"><span data-i18n="services.cbi.vanuatu">Vanuatu | Passport</span></a></li>
-                                        <li><a href="/programs/citizenshipbyinvestment/sao-tome-and-principe/"><img
-                                                    src="https://flagcdn.com/st.svg" alt="São Tomé and Príncipe"
-                                                    class="sg-flag-icon" width="24" height="18" loading="lazy"
-                                                    decoding="async"><span data-i18n="services.cbi.saotome">São Tomé and Príncipe | Passport</span></a></li>
-                                        <li><a href="/programs/citizenshipbyinvestment/nauru/"><img
-                                                    src="https://flagcdn.com/nr.svg" alt="Republic of Nauru"
-                                                    class="sg-flag-icon" width="24" height="18" loading="lazy"
-                                                    decoding="async"><span data-i18n="services.cbi.nauru">Republic of Nauru | Passport</span></a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <span class="sg-nav-sep" aria-hidden="true">|</span>
-
-                    <!-- 2. Residency with Mega Menu -->
-                    <div class="sg-nav-item" data-sg-dd="rbi">
-                        <a class="sg-nav-link" href="/residencybyinvestment/">
-                            <span data-i18n="nav.residency">Residency</span>
-                            <i class="fa-solid fa-chevron-down sg-chev"></i>
-                        </a>
-                        <div class="sg-mega-menu">
-                            <div class="sg-mm-inner">
-                                <div class="sg-mm-side">
-                                    <p class="sg-mm-title" data-i18n="megaMenu.residencyTitle">Residency By Investment</p>
-                                    <a class="sg-mm-all-btn" href="/residencybyinvestment/" data-i18n="megaMenu.allResidencyPrograms">All Residency Programs</a>
-                                </div>
-                                <div>
-                                    <span class="sg-mm-col-head" data-i18n="megaMenu.europeanPortfolios">European Portfolios</span>
-                                    <ul class="sg-mm-list">
-                                        <li><a href="/programs/residencybyinvestment/portugal/"><img
-                                                    src="https://flagcdn.com/pt.svg" alt="Portugal" class="sg-flag-icon"
-                                                    width="24" height="18" loading="lazy"
-                                                    decoding="async"><span data-i18n="services.rbi.portugal">Portugal | Golden Visa</span></a></li>
-                                        <li><a href="/programs/residencybyinvestment/greece/"><img
-                                                    src="https://flagcdn.com/gr.svg" alt="Greece" class="sg-flag-icon"
-                                                    width="24" height="18" loading="lazy" decoding="async"><span data-i18n="services.rbi.greece">Greece | Golden Visa</span></a></li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <span class="sg-mm-col-head sg-mm-col-head--alt" data-i18n="megaMenu.americasUAE">Americas &amp; UAE</span>
-                                    <ul class="sg-mm-list">
-                                        <li><a href="/programs/residencybyinvestment/panama/"><img
-                                                    src="https://flagcdn.com/pa.svg" alt="Panama" class="sg-flag-icon"
-                                                    width="24" height="18" loading="lazy" decoding="async"><span data-i18n="services.rbi.panama">Panama | Golden Visa</span></a></li>
-                                        <li><a href="/programs/residencybyinvestment/uae/"><img
-                                                    src="https://flagcdn.com/ae.svg" alt="UAE" class="sg-flag-icon"
-                                                    width="24" height="18" loading="lazy" decoding="async"><span data-i18n="services.rbi.uae">United Arab Emirates | Golden Visa</span></a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <span class="sg-nav-sep" aria-hidden="true">|</span>
-
-                    <!-- 3. Other Services with Mega Menu -->
-                    <div class="sg-nav-item" data-sg-dd="services">
-                        <a class="sg-nav-link" href="/realestate/">
-                            <span data-i18n="nav.otherServices">Other Services</span>
-                            <i class="fa-solid fa-chevron-down sg-chev"></i>
-                        </a>
-                        <div class="sg-mega-menu">
-                            <div class="sg-mm-inner sg-mm-cards-layout">
-                                <div class="sg-mm-side">
-                                    <p class="sg-mm-title" data-i18n="nav.otherServices">Other Services</p>
-                                    <a class="sg-mm-all-btn" href="/realestate/" data-i18n="megaMenu.otherServices">View All Services</a>
-                                </div>
-                                <div class="sg-mm-cards-grid">
-                                    <a class="sg-mm-card" href="/realestate/">
-                                        <img src="/assets/images/isdubairealestateago_3194a5.webp" alt=""
-                                            loading="lazy" width="300" height="200" decoding="async">
-                                        <div class="sg-mm-card-overlay"></div>
-                                        <span class="sg-mm-card-title" data-i18n="megaMenu.realEstateAdvisory">Real Estate Advisory</span>
-                                    </a>
-                                    <a class="sg-mm-card" href="/educationaladvisory/">
-                                        <img src="/assets/images/photo-154133990719_46b647.webp"
-                                            alt="" loading="lazy" width="300" height="200"
-                                            decoding="async">
-                                        <div class="sg-mm-card-overlay"></div>
-                                        <span class="sg-mm-card-title" data-i18n="megaMenu.educationalAdvisory">Educational Advisory</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <span class="sg-nav-sep" aria-hidden="true">|</span>
-
-                    <!-- 4. About Us with Mega Menu -->
-                    <div class="sg-nav-item" data-sg-dd="about">
-                        <a class="sg-nav-link" href="/aboutus/">
-                            <span data-i18n="nav.aboutUs">About Us</span>
-                            <i class="fa-solid fa-chevron-down sg-chev"></i>
-                        </a>
-                        <div class="sg-mega-menu">
-                            <div class="sg-mm-inner sg-mm-cards-layout">
-                                <div class="sg-mm-side">
-                                    <p class="sg-mm-title" data-i18n="megaMenu.aboutTitle">About Sharif Group</p>
-                                    <a class="sg-mm-all-btn" href="/aboutus/" data-i18n="megaMenu.ourStory">Our Story</a>
-                                </div>
-                                <div class="sg-mm-cards-grid">
-                                    <a class="sg-mm-card" href="/aboutus/">
-                                        <img src="/assets/images/dubai-office-2.webp" alt=""
-                                            loading="lazy" width="300" height="200" decoding="async">
-                                        <div class="sg-mm-card-overlay"></div>
-                                        <span class="sg-mm-card-title" data-i18n="footer.aboutSharif">About Sharif Group</span>
-                                    </a>
-                                    <a class="sg-mm-card" href="/about-founder/">
-                                        <img src="/assets/images/alirezasharif.svg" alt=""
-                                            loading="lazy" width="160" height="160" decoding="async">
-                                        <div class="sg-mm-card-overlay"></div>
-                                        <span class="sg-mm-card-title" data-i18n="footer.aboutAli">About Founder | Ali Sharif</span>
-                                    </a>
-                                    <a class="sg-mm-card" href="/socialresponsibility/">
-                                        <img src="/assets/images/photo-148852178799_7302db.webp"
-                                            alt="" loading="lazy" width="300" height="200"
-                                            decoding="async">
-                                        <div class="sg-mm-card-overlay"></div>
-                                        <span class="sg-mm-card-title" data-i18n="footer.socialResp">Social Responsibility</span>
-                                    </a>
-                                    <a class="sg-mm-card sg-mm-card-partner" href="/partners/">
-                                        <img src="/assets/images/card.webp" alt="" loading="lazy"
-                                            width="300" height="200" decoding="async">
-                                        <div class="sg-mm-card-overlay sg-mm-card-partner-overlay"></div>
-                                        <div class="sg-mm-card-partner-content">
-                                            <div class="sg-mm-card-partner-text">
-                                                <span class="sg-mm-card-title" data-i18n="footer.partnerWithUs">Become a Partner</span>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <span class="sg-nav-sep" aria-hidden="true">|</span>
-
-                    <!-- 5. Direct links -->
-                    <div class="sg-nav-item">
-                        <a class="sg-nav-link" href="/contact/" data-i18n="nav.contact">Contact Us</a>
-                    </div>
-                    <span class="sg-nav-sep" aria-hidden="true">|</span>
-
-                    <div class="sg-nav-item">
-                        <a class="sg-nav-link" href="/blog/" data-i18n="nav.blog">Blog</a>
-                    </div>
-                    <span class="sg-nav-sep" aria-hidden="true">|</span>
-
-                    <div class="sg-nav-item">
-                        <a class="sg-nav-link" href="/events/">
-                            <span data-i18n="nav.webinars">Events</span>
-                        </a>
-                    </div>
-                </nav>
-            </div>
-
-            <!-- Right Action Items -->
-            <div class="sg-right-actions">
-                <a class="sg-pill-btn sg-btn-eligibility" href="/eligibilitychecker/" data-i18n="nav.eligibilityChecker">
-                    Eligibility Checker
-                </a>
-                <a class="sg-pill-btn sg-btn-consult" href="/contact/" data-i18n="nav.bookConsultation">
-                    Book Consultation
-                </a>
-
-                <!-- Language Switcher Dropdown -->
-                <div class="sg-lang-wrap" id="sgLangWrap">
-                    <button class="sg-lang-btn" type="button" aria-haspopup="true" aria-expanded="false" id="sgLangBtn">
-                        <i class="fa-solid fa-globe"></i>
-                        <span>EN</span>
-                        <i class="fa-solid fa-chevron-down sg-lang-arrow"></i>
-                    </button>
-                    <ul class="sg-lang-menu" id="sgLangMenu" role="menu">
-                        <li class="sg-lang-item is-current">
-                            <a href="/" data-lang="en" class="sg-lang-link lang-option">
-                                <span>English</span>
-                                <small>EN</small>
-                            </a>
-                        </li>
-                        <li class="sg-lang-item">
-                            <a href="/ar/" data-lang="ar" class="sg-lang-link lang-option">
-                                <span>العربية</span>
-                                <small>AR</small>
-                            </a>
-                        </li>
-                        <li class="sg-lang-item">
-                            <a href="/fa/" data-lang="fa" class="sg-lang-link lang-option">
-                                <span>فارسی</span>
-                                <small>FA</small>
-                            </a>
-                        </li>
-                        <li class="sg-lang-item">
-                            <a href="/zh/" data-lang="zh" class="sg-lang-link lang-option">
-                                <span>中文</span>
-                                <small>ZH</small>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Mobile Hamburger Toggle -->
-                <button class="sg-mob-toggle" type="button" aria-label="Toggle Navigation Menu" id="sgMobToggle">
-                    <span class="sg-mob-bar"></span>
-                    <span class="sg-mob-bar"></span>
-                    <span class="sg-mob-bar"></span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <nav class="sg-drawer" id="sgDrawer" aria-label="Mobile Navigation">
-        <div class="sg-drawer-langs">
-            <a href="/" class="sg-drawer-lang-btn is-active" data-lang="en">English</a>
-            <a href="/ar/" class="sg-drawer-lang-btn" data-lang="ar">العربية</a>
-            <a href="/fa/" class="sg-drawer-lang-btn" data-lang="fa">فارسی</a>
-            <a href="/zh/" class="sg-drawer-lang-btn" data-lang="zh">中文</a>
-        </div>
-
-        <a class="sg-pill-btn sg-btn-eligibility" href="/eligibilitychecker/" style="width:100%;text-align:center;" data-i18n="nav.eligibilityChecker">
-            Eligibility Checker
-        </a>
-
-        <!-- Accordion: Citizenship -->
-        <div class="sg-drawer-acc-item">
-            <button class="sg-drawer-acc-head" type="button">
-                <span data-i18n="nav.citizenship">Citizenship</span>
-                <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <ul class="sg-drawer-acc-body">
-                <li><a href="/citizenshipbyinvestment/" style="font-weight:700;color:var(--sg-gold-dark);" data-i18n="megaMenu.allCitizenshipPrograms">★ All Citizenship Programs</a></li>
-                <li><a href="/programs/citizenshipbyinvestment/dominica/" data-i18n="services.cbi.dominica">Dominica | Passport</a></li>
-                <li><a href="/programs/citizenshipbyinvestment/stkitts/" data-i18n="services.cbi.kitts">St. Kitts &amp; Nevis | Passport</a></li>
-                <li><a href="/programs/citizenshipbyinvestment/antiguaandbarbuda/" data-i18n="services.cbi.antigua">Antigua &amp; Barbuda | Passport</a></li>
-                <li><a href="/programs/citizenshipbyinvestment/stlucia/" data-i18n="services.cbi.lucia">Saint Lucia | Passport</a></li>
-                <li><a href="/programs/citizenshipbyinvestment/grenada/" data-i18n="services.cbi.grenada">Grenada | Passport</a></li>
-                <li><a href="/programs/citizenshipbyinvestment/vanuatu/" data-i18n="services.cbi.vanuatu">Vanuatu | Passport</a></li>
-                <li><a href="/programs/citizenshipbyinvestment/sao-tome-and-principe/" data-i18n="services.cbi.saotome">São Tomé and Príncipe | Passport</a></li>
-                <li><a href="/programs/citizenshipbyinvestment/nauru/" data-i18n="services.cbi.nauru">Republic of Nauru | Passport</a></li>
-            </ul>
-        </div>
-
-        <!-- Accordion: Residency -->
-        <div class="sg-drawer-acc-item">
-            <button class="sg-drawer-acc-head" type="button">
-                <span data-i18n="nav.residency">Residency</span>
-                <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <ul class="sg-drawer-acc-body">
-                <li><a href="/residencybyinvestment/" style="font-weight:700;color:var(--sg-gold-dark);" data-i18n="megaMenu.allResidencyPrograms">★ All Residency Programs</a></li>
-                <li><a href="/programs/residencybyinvestment/portugal/" data-i18n="services.rbi.portugal">Portugal | Golden Visa</a></li>
-                <li><a href="/programs/residencybyinvestment/greece/" data-i18n="services.rbi.greece">Greece | Golden Visa</a></li>
-                <li><a href="/programs/residencybyinvestment/panama/" data-i18n="services.rbi.panama">Panama | Golden Visa</a></li>
-                <li><a href="/programs/residencybyinvestment/uae/" data-i18n="services.rbi.uae">United Arab Emirates | Golden Visa</a></li>
-            </ul>
-        </div>
-
-        <!-- Accordion: Other Services -->
-        <div class="sg-drawer-acc-item">
-            <button class="sg-drawer-acc-head" type="button">
-                <span data-i18n="nav.otherServices">Other Services</span>
-                <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <ul class="sg-drawer-acc-body">
-                <li><a href="/realestate/" data-i18n="megaMenu.realEstateAdvisory">Real Estate Advisory</a></li>
-                <li><a href="/educationaladvisory/" data-i18n="megaMenu.educationalAdvisory">Educational Advisory</a></li>
-            </ul>
-        </div>
-
-        <!-- Accordion: About Us -->
-        <div class="sg-drawer-acc-item">
-            <button class="sg-drawer-acc-head" type="button">
-                <span data-i18n="nav.aboutUs">About Us</span>
-                <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <ul class="sg-drawer-acc-body">
-                <li><a href="/aboutus/" data-i18n="footer.aboutSharif">About Sharif Group</a></li>
-                <li><a href="/about-founder/" data-i18n="footer.aboutAli">About Founder | Ali Sharif</a></li>
-                <li><a href="/socialresponsibility/" data-i18n="footer.socialResp">Social Responsibility</a></li>
-                <li><a href="/partners/"
-                        style="color:var(--sg-gold-dark);font-weight:700;display:flex;align-items:center;justify-content:space-between;padding:8px 0;"><span data-i18n="footer.partnerWithUs">Become a Partner</span></a></li>
-            </ul>
-        </div>
-
-        <!-- Direct Links -->
-        <a class="sg-drawer-link-direct" href="/contact/">
-            <span data-i18n="nav.contact">Contact Us</span>
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
-
-        <a class="sg-drawer-link-direct" href="/blog/">
-            <span data-i18n="nav.blog">Blog</span>
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
-
-        <a class="sg-drawer-link-direct" href="/events/">
-            <span data-i18n="nav.webinars">Events</span>
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
-
-        <!-- Bottom CTAs -->
-        <div class="sg-drawer-ctas">
-            <a class="sg-pill-btn sg-btn-consult" href="/contact/" data-i18n="nav.bookConsultation">
-                Book Consultation
-            </a>
-        </div>
-    </nav>
+  <header class="site-header" id="main-header"></header>
   <nav class="drawer" id="drawer" aria-label="Mobile Navigation"></nav>
   <main id="main" tabindex="-1">
+<!-- HERO SECTION -->
+    <section class="relative min-h-[55vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 bg-neutral-950 border-b border-neutral-800 overflow-hidden pt-36 pb-24">
+      <div class="absolute inset-0 z-0">
+        
+          <div class="hero-slide contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 is-active"
+            style="background-image: linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/web_1.webp');"></div>
+        
+          <div class="hero-slide contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+            style="background-image: linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/web_2.webp');"></div>
+        
+          <div class="hero-slide contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+            style="background-image: linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/web_3.webp');"></div>
+        
+          <div class="hero-slide contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+            style="background-image: linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/web_4.webp');"></div>
+        
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/95 via-transparent to-neutral-950/60 z-0 pointer-events-none"></div>
 
-    <section class="hero">
-      
-    <div class="hero-slides-wrapper" aria-hidden="true">
-      
-        <div class="hero-slide is-active" style="background-image: url('/assets/images/web_1.webp');"></div>
-      
-        <div class="hero-slide" style="background-image: url('/assets/images/web_2.webp');"></div>
-      
-        <div class="hero-slide" style="background-image: url('/assets/images/web_3.webp');"></div>
-      
-        <div class="hero-slide" style="background-image: url('/assets/images/web_4.webp');"></div>
-      
-    </div>
-    <div class="hero-overlay" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <span class="eyebrow caps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Live Sessions &amp; Insights</span>
-        <h1 class="display h-xl" style="margin-top:14px">Events</h1>
-        <p class="hero-sub caps">SHARIF GROUP DUBAI</p>
-        <p class="lede">Free, live online sessions where our specialists explain citizenship and residency pathways clearly — and answer your questions.</p>
+      <div class="relative z-10 max-w-4xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-900/80 border border-luxury-gold/40 text-luxury-gold text-[10px] uppercase font-bold tracking-[0.25em] shadow-lg">
+          <i class="fa-solid fa-video text-xs"></i> <span>Live Sessions &amp; Insights</span>
+        </div>
+        <h1 class="font-serif text-white font-normal tracking-tight drop-shadow-xl text-5xl sm:text-7xl md:text-8xl py-1 sm:py-2">
+          <span class="contact-hero-glow font-serif text-5xl sm:text-7xl md:text-8xl">Events</span>
+        </h1>
+        <p class="founder-hero-subtitle font-serif text-base sm:text-xl text-neutral-300 italic font-normal mt-2 sm:mt-3">
+          Sharif Group Dubai • Live Online Webinars • Free Specialist Q&amp;A
+        </p>
+        <p class="founder-hero-desc text-xs sm:text-sm text-neutral-300 font-light max-w-2xl mx-auto leading-relaxed pt-2">
+          Free, live online sessions where our specialists explain citizenship and residency pathways clearly — and answer your questions. Join directly from your phone or computer with no app required and full privacy.
+        </p>
+        <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" data-scroll-target="next-session"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900/85 border border-luxury-gold/50 text-luxury-gold text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-luxury-gold hover:text-neutral-950 transition-all duration-300 shadow-lg cursor-pointer">
+            <span>Next Live Session</span> <i class="fa-solid fa-arrow-down text-xs"></i>
+          </button>
+          <button type="button" data-scroll-target="upcoming-sessions"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/15 text-neutral-200 text-[11px] font-bold uppercase tracking-[0.22em] hover:border-luxury-gold hover:text-luxury-gold transition-all duration-300 shadow-lg cursor-pointer">
+            <span>View Series</span> <i class="fa-solid fa-calendar-days text-xs"></i>
+          </button>
+        </div>
       </div>
     </section>
 
-    <section class="feature"><div class="container">
-      <article class="feature-card">
-        <div class="feature-main">
-          
-            <div class="btn-row" style="gap:8px;align-items:center">
-              <span class="eyebrow eyebrow--bronze caps"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Next live session · Session 02</span>
-              <a href="/events/dominica-from-decision-to-passport/#register" class="badge badge--gold badge--link" title="Registration open">Registration open</a>
-            </div>
-            <h2 class="display h-md on-light">From Decision to Passport: Steps, Documents and Source of Funds</h2>
-            <p>The application steps, required documents (Tazkira, passport, financial records), proving and transferring source of funds, interview preparation and a full cost breakdown.</p>
-            <div class="chips">
-              <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>65 min</span>
-              <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Persian</span>
-              <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>No app needed</span>
-              <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Free</span>
-              
-            </div>
-            <div class="btn-row">
-              
-              
-              
-              <a class="btn btn--bronze font-bold" href="/events/dominica-from-decision-to-passport/#register" style="font-weight:700"><span>Register now</span><i class="fa-solid fa-arrow-right"></i></a>
-              <a class="btn btn--ghost" href="/events/dominica-from-decision-to-passport/">Full details<svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            </div>
-            
-        </div>
-        <aside class="feature-side">
-          
-            <div><div class="side-label caps">Date &amp; time</div><div class="date-line">Wednesday, 25 November 2026</div></div>
-            <div><div class="side-label caps" style="margin-bottom:10px">Starts in</div><div class="countdown" data-cd="2026-11-25T15:30:00Z" aria-label="Starts in">
-      <div class="cd-cell"><div class="cd-num" data-u="d">--</div><div class="cd-lbl">Days</div></div><div class="cd-cell"><div class="cd-num" data-u="h">--</div><div class="cd-lbl">Hours</div></div><div class="cd-cell"><div class="cd-num" data-u="m">--</div><div class="cd-lbl">Minutes</div></div><div class="cd-cell"><div class="cd-num" data-u="s">--</div><div class="cd-lbl">Seconds</div></div></div></div>
-            <div class="tz-list"><div class="tz-row"><span class="tz-city">Kabul</span><span class="tz-time">20:00</span></div><div class="tz-row"><span class="tz-city">Dubai</span><span class="tz-time">19:30</span></div><div class="tz-row"><span class="tz-city">Istanbul</span><span class="tz-time">18:30</span></div><div class="tz-row is-you"><span class="tz-city">Your time <small class="ltr">(Calcutta)</small></span><span class="tz-time">21:00 · Wed 25 Nov</span></div></div>
-            
-        </aside>
-      </article>
-    </div></section>
+    <!-- SECTION 1: FEATURED NEXT LIVE SESSION -->
+    <section class="py-20 px-4 sm:px-6 bg-white border-b border-neutral-200/60 scroll-mt-24" id="next-session">
+      <div class="max-w-7xl mx-auto">
+        <article class="relative rounded-[2.5rem] overflow-hidden border border-white/10 bg-[#070E1A] shadow-2xl p-8 sm:p-12 lg:p-14 neon-card-hover group">
+          <div class="absolute inset-0 bg-cover bg-center opacity-25 transition-transform duration-700 group-hover:scale-105 pointer-events-none"
+            style="background-image: url('/assets/images/web_2.webp');"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#050B14]/98 via-[#070E1A]/92 to-[#050B14]/80 pointer-events-none"></div>
 
-    <section class="section section--navy" style="margin-top:96px">
-      <div class="container">
-        <div class="section-head center">
-          <span class="eyebrow caps"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Series 01 · Dominica</span>
-          <h2 class="display h-lg">Upcoming <em>Sessions</em></h2>
-        </div>
-        <div class="series-card">
-          <div class="series-top">
-            <div class="series-id"><div class="series-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></div>
-              <div><span class="series-tag caps">Series 01 · Dominica</span><h3 class="display h-sm">Dominica Pilot Series</h3></div></div>
-            <span class="badge badge--gold caps">Free · Online</span>
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left Column -->
+            <div class="lg:col-span-7 space-y-6 text-left rtl:text-right">
+              
+                <div class="flex flex-wrap items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-luxury-gold/20 text-luxury-gold border border-luxury-gold/40 flex items-center justify-center text-sm shadow-md icon-hover-box">
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-luxury-gold">
+                    Next live session · Session 02
+                  </span>
+                  <a href="/events/dominica-from-decision-to-passport/#register" class="px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-widest hover:bg-emerald-500 hover:text-neutral-950 transition-colors" title="Registration open"><i class="fa-solid fa-circle text-[7px] me-1.5 align-middle animate-pulse"></i>Registration open</a>
+                </div>
+
+                <h2 class="font-serif text-3xl sm:text-4xl xl:text-5xl font-bold text-white leading-tight">
+                  From Decision to Passport: <br /><span class="italic text-[#C5A880] font-serif font-normal">Steps, Documents and Source of Funds</span>
+                </h2>
+
+                <div class="w-16 h-[2px] bg-[#C5A880]"></div>
+
+                <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-2xl">
+                  The application steps, required documents (Tazkira, passport, financial records), proving and transferring source of funds, interview preparation and a full cost breakdown.
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                  <div class="about-feature-box px-3.5 py-3 rounded-xl backdrop-blur-md flex items-center gap-2.5">
+                    <div class="feature-icon-pill w-8 h-8 rounded-lg bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-xs shrink-0">
+                      <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <span class="text-xs text-white font-medium">65 min</span>
+                  </div>
+                  <div class="about-feature-box px-3.5 py-3 rounded-xl backdrop-blur-md flex items-center gap-2.5">
+                    <div class="feature-icon-pill w-8 h-8 rounded-lg bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-xs shrink-0">
+                      <i class="fa-solid fa-microphone"></i>
+                    </div>
+                    <span class="text-xs text-white font-medium">Persian</span>
+                  </div>
+                  <div class="about-feature-box px-3.5 py-3 rounded-xl backdrop-blur-md flex items-center gap-2.5">
+                    <div class="feature-icon-pill w-8 h-8 rounded-lg bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-xs shrink-0">
+                      <i class="fa-solid fa-mobile-screen"></i>
+                    </div>
+                    <span class="text-xs text-white font-medium">No app needed</span>
+                  </div>
+                  <div class="about-feature-box px-3.5 py-3 rounded-xl backdrop-blur-md flex items-center gap-2.5">
+                    <div class="feature-icon-pill w-8 h-8 rounded-lg bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-xs shrink-0">
+                      <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <span class="text-xs text-white font-medium">Free</span>
+                  </div>
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center gap-4">
+                  
+                  
+                  
+                  <a href="/events/dominica-from-decision-to-passport/#register"
+                    class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#786142] text-white text-xs font-bold uppercase tracking-widest hover:bg-luxury-gold transition duration-300 shadow-xl cursor-pointer">
+                    <span>Register now</span>
+                    <i class="fa-solid fa-arrow-right text-xs rtl-flip"></i>
+                  </a>
+                  <a href="/events/dominica-from-decision-to-passport/"
+                    class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/5 border border-white/20 text-white text-xs font-bold uppercase tracking-widest hover:border-luxury-gold hover:text-luxury-gold transition duration-300 cursor-pointer">
+                    <span>Full details</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs rtl-flip"></i>
+                  </a>
+                </div>
+                
+            </div>
+
+            <!-- Right Column: Date, Countdown & Timezones Panel -->
+            <div class="lg:col-span-5">
+              <div class="about-feature-box event-schedule-panel p-6 sm:p-8 rounded-3xl backdrop-blur-md space-y-6 text-left rtl:text-right">
+                
+                  <div class="border-b border-white/10 pb-4 space-y-1">
+                    <span class="block text-[9px] uppercase font-bold tracking-[0.25em] text-luxury-gold">Date &amp; time</span>
+                    <p class="font-serif text-xl sm:text-2xl font-bold text-white">Wednesday, 9 December 2026</p>
+                    <p class="text-xs text-neutral-400 font-light">Live interactive online webinar · Free entry</p>
+                  </div>
+                  <div class="space-y-2.5">
+                            <span class="block text-[9px] uppercase font-bold tracking-[0.25em] text-luxury-gold">Starts in</span>
+                            <div class="grid grid-cols-4 gap-2.5" id="event-countdown" data-cd="2026-12-09T15:30:00Z" aria-label="Starts in">
+      <div class="bg-[#050B14]/80 border border-luxury-gold/30 rounded-xl p-3 text-center">
+        <span class="cd-num block font-serif text-xl sm:text-2xl font-bold text-white" data-u="d">--</span>
+        <span class="block text-[9px] uppercase tracking-wider text-luxury-gold font-semibold mt-0.5">Days</span>
+      </div><div class="bg-[#050B14]/80 border border-luxury-gold/30 rounded-xl p-3 text-center">
+        <span class="cd-num block font-serif text-xl sm:text-2xl font-bold text-white" data-u="h">--</span>
+        <span class="block text-[9px] uppercase tracking-wider text-luxury-gold font-semibold mt-0.5">Hours</span>
+      </div><div class="bg-[#050B14]/80 border border-luxury-gold/30 rounded-xl p-3 text-center">
+        <span class="cd-num block font-serif text-xl sm:text-2xl font-bold text-white" data-u="m">--</span>
+        <span class="block text-[9px] uppercase tracking-wider text-luxury-gold font-semibold mt-0.5">Minutes</span>
+      </div><div class="bg-[#050B14]/80 border border-luxury-gold/30 rounded-xl p-3 text-center">
+        <span class="cd-num block font-serif text-xl sm:text-2xl font-bold text-white" data-u="s">--</span>
+        <span class="block text-[9px] uppercase tracking-wider text-luxury-gold font-semibold mt-0.5">Seconds</span>
+      </div>
+    </div>
+                          </div>
+                  <div class="space-y-2 pt-1">
+      <span class="block text-[9px] uppercase font-bold tracking-[0.25em] text-neutral-400 mb-2">LOCAL SESSION TIMES</span>
+      <div class="flex items-center justify-between text-xs py-2 px-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+        <span class="text-neutral-300 font-medium"><i class="fa-regular fa-clock text-luxury-gold me-2"></i>Kabul</span>
+        <span class="font-mono font-bold text-white ltr">20:00</span>
+      </div><div class="flex items-center justify-between text-xs py-2 px-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+        <span class="text-neutral-300 font-medium"><i class="fa-regular fa-clock text-luxury-gold me-2"></i>Dubai</span>
+        <span class="font-mono font-bold text-white ltr">19:30</span>
+      </div><div class="flex items-center justify-between text-xs py-2 px-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+        <span class="text-neutral-300 font-medium"><i class="fa-regular fa-clock text-luxury-gold me-2"></i>Istanbul</span>
+        <span class="font-mono font-bold text-white ltr">18:30</span>
+      </div><div class="flex items-center justify-between text-xs py-2.5 px-3.5 rounded-xl bg-luxury-gold/15 border border-luxury-gold/40">
+        <span class="text-white font-semibold"><i class="fa-solid fa-location-dot text-luxury-gold me-2"></i>Your time <small class="text-luxury-gold font-normal ltr">(Calcutta)</small></span>
+        <span class="font-mono font-bold text-luxury-gold ltr">21:00 · Wed 9 Dec</span>
+      </div>
+    </div>
+                  
+              </div>
+            </div>
           </div>
-          <p>Three sessions, two weeks apart — from the basics to documents and your own questions. Every session is free and in Persian.</p>
-          <article class="session-row" tabindex="0" role="region" aria-label="A Second Passport for Afghans: Introducing the Dominica Programme">
-      <div class="session-row-head">
-        <span class="session-no">01</span>
-        <div class="session-head-title">
-          <h3>A Second Passport for Afghans: Introducing the Dominica Programme</h3>
-        </div>
-        <div class="session-head-actions">
-          <span class="badge badge--muted">Held</span>
-          <span class="session-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
-        </div>
+        </article>
       </div>
-      <div class="session-row-collapse">
-        <div class="session-row-inner">
-          <div class="session-divider"></div>
-          <div class="session-detail-grid">
-            <div class="session-detail-media">
-              <div class="session-thumb-wrap">
-                <img src="/assets/images/web_1.webp" alt="A Second Passport for Afghans: Introducing the Dominica Programme" class="session-thumb" loading="lazy" width="1200" height="675" decoding="async" />
-                <span class="session-thumb-badge"><i class="fa-solid fa-play"></i></span>
-              </div>
+    </section>
+
+    <!-- SECTION 2: UPCOMING SESSIONS (HOVER/TAP EXPAND ACCORDION CARDS) -->
+    <section class="py-24 px-6 bg-[#050B14] border-b border-neutral-800 scroll-mt-24" id="upcoming-sessions">
+      <div class="max-w-6xl mx-auto space-y-12">
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <span class="text-xs font-bold uppercase tracking-[0.3em] text-[#C5A880] flex items-center justify-center gap-2">
+            <i class="fa-solid fa-sparkles text-[10px]"></i>
+            <span>Series 01 · Dominica</span>
+          </span>
+          <h2 class="font-serif text-3xl md:text-5xl font-bold text-white leading-tight">
+            Upcoming <span class="italic text-[#C5A880] font-serif font-normal">Sessions</span>
+          </h2>
+          <div class="w-16 h-[2px] bg-[#C5A880] mx-auto mt-2"></div>
+          <p class="text-xs md:text-sm text-neutral-400 font-light leading-relaxed">
+            Three sessions, two weeks apart — from the basics to documents and your own questions. Every session is free and in Persian. Hover or tap any session below to see full details.
+          </p>
+        </div>
+
+        <div class="max-w-5xl mx-auto rounded-2xl bg-[#091222] border border-luxury-gold/30 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-luxury-gold/15 border border-luxury-gold/40 text-luxury-gold flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-passport"></i>
             </div>
-            <div class="session-detail-info">
-              <p class="session-desc">A free online session in Persian: what Dominica&#39;s citizenship programme is, why it matters for Afghans and who can apply.</p>
-              <div class="session-meta">
-                <span><i class="fa-regular fa-calendar-check"></i> Thu 12 Nov · 20:00 Kabul</span>
-                <span><i class="fa-regular fa-clock"></i> 65 min</span>
-              </div>
+            <div class="text-left rtl:text-right">
+              <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-luxury-gold">Series 01 · Dominica</span>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-white">Dominica Pilot Series</h3>
             </div>
-            <div class="session-detail-btn">
-              <a class="btn btn--bronze btn--sm caps" href="/events/dominica-second-passport-for-afghans/">
-                <span>Details</span>
-                <i class="fa-solid fa-arrow-right"></i>
-              </a>
+          </div>
+          <span class="px-4 py-1.5 rounded-full bg-luxury-gold/15 border border-luxury-gold/40 text-luxury-gold text-[10px] font-bold uppercase tracking-widest shrink-0">
+            Free · Online · Persian
+          </span>
+        </div>
+
+        <div class="space-y-4 max-w-5xl mx-auto" id="sessions-accordion-container">
+          
+    <article class="session-scope-item session-accordion-card relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer"
+      id="session-scope-1" data-session-no="1" tabindex="0" aria-expanded="false" aria-label="A Second Passport for Afghans: Introducing the Dominica Programme">
+      <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+        style="background-image: url('/assets/images/web_1.webp');"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none"></div>
+      <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center font-serif font-bold text-xl shrink-0 transition-all duration-500 shadow-md">
+              <span>01</span>
+            </div>
+            <div class="text-left rtl:text-right min-w-0">
+              <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1">Session 01 · Thu 12 Nov · 20:00 Kabul</span>
+              <h3 class="font-serif italic font-normal text-xl sm:text-2xl md:text-3xl text-white tracking-wide leading-tight">A Second Passport for Afghans: Introducing the Dominica Programme</h3>
+            </div>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 shrink-0">
+            <span class="px-4 py-1.5 rounded-full border border-white/15 text-neutral-300 bg-white/5 text-[10px] font-bold uppercase tracking-widest">Held</span>
+          </div>
+        </div>
+
+        <div class="service-details grid transition-all duration-500 ease-in-out">
+          <div class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-4">
+                <div class="relative rounded-2xl overflow-hidden border border-white/15 aspect-video bg-neutral-900">
+                  <img src="/assets/images/web_1.webp" alt="A Second Passport for Afghans: Introducing the Dominica Programme" class="w-full h-full object-cover" loading="lazy" />
+                  <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                    <span class="w-10 h-10 rounded-full bg-luxury-gold text-white flex items-center justify-center text-xs shadow-lg">
+                      <i class="fa-solid fa-play ms-0.5"></i>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-8 space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+                <p>A free online session in Persian: what Dominica&#39;s citizenship programme is, why it matters for Afghans and who can apply.</p>
+                <div class="flex flex-wrap items-center gap-4 text-[11px] text-luxury-gold font-medium">
+                  <span><i class="fa-regular fa-calendar-check me-1.5"></i>Thu 12 Nov · 20:00 Kabul</span>
+                  <span><i class="fa-regular fa-clock me-1.5"></i>65 min</span>
+                  <span><i class="fa-solid fa-microphone me-1.5"></i>Persian</span>
+                </div>
+                <div class="pt-1 flex flex-wrap gap-3">
+                  
+                  
+                  <a href="/events/dominica-second-passport-for-afghans/"
+                    class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                    <span>Full details</span>
+                    <i class="fa-solid fa-arrow-right text-[10px] rtl-flip"></i>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </article><article class="session-row" tabindex="0" role="region" aria-label="From Decision to Passport: Steps, Documents and Source of Funds">
-      <div class="session-row-head">
-        <span class="session-no">02</span>
-        <div class="session-head-title">
-          <h3>From Decision to Passport: Steps, Documents and Source of Funds</h3>
-        </div>
-        <div class="session-head-actions">
-          <a href="/events/dominica-from-decision-to-passport/#register" class="badge badge--gold badge--link" title="Registration open">Registration open</a>
-          <span class="session-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
-        </div>
-      </div>
-      <div class="session-row-collapse">
-        <div class="session-row-inner">
-          <div class="session-divider"></div>
-          <div class="session-detail-grid">
-            <div class="session-detail-media">
-              <div class="session-thumb-wrap">
-                <img src="/assets/images/web_2.webp" alt="From Decision to Passport: Steps, Documents and Source of Funds" class="session-thumb" loading="lazy" width="777" height="448" decoding="async" />
-                <span class="session-thumb-badge"><i class="fa-solid fa-play"></i></span>
-              </div>
+    </article>
+    <article class="session-scope-item session-accordion-card relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer"
+      id="session-scope-2" data-session-no="2" tabindex="0" aria-expanded="false" aria-label="From Decision to Passport: Steps, Documents and Source of Funds">
+      <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+        style="background-image: url('/assets/images/web_2.webp');"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none"></div>
+      <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center font-serif font-bold text-xl shrink-0 transition-all duration-500 shadow-md">
+              <span>02</span>
             </div>
-            <div class="session-detail-info">
-              <p class="session-desc">The application steps, required documents (Tazkira, passport, financial records), proving and transferring source of funds, interview preparation and a full cost breakdown.</p>
-              <div class="session-meta">
-                <span><i class="fa-regular fa-calendar-check"></i> Wed 25 Nov · 20:00 Kabul</span>
-                <span><i class="fa-regular fa-clock"></i> 65 min</span>
-              </div>
+            <div class="text-left rtl:text-right min-w-0">
+              <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1">Session 02 · Wed 9 Dec · 20:00 Kabul</span>
+              <h3 class="font-serif italic font-normal text-xl sm:text-2xl md:text-3xl text-white tracking-wide leading-tight">From Decision to Passport: Steps, Documents and Source of Funds</h3>
             </div>
-            <div class="session-detail-btn">
-              <a class="btn btn--bronze btn--sm caps" href="/events/dominica-from-decision-to-passport/">
-                <span>Details</span>
-                <i class="fa-solid fa-arrow-right"></i>
-              </a>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 shrink-0">
+            <span class="service-view-badge px-4 py-2 rounded-full border border-luxury-gold text-luxury-gold bg-luxury-gold/15 text-[10px] font-bold uppercase tracking-widest transition-all duration-300"><i class="fa-solid fa-circle text-[7px] me-1.5 align-middle animate-pulse"></i>Registration open</span>
+          </div>
+        </div>
+
+        <div class="service-details grid transition-all duration-500 ease-in-out">
+          <div class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-4">
+                <div class="relative rounded-2xl overflow-hidden border border-white/15 aspect-video bg-neutral-900">
+                  <img src="/assets/images/web_2.webp" alt="From Decision to Passport: Steps, Documents and Source of Funds" class="w-full h-full object-cover" loading="lazy" />
+                  <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                    <span class="w-10 h-10 rounded-full bg-luxury-gold text-white flex items-center justify-center text-xs shadow-lg">
+                      <i class="fa-solid fa-play ms-0.5"></i>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-8 space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+                <p>The application steps, required documents (Tazkira, passport, financial records), proving and transferring source of funds, interview preparation and a full cost breakdown.</p>
+                <div class="flex flex-wrap items-center gap-4 text-[11px] text-luxury-gold font-medium">
+                  <span><i class="fa-regular fa-calendar-check me-1.5"></i>Wed 9 Dec · 20:00 Kabul</span>
+                  <span><i class="fa-regular fa-clock me-1.5"></i>65 min</span>
+                  <span><i class="fa-solid fa-microphone me-1.5"></i>Persian</span>
+                </div>
+                <div class="pt-1 flex flex-wrap gap-3">
+                  
+                  <a href="/events/dominica-from-decision-to-passport/#register"
+                    class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                    <span>Register now</span>
+                    <i class="fa-solid fa-arrow-right text-[10px] rtl-flip"></i>
+                  </a>
+                  <a href="/events/dominica-from-decision-to-passport/"
+                    class="px-5 py-2.5 rounded-full bg-white/10 text-white text-[11px] font-bold uppercase tracking-wider hover:bg-white/20 transition-all inline-flex items-center gap-2 cursor-pointer">
+                    <span>Full details</span>
+                    <i class="fa-solid fa-arrow-right text-[10px] rtl-flip"></i>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </article><article class="session-row" tabindex="0" role="region" aria-label="Your Questions, Our Answers">
-      <div class="session-row-head">
-        <span class="session-no">03</span>
-        <div class="session-head-title">
-          <h3>Your Questions, Our Answers</h3>
-        </div>
-        <div class="session-head-actions">
-          <span class="badge badge--muted">Coming soon</span>
-          <span class="session-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
-        </div>
-      </div>
-      <div class="session-row-collapse">
-        <div class="session-row-inner">
-          <div class="session-divider"></div>
-          <div class="session-detail-grid">
-            <div class="session-detail-media">
-              <div class="session-thumb-wrap">
-                <img src="/assets/images/web_3.webp" alt="Your Questions, Our Answers" class="session-thumb" loading="lazy" width="1280" height="720" decoding="async" />
-                <span class="session-thumb-badge"><i class="fa-solid fa-play"></i></span>
-              </div>
+    </article>
+    <article class="session-scope-item session-accordion-card relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer"
+      id="session-scope-3" data-session-no="3" tabindex="0" aria-expanded="false" aria-label="Your Questions, Our Answers">
+      <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+        style="background-image: url('/assets/images/web_3.webp');"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none"></div>
+      <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center font-serif font-bold text-xl shrink-0 transition-all duration-500 shadow-md">
+              <span>03</span>
             </div>
-            <div class="session-detail-info">
-              <p class="session-desc">Answers to the questions collected in earlier sessions and the registration form: life after the passport, travel, banking and family.</p>
-              <div class="session-meta">
-                <span><i class="fa-regular fa-calendar-check"></i> Wed 2 Dec · 20:00 Kabul</span>
-                <span><i class="fa-regular fa-clock"></i> 65 min</span>
-              </div>
+            <div class="text-left rtl:text-right min-w-0">
+              <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1">Session 03 · Wed 2 Dec · 20:00 Kabul</span>
+              <h3 class="font-serif italic font-normal text-xl sm:text-2xl md:text-3xl text-white tracking-wide leading-tight">Your Questions, Our Answers</h3>
             </div>
-            <div class="session-detail-btn">
-              <a class="btn btn--bronze btn--sm caps" href="/events/dominica-your-questions-answered/">
-                <span>Details</span>
-                <i class="fa-solid fa-arrow-right"></i>
-              </a>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 shrink-0">
+            <span class="service-view-badge px-4 py-2 rounded-full border border-white/15 text-neutral-400 text-[10px] font-bold uppercase tracking-widest transition-all duration-300">Coming soon</span>
+          </div>
+        </div>
+
+        <div class="service-details grid transition-all duration-500 ease-in-out">
+          <div class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-4">
+                <div class="relative rounded-2xl overflow-hidden border border-white/15 aspect-video bg-neutral-900">
+                  <img src="/assets/images/web_3.webp" alt="Your Questions, Our Answers" class="w-full h-full object-cover" loading="lazy" />
+                  <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                    <span class="w-10 h-10 rounded-full bg-luxury-gold text-white flex items-center justify-center text-xs shadow-lg">
+                      <i class="fa-solid fa-play ms-0.5"></i>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-8 space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+                <p>Answers to the questions collected in earlier sessions and the registration form: life after the passport, travel, banking and family.</p>
+                <div class="flex flex-wrap items-center gap-4 text-[11px] text-luxury-gold font-medium">
+                  <span><i class="fa-regular fa-calendar-check me-1.5"></i>Wed 2 Dec · 20:00 Kabul</span>
+                  <span><i class="fa-regular fa-clock me-1.5"></i>65 min</span>
+                  <span><i class="fa-solid fa-microphone me-1.5"></i>Persian</span>
+                </div>
+                <div class="pt-1 flex flex-wrap gap-3">
+                  
+                  
+                  <a href="/events/dominica-your-questions-answered/"
+                    class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                    <span>Full details</span>
+                    <i class="fa-solid fa-arrow-right text-[10px] rtl-flip"></i>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -587,188 +427,157 @@
       </div>
     </section>
 
-    <section class="section section--sand how-to-join-sec timeline-section relative overflow-hidden">
-      <div class="timeline-logo-bg pointer-events-none select-none" aria-hidden="true">
-        <img src="/assets/images/logo.svg" alt="" class="w-full h-auto" width="180" height="56" loading="lazy" decoding="async">
-      </div>
-      <div class="container relative z-10">
-        <div class="section-head section-head--centered mb-12">
-          <span class="eyebrow caps"><i class="fa-regular fa-clock text-[10px]"></i> <span>TIMELINE</span></span>
-          <h2 class="display h-lg on-light">How to <em>join</em></h2>
-          <div class="section-gold-line"></div>
-          <p class="section-sub">Follow these four simple steps to participate in any live session — no downloads, apps, or registration required.</p>
+    <!-- SECTION 3: HOW TO JOIN LIVE (SCROLL-SYNCED TIMELINE + PRIVACY STRIP) -->
+    <section class="py-24 px-6 bg-[#FAF6EE] relative overflow-hidden border-b border-neutral-200/60 scroll-mt-36" id="sec-timeline">
+      <div class="absolute inset-0 opacity-10 pointer-events-none bg-no-repeat bg-center bg-contain"
+        style="background-image: url('/assets/images/World_map_-_low_resolution.svg'); filter: sepia(0.2) contrast(0.8);"></div>
+
+      <div class="max-w-5xl mx-auto space-y-16 relative z-10">
+        <div class="text-center space-y-4 relative">
+          <span class="text-xs font-bold uppercase tracking-[0.3em] text-luxury-gold flex items-center justify-center gap-2">
+            <i class="fa-regular fa-clock"></i> <span>HOW IT WORKS</span>
+          </span>
+          <h2 class="font-serif text-3xl md:text-5xl font-bold text-neutral-900 leading-tight">
+            How to <span class="italic text-[#786142] font-serif font-normal">Join Live</span>
+          </h2>
+          <div class="w-16 h-[2px] bg-[#C5A880] mx-auto"></div>
+          <p class="text-xs md:text-sm text-neutral-600 font-light max-w-xl mx-auto leading-relaxed">
+            Joining our live sessions takes less than a minute. Follow these four easy steps from your phone or computer — no downloads or complicated setup needed.
+          </p>
         </div>
 
-        <div class="timeline-track" id="timeline-track">
-          <!-- Central Track Line -->
-          <div class="timeline-central-line"></div>
+        <div class="relative pt-8 pb-12" id="timeline-track">
+          <div id="timeline-central-line" class="absolute left-1/2 top-0 w-[2px] bg-[#786142]/30 transform -translate-x-1/2 block"></div>
 
-          <!-- Animated Central Floating Tracker Card -->
-          <div id="central-passport-node">
-            <div class="timeline-node-card">
-              <div class="timeline-node-icon"><i class="fa-solid fa-play"></i></div>
-              <span class="timeline-node-badge">LIVE</span>
+          <div class="flex absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 transition-all duration-150 ease-out pointer-events-none items-center justify-center top-0"
+            id="central-passport-node">
+            <div class="w-12 h-12 rounded-full overflow-hidden shadow-2xl border-2 border-amber-400 bg-neutral-900 ring-4 ring-amber-400/30 flex items-center justify-center text-luxury-gold text-base">
+              <i class="fa-solid fa-play ms-0.5"></i>
             </div>
           </div>
 
-          <!-- Steps 1 to 4 -->
-          <div class="timeline-steps-list">
+          <div class="space-y-24 relative z-10">
             
-                <div class="timeline-step" data-step="1">
-                  <!-- Left Side -->
-                  <div class="timeline-side timeline-side-left">
+                <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="1">
+                  <div class="col-span-5 text-right rtl:text-left pe-2 sm:pe-10 space-y-1.5 sm:space-y-2">
                     
-                      <div class="timeline-step-content">
-                        <span class="timeline-step-kicker">STEP 01</span>
-                        <h4 class="timeline-step-title">Open the link</h4>
-                        <p class="timeline-step-desc">Tap “Join the webinar” on this page from your phone or computer. No app to install.</p>
-                      </div>
-                    
+                <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block">STEP 01</span>
+                <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight">Open the link</h4>
+                <p class="text-[11px] sm:text-sm text-neutral-600 font-light leading-relaxed">Tap “Join the webinar” on this page from your phone or computer. No app to install.</p>
                   </div>
-
-                  <!-- Center Badge -->
-                  <div class="timeline-side-center">
-                    <div class="step-badge" id="step-badge-1" data-badge="1">
-                      <span>1</span>
-                    </div>
+                  <div class="col-span-2 flex justify-center relative">
+                    <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300" id="step-badge-1" data-badge="1">1</div>
                   </div>
-
-                  <!-- Right Side -->
-                  <div class="timeline-side-right">
-                    
-                      <div class="timeline-step-tip">
-                        <p class="timeline-step-note">Instant 1-click browser access from your phone or PC — no apps to install.</p>
-                      </div>
-                    
+                  <div class="col-span-5 ps-2 sm:ps-10 space-y-1.5 sm:space-y-2 text-left rtl:text-right">
+                    <p class="text-[11px] sm:text-xs text-neutral-500 font-light italic leading-relaxed">Instant 1-click browser access from your phone or PC — no apps to install.</p>
                   </div>
                 </div>
-              
-                <div class="timeline-step" data-step="2">
-                  <!-- Left Side -->
-                  <div class="timeline-side timeline-side-left">
-                    
-                      <div class="timeline-step-tip">
-                        <p class="timeline-step-note">Complete anonymity guaranteed — your camera &amp; mic remain strictly off.</p>
-                      </div>
-                    
+                <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="2">
+                  <div class="col-span-5 text-right rtl:text-left pe-2 sm:pe-10 space-y-1.5 sm:space-y-2">
+                    <p class="text-[11px] sm:text-xs text-neutral-500 font-light italic leading-relaxed">Complete anonymity guaranteed — your camera &amp; mic remain strictly off.</p>
                   </div>
-
-                  <!-- Center Badge -->
-                  <div class="timeline-side-center">
-                    <div class="step-badge" id="step-badge-2" data-badge="2">
-                      <span>2</span>
-                    </div>
+                  <div class="col-span-2 flex justify-center relative">
+                    <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300" id="step-badge-2" data-badge="2">2</div>
                   </div>
-
-                  <!-- Right Side -->
-                  <div class="timeline-side-right">
+                  <div class="col-span-5 ps-2 sm:ps-10 space-y-1.5 sm:space-y-2 text-left rtl:text-right">
                     
-                      <div class="timeline-step-content">
-                        <span class="timeline-step-kicker">STEP 02</span>
-                        <h4 class="timeline-step-title">Enter any name</h4>
-                        <p class="timeline-step-desc">You can join with any name. Your camera and microphone stay off.</p>
-                      </div>
-                    
+                <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block">STEP 02</span>
+                <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight">Enter any name</h4>
+                <p class="text-[11px] sm:text-sm text-neutral-600 font-light leading-relaxed">You can join with any name. Your camera and microphone stay off.</p>
                   </div>
                 </div>
-              
-                <div class="timeline-step" data-step="3">
-                  <!-- Left Side -->
-                  <div class="timeline-side timeline-side-left">
+                <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="3">
+                  <div class="col-span-5 text-right rtl:text-left pe-2 sm:pe-10 space-y-1.5 sm:space-y-2">
                     
-                      <div class="timeline-step-content">
-                        <span class="timeline-step-kicker">STEP 03</span>
-                        <h4 class="timeline-step-title">Weak internet?</h4>
-                        <p class="timeline-step-desc">Choose “audio only”. The voice is the heart of the session; slides are simple.</p>
-                      </div>
-                    
+                <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block">STEP 03</span>
+                <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight">Weak internet?</h4>
+                <p class="text-[11px] sm:text-sm text-neutral-600 font-light leading-relaxed">Choose “audio only”. The voice is the heart of the session; slides are simple.</p>
                   </div>
-
-                  <!-- Center Badge -->
-                  <div class="timeline-side-center">
-                    <div class="step-badge" id="step-badge-3" data-badge="3">
-                      <span>3</span>
-                    </div>
+                  <div class="col-span-2 flex justify-center relative">
+                    <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300" id="step-badge-3" data-badge="3">3</div>
                   </div>
-
-                  <!-- Right Side -->
-                  <div class="timeline-side-right">
-                    
-                      <div class="timeline-step-tip">
-                        <p class="timeline-step-note">Lightweight audio-only mode ensures uninterrupted listening even on weak connections.</p>
-                      </div>
-                    
+                  <div class="col-span-5 ps-2 sm:ps-10 space-y-1.5 sm:space-y-2 text-left rtl:text-right">
+                    <p class="text-[11px] sm:text-xs text-neutral-500 font-light italic leading-relaxed">Lightweight audio-only mode ensures uninterrupted listening even on weak connections.</p>
                   </div>
                 </div>
-              
-                <div class="timeline-step" data-step="4">
-                  <!-- Left Side -->
-                  <div class="timeline-side timeline-side-left">
-                    
-                      <div class="timeline-step-tip">
-                        <p class="timeline-step-note">Submit confidential questions in the chat — the host answers live without revealing your identity.</p>
-                      </div>
-                    
+                <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="4">
+                  <div class="col-span-5 text-right rtl:text-left pe-2 sm:pe-10 space-y-1.5 sm:space-y-2">
+                    <p class="text-[11px] sm:text-xs text-neutral-500 font-light italic leading-relaxed">Submit confidential questions in the chat — the host answers live without revealing your identity.</p>
                   </div>
-
-                  <!-- Center Badge -->
-                  <div class="timeline-side-center">
-                    <div class="step-badge" id="step-badge-4" data-badge="4">
-                      <span>4</span>
-                    </div>
+                  <div class="col-span-2 flex justify-center relative">
+                    <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300" id="step-badge-4" data-badge="4">4</div>
                   </div>
-
-                  <!-- Right Side -->
-                  <div class="timeline-side-right">
+                  <div class="col-span-5 ps-2 sm:ps-10 space-y-1.5 sm:space-y-2 text-left rtl:text-right">
                     
-                      <div class="timeline-step-content">
-                        <span class="timeline-step-kicker">STEP 04</span>
-                        <h4 class="timeline-step-title">Ask in the chat</h4>
-                        <p class="timeline-step-desc">Type your question in the chat. The host reads it out without your name.</p>
-                      </div>
-                    
+                <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block">STEP 04</span>
+                <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight">Ask in the chat</h4>
+                <p class="text-[11px] sm:text-sm text-neutral-600 font-light leading-relaxed">Type your question in the chat. The host reads it out without your name.</p>
                   </div>
                 </div>
-              
-          </div>
 
-          <!-- Step 5: Final Milestone (Checkmark Badge & Celebration) -->
-          <div class="timeline-step timeline-step-5" data-step="5">
-            <div class="timeline-side-center">
-              <div class="step-badge step-badge--final" id="step-badge-5" data-badge="5">
-                <i class="fa-solid fa-check"></i>
+            <!-- STEP 5: Final Milestone -->
+            <div class="timeline-step grid grid-cols-12 gap-8 items-center relative" data-step="5">
+              <div class="col-span-12 flex flex-col items-center justify-center text-center pt-4 sm:pt-6">
+                <div id="final-check-badge" class="step-badge w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-lg sm:text-2xl flex items-center justify-center shadow-2xl z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-500">✓</div>
+                <div class="mt-4 sm:mt-6 space-y-2 sm:space-y-2.5">
+                  <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.3em] text-neutral-500 block transition-colors duration-300"
+                    id="congrats-label">ALL SET TO JOIN</span>
+                  <h4 class="font-serif text-lg sm:text-3xl font-bold text-neutral-900">You&#39;re Ready for the Live Session!</h4>
+                  <p class="text-[11px] sm:text-sm text-neutral-600 font-light max-w-lg mx-auto px-4 leading-relaxed">No apps to download, no cameras on, and 100% free. Our Dubai specialists look forward to answering your questions live.</p>
+                </div>
               </div>
             </div>
-            <div class="timeline-final-content">
-              <span class="timeline-final-kicker text-neutral-500" id="congrats-label">READY TO JOIN</span>
-              <h3 class="timeline-final-title">You&#39;re All Set to Join the Webinar!</h3>
-              <p class="timeline-final-desc">Zero installation, zero cameras, 100% confidential and free. Our specialists are ready to answer all your questions.</p>
-            </div>
           </div>
         </div>
 
-        <div class="privacy-strip mt-16">
-          <div class="privacy-strip-ico"><i class="fa-solid fa-shield-halved"></i></div>
-          <div>
-            <h3>Your privacy is protected</h3>
-            <p>Nobody sees who attended. The recording shows only the speakers and slides — never participants&#39; names or images.</p>
+        <!-- Privacy Protection Strip (Dark Navy Luxury Card) -->
+        <div class="max-w-4xl mx-auto rounded-3xl bg-[#070E1A] border border-luxury-gold/30 p-6 sm:p-8 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center gap-5 neon-card-hover group">
+          <div class="w-14 h-14 rounded-2xl bg-luxury-gold/15 border border-luxury-gold/40 text-luxury-gold flex items-center justify-center text-2xl shrink-0 icon-hover-box">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div class="space-y-1 text-left rtl:text-right">
+            <span class="block text-[9px] uppercase font-bold tracking-[0.25em] text-luxury-gold">100% ANONYMOUS PARTICIPATION</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Your privacy is protected</h3>
+            <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">Nobody sees who attended. The recording shows only the speakers and slides — never participants&#39; names or images.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--cream section--tight"><div class="container"><div class="cta-band"><div><h2 class="display h-md">Prefer a private conversation?</h2><p>Book a confidential consultation with our team in Business Bay, Dubai — in person, by phone or online.</p></div>
-      <a class="btn btn--bronze" href="/contact/">Book Consultation<svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
+    <!-- SECTION 4: PRIVATE CONSULTATION CTA BAND -->
+    <section class="py-20 px-6 bg-white relative overflow-hidden">
+      <div class="max-w-6xl mx-auto">
+        <div class="rounded-[2.5rem] bg-gradient-to-r from-[#050B14] via-[#0B1528] to-[#050B14] border border-luxury-gold/35 p-8 sm:p-12 md:p-14 shadow-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 neon-card-hover group">
+          <div class="space-y-3 max-w-2xl text-left rtl:text-right">
+            <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-luxury-gold flex items-center gap-2">
+              <i class="fa-solid fa-headset"></i>
+              <span>PRIVATE 1-ON-1 ADVISORY</span>
+            </span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
+              Prefer a <span class="italic text-[#C5A880] font-serif font-normal">private conversation?</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">Book a confidential consultation with our team in Business Bay, Dubai — in person, by phone or online. Our advisors will review your goals and recommend the best citizenship or residency option for your family.</p>
+          </div>
+          <div class="shrink-0">
+            <a href="/contact/"
+              class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#786142] hover:bg-luxury-gold text-white text-xs font-bold uppercase tracking-widest transition duration-300 shadow-xl cursor-pointer">
+              <span>Book Consultation</span>
+              <i class="fa-solid fa-arrow-right text-xs rtl-flip"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer" id="siteFooter"></footer>
+  <footer class="relative text-neutral-200 pt-32 pb-8 overflow-hidden z-10" id="siteFooter"></footer>
   <button class="demo-fab" id="demoFab" type="button" style="display:none" aria-label="Demo controls"></button>
   <div class="demo-panel" id="demoPanel" role="dialog" aria-label="Demo controls" style="display:none"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/js/webinars-i18n.js?v=20261029c"></script>
-  <script src="/assets/js/webinars-data.js?v=20261029c"></script>
-  <script src="/assets/js/navbar.js?v=20261201"></script>
-  <script src="/assets/js/webinars-app.js?v=20261201"></script>
+  <script src="/assets/js/webinars-i18n.js?v=20261202_events"></script>
+  <script src="/assets/js/webinars-data.js?v=20261202_events"></script>
+  <script src="/assets/js/navbar.js?v=20261202_events"></script>
+  <script src="/assets/js/webinars-app.js?v=20261202_events"></script>
   <script defer src="/assets/js/whatsapp-widget.js"></script>
 </body>
 </html>

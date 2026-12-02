@@ -112,21 +112,24 @@ foreach ($webinars as $w) {
     $startUtc = $w['start_utc'] ?? '2026-11-19T15:30:00Z';
     $durationMin = (int)($w['duration_min'] ?? 60);
 
-    // Calculate start & end unix timestamps
+    // Calculate start & end unix timestamps (minimum 2-hour window, matching live website lifecycle)
     $startTs = strtotime($startUtc);
     if ($startTs === false) $startTs = $nowTimestamp;
-    $endTs = $startTs + ($durationMin * 60);
+    $endTs = $startTs + max($durationMin * 60, 7200);
 
-    // Determine derived real-time event status
+    // Determine derived real-time event status (preserve manual cancelled/postponed/ended)
     $rawStatus = strtolower(trim($w['event_status'] ?? 'upcoming'));
     $derivedStatus = $rawStatus;
 
     if ($rawStatus === 'cancelled' || $rawStatus === 'postponed') {
         $derivedStatus = $rawStatus;
+    } elseif ($rawStatus === 'ended') {
+        $derivedStatus = 'ended';
+        $completedCount++;
     } elseif ($nowTimestamp > $endTs) {
         $derivedStatus = 'ended';
         $completedCount++;
-    } elseif ($nowTimestamp >= $startTs && $nowTimestamp <= $endTs) {
+    } elseif ($nowTimestamp >= $startTs || $rawStatus === 'live') {
         $derivedStatus = 'live';
         $upcomingCount++;
     } else {
@@ -155,8 +158,9 @@ foreach ($webinars as $w) {
     $excerptEn = $w['en']['excerpt'] ?? ($w['excerpt'] ?? '');
     $excerptFa = $w['fa']['excerpt'] ?? '';
 
-    $joinUrl = trim($w['join_url'] ?? '');
-    $regOpen = !empty($w['registration_open']) && $derivedStatus !== 'ended';
+    $joinUrl = ($derivedStatus === 'ended' || $derivedStatus === 'cancelled') ? '' : trim($w['join_url'] ?? '');
+    $regOpen = !empty($w['registration_open']) && !in_array($derivedStatus, ['ended', 'cancelled', 'postponed'], true);
+    $regStatusVal = strtolower(trim((string)($w['reg_status'] ?? '')));
 
     $processedSessions[] = [
         'session_no'        => $sNo,
@@ -183,6 +187,7 @@ foreach ($webinars as $w) {
         'duration_min'      => $durationMin,
         'event_status'      => $derivedStatus,
         'registration_open' => $regOpen,
+        'reg_status'        => $regStatusVal,
         'join_visibility'   => $w['join_visibility'] ?? 'public',
         'join_url'          => $joinUrl,
         'has_join_url'      => !empty($joinUrl),
@@ -203,18 +208,23 @@ for ($i = 0; $i < $totalProcessed; $i++) {
     $prev = ($i > 0) ? $processedSessions[$i - 1] : null;
 
     if ($curr['event_status'] === 'upcoming') {
-        $hasPriorUpcoming = false;
+        $hasPriorActive = false;
         for ($j = 0; $j < $i; $j++) {
-            if ($processedSessions[$j]['event_status'] === 'upcoming') {
-                $hasPriorUpcoming = true;
+            $stJ = $processedSessions[$j]['event_status'];
+            if ($stJ === 'upcoming' || $stJ === 'live') {
+                $hasPriorActive = true;
                 break;
             }
         }
-        if (!$hasPriorUpcoming || ($prev && $prev['event_status'] === 'ended')) {
-            $curr['registration_open'] = true;
+        if (!$hasPriorActive || ($prev && $prev['event_status'] === 'ended')) {
+            if (($curr['reg_status'] ?? '') !== 'closed') {
+                $curr['registration_open'] = true;
+                $curr['reg_status'] = 'open';
+            }
         }
-    } elseif ($curr['event_status'] === 'ended') {
+    } elseif (in_array($curr['event_status'], ['ended', 'cancelled', 'postponed'], true)) {
         $curr['registration_open'] = false;
+        $curr['reg_status'] = 'closed';
     }
     unset($curr);
 }
@@ -223,10 +233,10 @@ for ($i = 0; $i < $totalProcessed; $i++) {
 $heroSession = null;
 $heroSource = 'auto_upcoming';
 
-// Case A: Explicit admin override
+// Case A: Explicit admin override (ignore if that session has already ended)
 if ($activeSessionNoOverride) {
     foreach ($processedSessions as &$s) {
-        if ($s['session_no'] === $activeSessionNoOverride) {
+        if ($s['session_no'] === $activeSessionNoOverride && $s['event_status'] !== 'ended') {
             $heroSession = &$s;
             $heroSource = 'manual_pin';
             break;

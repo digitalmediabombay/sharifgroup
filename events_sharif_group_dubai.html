@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events &amp; Live Webinars - Sharif Group Dubai</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Playfair Display (High-Contrast Luxury Serif) & Inter (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Configuration matching Sharif Group Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'luxury-gold': '#C5A880',
+                        'luxury-goldhover': '#b3956c',
+                        'luxury-sectionCopper': '#FAF6EE',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Exact CSS & Micro-Interactions from Become a Partner Page */
+        .neon-card-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @media (min-width: 768px) {
+            .neon-card-hover:hover {
+                border-color: #C5A880 !important;
+                box-shadow: 0 0 25px rgba(197, 168, 128, 0.45) !important;
+                transform: translateY(-3px);
+            }
+        }
+
+        .icon-hover-box {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @media (min-width: 768px) {
+            .neon-card-hover:hover .icon-hover-box {
+                background-color: #C5A880 !important;
+                color: #ffffff !important;
+                border-color: #C5A880 !important;
+                box-shadow: 0 0 18px rgba(197, 168, 128, 0.7);
+                transform: scale(1.15) rotate(12deg);
+            }
+        }
+
+        .contact-hero-glow {
+            font-family: 'Playfair Display', Georgia, serif !important;
+            font-weight: 700 !important;
+            font-style: normal !important;
+            letter-spacing: -0.02em !important;
+            color: #ffffff !important;
+            text-shadow:
+                0 0 8px rgba(197, 168, 128, 0.8),
+                0 0 18px rgba(197, 168, 128, 0.5),
+                0 0 32px rgba(197, 168, 128, 0.3);
+            transition: transform 0.4s ease, text-shadow 0.4s ease;
+            display: inline-block;
+        }
+
+        @media (min-width: 768px) {
+            .contact-hero-glow:hover {
+                transform: scale(1.04);
+                text-shadow:
+                    0 0 12px rgba(197, 168, 128, 1),
+                    0 0 25px rgba(197, 168, 128, 0.8),
+                    0 0 45px rgba(197, 168, 128, 0.6);
+            }
+        }
+
+        .founder-hero-subtitle {
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+        }
+
+        .founder-hero-desc {
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+        }
+
+        .about-feature-box {
+            position: relative;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .about-feature-box .feature-icon-pill {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .neon-card-hover:hover .about-feature-box {
+            background: rgba(255, 255, 255, 0.08) !important;
+            border-color: #C5A880 !important;
+            box-shadow: 0 0 20px rgba(197, 168, 128, 0.4), inset 0 0 10px rgba(197, 168, 128, 0.15) !important;
+            transform: translateY(-3px);
+        }
+
+        .neon-card-hover:hover .about-feature-box .feature-icon-pill {
+            background-color: #C5A880 !important;
+            color: #ffffff !important;
+            border-color: #C5A880 !important;
+            box-shadow: 0 0 20px rgba(197, 168, 128, 0.85);
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        /* Pulsing emerald green effect for passed timeline badges */
+        @keyframes pulse-green {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+        }
+        .badge-passed-green {
+            background-color: #10B981 !important;
+            color: #ffffff !important;
+            animation: pulse-green 1.8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-neutral-950 text-white font-sans antialiased">
+
+    <!-- =========================================================================
+         HERO SECTION: EVENTS (IDENTICAL TO BECOME A PARTNER HERO)
+         ========================================================================= -->
+    <section
+        class="relative min-h-[55vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 bg-neutral-950 border-b border-neutral-800 overflow-hidden pt-36 pb-24">
+        
+        <!-- Background Image Slideshow with Dark Gradient Overlay -->
+        <div class="absolute inset-0 z-0">
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 1; background-image: linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/web_1.webp');">
+            </div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/web_2.webp')">
+            </div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/web_3.webp')">
+            </div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/web_4.webp')">
+            </div>
+        </div>
+
+        <!-- Bottom & Top Vignette Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/95 via-transparent to-neutral-950/60 z-0">
+        </div>
+
+        <!-- Hero Content Container -->
+        <div class="relative z-10 max-w-4xl mx-auto space-y-4">
+            <!-- Tagline Badge -->
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-900/80 border border-luxury-gold/40 text-luxury-gold text-[10px] uppercase font-bold tracking-[0.25em] shadow-lg">
+                <i class="fa-solid fa-video text-xs"></i> <span data-i18n="pages.events.badge">LIVE SESSIONS &amp; INSIGHTS</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1
+                class="font-serif text-white font-normal tracking-tight drop-shadow-xl text-5xl sm:text-7xl md:text-8xl py-1 sm:py-2">
+                <span class="contact-hero-glow font-serif text-5xl sm:text-7xl md:text-8xl cursor-pointer"
+                    data-i18n="pages.events.heroTitle">Events</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="founder-hero-subtitle font-serif text-base sm:text-xl text-neutral-300 italic font-normal mt-2 sm:mt-3"
+                data-i18n="pages.events.heroP1">
+                Sharif Group Dubai • Live Online Webinars • Free Specialist Q&amp;A
+            </p>
+
+            <!-- Simple & Clear Description -->
+            <p class="founder-hero-desc text-xs sm:text-sm text-neutral-300 font-light max-w-2xl mx-auto leading-relaxed pt-2"
+                data-i18n="pages.events.heroP2">
+                Free, live online sessions where our specialists explain citizenship and residency pathways clearly — and answer your questions. Join directly from your phone or computer with no app required and full privacy.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onclick="scrollToEventsSection('next-session')"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900/85 border border-luxury-gold/50 text-luxury-gold text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-luxury-gold hover:text-neutral-950 transition-all duration-300 shadow-lg cursor-pointer">
+                    <span data-i18n="pages.events.nextSessionBtn">Next Live Session</span> <i class="fa-solid fa-arrow-down text-xs"></i>
+                </button>
+                <button type="button" onclick="scrollToEventsSection('upcoming-sessions')"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/15 text-neutral-200 text-[11px] font-bold uppercase tracking-[0.22em] hover:border-luxury-gold hover:text-luxury-gold transition-all duration-300 shadow-lg cursor-pointer">
+                    <span data-i18n="pages.events.allSessionsBtn">View Series</span> <i class="fa-solid fa-calendar-days text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 1: FEATURED NEXT LIVE SESSION (PANORAMIC LUXURY GLASSMORPHISM CARD)
+         ========================================================================= -->
+    <section class="py-20 px-4 sm:px-6 bg-white border-b border-neutral-200/60 scroll-mt-24" id="next-session">
+        <div class="max-w-7xl mx-auto">
+            <!-- Main Glassmorphism Panoramic Card Container (Identical to Partnership Overview Card) -->
+            <div
+                class="relative rounded-[2.5rem] overflow-hidden border border-white/10 bg-[#070E1A] shadow-2xl p-8 sm:p-12 lg:p-14 neon-card-hover group">
+                <!-- Background Dark Image & Luxury Gradient Overlay -->
+                <div class="absolute inset-0 bg-cover bg-center opacity-25 transition-transform duration-700 group-hover:scale-105 pointer-events-none"
+                    style="background-image: url('/assets/images/web_2.webp');"></div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-[#050B14]/98 via-[#070E1A]/92 to-[#050B14]/80 pointer-events-none">
+                </div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Left Column: Session Narrative & Metadata Chips -->
+                    <div class="lg:col-span-7 space-y-6 text-left rtl:text-right">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-luxury-gold/20 text-luxury-gold border border-luxury-gold/40 flex items-center justify-center text-sm shadow-md icon-hover-box">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-luxury-gold">
+                                NEXT LIVE SESSION · SESSION 02
+                            </span>
+                            <a href="/events/dominica-from-decision-to-passport/#register"
+                                class="px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-widest hover:bg-emerald-500 hover:text-neutral-950 transition-colors"
+                                title="Registration open">
+                                <i class="fa-solid fa-circle text-[7px] mr-1.5 align-middle animate-pulse"></i>Registration Open
+                            </a>
+                        </div>
+
+                        <h2 class="font-serif text-3xl sm:text-4xl xl:text-5xl font-bold text-white leading-tight">
+                            From Decision to Passport: <br />
+                            <span class="italic text-[#C5A880] font-serif font-normal">Steps, Documents and Source of Funds</span>
+                        </h2>
+
+                        <div class="w-16 h-[2px] bg-[#C5A880]"></div>
+
+                        <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-2xl">
+                            The application steps, required documents (Tazkira, passport, financial records), proving and transferring source of funds, interview preparation and a full cost breakdown. Join our specialists for clear, practical guidance with live Q&amp;A.
+                        </p>
+
+                        <!-- Feature Chips (2x2 or Wrap) -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                            <div class="about-feature-box px-3.5 py-3 rounded-xl backdrop-blur-md flex items-center gap-2.5">
+                                <div class="feature-icon-pill w-8 h-8 rounded-lg bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-xs shrink-0">
+                                    <i class="fa-regular fa-clock"></i>
+                                </div>
+                                <span class="text-xs text-white font-medium">65 min</span>
+                            </div>
+
+                            <div class="about-feature-box px-3.5 py-3 rounded-xl backdrop-blur-md flex items-center gap-2.5">
+                                <div class="feature-icon-pill w-8 h-8 rounded-lg bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-xs shrink-0">
+                                    <i class="fa-solid fa-microphone"></i>
+                                </div>
+                                <span class="text-xs text-white font-medium">Persian</span>
+                            </div>
+
+                            <div class="about-feature-box px-3.5 py-3 rounded-xl backdrop-blur-md flex items-center gap-2.5">
+                                <div class="feature-icon-pill w-8 h-8 rounded-lg bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-xs shrink-0">
+                                    <i class="fa-solid fa-mobile-screen"></i>
+                                </div>
+                                <span class="text-xs text-white font-medium">No app needed</span>
+                            </div>
+
+                            <div class="about-feature-box px-3.5 py-3 rounded-xl backdrop-blur-md flex items-center gap-2.5">
+                                <div class="feature-icon-pill w-8 h-8 rounded-lg bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-xs shrink-0">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                                <span class="text-xs text-white font-medium">Free</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pt-2 flex flex-wrap items-center gap-4">
+                            <a href="/events/dominica-from-decision-to-passport/#register"
+                                class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#786142] text-white text-xs font-bold uppercase tracking-widest hover:bg-luxury-gold transition duration-300 shadow-xl cursor-pointer">
+                                <span>Register Now</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                            <a href="/events/dominica-from-decision-to-passport/"
+                                class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/5 border border-white/20 text-white text-xs font-bold uppercase tracking-widest hover:border-luxury-gold hover:text-luxury-gold transition duration-300 cursor-pointer">
+                                <span>Full Details</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Date, Live Countdown & Global Timezones Panel -->
+                    <div class="lg:col-span-5">
+                        <div class="about-feature-box p-6 sm:p-8 rounded-3xl backdrop-blur-md space-y-6 text-left rtl:text-right">
+                            <!-- Date & Time Header -->
+                            <div class="border-b border-white/10 pb-4 space-y-1">
+                                <span class="block text-[9px] uppercase font-bold tracking-[0.25em] text-luxury-gold">DATE &amp; TIME</span>
+                                <p class="font-serif text-xl sm:text-2xl font-bold text-white">Wednesday, 25 November 2026</p>
+                                <p class="text-xs text-neutral-400 font-light">Live interactive online webinar · Free entry</p>
+                            </div>
+
+                            <!-- Live Countdown Timer -->
+                            <div class="space-y-2.5">
+                                <span class="block text-[9px] uppercase font-bold tracking-[0.25em] text-luxury-gold">STARTS IN</span>
+                                <div class="grid grid-cols-4 gap-2.5" id="event-countdown" data-cd="2026-11-25T15:30:00Z" aria-label="Starts in">
+                                    <div class="bg-[#050B14]/80 border border-luxury-gold/30 rounded-xl p-3 text-center">
+                                        <span class="cd-num block font-serif text-xl sm:text-2xl font-bold text-white" data-u="d">00</span>
+                                        <span class="block text-[9px] uppercase tracking-wider text-luxury-gold font-semibold mt-0.5">Days</span>
+                                    </div>
+                                    <div class="bg-[#050B14]/80 border border-luxury-gold/30 rounded-xl p-3 text-center">
+                                        <span class="cd-num block font-serif text-xl sm:text-2xl font-bold text-white" data-u="h">00</span>
+                                        <span class="block text-[9px] uppercase tracking-wider text-luxury-gold font-semibold mt-0.5">Hours</span>
+                                    </div>
+                                    <div class="bg-[#050B14]/80 border border-luxury-gold/30 rounded-xl p-3 text-center">
+                                        <span class="cd-num block font-serif text-xl sm:text-2xl font-bold text-white" data-u="m">00</span>
+                                        <span class="block text-[9px] uppercase tracking-wider text-luxury-gold font-semibold mt-0.5">Mins</span>
+                                    </div>
+                                    <div class="bg-[#050B14]/80 border border-luxury-gold/30 rounded-xl p-3 text-center">
+                                        <span class="cd-num block font-serif text-xl sm:text-2xl font-bold text-white" data-u="s">00</span>
+                                        <span class="block text-[9px] uppercase tracking-wider text-luxury-gold font-semibold mt-0.5">Secs</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- City Timezones List -->
+                            <div class="space-y-2 pt-1">
+                                <span class="block text-[9px] uppercase font-bold tracking-[0.25em] text-neutral-400 mb-2">LOCAL SESSION TIMES</span>
+                                <div class="flex items-center justify-between text-xs py-2 px-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                                    <span class="text-neutral-300 font-medium"><i class="fa-regular fa-clock text-luxury-gold mr-2"></i>Kabul</span>
+                                    <span class="font-mono font-bold text-white">20:00</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs py-2 px-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                                    <span class="text-neutral-300 font-medium"><i class="fa-regular fa-clock text-luxury-gold mr-2"></i>Dubai</span>
+                                    <span class="font-mono font-bold text-white">19:30</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs py-2 px-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                                    <span class="text-neutral-300 font-medium"><i class="fa-regular fa-clock text-luxury-gold mr-2"></i>Istanbul</span>
+                                    <span class="font-mono font-bold text-white">18:30</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs py-2.5 px-3.5 rounded-xl bg-luxury-gold/15 border border-luxury-gold/40">
+                                    <span class="text-white font-semibold"><i class="fa-solid fa-location-dot text-luxury-gold mr-2"></i>Your time <small class="text-luxury-gold font-normal" id="user-tz-label">(Mumbai / IST)</small></span>
+                                    <span class="font-mono font-bold text-luxury-gold" id="user-local-time">21:00 · Wed 25 Nov</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 2: UPCOMING SESSIONS (3 HOVER-EXPAND ACCORDION CARDS LIKE WHO WE WORK WITH)
+         ========================================================================= -->
+    <section class="py-24 px-6 bg-[#050B14] border-b border-neutral-800 scroll-mt-24" id="upcoming-sessions">
+        <div class="max-w-6xl mx-auto space-y-12">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span
+                    class="text-xs font-bold uppercase tracking-[0.3em] text-[#C5A880] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-sparkles text-[10px]"></i>
+                    <span>SERIES 01 · DOMINICA PILOT SERIES</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-white leading-tight">
+                    Upcoming <span class="italic text-[#C5A880] font-serif font-normal">Sessions</span>
+                </h2>
+                <div class="w-16 h-[2px] bg-[#C5A880] mx-auto mt-2"></div>
+                <p class="text-xs md:text-sm text-neutral-400 font-light leading-relaxed">
+                    Three sessions, two weeks apart — from the basics to documents and your own questions. Every session is free and in Persian. Hover or tap any session below to see full details.
+                </p>
+            </div>
+
+            <!-- Series Overview Strip -->
+            <div class="max-w-5xl mx-auto rounded-2xl bg-[#091222] border border-luxury-gold/30 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-luxury-gold/15 border border-luxury-gold/40 text-luxury-gold flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-passport"></i>
+                    </div>
+                    <div class="text-left rtl:text-right">
+                        <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-luxury-gold">SERIES 01 · DOMINICA</span>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-white">Dominica Pilot Series</h3>
+                    </div>
+                </div>
+                <span class="px-4 py-1.5 rounded-full bg-luxury-gold/15 border border-luxury-gold/40 text-luxury-gold text-[10px] font-bold uppercase tracking-widest shrink-0">
+                    FREE · ONLINE · PERSIAN
+                </span>
+            </div>
+
+            <!-- 3 Hover-Expand Accordion Cards -->
+            <div class="space-y-4 max-w-5xl mx-auto" id="sessions-accordion-container" onmouseleave="resetSessionAccordions()">
+                
+                <!-- Session 01: A Second Passport for Afghans -->
+                <div class="session-scope-item relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer"
+                    id="session-scope-1" onmouseenter="activateSessionScope(1)" onclick="activateSessionScope(1)">
+                    <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+                        style="background-image: url('/assets/images/web_1.webp');">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none">
+                    </div>
+                    <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center font-serif font-bold text-xl shrink-0 transition-all duration-500 shadow-md">
+                                    <span>01</span>
+                                </div>
+                                <div class="text-left rtl:text-right">
+                                    <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1">
+                                        SESSION 01 · THU 12 NOV · 20:00 KABUL
+                                    </span>
+                                    <h3 class="font-serif italic font-normal text-xl sm:text-2xl md:text-3xl text-white tracking-wide leading-tight">
+                                        A Second Passport for Afghans: Introducing the Dominica Programme
+                                    </h3>
+                                </div>
+                            </div>
+                            <div class="hidden sm:flex items-center gap-2 shrink-0">
+                                <span
+                                    class="service-view-badge px-4 py-2 rounded-full border border-white/15 text-neutral-400 text-[10px] font-bold uppercase tracking-widest transition-all duration-300">
+                                    Held
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Expandable Details -->
+                        <div class="service-details grid transition-all duration-500 ease-in-out"
+                            style="grid-template-rows: 0fr; opacity: 0; margin-top: 0;">
+                            <div
+                                class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+                                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                                    <div class="md:col-span-4">
+                                        <div class="relative rounded-2xl overflow-hidden border border-white/15 aspect-video bg-neutral-900">
+                                            <img src="/assets/images/web_1.webp" alt="A Second Passport for Afghans" class="w-full h-full object-cover" loading="lazy" />
+                                            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                                <span class="w-10 h-10 rounded-full bg-luxury-gold text-white flex items-center justify-center text-xs shadow-lg">
+                                                    <i class="fa-solid fa-play ml-0.5"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="md:col-span-8 space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+                                        <p>A free online session in Persian: what Dominica's citizenship programme is, why it matters for Afghans and who can apply.</p>
+                                        <div class="flex flex-wrap items-center gap-4 text-[11px] text-luxury-gold font-medium">
+                                            <span><i class="fa-regular fa-calendar-check mr-1.5"></i>Thu 12 Nov · 20:00 Kabul</span>
+                                            <span><i class="fa-regular fa-clock mr-1.5"></i>65 min</span>
+                                            <span><i class="fa-solid fa-microphone mr-1.5"></i>Persian</span>
+                                        </div>
+                                        <div class="pt-1">
+                                            <a href="/events/dominica-second-passport-for-afghans/"
+                                                class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                                                <span>Session Details</span>
+                                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session 02: From Decision to Passport (Active / Highlighted Default) -->
+                <div class="session-scope-item relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer"
+                    id="session-scope-2" onmouseenter="activateSessionScope(2)" onclick="activateSessionScope(2)">
+                    <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+                        style="background-image: url('/assets/images/web_2.webp');">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none">
+                    </div>
+                    <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center font-serif font-bold text-xl shrink-0 transition-all duration-500 shadow-md">
+                                    <span>02</span>
+                                </div>
+                                <div class="text-left rtl:text-right">
+                                    <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1">
+                                        SESSION 02 · WED 25 NOV · 20:00 KABUL
+                                    </span>
+                                    <h3 class="font-serif italic font-normal text-xl sm:text-2xl md:text-3xl text-white tracking-wide leading-tight">
+                                        From Decision to Passport: Steps, Documents and Source of Funds
+                                    </h3>
+                                </div>
+                            </div>
+                            <div class="hidden sm:flex items-center gap-2 shrink-0">
+                                <span
+                                    class="service-view-badge px-4 py-2 rounded-full border border-luxury-gold text-luxury-gold bg-luxury-gold/15 text-[10px] font-bold uppercase tracking-widest transition-all duration-300">
+                                    Registration Open
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Expandable Details -->
+                        <div class="service-details grid transition-all duration-500 ease-in-out"
+                            style="grid-template-rows: 0fr; opacity: 0; margin-top: 0;">
+                            <div
+                                class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+                                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                                    <div class="md:col-span-4">
+                                        <div class="relative rounded-2xl overflow-hidden border border-white/15 aspect-video bg-neutral-900">
+                                            <img src="/assets/images/web_2.webp" alt="From Decision to Passport" class="w-full h-full object-cover" loading="lazy" />
+                                            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                                <span class="w-10 h-10 rounded-full bg-luxury-gold text-white flex items-center justify-center text-xs shadow-lg">
+                                                    <i class="fa-solid fa-play ml-0.5"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="md:col-span-8 space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+                                        <p>The application steps, required documents (Tazkira, passport, financial records), proving and transferring source of funds, interview preparation and a full cost breakdown.</p>
+                                        <div class="flex flex-wrap items-center gap-4 text-[11px] text-luxury-gold font-medium">
+                                            <span><i class="fa-regular fa-calendar-check mr-1.5"></i>Wed 25 Nov · 20:00 Kabul</span>
+                                            <span><i class="fa-regular fa-clock mr-1.5"></i>65 min</span>
+                                            <span><i class="fa-solid fa-microphone mr-1.5"></i>Persian</span>
+                                        </div>
+                                        <div class="pt-1 flex flex-wrap gap-3">
+                                            <a href="/events/dominica-from-decision-to-passport/#register"
+                                                class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                                                <span>Register Now</span>
+                                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                            </a>
+                                            <a href="/events/dominica-from-decision-to-passport/"
+                                                class="px-5 py-2.5 rounded-full bg-white/10 text-white text-[11px] font-bold uppercase tracking-wider hover:bg-white/20 transition-all inline-flex items-center gap-2 cursor-pointer">
+                                                <span>Details</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session 03: Your Questions, Our Answers -->
+                <div class="session-scope-item relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer"
+                    id="session-scope-3" onmouseenter="activateSessionScope(3)" onclick="activateSessionScope(3)">
+                    <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+                        style="background-image: url('/assets/images/web_3.webp');">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none">
+                    </div>
+                    <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center font-serif font-bold text-xl shrink-0 transition-all duration-500 shadow-md">
+                                    <span>03</span>
+                                </div>
+                                <div class="text-left rtl:text-right">
+                                    <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1">
+                                        SESSION 03 · WED 2 DEC · 20:00 KABUL
+                                    </span>
+                                    <h3 class="font-serif italic font-normal text-xl sm:text-2xl md:text-3xl text-white tracking-wide leading-tight">
+                                        Your Questions, Our Answers
+                                    </h3>
+                                </div>
+                            </div>
+                            <div class="hidden sm:flex items-center gap-2 shrink-0">
+                                <span
+                                    class="service-view-badge px-4 py-2 rounded-full border border-white/15 text-neutral-400 text-[10px] font-bold uppercase tracking-widest transition-all duration-300">
+                                    Coming Soon
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Expandable Details -->
+                        <div class="service-details grid transition-all duration-500 ease-in-out"
+                            style="grid-template-rows: 0fr; opacity: 0; margin-top: 0;">
+                            <div
+                                class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+                                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                                    <div class="md:col-span-4">
+                                        <div class="relative rounded-2xl overflow-hidden border border-white/15 aspect-video bg-neutral-900">
+                                            <img src="/assets/images/web_3.webp" alt="Your Questions, Our Answers" class="w-full h-full object-cover" loading="lazy" />
+                                            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                                <span class="w-10 h-10 rounded-full bg-luxury-gold text-white flex items-center justify-center text-xs shadow-lg">
+                                                    <i class="fa-solid fa-play ml-0.5"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="md:col-span-8 space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+                                        <p>Answers to the questions collected in earlier sessions and the registration form: life after the passport, travel, banking and family.</p>
+                                        <div class="flex flex-wrap items-center gap-4 text-[11px] text-luxury-gold font-medium">
+                                            <span><i class="fa-regular fa-calendar-check mr-1.5"></i>Wed 2 Dec · 20:00 Kabul</span>
+                                            <span><i class="fa-regular fa-clock mr-1.5"></i>65 min</span>
+                                            <span><i class="fa-solid fa-microphone mr-1.5"></i>Persian</span>
+                                        </div>
+                                        <div class="pt-1">
+                                            <a href="/events/dominica-your-questions-answered/"
+                                                class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                                                <span>Session Details</span>
+                                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 3: HOW TO JOIN (SCROLL-SYNCED TIMELINE & PULSING GREEN BADGES)
+         ========================================================================= -->
+    <section class="py-24 px-6 bg-[#FAF6EE] relative overflow-hidden border-b border-neutral-200/60 scroll-mt-36" id="sec-timeline">
+        <!-- Subtle World Map Watermark Background -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none bg-no-repeat bg-center bg-contain"
+            style="background-image: url('/assets/images/World_map_-_low_resolution.svg'); filter: sepia(0.2) contrast(0.8);"></div>
+
+        <div class="max-w-5xl mx-auto space-y-16 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center space-y-4 relative">
+                <span class="text-xs font-bold uppercase tracking-[0.3em] text-luxury-gold flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-clock"></i> <span>HOW IT WORKS</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-neutral-900 leading-tight">
+                    How to <span class="italic text-[#786142] font-serif font-normal">Join Live</span>
+                </h2>
+                <div class="w-16 h-[2px] bg-[#C5A880] mx-auto"></div>
+                <p class="text-xs md:text-sm text-neutral-600 font-light max-w-xl mx-auto leading-relaxed">
+                    Joining our live sessions takes less than a minute. Follow these four easy steps from your phone or computer — no downloads or complicated setup needed.
+                </p>
+            </div>
+
+            <!-- Interactive Vertical Timeline Track -->
+            <div class="relative pt-8 pb-12" id="timeline-track">
+                <!-- Central Track Line (Dynamically sized in JS to end precisely at the center of the final ✓ badge) -->
+                <div id="timeline-central-line" class="absolute left-1/2 top-0 w-[2px] bg-[#786142]/30 transform -translate-x-1/2 block"></div>
+
+                <!-- Floating Center Tracker Node (Scroll-Synced Icon Badge) -->
+                <div class="flex absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 transition-all duration-150 ease-out pointer-events-none items-center justify-center top-0"
+                    id="central-passport-node">
+                    <div class="w-12 h-12 rounded-full overflow-hidden shadow-2xl border-2 border-amber-400 bg-neutral-900 ring-4 ring-amber-400/30 flex items-center justify-center text-luxury-gold text-base">
+                        <i class="fa-solid fa-play ml-0.5"></i>
+                    </div>
+                </div>
+
+                <div class="space-y-24 relative z-10">
+                    <!-- STEP 01 -->
+                    <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="1">
+                        <!-- Side A: Content Left -->
+                        <div class="col-span-5 text-right rtl:text-left pr-2 sm:pr-10 space-y-1.5 sm:space-y-2">
+                            <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block">STEP 01</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight">Click the Session Link</h4>
+                            <p class="text-[11px] sm:text-sm text-neutral-600 font-light leading-relaxed">
+                                Open the webinar link right in your web browser on any phone, tablet, or computer.
+                            </p>
+                        </div>
+                        <!-- Central Circle Number -->
+                        <div class="col-span-2 flex justify-center relative">
+                            <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300">1</div>
+                        </div>
+                        <!-- Side B: Single Italic Line Right -->
+                        <div class="col-span-5 pl-2 sm:pl-10 text-left rtl:text-right">
+                            <p class="text-[11px] sm:text-xs text-neutral-500 font-light italic leading-relaxed">
+                                Works instantly with one tap — no apps or software to install.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 02 -->
+                    <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="2">
+                        <!-- Side B: Single Italic Line Left -->
+                        <div class="col-span-5 text-right rtl:text-left pr-2 sm:pr-10">
+                            <p class="text-[11px] sm:text-xs text-neutral-500 font-light italic leading-relaxed">
+                                Your privacy is safe — your camera and microphone stay completely off.
+                            </p>
+                        </div>
+                        <!-- Central Circle Number -->
+                        <div class="col-span-2 flex justify-center relative">
+                            <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300">2</div>
+                        </div>
+                        <!-- Side A: Content Right -->
+                        <div class="col-span-5 pl-2 sm:pl-10 space-y-1.5 sm:space-y-2 text-left rtl:text-right">
+                            <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block">STEP 02</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight">Enter Your Display Name</h4>
+                            <p class="text-[11px] sm:text-sm text-neutral-600 font-light leading-relaxed">
+                                Type any name you prefer to enter the room quietly as a listener.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 03 -->
+                    <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="3">
+                        <!-- Side A: Content Left -->
+                        <div class="col-span-5 text-right rtl:text-left pr-2 sm:pr-10 space-y-1.5 sm:space-y-2">
+                            <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block">STEP 03</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight">Listen Clearly Anywhere</h4>
+                            <p class="text-[11px] sm:text-sm text-neutral-600 font-light leading-relaxed">
+                                Have a slow internet connection? Switch to “Audio Only” mode so you never miss a word.
+                            </p>
+                        </div>
+                        <!-- Central Circle Number -->
+                        <div class="col-span-2 flex justify-center relative">
+                            <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300">3</div>
+                        </div>
+                        <!-- Side B: Single Italic Line Right -->
+                        <div class="col-span-5 pl-2 sm:pl-10 text-left rtl:text-right">
+                            <p class="text-[11px] sm:text-xs text-neutral-500 font-light italic leading-relaxed">
+                                Smooth, clear voice streaming even on low mobile data speeds.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 04 -->
+                    <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="4">
+                        <!-- Side B: Single Italic Line Left -->
+                        <div class="col-span-5 text-right rtl:text-left pr-2 sm:pr-10">
+                            <p class="text-[11px] sm:text-xs text-neutral-500 font-light italic leading-relaxed">
+                                Our host reads and answers your questions live without showing your name.
+                            </p>
+                        </div>
+                        <!-- Central Circle Number -->
+                        <div class="col-span-2 flex justify-center relative">
+                            <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300">4</div>
+                        </div>
+                        <!-- Side A: Content Right -->
+                        <div class="col-span-5 pl-2 sm:pl-10 space-y-1.5 sm:space-y-2 text-left rtl:text-right">
+                            <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block">STEP 04</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight">Ask Questions Privately</h4>
+                            <p class="text-[11px] sm:text-sm text-neutral-600 font-light leading-relaxed">
+                                Send your questions in the private chat box anytime during the session.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 05 (Final Celebration Milestone Checkmark ✓) -->
+                    <div class="timeline-step grid grid-cols-12 gap-8 items-center relative" data-step="5">
+                        <div class="col-span-12 flex flex-col items-center justify-center text-center pt-4 sm:pt-6">
+                            <div id="final-check-badge" class="step-badge w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-lg sm:text-2xl flex items-center justify-center shadow-2xl z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-500">✓</div>
+                            <div class="mt-4 sm:mt-6 space-y-2 sm:space-y-2.5">
+                                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.3em] text-neutral-500 block transition-colors duration-300"
+                                    id="congrats-label">ALL SET TO JOIN</span>
+                                <h4 class="font-serif text-lg sm:text-3xl font-bold text-neutral-900">
+                                    You're Ready for the Live Session!
+                                </h4>
+                                <p class="text-[11px] sm:text-sm text-neutral-600 font-light max-w-lg mx-auto px-4 leading-relaxed">
+                                    No apps to download, no cameras on, and 100% free. Our Dubai specialists look forward to answering your questions live.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Privacy Protection Strip (Dark Navy Luxury Card) -->
+            <div class="max-w-4xl mx-auto rounded-3xl bg-[#070E1A] border border-luxury-gold/30 p-6 sm:p-8 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center gap-5 neon-card-hover group">
+                <div class="w-14 h-14 rounded-2xl bg-luxury-gold/15 border border-luxury-gold/40 text-luxury-gold flex items-center justify-center text-2xl shrink-0 icon-hover-box">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="space-y-1 text-left rtl:text-right">
+                    <span class="block text-[9px] uppercase font-bold tracking-[0.25em] text-luxury-gold">100% ANONYMOUS PARTICIPATION</span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Your privacy is protected</h3>
+                    <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+                        Nobody sees who attended. The recording shows only the speakers and slides — never participants' names or images.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 4: PRIVATE CONSULTATION CTA BAND (MATCHING LUXURY THEME)
+         ========================================================================= -->
+    <section class="py-20 px-6 bg-white relative overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="rounded-[2.5rem] bg-gradient-to-r from-[#050B14] via-[#0B1528] to-[#050B14] border border-luxury-gold/35 p-8 sm:p-12 md:p-14 shadow-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 neon-card-hover group">
+                <div class="space-y-3 max-w-2xl text-left rtl:text-right">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-luxury-gold flex items-center gap-2">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>PRIVATE 1-ON-1 ADVISORY</span>
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
+                        Prefer a <span class="italic text-[#C5A880] font-serif font-normal">private conversation?</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+                        Book a confidential consultation with our team in Business Bay, Dubai — in person, by phone or online. Our advisors will review your goals and recommend the best citizenship or residency option for your family.
+                    </p>
+                </div>
+
+                <div class="shrink-0">
+                    <a href="/contact/"
+                        class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#786142] hover:bg-luxury-gold text-white text-xs font-bold uppercase tracking-widest transition duration-300 shadow-xl cursor-pointer">
+                        <span>Book Consultation</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SCRIPTS: HERO SLIDESHOW, COUNTDOWN, SESSION ACCORDIONS & TIMELINE TRACKER
+         ========================================================================= -->
+    <script>
+        // Smooth Scroll Helper
+        function scrollToEventsSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const offset = 80;
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - offset;
+                window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+            }
+        }
+
+        // Hover / Tap Accordion Controls for Upcoming Sessions
+        function activateSessionScope(activeIndex) {
+            const defaultBadges = { 1: 'Held', 2: 'Registration Open', 3: 'Coming Soon' };
+            for (let i = 1; i <= 3; i++) {
+                const card = document.getElementById(`session-scope-${i}`);
+                if (!card) continue;
+
+                const details = card.querySelector('.service-details');
+                const iconBox = card.querySelector('.service-icon-box');
+                const badge = card.querySelector('.service-view-badge');
+                const bgImg = card.querySelector('.service-bg-img');
+
+                if (i === activeIndex) {
+                    card.classList.remove('border-white/10');
+                    card.style.borderColor = '#C5A880';
+                    card.style.boxShadow = '0 0 35px rgba(197, 168, 128, 0.5), inset 0 0 15px rgba(197, 168, 128, 0.15)';
+                    card.style.transform = 'translateY(-3px)';
+
+                    if (bgImg) {
+                        bgImg.classList.remove('opacity-30');
+                        bgImg.classList.add('opacity-70', 'scale-105');
+                    }
+                    if (details) {
+                        details.style.gridTemplateRows = '1fr';
+                        details.style.opacity = '1';
+                        details.style.marginTop = '1.25rem';
+                    }
+                    if (iconBox) {
+                        iconBox.classList.remove('bg-white/5', 'text-neutral-400', 'border-white/10');
+                        iconBox.classList.add('bg-luxury-gold', 'text-white', 'border-luxury-gold');
+                        iconBox.style.boxShadow = '0 0 20px rgba(197, 168, 128, 0.8)';
+                        iconBox.style.transform = 'scale(1.12)';
+                    }
+                    if (badge) {
+                        badge.classList.remove('border-white/15', 'text-neutral-400');
+                        badge.classList.add('border-luxury-gold', 'text-luxury-gold', 'bg-luxury-gold/15');
+                    }
+                } else {
+                    card.classList.add('border-white/10');
+                    card.style.borderColor = '';
+                    card.style.boxShadow = 'none';
+                    card.style.transform = 'none';
+
+                    if (bgImg) {
+                        bgImg.classList.remove('opacity-70', 'scale-105');
+                        bgImg.classList.add('opacity-30');
+                    }
+                    if (details) {
+                        details.style.gridTemplateRows = '0fr';
+                        details.style.opacity = '0';
+                        details.style.marginTop = '0';
+                    }
+                    if (iconBox) {
+                        iconBox.classList.remove('bg-luxury-gold', 'text-white', 'border-luxury-gold');
+                        iconBox.classList.add('bg-white/5', 'text-neutral-400', 'border-white/10');
+                        iconBox.style.boxShadow = 'none';
+                        iconBox.style.transform = 'none';
+                    }
+                    if (badge) {
+                        badge.innerText = defaultBadges[i];
+                        if (i === 2) {
+                            badge.classList.add('border-luxury-gold', 'text-luxury-gold', 'bg-luxury-gold/15');
+                        } else {
+                            badge.classList.remove('border-luxury-gold', 'text-luxury-gold', 'bg-luxury-gold/15');
+                            badge.classList.add('border-white/15', 'text-neutral-400');
+                        }
+                    }
+                }
+            }
+        }
+
+        function resetSessionAccordions() {
+            const defaultBadges = { 1: 'Held', 2: 'Registration Open', 3: 'Coming Soon' };
+            for (let i = 1; i <= 3; i++) {
+                const card = document.getElementById(`session-scope-${i}`);
+                if (!card) continue;
+
+                const details = card.querySelector('.service-details');
+                const iconBox = card.querySelector('.service-icon-box');
+                const badge = card.querySelector('.service-view-badge');
+                const bgImg = card.querySelector('.service-bg-img');
+
+                card.classList.add('border-white/10');
+                card.style.borderColor = '';
+                card.style.boxShadow = 'none';
+                card.style.transform = 'none';
+
+                if (bgImg) {
+                    bgImg.classList.remove('opacity-70', 'scale-105');
+                    bgImg.classList.add('opacity-30');
+                }
+                if (details) {
+                    details.style.gridTemplateRows = '0fr';
+                    details.style.opacity = '0';
+                    details.style.marginTop = '0';
+                }
+                if (iconBox) {
+                    iconBox.classList.remove('bg-luxury-gold', 'text-white', 'border-luxury-gold');
+                    iconBox.classList.add('bg-white/5', 'text-neutral-400', 'border-white/10');
+                    iconBox.style.boxShadow = 'none';
+                    iconBox.style.transform = 'none';
+                }
+                if (badge) {
+                    badge.innerText = defaultBadges[i];
+                    if (i === 2) {
+                        badge.classList.add('border-luxury-gold', 'text-luxury-gold', 'bg-luxury-gold/15');
+                    } else {
+                        badge.classList.remove('border-luxury-gold', 'text-luxury-gold', 'bg-luxury-gold/15');
+                        badge.classList.add('border-white/15', 'text-neutral-400');
+                    }
+                }
+            }
+        }
+
+        // Live Countdown & User Timezone Display
+        function initEventCountdown() {
+            const container = document.getElementById('event-countdown');
+            if (!container) return;
+
+            const targetIso = container.getAttribute('data-cd');
+            const targetDate = new Date(targetIso);
+
+            // Detect and format user's local timezone
+            try {
+                const tzName = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
+                const city = tzName.split('/').pop().replace(/_/g, ' ');
+                const tzLabel = document.getElementById('user-tz-label');
+                const localTimeEl = document.getElementById('user-local-time');
+                if (tzLabel) tzLabel.innerText = `(${city})`;
+                if (localTimeEl && !isNaN(targetDate.getTime())) {
+                    const timeStr = targetDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+                    const dateStr = targetDate.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+                    localTimeEl.innerText = `${timeStr} · ${dateStr}`;
+                }
+            } catch (e) {}
+
+            function tick() {
+                const now = new Date().getTime();
+                const diff = Math.max(0, targetDate.getTime() - now);
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                const dEl = container.querySelector('[data-u="d"]');
+                const hEl = container.querySelector('[data-u="h"]');
+                const mEl = container.querySelector('[data-u="m"]');
+                const sEl = container.querySelector('[data-u="s"]');
+
+                if (dEl) dEl.innerText = String(days).padStart(2, '0');
+                if (hEl) hEl.innerText = String(hours).padStart(2, '0');
+                if (mEl) mEl.innerText = String(mins).padStart(2, '0');
+                if (sEl) sEl.innerText = String(secs).padStart(2, '0');
+            }
+
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        // Scroll-Tracked Timeline Animation (Exact Arrival-Triggered Green Checkmark & Line Termination)
+        function updateEventsTimeline() {
+            const passportNode = document.getElementById("central-passport-node");
+            const track = document.getElementById("timeline-track");
+            const centralLine = document.getElementById("timeline-central-line");
+            const steps = document.querySelectorAll(".timeline-step");
+
+            if (!passportNode || !track || steps.length === 0) return;
+
+            const trackRect = track.getBoundingClientRect();
+            const viewportCenter = window.innerHeight / 2;
+
+            // Calculate max downward travel bound (stops precisely at Step 5 final badge)
+            const finalStep = steps[steps.length - 1];
+            let maxTravel = trackRect.height;
+            if (finalStep) {
+                const finalBadge = finalStep.querySelector(".step-badge");
+                if (finalBadge) {
+                    const badgeRect = finalBadge.getBoundingClientRect();
+                    maxTravel = badgeRect.top + (badgeRect.height / 2) - trackRect.top;
+                }
+            }
+
+            // Ensure the central vertical line terminates strictly behind the final ✓ tick mark
+            if (centralLine && maxTravel > 0) {
+                centralLine.style.height = `${maxTravel}px`;
+            }
+
+            // Clamp travel smoothly along central track
+            let relativeY = viewportCenter - trackRect.top;
+            relativeY = Math.max(0, Math.min(relativeY, maxTravel));
+            passportNode.style.top = `${relativeY}px`;
+
+            // Actual center Y coordinate of the floating play icon on screen
+            const nodeCenterY = trackRect.top + relativeY;
+            const proximityThreshold = window.innerWidth < 640 ? 80 : 110;
+            const arriveThreshold = 28; // Tight arrival check so ✓ turns green only when the floating icon lands on it
+
+            steps.forEach((step) => {
+                const badge = step.querySelector(".step-badge");
+                if (!badge) return;
+
+                const badgeRect = badge.getBoundingClientRect();
+                const badgeCenter = badgeRect.top + badgeRect.height / 2;
+                const stepNum = step.dataset.step;
+                const label = document.getElementById("congrats-label");
+
+                if (stepNum === "5") {
+                    // Turn the final ✓ tick mark green ONLY when the floating play icon physically arrives on it
+                    if (nodeCenterY >= badgeCenter - arriveThreshold) {
+                        badge.classList.remove("bg-neutral-200", "text-neutral-600", "bg-amber-500", "text-neutral-950", "ring-amber-300/60");
+                        badge.classList.add("badge-passed-green", "ring-4", "ring-emerald-300/60", "scale-110", "shadow-xl");
+                        if (label) {
+                            label.classList.remove("text-neutral-500", "text-amber-600");
+                            label.classList.add("text-emerald-600");
+                        }
+                    } else {
+                        badge.classList.remove("badge-passed-green", "bg-amber-500", "text-white", "text-neutral-950", "ring-4", "ring-emerald-300/60", "ring-amber-300/60", "scale-110", "shadow-xl");
+                        badge.classList.add("bg-neutral-200", "text-neutral-600");
+                        if (label) {
+                            label.classList.remove("text-emerald-600", "text-amber-600");
+                            label.classList.add("text-neutral-500");
+                        }
+                    }
+                    return;
+                }
+
+                if (Math.abs(nodeCenterY - badgeCenter) < proximityThreshold) {
+                    // Active Light-Up State (Yellow/Golden Glow)
+                    badge.classList.remove("bg-neutral-200", "text-neutral-600", "badge-passed-green");
+                    badge.classList.add("bg-amber-500", "text-neutral-950", "ring-4", "ring-amber-300/60", "scale-110", "shadow-xl");
+                } else if (badgeCenter < nodeCenterY) {
+                    // Passed State (Pulsing Green)
+                    badge.classList.remove("bg-neutral-200", "text-neutral-600", "bg-amber-500", "ring-4", "ring-amber-300/60", "scale-110", "shadow-xl");
+                    badge.classList.add("badge-passed-green");
+                } else {
+                    // Upcoming State (Default Gray)
+                    badge.classList.remove("bg-amber-500", "badge-passed-green", "text-white", "text-neutral-950", "ring-4", "ring-amber-300/60", "scale-110", "shadow-xl");
+                    badge.classList.add("bg-neutral-200", "text-neutral-600");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", updateEventsTimeline, { passive: true });
+        window.addEventListener("resize", updateEventsTimeline, { passive: true });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initEventCountdown();
+            updateEventsTimeline();
+
+            // Hero Slideshow
+            const slides = document.querySelectorAll('.contact-hero-slide');
+            let currentSlide = 0;
+            if (slides.length > 1) {
+                setInterval(() => {
+                    slides[currentSlide].style.opacity = '0';
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    const nextSlide = slides[currentSlide];
+                    if (nextSlide.dataset.bg && !nextSlide.style.backgroundImage) {
+                        nextSlide.style.backgroundImage = nextSlide.dataset.bg;
+                    }
+                    nextSlide.style.opacity = '1';
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
