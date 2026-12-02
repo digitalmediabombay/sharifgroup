@@ -2255,15 +2255,15 @@
     const cardId = `session-scope-${w.session_no || (idx + 1)}`;
 
     return `
-    <article class="session-scope-item session-accordion-card relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer"
+    <article class="session-scope-item session-accordion-card relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] cursor-pointer"
       id="${esc(cardId)}" data-session-no="${esc(w.session_no || (idx + 1))}" tabindex="0" aria-expanded="false" aria-label="${esc(titleStr)}">
-      <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+      <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 pointer-events-none"
         style="background-image: url('${esc(imgSrc)}');"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none"></div>
       <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
         <div class="flex items-center justify-between gap-4">
           <div class="flex items-center gap-4 min-w-0">
-            <div class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center font-serif font-bold text-xl shrink-0 transition-all duration-500 shadow-md">
+            <div class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center font-serif font-bold text-xl shrink-0 shadow-md">
               <span>${pad2(w.session_no)}</span>
             </div>
             <div class="text-left rtl:text-right min-w-0">
@@ -2276,7 +2276,7 @@
           </div>
         </div>
 
-        <div class="service-details grid transition-all duration-500 ease-in-out">
+        <div class="service-details grid">
           <div class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
               <div class="md:col-span-4">

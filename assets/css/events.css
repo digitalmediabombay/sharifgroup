@@ -206,17 +206,33 @@ html[lang="zh"] .contact-hero-glow {
 }
 
 /* ==========================================================================
-   SESSION ACCORDION CARDS (Dynamic Hover / Tap Expand-Collapse)
+   SESSION ACCORDION CARDS (Slow, Luxury Hover / Tap Expand-Collapse)
    ========================================================================== */
 
 .session-scope-item {
-  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.85s ease,
+              box-shadow 0.95s ease,
+              background-color 0.85s ease;
 }
 
 .session-scope-item .service-bg-img {
   opacity: 0.3;
   transform: scale(1);
-  transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.session-scope-item .service-icon-box {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.85s ease,
+              border-color 0.85s ease,
+              color 0.85s ease,
+              box-shadow 0.95s ease;
+}
+
+.session-scope-item .service-view-badge {
+  transition: border-color 0.75s ease, color 0.75s ease, background-color 0.75s ease;
 }
 
 .session-scope-item .service-details {
@@ -224,9 +240,17 @@ html[lang="zh"] .contact-hero-glow {
   grid-template-rows: 0fr;
   opacity: 0;
   margin-top: 0;
-  transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.4s ease,
-              margin-top 0.4s ease;
+  transition: grid-template-rows 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.65s ease,
+              margin-top 0.85s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.session-scope-item .service-details > div {
+  min-height: 0;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease,
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .session-scope-item.is-active {
@@ -244,6 +268,16 @@ html[lang="zh"] .contact-hero-glow {
   grid-template-rows: 1fr;
   opacity: 1;
   margin-top: 1.25rem;
+  transition: grid-template-rows 1.8s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+              margin-top 1.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.session-scope-item.is-active .service-details > div {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+              transform 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
 }
 
 .session-scope-item.is-active .service-icon-box {
@@ -349,7 +383,10 @@ html[lang="zh"] #next-session .italic {
   .about-feature-box .feature-icon-pill,
   .session-scope-item,
   .session-scope-item .service-bg-img,
+  .session-scope-item .service-icon-box,
+  .session-scope-item .service-view-badge,
   .session-scope-item .service-details,
+  .session-scope-item .service-details > div,
   .badge-passed-green {
     transition: none !important;
     animation: none !important;
