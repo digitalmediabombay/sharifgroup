@@ -1836,14 +1836,28 @@
     }
     return esc(str);
   }
-  function renderEmHeading(rawHtml, tone) {
+  function renderEmHeading(rawHtml, tone, defaultEmStr) {
     const cls = tone === 'light'
       ? 'italic text-[#786142] font-serif font-normal'
       : 'italic text-[#C5A880] font-serif font-normal';
-    const str = String(rawHtml || '');
-    return str.replace(/([\s\S]*?)<em>([\s\S]*?)<\/em>([\s\S]*)/i, (_, before, inner, after) =>
-      `${esc(before)}<span class="${cls}">${esc(inner)}</span>${esc(after)}`
-    ).replace(/^(?![\s\S]*<span)([\s\S]+)$/, (_, plain) => esc(plain));
+    let str = String(rawHtml || '').trim();
+    if (!/<em>/i.test(str) && defaultEmStr && /<em>/i.test(defaultEmStr)) {
+      const strippedDef = String(defaultEmStr).replace(/<\/?em>/gi, '').trim();
+      if (str === strippedDef) {
+        str = String(defaultEmStr);
+      }
+    }
+    if (/<em>/i.test(str)) {
+      return str.replace(/([\s\S]*?)<em>([\s\S]*?)<\/em>([\s\S]*)/i, (_, before, inner, after) =>
+        `${esc(before)}<span class="${cls}">${esc(inner)}</span>${esc(after)}`
+      );
+    }
+    // Style trailing word in editorial gold italic for clean multi-word plain headings
+    const spIdx = str.lastIndexOf(' ');
+    if (spIdx > 0 && spIdx < str.length - 1) {
+      return `${esc(str.slice(0, spIdx + 1))}<span class="${cls}">${esc(str.slice(spIdx + 1))}</span>`;
+    }
+    return esc(str);
   }
   function eventStatusPill(w, asHeroLink) {
     const s = w.event_status;
@@ -2162,7 +2176,7 @@
             <span>${esc(seriesTagDisplay)}</span>
           </span>
           <h2 class="font-serif text-3xl md:text-5xl font-bold text-white leading-tight">
-            ${renderEmHeading(upTitleDisplay, 'dark')}
+            ${renderEmHeading(upTitleDisplay, 'dark', t('list.upTitle'))}
           </h2>
           <div class="w-16 h-[2px] bg-[#C5A880] mx-auto mt-2"></div>
           <p class="text-xs md:text-sm text-neutral-400 font-light leading-relaxed">
@@ -2287,11 +2301,11 @@
               <span>${esc(ctaBadgeDisplay)}</span>
             </span>
             <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
-              ${customCtaTitle
+              ${customCtaTitle && customCtaTitle !== t('list.ctaTitle')
                 ? renderEmHeading(customCtaTitle, 'dark')
                 : (t('list.ctaTitlePrefix') && t('list.ctaTitleAccent')
                     ? `${esc(t('list.ctaTitlePrefix'))} <span class="italic text-[#C5A880] font-serif font-normal">${esc(t('list.ctaTitleAccent'))}</span>`
-                    : esc(t('list.ctaTitle')))}
+                    : esc(customCtaTitle || t('list.ctaTitle')))}
             </h2>
             <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">${esc(ctaTextDisplay)}</p>
           </div>

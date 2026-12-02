@@ -3120,6 +3120,10 @@
         });
       }
 
+      function stripEm(str) {
+        return String(str || '').replace(/<\/?em>/gi, '').trim();
+      }
+
       function defaultLocaleMetaFromI18n(lg) {
         const list = window.WEBINAR_I18N && window.WEBINAR_I18N[lg] && window.WEBINAR_I18N[lg].webinars && window.WEBINAR_I18N[lg].webinars.list;
         if (!list) return {};
@@ -3129,7 +3133,7 @@
           hero_sub: list.heroSub || list.sub || '',
           lede: list.lede || '',
           series_tag: list.seriesTag || '',
-          up_title: list.upTitle || '',
+          up_title: stripEm(list.upTitle || ''),
           series_title: list.seriesTitle || '',
           series_text: list.seriesText || '',
           series_prompt: list.seriesPrompt || '',
@@ -3146,6 +3150,7 @@
         const locales = {};
         STUDIO_LANGS.forEach(function (lg) {
           const existing = (srcLocs[lg] && typeof srcLocs[lg] === 'object') ? Object.assign({}, srcLocs[lg]) : {};
+          if (existing.up_title) existing.up_title = stripEm(existing.up_title);
           if (seriesId === 'dominica-pilot' && Object.keys(existing).length === 0) {
             locales[lg] = defaultLocaleMetaFromI18n(lg);
           } else {
@@ -3456,7 +3461,7 @@
               icon: 'fa-layer-group',
               fields: [
                 { key: 'series_tag', label: 'Series Tag Pill', type: 'input', placeholder: 'e.g. Series 01 · Dominica' },
-                { key: 'up_title', label: 'Upcoming Section Heading', type: 'input', placeholder: 'e.g. Upcoming <em>Sessions</em> (use <em>...</em> for gold italic)' },
+                { key: 'up_title', label: 'Upcoming Section Heading', type: 'input', placeholder: 'e.g. Upcoming Sessions' },
                 { key: 'series_title', label: 'Series Card Headline', type: 'input', placeholder: 'e.g. Dominica Pilot Series' },
                 { key: 'series_text', label: 'Series Overview Text', type: 'textarea', placeholder: 'Explains series cadence and focus' },
                 { key: 'series_prompt', label: 'Accordion Hint Line', type: 'input', placeholder: 'Hover or tap instruction text' }
