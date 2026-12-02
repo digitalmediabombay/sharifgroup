@@ -1063,6 +1063,7 @@
                 'input[name="' + fKey + '"], select[name="' + fKey + '"], textarea[name="' + fKey + '"]'
             );
             fInputs.forEach(function(inputEl) {
+                if (inputEl.closest && inputEl.closest('#partnerForm')) return;
                 var label = findFieldLabel(inputEl);
                 if (label && !hasSsrOverride(label.getAttribute('data-i18n'), curLang)) {
                     var text = cfg[curLang] || cfg['en'];
@@ -1077,6 +1078,7 @@
 
         // 2. Preferred Language dropdown
         document.querySelectorAll('select[name="preferredLanguage"]').forEach(function(sel) {
+            if (sel.closest && sel.closest('#partnerForm')) return;
             for (var i = 0; i < sel.options.length; i++) {
                 var opt = sel.options[i];
                 if (hasSsrOverride(opt.getAttribute('data-i18n'), curLang)) continue;
@@ -1138,6 +1140,7 @@
         for (var fName in FORM_PLACEHOLDER_MAP) {
             var fields = document.querySelectorAll('input[name="' + fName + '"], textarea[name="' + fName + '"]');
             fields.forEach(function(fEl) {
+                if (fEl.closest && fEl.closest('#partnerForm')) return;
                 if (hasSsrOverride(fEl.getAttribute('data-i18n-placeholder'), curLang)) return;
                 if (FORM_PLACEHOLDER_MAP[fName][curLang]) {
                     fEl.setAttribute('placeholder', FORM_PLACEHOLDER_MAP[fName][curLang]);

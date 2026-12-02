@@ -29,553 +29,812 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/assets/css/base.css">
-  <link rel="stylesheet" href="/assets/css/navbar.css?v=20261117">
-  <link rel="stylesheet" href="/assets/css/partners.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.min.css?v=20261202_partner">
+  <link rel="stylesheet" href="/assets/css/multilingual.css?v=20261202_partner">
+  <link rel="stylesheet" href="/assets/css/navbar.css?v=20261117_fix2">
+  <link rel="stylesheet" href="/assets/css/partners.css?v=20261202_partner">
 </head>
-<body>
+<body class="bg-neutral-950 text-white font-sans antialiased lang-ar">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQV73SMP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
   <a class="skip" href="#main">انتقل إلى المحتوى</a>
   {{NAVBAR}}
-  <nav class="drawer" id="drawer" aria-label="قائمة الجوال"></nav>
   <main id="main" tabindex="-1">
-
-    <section class="hero hero--compact">
-      
-    <div class="hero-slides-wrapper" aria-hidden="true">
-      
-        <div class="hero-slide is-active" style="background-image: linear-gradient(rgba(11,15,20,0.58), rgba(11,15,20,0.72)), url('/assets/images/partner-1.webp');"></div>
-      
-        <div class="hero-slide" style="background-image: linear-gradient(rgba(11,15,20,0.58), rgba(11,15,20,0.72)), url('/assets/images/partner-2.webp');"></div>
-      
-        <div class="hero-slide" style="background-image: linear-gradient(rgba(11,15,20,0.58), rgba(11,15,20,0.72)), url('/assets/images/partner-3.webp');"></div>
-      
-        <div class="hero-slide" style="background-image: linear-gradient(rgba(11,15,20,0.58), rgba(11,15,20,0.72)), url('/assets/images/partner-4.webp');"></div>
-      
-        <div class="hero-slide" style="background-image: linear-gradient(rgba(11,15,20,0.58), rgba(11,15,20,0.72)), url('/assets/images/partner-5.webp');"></div>
-      
-    </div>
-    <div class="hero-overlay" aria-hidden="true"></div>
-      <img class="hero-mark mark-white" src="/assets/images/logo.svg" alt="" aria-hidden="true" width="180" height="56" loading="lazy" decoding="async">
-      <div class="container hero-inner">
-        <span class="eyebrow caps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6A5 5 0 0 1 22 19.5"/></svg>الشراكة</span>
-        <h1 class="display h-xl" style="margin-top:14px">كن <em>شريكاً</em></h1>
-        <p class="hero-sub caps">مجموعة شريف دبي</p>
-        <p class="lede">هل لديك شبكة من العملاء أو شركة في مجال الهجرة أو الخدمات القانونية أو المالية أو العقارية؟ كن شريكاً لمجموعة شريف وقدّم لعملائك الجنسية الثانية والإقامة بدعم من فريقنا في دبي.</p>
-        <div class="btn-row" style="justify-content:center;margin-top:26px">
-          <button class="btn btn--bronze" type="button" data-scroll="apply">قدّم الآن<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+<!-- HERO SECTION: BECOME A PARTNER -->
+    <section
+        class="relative min-h-[55vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 bg-neutral-950 border-b border-neutral-800 overflow-hidden pt-36 pb-24">
+        
+        <!-- Background Image Slideshow with Dark Gradient Overlay -->
+        <div class="absolute inset-0 z-0">
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 1; background-image: linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/partner-1.webp');">
+            </div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/partner-2.webp')">
+            </div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/partner-3.webp')">
+            </div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/partner-4.webp')">
+            </div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/partner-5.webp')">
+            </div>
         </div>
-      </div>
-    </section>
 
-    
-    <!-- =========================================================================
-         SECTION: PARTNERSHIP OVERVIEW (HERO CARD WITH BACKGROUND IMAGE & 2x2 GRID)
-         ========================================================================= -->
-    <section class="sec-overview-wrapper" id="overview">
-      <div class="container">
-        <div class="overview-hero-card neon-card-hover group cursor-pointer">
-          <div class="overview-card-bg" style="background-image: url('/assets/images/dubai-office-2.webp');" aria-hidden="true"></div>
-          <div class="overview-card-overlay" aria-hidden="true"></div>
-          <div class="overview-card-content">
-            <!-- Left Column: Branding, Title, Subtitle, CTA -->
-            <div class="overview-col-left">
-              <div class="overview-badge">
-                <span class="overview-badge-icon icon-hover-box" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
-                  </svg>
-                </span>
-                <span class="overview-badge-text">نظرة عامة على الشراكة</span>
-              </div>
+        <!-- Bottom & Top Vignette Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/95 via-transparent to-neutral-950/60 z-0">
+        </div>
 
-              <h2 class="overview-title">
-                نظرة عامة على الشراكة:
-                <span class="overview-title-highlight">مجموعة شريف</span>
-              </h2>
+        <!-- Hero Content Container -->
+        <div class="relative z-10 max-w-4xl mx-auto space-y-4">
+            <!-- Tagline Badge -->
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-900/80 border border-luxury-gold/40 text-luxury-gold text-[10px] uppercase font-bold tracking-[0.25em] shadow-lg">
+                <i class="fa-solid fa-handshake text-xs"></i> <span data-i18n="partners.hero.eyebrow">الشراكة</span>
+            </div>
 
-              <div class="overview-gold-line" aria-hidden="true"></div>
+            <!-- Main Heading -->
+            <h1
+                class="font-serif text-white font-normal tracking-tight drop-shadow-xl text-5xl sm:text-7xl md:text-8xl py-1 sm:py-2">
+                <span class="contact-hero-glow font-serif text-5xl sm:text-7xl md:text-8xl cursor-pointer"
+                    data-i18n="partners.hero.titleText">كن شريكاً</span>
+            </h1>
 
-              <p class="overview-desc">انضم إلى مجموعة شريف لتوسيع آفاق أعمالك. نمكّن الوكالات والشركات المهنية والأفراد من تقديم برامج الإقامة والجنسية الأكثر طلباً مدعومة بفريق خبراء متخصص.</p>
+            <!-- Subtitle -->
+            <p class="founder-hero-subtitle font-serif text-base sm:text-xl text-neutral-300 italic font-normal mt-2 sm:mt-3"
+                data-i18n="partners.hero.sub">
+                مجموعة شريف دبي • شبكة عالمية • عمولات مرتفعة
+            </p>
 
-              <div class="overview-action">
-                <button type="button" class="overview-cta-btn" data-scroll="apply">
-                  <span>التقدم كشريك</span>
-                  <svg class="overview-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
+            <!-- Simple & Clear Description -->
+            <p class="founder-hero-desc text-xs sm:text-sm text-neutral-300 font-light max-w-2xl mx-auto leading-relaxed pt-2"
+                data-i18n="partners.hero.lede">
+                تعاون مع مجموعة شريف في دبي لتقديم جوازات سفر ثانية وتأشيرات إقامة موثوقة لعملائك. نرحب بوكالات الهجرة والشركات المهنية والأفراد ذوي العلاقات — مع توفير دعم قانوني كامل، وإتمام التعاقد خلال ٤ أيام، وعمولات إحالة مجزية.
+            </p>
+
+            <!-- Action Button -->
+            <div class="pt-4">
+                <button type="button" data-scroll="apply" id="partnerApplyBtn"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900/85 border border-luxury-gold/50 text-luxury-gold text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-luxury-gold hover:text-neutral-950 transition-all duration-300 shadow-lg cursor-pointer">
+                    <span data-i18n="partners.hero.apply">قدّم الآن</span> <i class="fa-solid fa-arrow-down text-xs"></i>
                 </button>
-              </div>
             </div>
-
-            <!-- Right Column: 2x2 Glass Cards Grid -->
-            <div class="overview-col-right">
-              <div class="overview-cards-grid">
-                <!-- Card 1: Global Network -->
-                <div class="overview-feature-card about-feature-box">
-                  <div class="overview-feature-header">
-                    <div class="overview-feature-icon feature-icon-pill">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m11 17 2 2a1 1 0 0 0 1.4 0l4.3-4.3a1 1 0 0 0 0-1.4l-2.6-2.6a1 1 0 0 0-1.4 0L13 12"/>
-                        <path d="m13 12-4.3-4.3a1 1 0 0 0-1.4 0L4.7 10.3a1 1 0 0 0 0 1.4l2.6 2.6a1 1 0 0 0 1.4 0L11 12"/>
-                        <path d="M18 11V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v2"/>
-                        <path d="m2 14 4-2"/>
-                        <path d="m20 10 2 2"/>
-                      </svg>
-                    </div>
-                    <h3 class="overview-feature-title">شبكة دولية واسعة</h3>
-                  </div>
-                  <p class="overview-feature-desc">الوصول إلى شبكتنا الواسعة من العملاء الدوليين والوكلاء والشركاء القانونيين.</p>
-                </div>
-
-                <!-- Card 2: Secure Programs -->
-                <div class="overview-feature-card about-feature-box">
-                  <div class="overview-feature-header">
-                    <div class="overview-feature-icon feature-icon-pill">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                        <polyline points="14 2 14 8 20 8"/>
-                        <circle cx="12" cy="15" r="2.5"/>
-                        <path d="M10.5 17.5 9 21l3-1 3 1-1.5-3.5"/>
-                      </svg>
-                    </div>
-                    <h3 class="overview-feature-title">برامج معتمدة وآمنة</h3>
-                  </div>
-                  <p class="overview-feature-desc">تزويد عملائك بجوازات سفر ثانية وتأشيرات إقامة مع الامتثال القانوني الكامل.</p>
-                </div>
-
-                <!-- Card 3: Expert Support -->
-                <div class="overview-feature-card about-feature-box">
-                  <div class="overview-feature-header">
-                    <div class="overview-feature-icon feature-icon-pill">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="7" width="20" height="14" rx="2"/>
-                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-                      </svg>
-                    </div>
-                    <h3 class="overview-feature-title">دعم الخبراء المتكامل</h3>
-                  </div>
-                  <p class="overview-feature-desc">دعم مخصص لمعالجة المستندات والفحوصات القانونية ودمج العملاء.</p>
-                </div>
-
-                <!-- Card 4: High Commissions -->
-                <div class="overview-feature-card about-feature-box">
-                  <div class="overview-feature-header">
-                    <div class="overview-feature-icon feature-icon-pill">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/>
-                        <line x1="2" y1="12" x2="22" y2="12"/>
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                      </svg>
-                    </div>
-                    <h3 class="overview-feature-title">عمولات مجزية</h3>
-                  </div>
-                  <p class="overview-feature-desc">تمتع بعمولات إحالة مجزية ومزايا حصرية كشريك معتمد لدينا.</p>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
+    </section>
+
+    <!-- PARTNERSHIP OVERVIEW BANNER -->
+    <section class="py-20 px-4 sm:px-6 bg-white border-b border-neutral-200/60" id="overview">
+        <div class="max-w-7xl mx-auto">
+            <!-- Main Glassmorphism Panoramic Card Container -->
+            <div
+                class="relative rounded-[2.5rem] overflow-hidden border border-white/10 bg-[#070E1A] shadow-2xl p-8 sm:p-12 lg:p-14 neon-card-hover group cursor-pointer">
+                <!-- Background Dark Image & Luxury Gradient Overlay -->
+                <div class="absolute inset-0 bg-cover bg-center opacity-30 transition-transform duration-700 group-hover:scale-105 pointer-events-none"
+                    style="background-image: url('/assets/images/dubai-office-2.webp');"></div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-[#050B14]/98 via-[#070E1A]/92 to-[#050B14]/75 pointer-events-none">
+                </div>
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Left Column: Simple Narrative -->
+                    <div class="lg:col-span-5 space-y-6 text-left rtl:text-right">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-luxury-gold/20 text-luxury-gold border border-luxury-gold/40 flex items-center justify-center text-sm shadow-md icon-hover-box">
+                                <i class="fa-solid fa-handshake"></i>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-luxury-gold"
+                                data-i18n="partners.overview.badge">نظرة عامة على الشراكة</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl xl:text-5xl font-bold text-white leading-tight"
+                            ><span data-i18n="partners.overview.title">نظرة عامة على الشراكة:</span> <br />
+                            <span class="italic text-[#C5A880] font-serif font-normal" data-i18n="partners.overview.titleHighlight">مجموعة شريف</span>
+                        </h2>
+                        <div class="w-16 h-[2px] bg-[#C5A880]"></div>
+                        <div class="space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+                            <p data-i18n="partners.overview.desc">
+                            انضم إلى مجموعة شريف لتوسيع آفاق أعمالك. نمكّن الوكالات والشركات المهنية والأفراد من تقديم برامج الإقامة والجنسية الأكثر طلباً مدعومة بفريق خبراء متخصص.
+                        </p>
+                        </div>
+                        <div class="pt-2">
+                            <button type="button" data-scroll="apply"
+                                class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#786142] text-white text-xs font-bold uppercase tracking-widest hover:bg-luxury-gold transition duration-300 shadow-xl cursor-pointer"
+                                ><span data-i18n="partners.overview.cta">التقدم كشريك</span>
+                                <i class="fa-solid fa-arrow-right rtl-flip text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: 2x2 Grid of Feature Highlight Cards -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left rtl:text-right">
+                        <!-- Card 1: Global Network -->
+                        <div class="about-feature-box p-5 rounded-2xl backdrop-blur-md flex items-center gap-4">
+                            <div
+                                class="feature-icon-pill w-12 h-12 rounded-xl bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-earth-americas"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="block text-[9px] uppercase font-bold tracking-widest text-luxury-gold"
+                                    data-i18n="partners.overview.cards.network.title">شبكة دولية واسعة</span>
+                                <p class="text-xs text-white font-medium leading-snug"
+                                    data-i18n="partners.overview.cards.network.desc">
+                                الوصول إلى شبكتنا الواسعة من العملاء الدوليين والوكلاء والشركاء القانونيين.
+                            </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Secure Programs -->
+                        <div class="about-feature-box p-5 rounded-2xl backdrop-blur-md flex items-center gap-4">
+                            <div
+                                class="feature-icon-pill w-12 h-12 rounded-xl bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-passport"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="block text-[9px] uppercase font-bold tracking-widest text-luxury-gold"
+                                    data-i18n="partners.overview.cards.secure.title">برامج معتمدة وآمنة</span>
+                                <p class="text-xs text-white font-medium leading-snug"
+                                    data-i18n="partners.overview.cards.secure.desc">
+                                تزويد عملائك بجوازات سفر ثانية وتأشيرات إقامة مع الامتثال القانوني الكامل.
+                            </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Expert Support -->
+                        <div class="about-feature-box p-5 rounded-2xl backdrop-blur-md flex items-center gap-4">
+                            <div
+                                class="feature-icon-pill w-12 h-12 rounded-xl bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-certificate"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="block text-[9px] uppercase font-bold tracking-widest text-luxury-gold"
+                                    data-i18n="partners.overview.cards.support.title">دعم الخبراء المتكامل</span>
+                                <p class="text-xs text-white font-medium leading-snug"
+                                    data-i18n="partners.overview.cards.support.desc">
+                                دعم مخصص لمعالجة المستندات والفحوصات القانونية ودمج العملاء.
+                            </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: High Commissions -->
+                        <div class="about-feature-box p-5 rounded-2xl backdrop-blur-md flex items-center gap-4">
+                            <div
+                                class="feature-icon-pill w-12 h-12 rounded-xl bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-handshake"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="block text-[9px] uppercase font-bold tracking-widest text-luxury-gold"
+                                    data-i18n="partners.overview.cards.commissions.title">عمولات مجزية</span>
+                                <p class="text-xs text-white font-medium leading-snug"
+                                    data-i18n="partners.overview.cards.commissions.desc">
+                                تمتع بعمولات إحالة مجزية ومزايا حصرية كشريك معتمد لدينا.
+                            </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: WHO WE WORK WITH (3 HOVER-EXPAND ACCORDION CARDS) -->
+    <section class="py-24 px-6 bg-[#050B14] border-b border-neutral-800" id="who">
+        <div class="max-w-6xl mx-auto space-y-12">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span
+                    class="text-xs font-bold uppercase tracking-[0.3em] text-[#C5A880] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-handshake text-[10px]"></i>
+                    <span data-i18n="partners.who.badge">شركاء مجموعة شريف</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-white leading-tight"
+                    ><span data-i18n="partners.who.titleLead">الجهات التي</span> <span class="italic text-[#C5A880] font-serif font-normal" data-i18n="partners.who.titleAccent">نتعاون معها</span></h2>
+                <div class="w-16 h-[2px] bg-[#C5A880] mx-auto mt-2"></div>
+                <p class="text-xs md:text-sm text-neutral-400 font-light leading-relaxed"
+                    data-i18n="partners.who.intro">
+                    تتعاون مجموعة شريف دبي مع الوكالات الموثوقة والشركات المهنية والأفراد أصحاب العلاقات القوية حول العالم. مرّر المؤشر على أي فئة أدناه لاكتشاف سبل النمو المشترك.
+                </p>
+            </div>
+
+            <!-- 3 Hover Accordion Container -->
+            <div class="space-y-4 max-w-5xl mx-auto" id="who-accordion-container">
+                <!-- Partner 1: Immigration Agencies & Consultancies -->
+                <div class="partner-scope-item relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer partner-accordion-card" id="partner-scope-1" data-partner-type="agency" data-scope="1" data-partner-type="agency">
+                    <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+                        style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200');">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none">
+                    </div>
+                    <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center text-xl shrink-0 transition-all duration-500 shadow-md">
+                                    <i class="fa-solid fa-building transition-transform duration-500"></i>
+                                </div>
+                                <div class="text-left rtl:text-right">
+                                    <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1"
+                                        data-i18n="partners.who.cards.agency.pillar">المحفظة ٠١ • الوكالات</span>
+                                    <h3 class="font-serif italic font-normal text-xl sm:text-3xl text-white tracking-wide leading-tight"
+                                        data-i18n="partners.who.cards.agency.t">وكالات ومكاتب الهجرة</h3>
+                                </div>
+                            </div>
+                            <div class="hidden sm:flex items-center gap-2 shrink-0">
+                                <span
+                                    class="service-view-badge px-4 py-2 rounded-full border border-white/15 text-neutral-400 text-[10px] font-bold uppercase tracking-widest transition-all duration-300"
+                                    data-i18n="partners.who.hoverHint">مرر للتوسيع</span>
+                            </div>
+                        </div>
+                        <!-- Expandable Details -->
+                        <div class="service-details grid transition-all duration-500 ease-in-out"
+                            style="grid-template-rows: 0fr; opacity: 0; margin-top: 0;">
+                            <div
+                                class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+                                <div
+                                    class="space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-4xl">
+                                    <p data-i18n="partners.who.cards.agency.p1">
+                                    قدّم لعملائك المزيد من برامج الجنسية الثانية والإقامة الرسمية دون أي أعباء تشغيلية إضافية. نمنح وكالتك وصولاً مباشراً إلى ٨ دول للجنسية عن طريق الاستثمار و٤ مسارات للتأشيرة الذهبية.
+                                </p>
+                                    <p data-i18n="partners.who.cards.agency.p2">
+                                    يتولى مكتبنا في دبي جميع التقديمات الحكومية والفحوصات القانونية ومعالجة المستندات خلف الكواليس، بينما تحافظ على علاقتك المباشرة مع عملائك وتحقق عمولات إحالة مرتفعة.
+                                </p>
+                                </div>
+                                <div class="pt-1">
+                                    <button type="button" data-scroll="apply" data-type="agency"
+                                        class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-arrow-right rtl-flip text-[10px]"></i>
+                                        <span data-i18n="partners.who.cards.agency.applyCta">التقديم بصفة: وكالات ومكاتب الهجرة</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Partner 2: Professional Firms -->
+                <div class="partner-scope-item relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer partner-accordion-card" id="partner-scope-2" data-partner-type="firm" data-scope="2" data-partner-type="firm">
+                    <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+                        style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200');">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none">
+                    </div>
+                    <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center text-xl shrink-0 transition-all duration-500 shadow-md">
+                                    <i class="fa-solid fa-briefcase transition-transform duration-500"></i>
+                                </div>
+                                <div class="text-left rtl:text-right">
+                                    <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1"
+                                        data-i18n="partners.who.cards.firm.pillar">المحفظة ٠٢ • الشركات</span>
+                                    <h3 class="font-serif italic font-normal text-xl sm:text-3xl text-white tracking-wide leading-tight"
+                                        data-i18n="partners.who.cards.firm.t">الشركات المهنية</h3>
+                                </div>
+                            </div>
+                            <div class="hidden sm:flex items-center gap-2 shrink-0">
+                                <span
+                                    class="service-view-badge px-4 py-2 rounded-full border border-white/15 text-neutral-400 text-[10px] font-bold uppercase tracking-widest transition-all duration-300"
+                                    data-i18n="partners.who.hoverHint">مرر للتوسيع</span>
+                            </div>
+                        </div>
+                        <!-- Expandable Details -->
+                        <div class="service-details grid transition-all duration-500 ease-in-out"
+                            style="grid-template-rows: 0fr; opacity: 0; margin-top: 0;">
+                            <div
+                                class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+                                <div
+                                    class="space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-4xl">
+                                    <p data-i18n="partners.who.cards.firm.p1">
+                                    مصممة لمكاتب المحاماة والمحاسبة ومديري الثروات والوكالات العقارية وشركات السفر الفاخرة التي يستفسر عملاؤها عن التنقل العالمي أو التأشيرة الذهبية الإماراتية أو جوازات السفر الثانية.
+                                </p>
+                                    <p data-i18n="partners.who.cards.firm.p2">
+                                    أضف خدمة موثوقة وعالية القيمة لشركتك بموجب اتفاقية قانونية واضحة في دولة الإمارات، بدعم من مستشارينا المعتمدين من IMC ومديري الملفات المخصصين في دبي.
+                                </p>
+                                </div>
+                                <div class="pt-1">
+                                    <button type="button" data-scroll="apply" data-type="firm"
+                                        class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-arrow-right rtl-flip text-[10px]"></i>
+                                        <span data-i18n="partners.who.cards.firm.applyCta">التقديم بصفة: الشركات المهنية</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Partner 3: Individuals with a Network -->
+                <div class="partner-scope-item relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer partner-accordion-card" id="partner-scope-3" data-partner-type="individual" data-scope="3" data-partner-type="individual">
+                    <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+                        style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=1200');">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none">
+                    </div>
+                    <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center text-xl shrink-0 transition-all duration-500 shadow-md">
+                                    <i class="fa-solid fa-user-tie transition-transform duration-500"></i>
+                                </div>
+                                <div class="text-left rtl:text-right">
+                                    <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1"
+                                        data-i18n="partners.who.cards.individual.pillar">المحفظة ٠٣ • الأفراد</span>
+                                    <h3 class="font-serif italic font-normal text-xl sm:text-3xl text-white tracking-wide leading-tight"
+                                        data-i18n="partners.who.cards.individual.t">أفراد لديهم شبكة علاقات</h3>
+                                </div>
+                            </div>
+                            <div class="hidden sm:flex items-center gap-2 shrink-0">
+                                <span
+                                    class="service-view-badge px-4 py-2 rounded-full border border-white/15 text-neutral-400 text-[10px] font-bold uppercase tracking-widest transition-all duration-300"
+                                    data-i18n="partners.who.hoverHint">مرر للتوسيع</span>
+                            </div>
+                        </div>
+                        <!-- Expandable Details -->
+                        <div class="service-details grid transition-all duration-500 ease-in-out"
+                            style="grid-template-rows: 0fr; opacity: 0; margin-top: 0;">
+                            <div
+                                class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+                                <div
+                                    class="space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-4xl">
+                                    <p data-i18n="partners.who.cards.individual.p1">
+                                    هل تعرف رواد أعمال أو عائلات أو مستثمرين يبحثون عن جواز سفر ثانٍ أو إقامة في الإمارات أو عقارات في دبي؟ عرّفهم على مجموعة شريف ودع فريقنا المتمرس يوجّههم من البداية إلى النهاية.
+                                </p>
+                                    <p data-i18n="partners.who.cards.individual.p2">
+                                    لا يشترط امتلاك رخصة تجارية للانضمام كشريك فردي — يتم تفعيل شراكتك خلال ٤ أيام، وتحصل على شفافية كاملة في كل إحالة مع عمولات سريعة ومجزية عن كل ملف مكتمل.
+                                </p>
+                                </div>
+                                <div class="pt-1">
+                                    <button type="button" data-scroll="apply" data-type="individual"
+                                        class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-arrow-right rtl-flip text-[10px]"></i>
+                                        <span data-i18n="partners.who.cards.individual.applyCta">التقديم بصفة: أفراد لديهم شبكة علاقات</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- =========================================================================
-         SECTION 1: WHO WE WORK WITH (IMMERSIVE ACCORDION CARDS - MATCHING IMAGE 2)
+         SECTION 2: PARTNERSHIP ROADMAP & STEPS (EXACT 2-SIDED ALTERNATING PATTERN & EFFECTS)
          ========================================================================= -->
-    <section class="section section--who scroll-mt-28" id="who">
-      <div class="container">
-        <!-- Centered Heading Intro matching Image 2 style -->
-        <div class="who-sec-head" style="text-align:center;max-width:760px;margin:0 auto 44px;">
-          <span class="text-xs font-bold uppercase tracking-[0.25em] text-luxury-gold flex items-center justify-center gap-2" style="display:inline-flex;align-items:center;gap:8px;color:#C5A880;font-size:11px;font-weight:700;letter-spacing:0.22em;">
-            <i class="fa-solid fa-handshake"></i> <span>SHARIF GROUP PARTNERS</span>
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight" style="font-family:var(--font-serif);font-size:clamp(28px, 4vw, 46px);font-weight:700;color:#ffffff;margin:14px 0 12px;line-height:1.2;">
-            مع من نعمل
-          </h2>
-          <p class="text-xs sm:text-sm text-neutral-400 max-w-xl mx-auto font-light leading-relaxed" style="font-size:14px;color:#a3a3a3;max-width:580px;margin:0 auto;line-height:1.6;">
-            مجموعة شريف دبي
-          </p>
-        </div>
+    <section class="py-24 px-6 bg-[#FAF6EE] relative overflow-hidden border-b border-neutral-200/60 scroll-mt-36" id="sec-timeline">
+        <!-- Background Subtle Watermark Map / Emblem (Matching Reference) -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none bg-no-repeat bg-center bg-contain"
+            style="background-image: url('/assets/images/World_map_-_low_resolution.svg'); filter: sepia(0.2) contrast(0.8);"></div>
 
-        <!-- Accordion Cards Stack (Itemized List with Glowing Active Card) -->
-        <div class="who-acc-container" id="who-accordion-container">
-          
-            <div class="who-acc-item" data-partner-type="agency" tabindex="0" role="button" aria-expanded="false" aria-label="وكالات ومكاتب الهجرة">
-              <div class="who-acc-bg" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200');"></div>
-              <div class="who-acc-overlay"></div>
-              <div class="who-acc-main">
-                <div class="who-acc-header">
-                  <div class="who-acc-lead">
-                    <div class="who-acc-icon">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg>
-                    </div>
-                    <div class="who-acc-meta">
-                      <span class="who-acc-pillar">المحفظة ۰۱ • الوكالات</span>
-                      <h3 class="who-acc-title">وكالات ومكاتب الهجرة</h3>
-                    </div>
-                  </div>
-                  <span class="who-acc-badge">مرر للتوسيع</span>
-                </div>
-                <div class="who-acc-grid">
-                  <div class="who-acc-body">
-                    <div class="who-acc-content">
-                      <p class="who-acc-desc">قدّم برامج أكثر لعملائك.</p>
-                      <div class="who-acc-action">
-                        <button type="button" class="who-acc-btn" data-scroll="apply" data-type="agency">
-                          <span>تقديم الطلب كـ: وكالات ومكاتب الهجرة</span>
-                          <i class="fa-solid fa-arrow-right ml-1"></i>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+        <div class="max-w-5xl mx-auto space-y-16 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center space-y-4 relative">
+                <span class="text-xs font-bold uppercase tracking-[0.3em] text-luxury-gold flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-clock"></i> <span data-i18n="partners.steps.timelineBadge">الجدول الزمني</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-neutral-900 leading-tight"
+                    ><span data-i18n="partners.steps.timelineLead">خطوات ومراحل</span> <span class="italic text-[#786142] font-serif font-normal" data-i18n="partners.steps.timelineAccent">الشراكة الرسمية</span></h2>
+                <p class="text-xs md:text-sm text-neutral-600 font-light max-w-xl mx-auto"
+                    data-i18n="partners.steps.timelineDesc">
+                    كن شريكاً معتمداً لدى مجموعة شريف في ٣ خطوات بسيطة خلال ٤ أيام فقط.
+                </p>
             </div>
-            <div class="who-acc-item" data-partner-type="firm" tabindex="0" role="button" aria-expanded="false" aria-label="الشركات المهنية">
-              <div class="who-acc-bg" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200');"></div>
-              <div class="who-acc-overlay"></div>
-              <div class="who-acc-main">
-                <div class="who-acc-header">
-                  <div class="who-acc-lead">
-                    <div class="who-acc-icon">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>
+
+            <!-- Interactive Vertical Timeline Track -->
+            <div class="relative pt-8 pb-12" id="timeline-track">
+                <!-- Central Track Line (Dynamically sized in JS to end precisely at the center of the final ✓ badge) -->
+                <div id="timeline-central-line" class="absolute left-1/2 top-0 w-[2px] bg-[#786142]/30 transform -translate-x-1/2 block"></div>
+
+                <!-- Floating Center Tracker Node (Scroll-Synced Icon Badge) -->
+                <div class="flex absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 transition-all duration-150 ease-out pointer-events-none items-center justify-center top-0"
+                    id="central-passport-node">
+                    <div class="w-12 h-12 rounded-full overflow-hidden shadow-2xl border-2 border-amber-400 bg-neutral-900 ring-4 ring-amber-400/30 flex items-center justify-center text-luxury-gold text-base">
+                        <i class="fa-solid fa-handshake"></i>
                     </div>
-                    <div class="who-acc-meta">
-                      <span class="who-acc-pillar">المحفظة ۰۲ • الشركات</span>
-                      <h3 class="who-acc-title">الشركات المهنية</h3>
-                    </div>
-                  </div>
-                  <span class="who-acc-badge">مرر للتوسيع</span>
                 </div>
-                <div class="who-acc-grid">
-                  <div class="who-acc-body">
-                    <div class="who-acc-content">
-                      <p class="who-acc-desc">المحاماة والمحاسبة وإدارة الثروات والعقارات والسفر.</p>
-                      <div class="who-acc-action">
-                        <button type="button" class="who-acc-btn" data-scroll="apply" data-type="firm">
-                          <span>تقديم الطلب كـ: الشركات المهنية</span>
-                          <i class="fa-solid fa-arrow-right ml-1"></i>
-                        </button>
-                      </div>
+
+                <div class="space-y-24 relative z-10">
+                    <!-- STEP 01 -->
+                    <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="1">
+                        <!-- Side A: Content Left -->
+                        <div class="col-span-5 text-right rtl:text-left pr-2 sm:pr-10 space-y-1.5 sm:space-y-2">
+                            <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block"
+                                data-i18n="partners.steps.s1.phaseFull">المرحلة ٠١ • اليوم ١</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight"
+                                data-i18n="partners.steps.s1.t">تقديم طلب الشراكة</h4>
+                            <p class="text-[10px] sm:text-xs text-neutral-600 font-light leading-relaxed"
+                                data-i18n="partners.steps.s1.d">املأ النموذج المختصر ببياناتك الشخصية أو ملف شركتك المهنية.</p>
+                        </div>
+                        <!-- Central Circle Number -->
+                        <div class="col-span-2 flex justify-center relative">
+                            <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300">1</div>
+                        </div>
+                        <!-- Side B: Single Italic Line Right -->
+                        <div class="col-span-5 pl-2 sm:pl-10 text-left rtl:text-right">
+                            <p class="text-[10px] sm:text-xs text-neutral-500 font-light italic leading-relaxed"
+                                data-i18n="partners.steps.s1.note">يستغرق أقل من دقيقتين. يقوم مكتب شراكات دبي بمراجعة طلبك خلال ۲۴ ساعة.</p>
+                        </div>
                     </div>
-                  </div>
+
+                    <!-- STEP 02 -->
+                    <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="2">
+                        <!-- Side B: Single Italic Line Left -->
+                        <div class="col-span-5 text-right rtl:text-left pr-2 sm:pr-10">
+                            <p class="text-[10px] sm:text-xs text-neutral-500 font-light italic leading-relaxed"
+                                data-i18n="partners.steps.s2.note">جلسة مباشرة مع مدير الشراكات العالمية في برج باينري، الخليج التجاري، دبي.</p>
+                        </div>
+                        <!-- Central Circle Number -->
+                        <div class="col-span-2 flex justify-center relative">
+                            <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300">2</div>
+                        </div>
+                        <!-- Side A: Content Right -->
+                        <div class="col-span-5 pl-2 sm:pl-10 space-y-1.5 sm:space-y-2 text-left rtl:text-right">
+                            <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block"
+                                data-i18n="partners.steps.s2.phaseFull">المرحلة ٠٢ • الأيام ٢-٣</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight"
+                                data-i18n="partners.steps.s2.t">مكالمة التعارف والتدقيق</h4>
+                            <p class="text-[10px] sm:text-xs text-neutral-600 font-light leading-relaxed"
+                                data-i18n="partners.steps.s2.d">نتواصل عبر مكالمة مرئية أو في مقرنا بدبي لمناقشة نسب العمولات وبرامج الاستثمار المتاحة.</p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 03 -->
+                    <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="3">
+                        <!-- Side A: Content Left -->
+                        <div class="col-span-5 text-right rtl:text-left pr-2 sm:pr-10 space-y-1.5 sm:space-y-2">
+                            <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block"
+                                data-i18n="partners.steps.s3.phaseFull">المرحلة ٠٣ • اليوم ٤</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight"
+                                data-i18n="partners.steps.s3.t">اتفاقية الشراكة والاعتماد</h4>
+                            <p class="text-[10px] sm:text-xs text-neutral-600 font-light leading-relaxed"
+                                data-i18n="partners.steps.s3.d">توقيع اتفاقية الشراكة الرسمية والحصول على المواد التسويقية والمكتب المخصص لمتابعة العملاء.</p>
+                        </div>
+                        <!-- Central Circle Number -->
+                        <div class="col-span-2 flex justify-center relative">
+                            <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300">3</div>
+                        </div>
+                        <!-- Side B: Single Italic Line Right -->
+                        <div class="col-span-5 pl-2 sm:pl-10 text-left rtl:text-right">
+                            <p class="text-[10px] sm:text-xs text-neutral-500 font-light italic leading-relaxed"
+                                data-i18n="partners.steps.s3.note">عقد رسمي معتمد وفق قوانين دولة الإمارات مع جدول سداد عمولات فوري وشفاف.</p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 04 (Final Celebration Milestone Checkmark ✓) -->
+                    <div class="timeline-step grid grid-cols-12 gap-8 items-center relative" data-step="4">
+                        <div class="col-span-12 flex flex-col items-center justify-center text-center pt-4 sm:pt-6">
+                            <div id="final-check-badge" class="step-badge w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-lg sm:text-2xl flex items-center justify-center shadow-2xl z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-500">✓</div>
+                            <div class="mt-4 sm:mt-6 space-y-2 sm:space-y-2.5">
+                                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.3em] text-neutral-500 block transition-colors duration-300"
+                                    id="congrats-label" data-i18n="partners.steps.congrats">تهانينا • تم تفعيل الشراكة بنجاح</span>
+                                <h4 class="font-serif text-lg sm:text-3xl font-bold text-neutral-900"
+                                    data-i18n="partners.steps.congratsTitle">ابدأ في إحالة العملاء وتحقيق أعلى العمولات التنافسية</h4>
+                                <p class="text-[11px] sm:text-sm text-neutral-600 font-light max-w-lg mx-auto px-4"
+                                    data-i18n="partners.steps.congratsDesc">
+                                دعم قانوني وتنفيذي كامل ومكتب عملاء خاص عبر ۸ برامج جنسية و٤ برامج إقامة استثمارية.
+                            </p>
+                                <div class="pt-3">
+                                    <button type="button" data-scroll="apply"
+                                        class="inline-flex items-center gap-2 px-7 py-3 bg-[#786142] hover:bg-neutral-900 text-white text-xs uppercase tracking-widest font-bold rounded-xl transition duration-300 shadow-md cursor-pointer">
+                                        <span data-i18n="partners.hero.apply">قدّم الآن</span>
+                                        <i class="fa-solid fa-arrow-down text-[10px]"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-              </div>
-            </div>
-            <div class="who-acc-item" data-partner-type="individual" tabindex="0" role="button" aria-expanded="false" aria-label="أفراد لديهم شبكة علاقات">
-              <div class="who-acc-bg" style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=1200');"></div>
-              <div class="who-acc-overlay"></div>
-              <div class="who-acc-main">
-                <div class="who-acc-header">
-                  <div class="who-acc-lead">
-                    <div class="who-acc-icon">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-                    </div>
-                    <div class="who-acc-meta">
-                      <span class="who-acc-pillar">المحفظة ۰۳ • الأفراد</span>
-                      <h3 class="who-acc-title">أفراد لديهم شبكة علاقات</h3>
-                    </div>
-                  </div>
-                  <span class="who-acc-badge">مرر للتوسيع</span>
-                </div>
-                <div class="who-acc-grid">
-                  <div class="who-acc-body">
-                    <div class="who-acc-content">
-                      <p class="who-acc-desc">عرّفنا بمن يبحثون عن جواز سفر ثانٍ أو إقامة.</p>
-                      <div class="who-acc-action">
-                        <button type="button" class="who-acc-btn" data-scroll="apply" data-type="individual">
-                          <span>تقديم الطلب كـ: أفراد لديهم شبكة علاقات</span>
-                          <i class="fa-solid fa-arrow-right ml-1"></i>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
         </div>
-      </div>
     </section>
 
     <!-- =========================================================================
-         SECTION 2: HOW IT WORKS (ROADMAP MAP ANIMATION IDENTICAL TO REFERENCE)
+         SECTION 3: PARTNERSHIP APPLICATION FORM (EXACT REAL ESTATE FORM DESIGN & STYLING)
          ========================================================================= -->
-    <section class="sec-timeline-wrapper relative overflow-hidden scroll-mt-36" id="sec-timeline">
-      <div class="timeline-logo-bg pointer-events-none select-none" aria-hidden="true">
-        <img src="/assets/images/logo.svg" alt="" class="w-full h-auto" width="180" height="56" loading="lazy" decoding="async">
-      </div>
+    <section class="py-24 px-6 bg-[#FAF6EE] relative overflow-hidden border-t border-neutral-200/80 scroll-mt-24 text-neutral-900" id="apply">
+        <!-- Subtle World Map Watermark Background -->
+        <div class="absolute inset-0 z-0 pointer-events-none bg-no-repeat bg-center bg-contain opacity-6"
+            style="background-image: url('/assets/images/World_map_-_low_resolution.svg'); filter: sepia(0.1) saturate(0.8) brightness(1.5) contrast(0.5);"></div>
+        <div class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-b from-[#FAF6EE] via-[#FAF6EE]/90 to-[#FAF6EE]"></div>
 
-      <div class="max-w-5xl mx-auto space-y-16 relative z-10 px-6">
-        <div class="text-center space-y-3 relative" style="text-align:center;margin-bottom:36px;">
-          <span class="text-xs font-bold uppercase tracking-[0.25em] text-luxury-gold flex items-center justify-center gap-2" style="display:inline-flex;align-items:center;gap:8px;color:#C5A880;font-size:11px;font-weight:700;letter-spacing:0.25em;">
-            <i class="fa-regular fa-clock"></i> <span>المسار الزمني</span>
-          </span>
-          <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-neutral-900 leading-tight" style="font-family:var(--font-serif);font-size:clamp(22px, 2.5vw, 34px);font-weight:700;color:#171717;margin:10px 0 8px;">
-            خطوات ومراحل <span class="italic text-[#786142] font-serif font-normal">الشراكة الرسمية</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-neutral-600 font-light max-w-xl mx-auto" style="font-size:13px;color:#525252;max-width:540px;margin:0 auto;line-height:1.55;">
-            انضم كشريك رسمي معتمد لمجموعة شريف في ۳ خطوات بسيطة خلال ٤ أيام.
-          </p>
-        </div>
-
-        <div class="relative pt-8 pb-12" id="timeline-track">
-          <!-- Central Track Line -->
-          <div class="timeline-central-line"></div>
-
-          <!-- Animated Central Floating Luxury Badge Node -->
-          <div class="central-passport-node" id="central-passport-node">
-            <div class="central-passport-card">
-              <div class="passport-crest">
-                <i class="fa-solid fa-handshake"></i>
-              </div>
-              <span class="passport-brand">SHARIF</span>
-              <span class="passport-sub">PARTNER</span>
+        <div class="max-w-6xl mx-auto relative z-10 space-y-10">
+            <!-- Section Heading -->
+            <div class="text-center space-y-3 max-w-3xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-[0.3em] text-[#786142] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-file-signature text-[10px]"></i>
+                    <span data-i18n="partners.form.badge">قدّم الآن</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-neutral-900 leading-tight"
+                    ><span data-i18n="partners.form.titleLead">طلب</span> <span class="italic text-[#786142] font-serif font-normal" data-i18n="partners.form.titleAccent">الشراكة</span></h2>
+                <div class="w-16 h-[2px] bg-[#786142] mx-auto my-2"></div>
+                <p class="text-xs md:text-sm text-neutral-600 font-light max-w-2xl mx-auto leading-relaxed"
+                    data-i18n="partners.form.sub">
+                    اترك بياناتك أدناه. سيقوم مكتب الشراكات العالمية في دبي بتقييم ملفك والتواصل معك خلال ٢٤ ساعة عمل.
+                </p>
             </div>
-          </div>
 
-          <div class="space-y-16 sm:space-y-20 relative z-10" style="display:flex;flex-direction:column;gap:56px;">
-            
-              <!-- Step 1 -->
-              <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="1">
-                <div class="col-span-5 text-end pe-2 sm:pe-12 space-y-1 sm:space-y-2 timeline-text-col">
-                  <span class="timeline-step-phase">المرحلة الأولى • اليوم ۱</span>
-                  <h4 class="timeline-step-heading">تقديم طلب الشراكة</h4>
-                  <p class="timeline-step-text hidden xs:block">املأ النموذج المختصر ببياناتك الشخصية أو ملف شركتك المهنية.</p>
-                </div>
-                <div class="col-span-2 flex justify-center relative">
-                  <div class="step-badge">1</div>
-                </div>
-                <div class="col-span-5 text-start ps-2 sm:ps-12 timeline-note-col">
-                  <p class="timeline-step-note">يستغرق أقل من دقيقتين. يقوم مكتب شراكات دبي بمراجعة طلبك خلال ۲۴ ساعة.</p>
-                </div>
-              </div>
+            <!-- Form Container -->
+            <form class="space-y-6 max-w-5xl mx-auto" id="partnerForm" method="post" action="javascript:void(0)" novalidate>
+                <!-- Validation Alert Banner -->
+                <div id="partner-form-alert" role="alert"
+                    class="hidden text-xs text-red-700 font-bold text-center bg-red-50 p-3.5 rounded-xl border border-red-200 shadow-sm"><span data-i18n="partners.form.alert">يرجى إكمال جميع الحقول المطلوبة المميزة أدناه قبل الإرسال.</span></div>
 
-              <!-- Step 2 -->
-              <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="2">
-                <div class="col-span-5 text-end pe-2 sm:pe-12 timeline-note-col">
-                  <p class="timeline-step-note">جلسة مباشرة مع مدير الشراكات العالمية في برج باينري، الخليج التجاري، دبي.</p>
-                </div>
-                <div class="col-span-2 flex justify-center relative">
-                  <div class="step-badge">2</div>
-                </div>
-                <div class="col-span-5 text-start ps-2 sm:ps-12 space-y-1 sm:space-y-2 timeline-text-col">
-                  <span class="timeline-step-phase">المرحلة الثانية • اليوم ۲-۳</span>
-                  <h4 class="timeline-step-heading">مكالمة التعارف والتدقيق</h4>
-                  <p class="timeline-step-text hidden xs:block">نتواصل عبر مكالمة مرئية أو في مقرنا بدبي لمناقشة نسب العمولات وبرامج الاستثمار المتاحة.</p>
-                </div>
-              </div>
-
-              <!-- Step 3 -->
-              <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="3">
-                <div class="col-span-5 text-end pe-2 sm:pe-12 space-y-1 sm:space-y-2 timeline-text-col">
-                  <span class="timeline-step-phase">المرحلة الثالثة • اليوم ٤</span>
-                  <h4 class="timeline-step-heading">اتفاقية الشراكة والاعتماد</h4>
-                  <p class="timeline-step-text hidden xs:block">توقيع اتفاقية الشراكة الرسمية والحصول على المواد التسويقية والمكتب المخصص لمتابعة العملاء.</p>
-                </div>
-                <div class="col-span-2 flex justify-center relative">
-                  <div class="step-badge">3</div>
-                </div>
-                <div class="col-span-5 text-start ps-2 sm:ps-12 timeline-note-col">
-                  <p class="timeline-step-note">عقد رسمي معتمد وفق قوانين دولة الإمارات مع جدول سداد عمولات فوري وشفاف.</p>
-                </div>
-              </div>
-
-              <!-- Final Celebration Milestone (Checkmark ✓) -->
-              <div class="timeline-step grid grid-cols-12 gap-8 items-center relative" data-step="4">
-                <div class="col-span-12 flex flex-col items-center justify-center text-center pt-4 sm:pt-8" style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-                  <div class="step-badge step-badge--final">✓</div>
-                  <div class="mt-4 sm:mt-6 space-y-2" style="margin-top:16px;">
-                    <span class="timeline-congrats-label" id="congrats-label">تهانينا • تم تفعيل الشراكة بنجاح</span>
-                    <h4 class="timeline-congrats-title">ابدأ في إحالة العملاء وتحقيق أعلى العمولات التنافسية</h4>
-                    <p class="timeline-congrats-desc">دعم قانوني وتنفيذي كامل ومكتب عملاء خاص عبر ۸ برامج جنسية و٤ برامج إقامة استثمارية.</p>
-                    <div style="margin-top:18px;">
-                      <button class="btn btn--bronze btn--sm" type="button" data-scroll="apply" style="display:inline-flex;align-items:center;gap:8px;">
-                        <span>قدّم الآن</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-                      </button>
+                <!-- Row 1: Full Name, Email Address, WhatsApp / Mobile Number -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-name">
+                            <span data-i18n="partners.form.name">الاسم الكامل</span> <span class="text-red-500">*</span>
+                        </label>
+                        <input id="f-name" name="fullName" autocomplete="name"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="الاسم الكامل" data-i18n-placeholder="partners.form.namePh" maxlength="80" required type="text" />
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errName">يرجى إدخال الاسم الكامل.</span></span>
                     </div>
-                  </div>
+
+                    <div class="field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-email">
+                            <span data-i18n="partners.form.email">البريد الإلكتروني</span> <span class="text-red-500">*</span>
+                        </label>
+                        <input id="f-email" name="email" autocomplete="email"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="partner@firm.com" data-i18n-placeholder="partners.form.emailPh" required type="email" dir="ltr" />
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errEmail">يرجى إدخال بريد إلكتروني صحيح.</span></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-phone">
+                            <span data-i18n="partners.form.wa">رقم الواتساب / الجوال</span> <span class="text-red-500">*</span>
+                        </label>
+                        <div class="flex" dir="ltr">
+                            <div class="custom-select-wrapper w-32 overflow-visible shrink-0" id="partner-dial-wrapper">
+                                <button type="button" id="partner-dial-btn" aria-haspopup="listbox" aria-expanded="false"
+                                    class="w-full bg-white/95 border border-neutral-300 rounded-l-xl px-2.5 py-3 text-left text-xs text-neutral-900 focus:outline-none flex justify-between items-center whitespace-nowrap shadow-sm cursor-pointer">
+                                    <span class="selected-country-span">🇦🇪 +971</span>
+                                    <i class="fa-solid fa-chevron-down text-[8px] text-neutral-500 ml-1"></i>
+                                </button>
+                                <div class="custom-select-dropdown p-2 bg-white border border-neutral-300 shadow-xl" id="partner-dial-dropdown">
+                                    <input type="text" id="partner-dial-search" data-i18n-placeholder="partners.form.dialSearchPh"
+                                        class="w-full p-2 mb-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-neutral-900 focus:outline-none"
+                                        placeholder="ابحث عن الدولة أو الرمز..." autocomplete="off" />
+                                    <div class="partner-dial-list max-h-40 overflow-y-auto" id="partner-dial-list"></div>
+                                </div>
+                            </div>
+                            <input type="hidden" name="dialCode" id="f-dial" class="dial-code-hidden-value" value="+971" />
+                            <input id="f-phone" name="phone" autocomplete="tel-national"
+                                class="w-full bg-white/95 border-y border-r border-neutral-300 rounded-r-xl px-3 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                                placeholder="50 123 4567" data-i18n-placeholder="partners.form.waPh" required type="tel" dir="ltr" />
+                        </div>
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errPhone">يرجى إدخال رقم واتساب صحيح.</span></span>
+                    </div>
                 </div>
-              </div>
-          </div>
+
+                <!-- Row 2: Company Name, Job Title / Designation, Website or LinkedIn URL -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div id="company-field" class="field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-company">
+                            <span data-i18n="partners.form.company">اسم الشركة</span> <span id="company-req-star" class="req text-red-500">*</span>
+                        </label>
+                        <input id="f-company" name="company" autocomplete="organization"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="اسم الشركة أو المكتب" data-i18n-placeholder="partners.form.companyPh" maxlength="120" type="text" />
+                        <span class="text-[10px] text-neutral-500 font-light mt-1 block"><span data-i18n="partners.form.companyHint">غير مطلوب في حال التقديم بصفة فرد لديه شبكة علاقات.</span></span>
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-0.5 block"><span data-i18n="partners.form.errCompany">يرجى إدخال اسم الشركة.</span></span>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-job">
+                            <span data-i18n="partners.form.jobTitle">المسمى الوظيفي</span>
+                        </label>
+                        <input id="f-job" name="job_title"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="المدير التنفيذي / المستشار" data-i18n-placeholder="partners.form.jobTitlePh" maxlength="80" type="text" />
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-web">
+                            <span data-i18n="partners.form.website">الموقع الإلكتروني أو لينكد إن</span>
+                        </label>
+                        <input id="f-web" name="website"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="https://linkedin.com/in/yourprofile" maxlength="120" type="text" dir="ltr" />
+                    </div>
+                </div>
+
+                <!-- Row 3: Country, City, Preferred Language -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-country">
+                            <span data-i18n="partners.form.country">البلد</span> <span class="text-red-500">*</span>
+                        </label>
+                        <input id="f-country" name="country" autocomplete="country-name"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="الإمارات العربية المتحدة" data-i18n-placeholder="partners.form.countryPh" maxlength="60" required type="text" />
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errCountry">يرجى إدخال البلد.</span></span>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-city">
+                            <span data-i18n="partners.form.city">المدينة</span>
+                        </label>
+                        <input id="f-city" name="city"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="دبي" data-i18n-placeholder="partners.form.cityPh" maxlength="60" type="text" />
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-preflang">
+                            <span data-i18n="partners.form.prefLang">لغتك المفضلة للتواصل</span>
+                        </label>
+                        <select id="f-preflang" name="preferredLanguage" class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="english" data-i18n="partners.form.langEnglish">الإنجليزية (English)</option>
+                            <option value="arabic" selected data-i18n="partners.form.langArabic">العربية</option>
+                            <option value="farsi" data-i18n="partners.form.langFarsi">الفارسية (فارسی)</option>
+                            <option value="russian" data-i18n="partners.form.langRussian">الروسية (Русский)</option>
+                            <option value="french" data-i18n="partners.form.langFrench">الفرنسية (Français)</option>
+                            <option value="hindi" data-i18n="partners.form.langHindi">الهندية / الأردية</option>
+                            <option value="spanish" data-i18n="partners.form.langSpanish">الإسبانية (Español)</option>
+                            <option value="chinese" data-i18n="partners.form.langChinese">الصينية (中文)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 4: Programmes of Interest, Estimated Annual Referrals, How Did You Hear About Us -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-programmes">
+                            <span data-i18n="partners.form.programmes">البرامج محل الاهتمام</span>
+                        </label>
+                        <select id="f-programmes" name="programmes"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="all" selected data-i18n="partners.form.programmesOptAll">كافة البرامج (الجنسية والإقامة)</option>
+                            <option value="cbi" data-i18n="partners.form.programmesOptCbi">الجنسية عبر الاستثمار (الكاريبي وفانواتو)</option>
+                            <option value="rbi" data-i18n="partners.form.programmesOptRbi">الإقامة والتأشيرة الذهبية (الإمارات، اليونان، البرتغال)</option>
+                            <option value="realestate" data-i18n="partners.form.programmesOptRealEstate">الاستثمار العقاري في دبي</option>
+                            <option value="education" data-i18n="partners.form.programmesOptEducation">الاستشارات التعليمية العالمية</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-referrals">
+                            <span data-i18n="partners.form.referrals">العملاء المحالون سنوياً (تقديري)</span>
+                        </label>
+                        <select id="f-referrals" name="referrals_per_year"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="1-5" data-i18n="partners.form.referralsOpt1">1 – 5 عملاء سنوياً</option>
+                            <option value="5-15" selected data-i18n="partners.form.referralsOpt2">5 – 15 عميلاً سنوياً</option>
+                            <option value="15-30" data-i18n="partners.form.referralsOpt3">15 – 30 عميلاً سنوياً</option>
+                            <option value="30+" data-i18n="partners.form.referralsOpt4">أكثر من 30 عميلاً سنوياً</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-heard">
+                            <span data-i18n="partners.form.heardFrom">كيف سمعت عنا؟</span>
+                        </label>
+                        <select id="f-heard" name="heard_from"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="search" data-i18n="partners.form.heardOptSearch">بحث جوجل / الإنترنت</option>
+                            <option value="social" selected data-i18n="partners.form.heardOptSocial">لينكد إن / وسائل التواصل</option>
+                            <option value="referral" data-i18n="partners.form.heardOptReferral">توصية من زميل عمل</option>
+                            <option value="event" data-i18n="partners.form.heardOptEvent">ندوة / مؤتمر</option>
+                            <option value="other" data-i18n="partners.form.heardOptOther">أخرى</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 5: Partner Category Selection ("I Am Applying As") -->
+                <div id="f-type-wrap" class="field space-y-2">
+                    <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold">
+                        <span data-i18n="partners.form.type">أتقدّم بصفتي</span> <span class="text-red-500">*</span>
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Option 1: Agency / Consultancy -->
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="partner_type" value="agency" class="sr-only partner-type-radio" />
+                            <div class="partner-type-box bg-white/95 border border-neutral-300 hover:border-[#786142] rounded-xl p-4 flex items-center gap-3.5 transition-all duration-300 shadow-sm">
+                                <div class="partner-type-icon w-10 h-10 rounded-lg bg-luxury-gold/15 border border-luxury-gold/30 text-[#786142] flex items-center justify-center text-sm shrink-0 transition-colors">
+                                    <i class="fa-solid fa-building"></i>
+                                </div>
+                                <span class="text-xs font-bold text-neutral-900" data-i18n="partners.form.types.agency">وكالة / مكتب استشارات</span>
+                            </div>
+                        </label>
+
+                        <!-- Option 2: Company / Firm -->
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="partner_type" value="firm" class="sr-only partner-type-radio" />
+                            <div class="partner-type-box bg-white/95 border border-neutral-300 hover:border-[#786142] rounded-xl p-4 flex items-center gap-3.5 transition-all duration-300 shadow-sm">
+                                <div class="partner-type-icon w-10 h-10 rounded-lg bg-luxury-gold/15 border border-luxury-gold/30 text-[#786142] flex items-center justify-center text-sm shrink-0 transition-colors">
+                                    <i class="fa-solid fa-briefcase"></i>
+                                </div>
+                                <span class="text-xs font-bold text-neutral-900" data-i18n="partners.form.types.firm">شركة</span>
+                            </div>
+                        </label>
+
+                        <!-- Option 3: Individual With A Network -->
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="partner_type" value="individual" class="sr-only partner-type-radio" />
+                            <div class="partner-type-box bg-white/95 border border-neutral-300 hover:border-[#786142] rounded-xl p-4 flex items-center gap-3.5 transition-all duration-300 shadow-sm">
+                                <div class="partner-type-icon w-10 h-10 rounded-lg bg-luxury-gold/15 border border-luxury-gold/30 text-[#786142] flex items-center justify-center text-sm shrink-0 transition-colors">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <span class="text-xs font-bold text-neutral-900" data-i18n="partners.form.types.individual">فرد لديه شبكة علاقات</span>
+                            </div>
+                        </label>
+                    </div>
+                    <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errType">يرجى اختيار فئة الشراكة.</span></span>
+                </div>
+
+                <!-- Row 6: Confidential Notes / Network Summary -->
+                <div>
+                    <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-msg">
+                        <span data-i18n="partners.form.message">أخبرنا باختصار عن شبكتك أو نشاطك</span>
+                        <span class="font-normal text-neutral-500 normal-case ml-1">(<span data-i18n="partners.common.optional">اختياري</span>)</span>
+                    </label>
+                    <textarea id="f-msg" name="message" maxlength="1000" rows="3"
+                        class="w-full bg-white/95 border border-neutral-300 rounded-xl p-4 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                        placeholder="شاركنا نبذة عن عملائك أو الدول التي تركز عليها أو أي استفسارات..." data-i18n-placeholder="partners.form.messagePh"></textarea>
+                </div>
+
+                <!-- Honeypot Field -->
+                <div class="hidden" aria-hidden="true">
+                    <label>Company Website<input name="hp_url" tabindex="-1" autocomplete="off" /></label>
+                </div>
+
+                <!-- Row 7: Consent Checkbox -->
+                <div id="consent-field" class="field space-y-2 pt-2 border-t border-neutral-300/60">
+                    <label class="flex items-start space-x-3 rtl:space-x-reverse cursor-pointer">
+                        <input id="f-consent" name="consent" value="yes" required type="checkbox"
+                            class="mt-0.5 rounded border-neutral-300 text-[#786142] focus:ring-[#786142]" />
+                        <span class="text-xs text-neutral-600 font-light leading-relaxed"
+                            ><span data-i18n="partners.form.consentBefore">أوافق على تواصل مجموعة شريف معي بشأن طلب الشراكة هذا وفقاً لـ</span> <a href="/ar/privacypolicy/" class="text-[#786142] underline font-bold" data-i18n="partners.form.privacyLinkText">سياسة الخصوصية</a>. <span class="text-red-500">*</span></span>
+                        </span>
+                    </label>
+                    <span class="field-error hidden text-[10px] text-red-600 font-medium block"><span data-i18n="partners.form.errConsent">يرجى تأكيد الموافقة على التواصل.</span></span>
+                </div>
+
+                <!-- Row 8: Submit Button -->
+                <div class="pt-2 text-center">
+                    <button type="submit"
+                        class="px-12 py-4 bg-[#786142] text-white text-xs uppercase tracking-widest font-bold hover:bg-neutral-900 transition duration-300 rounded-xl shadow-lg cursor-pointer"
+                        ><span data-i18n="partners.form.submit">إرسال الطلب</span> <span class="rtl-flip inline-block" aria-hidden="true">→</span></button>
+                </div>
+
+                <!-- Confidentiality Footer Note -->
+                <p class="text-center text-xs text-neutral-500 font-light flex items-center justify-center gap-2 pt-1">
+                    <i class="fa-solid fa-shield-halved text-[#786142]"></i>
+                    <span data-i18n="partners.form.footerNote">تُشارك شروط الشراكة بعد المراجعة في اتفاقية خطية رسمية. تُستخدم بياناتك فقط لمراجعة طلبك والتواصل معك.</span>
+                </p>
+
+                <!-- Success Message Banner -->
+                <div id="partner-form-success"
+                    class="hidden text-xs text-green-700 font-bold text-center mt-3 bg-green-50 p-4 rounded-xl border border-green-200 shadow-sm"
+                    data-i18n="partners.form.successMsg">
+                    شكراً لك. تم استلام طلب الشراكة الخاص بك بنجاح. سيتواصل معك فريق الشراكات في دبي خلال ٢٤ ساعة عمل.
+                </div>
+            </form>
         </div>
-      </div>
     </section>
 
-    <!-- =========================================================================
-         SECTION 3: PARTNERSHIP APPLICATION FORM (STANDALONE DEDICATED SECTION)
-         ========================================================================= -->
-    <section class="section section--apply-standalone scroll-mt-24 relative overflow-hidden" id="apply">
-      <div class="apply-map-bg" aria-hidden="true"></div>
-      <div class="apply-map-overlay" aria-hidden="true"></div>
-      <div class="container relative z-10">
-        <div class="sec-head" style="text-align:center;max-width:760px;margin:0 auto 40px;position:relative;z-index:10;">
-          <span class="eyebrow caps" style="justify-content:center;color:#786142;letter-spacing:0.25em;font-size:11.5px;font-weight:700;"><i class="fa-solid fa-file-signature" style="margin-inline-end:6px"></i><span>قدّم الآن</span></span>
-          <h2 class="display h-lg font-serif" style="margin:14px 0 0;color:#171717;font-weight:700;">طلب الشراكة</h2>
-          <div style="width:64px;height:2px;background:#786142;margin:16px auto;"></div>
-          <p class="lede" style="margin:0 auto;color:#525252;line-height:1.6;font-size:14.5px;max-width:620px;">اترك بياناتك وسيتواصل معك فريقنا.</p>
-        </div>
-        <div class="apply-form--standalone">
-          <form class="form" id="partnerForm" novalidate>
-      <div class="form-alert" role="alert" id="formAlert">يرجى تصحيح الحقول المحددة.</div>
-      
-      <!-- Row 1: Full Name, Email, WhatsApp / Phone -->
-      <div class="form-grid-3">
-        <div class="field">
-          <label class="field-label-caps" for="f-name">الاسم الكامل<span class="req">*</span></label>
-          <input class="input" id="f-name" name="fullName" autocomplete="name" placeholder="مثال: محمد أحمد" maxlength="80">
-          <span class="err">يرجى إدخال الاسم الكامل.</span>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-email">البريد الإلكتروني<span class="req">*</span></label>
-          <input class="input" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@domain.com" dir="ltr">
-          <span class="err">يرجى إدخال بريد إلكتروني صحيح.</span>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-phone">رقم واتساب<span class="req">*</span></label>
-          <div class="phone" dir="ltr">
-            <div class="custom-select-wrapper" id="partner-dial-wrapper">
-              <button class="custom-select-btn" type="button" aria-haspopup="listbox" aria-expanded="false" id="partner-dial-btn">
-                <span class="selected-country-span">🇦🇪 +971</span>
-                <i class="fa-solid fa-chevron-down" style="font-size:9px;margin-left:6px;opacity:0.6;"></i>
-              </button>
-              <div class="custom-select-dropdown" id="partner-dial-dropdown">
-                <input type="text" placeholder="البحث عن الدولة أو الرمز..." id="partner-dial-search" autocomplete="off">
-                <div class="country-list-container" id="partner-dial-list"></div>
-              </div>
-            </div>
-            <input type="hidden" name="dialCode" id="f-dial" value="+971">
-            <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="50 123 4567" dir="ltr">
-          </div>
-          <span class="err">يرجى إدخال رقم واتساب صحيح.</span>
-        </div>
-      </div>
-
-      <!-- Row 2: Company / Firm, Job Title, Website or LinkedIn -->
-      <div class="form-grid-3">
-        <div class="field" id="company-field">
-          <label class="field-label-caps" for="f-company">اسم الشركة<span class="req">*</span></label>
-          <input class="input" id="f-company" name="company" autocomplete="organization" placeholder="مثال: شركة المحاماة والاستشارات" maxlength="120">
-          <span class="hint" style="font-size:11px;color:#737373;margin-top:3px;display:block;">غير مطلوب للأفراد.</span>
-          <span class="err">يرجى إدخال اسم الشركة.</span>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-job">المسمى الوظيفي</label>
-          <input class="input" id="f-job" name="job_title" placeholder="مثال: الشريك الإداري، المدير التنفيذي" maxlength="80">
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-web">الموقع الإلكتروني أو لينكد إن</label>
-          <input class="input" id="f-web" name="website" placeholder="رابط الموقع أو الملف الشخصي على لينكد إن" maxlength="120" dir="ltr">
-        </div>
-      </div>
-
-      <!-- Row 3: Country, City & Preferred Language -->
-      <div class="form-grid-3">
-        <div class="field">
-          <label class="field-label-caps" for="f-country">البلد<span class="req">*</span></label>
-          <input class="input" id="f-country" name="country" autocomplete="country-name" placeholder="مثال: الإمارات، السعودية، مصر" maxlength="60">
-          <span class="err">يرجى إدخال البلد.</span>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-city">المدينة</label>
-          <input class="input" id="f-city" name="city" placeholder="مثال: دبي، الرياض، القاهرة" maxlength="60">
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-preflang">لغتك المفضلة للتواصل</label>
-          <select class="select" id="f-preflang" name="preferredLanguage">
-<option data-i18n="contact.selectLanguage" value="">اختر اللغة</option>
-<option value="english">English</option>
-<option value="chinese">中文 (Chinese)</option>
-<option value="arabic" selected="">العربية (Arabic)</option>
-<option value="farsi">فارسی (Persian)</option>
-<option value="russian">Русский (Russian)</option>
-<option value="french">Français (French)</option>
-<option value="hindi">हिन्दी (Hindi)</option>
-<option value="urdu">اردو (Urdu)</option>
-<option value="spanish">Español (Spanish)</option>
-</select>
-        </div>
-      </div>
-
-      <!-- Row 4: Programmes of Interest, Est. Annual Referrals, Heard From -->
-      <div class="form-grid-3">
-        <div class="field">
-          <label class="field-label-caps" for="f-programmes">البرامج محل الاهتمام</label>
-          <select class="select" id="f-programmes" name="programmes">
-            <option value="all">كافة البرامج (الجنسية والإقامة)</option>
-            <option value="cbi">الجنسية عبر الاستثمار (الكاريبي وفانواتو)</option>
-            <option value="rbi">الإقامة والتأشيرة الذهبية (الإمارات، اليونان، البرتغال)</option>
-            <option value="realestate">الاستثمار العقاري في دبي</option>
-            <option value="education">الاستشارات التعليمية العالمية</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-referrals">العملاء المحالون سنوياً (تقديري)</label>
-          <select class="select" id="f-referrals" name="referrals_per_year">
-            <option value="1-5">1 – 5 عملاء سنوياً</option>
-            <option value="5-15" selected>5 – 15 عميلاً سنوياً</option>
-            <option value="15-30">15 – 30 عميلاً سنوياً</option>
-            <option value="30+">أكثر من 30 عميلاً سنوياً</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-heard">كيف سمعت عنا؟</label>
-          <select class="select" id="f-heard" name="heard_from">
-            <option value="search">بحث جوجل / الإنترنت</option>
-            <option value="social" selected>لينكد إن / وسائل التواصل</option>
-            <option value="referral">توصية من زميل عمل</option>
-            <option value="event">ندوة / مؤتمر</option>
-            <option value="other">أخرى</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Row 5: Partner Category / Type Selection -->
-      <fieldset class="field" id="f-type-wrap" style="margin:6px 0 22px;">
-        <legend class="field-label-caps">أتقدّم بصفتي<span class="req">*</span></legend>
-        <div class="type-grid"><label class="type-card"><input type="radio" name="partner_type" value="agency"><span class="tc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg></span><span class="tc-l">وكالة / مكتب استشارات</span></label><label class="type-card"><input type="radio" name="partner_type" value="firm"><span class="tc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><span class="tc-l">شركة</span></label><label class="type-card"><input type="radio" name="partner_type" value="individual"><span class="tc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="tc-l">فرد لديه شبكة علاقات</span></label></div>
-        <span class="err">يرجى اختيار خيار واحد.</span>
-      </fieldset>
-
-      <!-- Row 6: Confidential Notes -->
-      <div class="field" style="margin-bottom:22px;">
-        <label class="field-label-caps" for="f-msg">أخبرنا باختصار عن شبكتك أو نشاطك <span class="opt" style="font-weight:normal;color:#737373;text-transform:none;">(اختياري)</span></label>
-        <textarea class="textarea" id="f-msg" name="message" maxlength="1000" rows="3" placeholder="يرجى توضيح تفاصيل الشراكة، حجم العملاء المتوقع أو أي استفسار..."></textarea>
-      </div>
-
-      <!-- Row 7: Consent Checkbox -->
-      <div class="field" id="consent-field" style="border-top:1px solid rgba(0,0,0,0.08);padding-top:16px;margin-bottom:20px;">
-        <label class="check" style="cursor:pointer;display:flex;align-items:flex-start;gap:10px;">
-          <input type="checkbox" id="f-consent" name="consent" value="yes" style="margin-top:3px;">
-          <span style="font-size:12.5px;color:#525252;line-height:1.6;">أوافق على أن تتواصل معي مجموعة شريف بخصوص هذا الطلب.<span class="req">*</span></span>
-        </label>
-        <span class="err">يرجى تأكيد الموافقة على التواصل.</span>
-      </div>
-
-      <div class="hp" aria-hidden="true"><label>Company Website<input name="hp_url" tabindex="-1" autocomplete="off"></label></div>
-
-      <!-- Row 8: Centered CTA Button -->
-      <div style="text-align:center;padding-top:6px;">
-        <button class="btn-program-submit" type="submit">إرسال الطلب →</button>
-      </div>
-      <p class="consent-note" style="text-align:center;margin-top:16px;font-size:12px;color:#737373;display:flex;align-items:center;justify-content:center;gap:6px;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>تُقدَّم شروط الشراكة بعد المراجعة في اتفاقية مكتوبة. تُستخدم بياناتك فقط لمراجعة طلبك والتواصل معك.</span>
-      </p>
-    </form>
-        </div>
-      </div>
-    </section>
+    <!-- SCRIPTS: HERO SLIDESHOW, ACCORDION, TIMELINE SCROLL ANIMATION, DIAL CODES & FORM VALIDATION -->
+    
+</body>
+</html>
   </main>
-  <footer class="site-footer" id="siteFooter"></footer>
+  {{FOOTER}}
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/js/partners-i18n.js?v=20261029d"></script>
-  <script src="/assets/js/navbar.js?v=20261117"></script>
-  <script src="/assets/js/partners-app.js?v=20261130"></script>
+  <script src="/assets/js/partners-i18n.js?v=20261202_partner"></script>
+  <script defer src="/assets/js/language-switcher.js?v=20261202_partner"></script>
+  <script defer src="/assets/js/navbar.js?v=20261117_fix2"></script>
+  <script defer src="/assets/js/forms.js?v=20261202_partner"></script>
+  <script defer src="/assets/js/partners-app.js?v=20261202_partner"></script>
   <script defer src="/assets/js/whatsapp-widget.js"></script>
 </body>
 </html>

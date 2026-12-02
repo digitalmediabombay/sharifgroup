@@ -29,553 +29,812 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/assets/css/base.css">
-  <link rel="stylesheet" href="/assets/css/navbar.css?v=20261117">
-  <link rel="stylesheet" href="/assets/css/partners.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.min.css?v=20261202_partner">
+  <link rel="stylesheet" href="/assets/css/multilingual.css?v=20261202_partner">
+  <link rel="stylesheet" href="/assets/css/navbar.css?v=20261117_fix2">
+  <link rel="stylesheet" href="/assets/css/partners.css?v=20261202_partner">
 </head>
-<body>
+<body class="bg-neutral-950 text-white font-sans antialiased lang-zh">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQV73SMP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <a class="skip" href="#main">跳至主要内容</a>
+  <a class="skip" href="#main">跳到内容</a>
   {{NAVBAR}}
-  <nav class="drawer" id="drawer" aria-label="Mobile Navigation"></nav>
   <main id="main" tabindex="-1">
-
-    <section class="hero hero--compact">
-      
-    <div class="hero-slides-wrapper" aria-hidden="true">
-      
-        <div class="hero-slide is-active" style="background-image: linear-gradient(rgba(11,15,20,0.58), rgba(11,15,20,0.72)), url('/assets/images/partner-1.webp');"></div>
-      
-        <div class="hero-slide" style="background-image: linear-gradient(rgba(11,15,20,0.58), rgba(11,15,20,0.72)), url('/assets/images/partner-2.webp');"></div>
-      
-        <div class="hero-slide" style="background-image: linear-gradient(rgba(11,15,20,0.58), rgba(11,15,20,0.72)), url('/assets/images/partner-3.webp');"></div>
-      
-        <div class="hero-slide" style="background-image: linear-gradient(rgba(11,15,20,0.58), rgba(11,15,20,0.72)), url('/assets/images/partner-4.webp');"></div>
-      
-        <div class="hero-slide" style="background-image: linear-gradient(rgba(11,15,20,0.58), rgba(11,15,20,0.72)), url('/assets/images/partner-5.webp');"></div>
-      
-    </div>
-    <div class="hero-overlay" aria-hidden="true"></div>
-      <img class="hero-mark mark-white" src="/assets/images/logo.svg" alt="" aria-hidden="true" width="180" height="56" loading="lazy" decoding="async">
-      <div class="container hero-inner">
-        <span class="eyebrow caps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6A5 5 0 0 1 22 19.5"/></svg>合作</span>
-        <h1 class="display h-xl" style="margin-top:14px">成为<em>合作伙伴</em></h1>
-        <p class="hero-sub caps">谢里夫集团 · 迪拜</p>
-        <p class="lede">您拥有客户网络，或在移民、法律、金融或房产领域经营公司？成为谢里夫集团的合作伙伴，在我们迪拜团队的支持下，为客户提供第二国籍与居留方案。</p>
-        <div class="btn-row" style="justify-content:center;margin-top:26px">
-          <button class="btn btn--bronze" type="button" data-scroll="apply">立即申请<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+<!-- HERO SECTION: BECOME A PARTNER -->
+    <section
+        class="relative min-h-[55vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 bg-neutral-950 border-b border-neutral-800 overflow-hidden pt-36 pb-24">
+        
+        <!-- Background Image Slideshow with Dark Gradient Overlay -->
+        <div class="absolute inset-0 z-0">
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 1; background-image: linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/partner-1.webp');">
+            </div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/partner-2.webp')">
+            </div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/partner-3.webp')">
+            </div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/partner-4.webp')">
+            </div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
+                style="opacity: 0;" data-bg="linear-gradient(rgba(11,15,20,0.7), rgba(11,15,20,0.8)), url('/assets/images/partner-5.webp')">
+            </div>
         </div>
-      </div>
-    </section>
 
-    
-    <!-- =========================================================================
-         SECTION: PARTNERSHIP OVERVIEW (HERO CARD WITH BACKGROUND IMAGE & 2x2 GRID)
-         ========================================================================= -->
-    <section class="sec-overview-wrapper" id="overview">
-      <div class="container">
-        <div class="overview-hero-card neon-card-hover group cursor-pointer">
-          <div class="overview-card-bg" style="background-image: url('/assets/images/dubai-office-2.webp');" aria-hidden="true"></div>
-          <div class="overview-card-overlay" aria-hidden="true"></div>
-          <div class="overview-card-content">
-            <!-- Left Column: Branding, Title, Subtitle, CTA -->
-            <div class="overview-col-left">
-              <div class="overview-badge">
-                <span class="overview-badge-icon icon-hover-box" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
-                  </svg>
-                </span>
-                <span class="overview-badge-text">合作概览</span>
-              </div>
+        <!-- Bottom & Top Vignette Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/95 via-transparent to-neutral-950/60 z-0">
+        </div>
 
-              <h2 class="overview-title">
-                合作概览：
-                <span class="overview-title-highlight">谢里夫集团</span>
-              </h2>
+        <!-- Hero Content Container -->
+        <div class="relative z-10 max-w-4xl mx-auto space-y-4">
+            <!-- Tagline Badge -->
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-900/80 border border-luxury-gold/40 text-luxury-gold text-[10px] uppercase font-bold tracking-[0.25em] shadow-lg">
+                <i class="fa-solid fa-handshake text-xs"></i> <span data-i18n="partners.hero.eyebrow">合作伙伴计划</span>
+            </div>
 
-              <div class="overview-gold-line" aria-hidden="true"></div>
+            <!-- Main Heading -->
+            <h1
+                class="font-serif text-white font-normal tracking-tight drop-shadow-xl text-5xl sm:text-7xl md:text-8xl py-1 sm:py-2">
+                <span class="contact-hero-glow font-serif text-5xl sm:text-7xl md:text-8xl cursor-pointer"
+                    data-i18n="partners.hero.titleText">成为合作伙伴</span>
+            </h1>
 
-              <p class="overview-desc">与谢里夫集团携手拓展您的全球业务版图。我们助力各类代理机构、专业顾问事务所及个人，凭借顶级专家支持提供高需求度的第二公民身份与居留投资项目。</p>
+            <!-- Subtitle -->
+            <p class="founder-hero-subtitle font-serif text-base sm:text-xl text-neutral-300 italic font-normal mt-2 sm:mt-3"
+                data-i18n="partners.hero.sub">
+                谢里夫集团迪拜总部 • 全球网络 • 高额佣金回报
+            </p>
 
-              <div class="overview-action">
-                <button type="button" class="overview-cta-btn" data-scroll="apply">
-                  <span>申请成为合作伙伴</span>
-                  <svg class="overview-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
+            <!-- Simple & Clear Description -->
+            <p class="founder-hero-desc text-xs sm:text-sm text-neutral-300 font-light max-w-2xl mx-auto leading-relaxed pt-2"
+                data-i18n="partners.hero.lede">
+                与位于迪拜的谢里夫集团合作，为您的客户提供值得信赖的第二护照与居留签证方案。我们欢迎移民机构、专业服务事务所及拥有人脉资源的个人加入——为您提供全程法律支持、4天快速签约上线及高额推荐佣金。
+            </p>
+
+            <!-- Action Button -->
+            <div class="pt-4">
+                <button type="button" data-scroll="apply" id="partnerApplyBtn"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900/85 border border-luxury-gold/50 text-luxury-gold text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-luxury-gold hover:text-neutral-950 transition-all duration-300 shadow-lg cursor-pointer">
+                    <span data-i18n="partners.hero.apply">立即申请</span> <i class="fa-solid fa-arrow-down text-xs"></i>
                 </button>
-              </div>
             </div>
-
-            <!-- Right Column: 2x2 Glass Cards Grid -->
-            <div class="overview-col-right">
-              <div class="overview-cards-grid">
-                <!-- Card 1: Global Network -->
-                <div class="overview-feature-card about-feature-box">
-                  <div class="overview-feature-header">
-                    <div class="overview-feature-icon feature-icon-pill">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m11 17 2 2a1 1 0 0 0 1.4 0l4.3-4.3a1 1 0 0 0 0-1.4l-2.6-2.6a1 1 0 0 0-1.4 0L13 12"/>
-                        <path d="m13 12-4.3-4.3a1 1 0 0 0-1.4 0L4.7 10.3a1 1 0 0 0 0 1.4l2.6 2.6a1 1 0 0 0 1.4 0L11 12"/>
-                        <path d="M18 11V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v2"/>
-                        <path d="m2 14 4-2"/>
-                        <path d="m20 10 2 2"/>
-                      </svg>
-                    </div>
-                    <h3 class="overview-feature-title">全球合作伙伴网络</h3>
-                  </div>
-                  <p class="overview-feature-desc">接入我们覆盖全球的高净值客户网络、战略代理与资深法律顾问团队。</p>
-                </div>
-
-                <!-- Card 2: Secure Programs -->
-                <div class="overview-feature-card about-feature-box">
-                  <div class="overview-feature-header">
-                    <div class="overview-feature-icon feature-icon-pill">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                        <polyline points="14 2 14 8 20 8"/>
-                        <circle cx="12" cy="15" r="2.5"/>
-                        <path d="M10.5 17.5 9 21l3-1 3 1-1.5-3.5"/>
-                      </svg>
-                    </div>
-                    <h3 class="overview-feature-title">合规安全投资项目</h3>
-                  </div>
-                  <p class="overview-feature-desc">为您的客户提供符合官方严格法律合规流程的第二护照与黄金居留签证。</p>
-                </div>
-
-                <!-- Card 3: Expert Support -->
-                <div class="overview-feature-card about-feature-box">
-                  <div class="overview-feature-header">
-                    <div class="overview-feature-icon feature-icon-pill">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="7" width="20" height="14" rx="2"/>
-                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-                      </svg>
-                    </div>
-                    <h3 class="overview-feature-title">全程专家团队支持</h3>
-                  </div>
-                  <p class="overview-feature-desc">从文件收集公证、尽职合规背调到客户建档提供一对一专席支持。</p>
-                </div>
-
-                <!-- Card 4: High Commissions -->
-                <div class="overview-feature-card about-feature-box">
-                  <div class="overview-feature-header">
-                    <div class="overview-feature-icon feature-icon-pill">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/>
-                        <line x1="2" y1="12" x2="22" y2="12"/>
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                      </svg>
-                    </div>
-                    <h3 class="overview-feature-title">丰厚佣金与专属权益</h3>
-                  </div>
-                  <p class="overview-feature-desc">享受极具行业竞争力的推荐佣金分成与谢里夫集团专属合作伙伴特权。</p>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
+    </section>
+
+    <!-- PARTNERSHIP OVERVIEW BANNER -->
+    <section class="py-20 px-4 sm:px-6 bg-white border-b border-neutral-200/60" id="overview">
+        <div class="max-w-7xl mx-auto">
+            <!-- Main Glassmorphism Panoramic Card Container -->
+            <div
+                class="relative rounded-[2.5rem] overflow-hidden border border-white/10 bg-[#070E1A] shadow-2xl p-8 sm:p-12 lg:p-14 neon-card-hover group cursor-pointer">
+                <!-- Background Dark Image & Luxury Gradient Overlay -->
+                <div class="absolute inset-0 bg-cover bg-center opacity-30 transition-transform duration-700 group-hover:scale-105 pointer-events-none"
+                    style="background-image: url('/assets/images/dubai-office-2.webp');"></div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-[#050B14]/98 via-[#070E1A]/92 to-[#050B14]/75 pointer-events-none">
+                </div>
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Left Column: Simple Narrative -->
+                    <div class="lg:col-span-5 space-y-6 text-left rtl:text-right">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-luxury-gold/20 text-luxury-gold border border-luxury-gold/40 flex items-center justify-center text-sm shadow-md icon-hover-box">
+                                <i class="fa-solid fa-handshake"></i>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-luxury-gold"
+                                data-i18n="partners.overview.badge">合作概览</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl xl:text-5xl font-bold text-white leading-tight"
+                            ><span data-i18n="partners.overview.title">合作概览：</span> <br />
+                            <span class="italic text-[#C5A880] font-serif font-normal" data-i18n="partners.overview.titleHighlight">谢里夫集团</span>
+                        </h2>
+                        <div class="w-16 h-[2px] bg-[#C5A880]"></div>
+                        <div class="space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+                            <p data-i18n="partners.overview.desc">
+                            与谢里夫集团携手拓展您的全球业务版图。我们助力各类代理机构、专业顾问事务所及个人，凭借顶级专家支持提供高需求度的第二公民身份与居留投资项目。
+                        </p>
+                        </div>
+                        <div class="pt-2">
+                            <button type="button" data-scroll="apply"
+                                class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#786142] text-white text-xs font-bold uppercase tracking-widest hover:bg-luxury-gold transition duration-300 shadow-xl cursor-pointer"
+                                ><span data-i18n="partners.overview.cta">申请成为合作伙伴</span>
+                                <i class="fa-solid fa-arrow-right rtl-flip text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: 2x2 Grid of Feature Highlight Cards -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left rtl:text-right">
+                        <!-- Card 1: Global Network -->
+                        <div class="about-feature-box p-5 rounded-2xl backdrop-blur-md flex items-center gap-4">
+                            <div
+                                class="feature-icon-pill w-12 h-12 rounded-xl bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-earth-americas"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="block text-[9px] uppercase font-bold tracking-widest text-luxury-gold"
+                                    data-i18n="partners.overview.cards.network.title">全球合作伙伴网络</span>
+                                <p class="text-xs text-white font-medium leading-snug"
+                                    data-i18n="partners.overview.cards.network.desc">
+                                接入我们覆盖全球的高净值客户网络、战略代理与资深法律顾问团队。
+                            </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Secure Programs -->
+                        <div class="about-feature-box p-5 rounded-2xl backdrop-blur-md flex items-center gap-4">
+                            <div
+                                class="feature-icon-pill w-12 h-12 rounded-xl bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-passport"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="block text-[9px] uppercase font-bold tracking-widest text-luxury-gold"
+                                    data-i18n="partners.overview.cards.secure.title">合规安全投资项目</span>
+                                <p class="text-xs text-white font-medium leading-snug"
+                                    data-i18n="partners.overview.cards.secure.desc">
+                                为您的客户提供符合官方严格法律合规流程的第二护照与黄金居留签证。
+                            </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Expert Support -->
+                        <div class="about-feature-box p-5 rounded-2xl backdrop-blur-md flex items-center gap-4">
+                            <div
+                                class="feature-icon-pill w-12 h-12 rounded-xl bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-certificate"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="block text-[9px] uppercase font-bold tracking-widest text-luxury-gold"
+                                    data-i18n="partners.overview.cards.support.title">全程专家团队支持</span>
+                                <p class="text-xs text-white font-medium leading-snug"
+                                    data-i18n="partners.overview.cards.support.desc">
+                                从文件收集公证、尽职合规背调到客户建档提供一对一专席支持。
+                            </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: High Commissions -->
+                        <div class="about-feature-box p-5 rounded-2xl backdrop-blur-md flex items-center gap-4">
+                            <div
+                                class="feature-icon-pill w-12 h-12 rounded-xl bg-[#C5A880]/15 text-luxury-gold border border-luxury-gold/30 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-handshake"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="block text-[9px] uppercase font-bold tracking-widest text-luxury-gold"
+                                    data-i18n="partners.overview.cards.commissions.title">丰厚佣金与专属权益</span>
+                                <p class="text-xs text-white font-medium leading-snug"
+                                    data-i18n="partners.overview.cards.commissions.desc">
+                                享受极具行业竞争力的推荐佣金分成与谢里夫集团专属合作伙伴特权。
+                            </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: WHO WE WORK WITH (3 HOVER-EXPAND ACCORDION CARDS) -->
+    <section class="py-24 px-6 bg-[#050B14] border-b border-neutral-800" id="who">
+        <div class="max-w-6xl mx-auto space-y-12">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span
+                    class="text-xs font-bold uppercase tracking-[0.3em] text-[#C5A880] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-handshake text-[10px]"></i>
+                    <span data-i18n="partners.who.badge">谢里夫集团合作伙伴</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-white leading-tight"
+                    ><span data-i18n="partners.who.titleLead">我们的</span> <span class="italic text-[#C5A880] font-serif font-normal" data-i18n="partners.who.titleAccent">合作伙伴</span></h2>
+                <div class="w-16 h-[2px] bg-[#C5A880] mx-auto mt-2"></div>
+                <p class="text-xs md:text-sm text-neutral-400 font-light leading-relaxed"
+                    data-i18n="partners.who.intro">
+                    谢里夫集团迪拜总部与全球值得信赖的移民机构、专业事务所及拥有丰富人脉的个人携手合作。将鼠标悬停在下方任意类别上，了解我们如何共同发展。
+                </p>
+            </div>
+
+            <!-- 3 Hover Accordion Container -->
+            <div class="space-y-4 max-w-5xl mx-auto" id="who-accordion-container">
+                <!-- Partner 1: Immigration Agencies & Consultancies -->
+                <div class="partner-scope-item relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer partner-accordion-card" id="partner-scope-1" data-partner-type="agency" data-scope="1" data-partner-type="agency">
+                    <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+                        style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200');">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none">
+                    </div>
+                    <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center text-xl shrink-0 transition-all duration-500 shadow-md">
+                                    <i class="fa-solid fa-building transition-transform duration-500"></i>
+                                </div>
+                                <div class="text-left rtl:text-right">
+                                    <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1"
+                                        data-i18n="partners.who.cards.agency.pillar">领域 01 • 移民与咨询机构</span>
+                                    <h3 class="font-serif italic font-normal text-xl sm:text-3xl text-white tracking-wide leading-tight"
+                                        data-i18n="partners.who.cards.agency.t">移民机构与咨询公司</h3>
+                                </div>
+                            </div>
+                            <div class="hidden sm:flex items-center gap-2 shrink-0">
+                                <span
+                                    class="service-view-badge px-4 py-2 rounded-full border border-white/15 text-neutral-400 text-[10px] font-bold uppercase tracking-widest transition-all duration-300"
+                                    data-i18n="partners.who.hoverHint">悬停展开</span>
+                            </div>
+                        </div>
+                        <!-- Expandable Details -->
+                        <div class="service-details grid transition-all duration-500 ease-in-out"
+                            style="grid-template-rows: 0fr; opacity: 0; margin-top: 0;">
+                            <div
+                                class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+                                <div
+                                    class="space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-4xl">
+                                    <p data-i18n="partners.who.cards.agency.p1">
+                                    无需额外增加运营成本，即可为您的客户提供更多官方第二国籍及居留投资项目。我们为您的机构直连 8 个投资入籍国家及 4 条黄金签证通道。
+                                </p>
+                                    <p data-i18n="partners.who.cards.agency.p2">
+                                    我们的迪拜总部团队在幕后全权处理所有政府递交、法律合规背调与文件审核，同时您保留全部客户关系所有权并赚取高额推荐佣金。
+                                </p>
+                                </div>
+                                <div class="pt-1">
+                                    <button type="button" data-scroll="apply" data-type="agency"
+                                        class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-arrow-right rtl-flip text-[10px]"></i>
+                                        <span data-i18n="partners.who.cards.agency.applyCta">申请身份：移民机构与咨询公司</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Partner 2: Professional Firms -->
+                <div class="partner-scope-item relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer partner-accordion-card" id="partner-scope-2" data-partner-type="firm" data-scope="2" data-partner-type="firm">
+                    <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+                        style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200');">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none">
+                    </div>
+                    <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center text-xl shrink-0 transition-all duration-500 shadow-md">
+                                    <i class="fa-solid fa-briefcase transition-transform duration-500"></i>
+                                </div>
+                                <div class="text-left rtl:text-right">
+                                    <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1"
+                                        data-i18n="partners.who.cards.firm.pillar">领域 02 • 专业服务事务所</span>
+                                    <h3 class="font-serif italic font-normal text-xl sm:text-3xl text-white tracking-wide leading-tight"
+                                        data-i18n="partners.who.cards.firm.t">专业服务机构</h3>
+                                </div>
+                            </div>
+                            <div class="hidden sm:flex items-center gap-2 shrink-0">
+                                <span
+                                    class="service-view-badge px-4 py-2 rounded-full border border-white/15 text-neutral-400 text-[10px] font-bold uppercase tracking-widest transition-all duration-300"
+                                    data-i18n="partners.who.hoverHint">悬停展开</span>
+                            </div>
+                        </div>
+                        <!-- Expandable Details -->
+                        <div class="service-details grid transition-all duration-500 ease-in-out"
+                            style="grid-template-rows: 0fr; opacity: 0; margin-top: 0;">
+                            <div
+                                class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+                                <div
+                                    class="space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-4xl">
+                                    <p data-i18n="partners.who.cards.firm.p1">
+                                    专为律师事务所、会计师事务所、财富管理机构、房地产经纪及高端旅游公司打造，助力您满足客户对全球身份规划、阿联酋黄金签证或第二护照的咨询需求。
+                                </p>
+                                    <p data-i18n="partners.who.cards.firm.p2">
+                                    通过透明规范的阿联酋法律协议，为您的事务所增添一项高价值可信赖服务，由我们在迪拜的 IMC 认证顾问与专属案件经理全力支持。
+                                </p>
+                                </div>
+                                <div class="pt-1">
+                                    <button type="button" data-scroll="apply" data-type="firm"
+                                        class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-arrow-right rtl-flip text-[10px]"></i>
+                                        <span data-i18n="partners.who.cards.firm.applyCta">申请身份：专业服务机构</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Partner 3: Individuals with a Network -->
+                <div class="partner-scope-item relative rounded-3xl overflow-hidden border border-white/10 bg-[#091222] transition-all duration-500 cursor-pointer partner-accordion-card" id="partner-scope-3" data-partner-type="individual" data-scope="3" data-partner-type="individual">
+                    <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700 pointer-events-none"
+                        style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=1200');">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#091222]/85 to-[#050B14]/60 pointer-events-none">
+                    </div>
+                    <div class="relative z-10 p-6 md:p-8 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="service-icon-box w-14 h-14 rounded-2xl bg-white/5 text-neutral-400 border border-white/10 flex items-center justify-center text-xl shrink-0 transition-all duration-500 shadow-md">
+                                    <i class="fa-solid fa-user-tie transition-transform duration-500"></i>
+                                </div>
+                                <div class="text-left rtl:text-right">
+                                    <span class="block text-[9px] uppercase font-bold tracking-[0.2em] text-[#C5A880] mb-1"
+                                        data-i18n="partners.who.cards.individual.pillar">领域 03 • 高净值关系网络</span>
+                                    <h3 class="font-serif italic font-normal text-xl sm:text-3xl text-white tracking-wide leading-tight"
+                                        data-i18n="partners.who.cards.individual.t">拥有人脉的个人</h3>
+                                </div>
+                            </div>
+                            <div class="hidden sm:flex items-center gap-2 shrink-0">
+                                <span
+                                    class="service-view-badge px-4 py-2 rounded-full border border-white/15 text-neutral-400 text-[10px] font-bold uppercase tracking-widest transition-all duration-300"
+                                    data-i18n="partners.who.hoverHint">悬停展开</span>
+                            </div>
+                        </div>
+                        <!-- Expandable Details -->
+                        <div class="service-details grid transition-all duration-500 ease-in-out"
+                            style="grid-template-rows: 0fr; opacity: 0; margin-top: 0;">
+                            <div
+                                class="overflow-hidden space-y-4 pt-4 border-t border-white/10 text-left rtl:text-right">
+                                <div
+                                    class="space-y-3 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-4xl">
+                                    <p data-i18n="partners.who.cards.individual.p1">
+                                    身边有正在寻找第二护照、阿联酋居留权或迪拜房产的企业主、家庭或投资人？欢迎将他们引荐给谢里夫集团，由我们经验丰富的团队全程护航。
+                                </p>
+                                    <p data-i18n="partners.who.cards.individual.p2">
+                                    以个人合作伙伴身份加入无需公司营业执照——4天即可完成签约，每笔引荐进度全程透明，并在每个成功结案项目后快速获得丰厚佣金回报。
+                                </p>
+                                </div>
+                                <div class="pt-1">
+                                    <button type="button" data-scroll="apply" data-type="individual"
+                                        class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-arrow-right rtl-flip text-[10px]"></i>
+                                        <span data-i18n="partners.who.cards.individual.applyCta">申请身份：拥有人脉的个人</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- =========================================================================
-         SECTION 1: WHO WE WORK WITH (IMMERSIVE ACCORDION CARDS - MATCHING IMAGE 2)
+         SECTION 2: PARTNERSHIP ROADMAP & STEPS (EXACT 2-SIDED ALTERNATING PATTERN & EFFECTS)
          ========================================================================= -->
-    <section class="section section--who scroll-mt-28" id="who">
-      <div class="container">
-        <!-- Centered Heading Intro matching Image 2 style -->
-        <div class="who-sec-head" style="text-align:center;max-width:760px;margin:0 auto 44px;">
-          <span class="text-xs font-bold uppercase tracking-[0.25em] text-luxury-gold flex items-center justify-center gap-2" style="display:inline-flex;align-items:center;gap:8px;color:#C5A880;font-size:11px;font-weight:700;letter-spacing:0.22em;">
-            <i class="fa-solid fa-handshake"></i> <span>SHARIF GROUP PARTNERS</span>
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight" style="font-family:var(--font-serif);font-size:clamp(28px, 4vw, 46px);font-weight:700;color:#ffffff;margin:14px 0 12px;line-height:1.2;">
-            我们与谁合作
-          </h2>
-          <p class="text-xs sm:text-sm text-neutral-400 max-w-xl mx-auto font-light leading-relaxed" style="font-size:14px;color:#a3a3a3;max-width:580px;margin:0 auto;line-height:1.6;">
-            谢里夫集团 · 迪拜
-          </p>
-        </div>
+    <section class="py-24 px-6 bg-[#FAF6EE] relative overflow-hidden border-b border-neutral-200/60 scroll-mt-36" id="sec-timeline">
+        <!-- Background Subtle Watermark Map / Emblem (Matching Reference) -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none bg-no-repeat bg-center bg-contain"
+            style="background-image: url('/assets/images/World_map_-_low_resolution.svg'); filter: sepia(0.2) contrast(0.8);"></div>
 
-        <!-- Accordion Cards Stack (Itemized List with Glowing Active Card) -->
-        <div class="who-acc-container" id="who-accordion-container">
-          
-            <div class="who-acc-item" data-partner-type="agency" tabindex="0" role="button" aria-expanded="false" aria-label="移民中介与咨询机构">
-              <div class="who-acc-bg" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200');"></div>
-              <div class="who-acc-overlay"></div>
-              <div class="who-acc-main">
-                <div class="who-acc-header">
-                  <div class="who-acc-lead">
-                    <div class="who-acc-icon">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg>
-                    </div>
-                    <div class="who-acc-meta">
-                      <span class="who-acc-pillar">领域 01 • 移民与咨询机构</span>
-                      <h3 class="who-acc-title">移民中介与咨询机构</h3>
-                    </div>
-                  </div>
-                  <span class="who-acc-badge">点击查看详情（桌面端：悬停查看）</span>
-                </div>
-                <div class="who-acc-grid">
-                  <div class="who-acc-body">
-                    <div class="who-acc-content">
-                      <p class="who-acc-desc">为客户提供更多项目选择。</p>
-                      <div class="who-acc-action">
-                        <button type="button" class="who-acc-btn" data-scroll="apply" data-type="agency">
-                          <span>申请身份：: 移民中介与咨询机构</span>
-                          <i class="fa-solid fa-arrow-right ml-1"></i>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+        <div class="max-w-5xl mx-auto space-y-16 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center space-y-4 relative">
+                <span class="text-xs font-bold uppercase tracking-[0.3em] text-luxury-gold flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-clock"></i> <span data-i18n="partners.steps.timelineBadge">合作时间轴</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-neutral-900 leading-tight"
+                    ><span data-i18n="partners.steps.timelineLead">合作</span> <span class="italic text-[#786142] font-serif font-normal" data-i18n="partners.steps.timelineAccent">流程与步骤</span></h2>
+                <p class="text-xs md:text-sm text-neutral-600 font-light max-w-xl mx-auto"
+                    data-i18n="partners.steps.timelineDesc">
+                    仅需4天，通过3个简单步骤，正式成为谢里夫集团授权合作伙伴。
+                </p>
             </div>
-            <div class="who-acc-item" data-partner-type="firm" tabindex="0" role="button" aria-expanded="false" aria-label="专业服务机构">
-              <div class="who-acc-bg" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200');"></div>
-              <div class="who-acc-overlay"></div>
-              <div class="who-acc-main">
-                <div class="who-acc-header">
-                  <div class="who-acc-lead">
-                    <div class="who-acc-icon">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>
+
+            <!-- Interactive Vertical Timeline Track -->
+            <div class="relative pt-8 pb-12" id="timeline-track">
+                <!-- Central Track Line (Dynamically sized in JS to end precisely at the center of the final ✓ badge) -->
+                <div id="timeline-central-line" class="absolute left-1/2 top-0 w-[2px] bg-[#786142]/30 transform -translate-x-1/2 block"></div>
+
+                <!-- Floating Center Tracker Node (Scroll-Synced Icon Badge) -->
+                <div class="flex absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 transition-all duration-150 ease-out pointer-events-none items-center justify-center top-0"
+                    id="central-passport-node">
+                    <div class="w-12 h-12 rounded-full overflow-hidden shadow-2xl border-2 border-amber-400 bg-neutral-900 ring-4 ring-amber-400/30 flex items-center justify-center text-luxury-gold text-base">
+                        <i class="fa-solid fa-handshake"></i>
                     </div>
-                    <div class="who-acc-meta">
-                      <span class="who-acc-pillar">领域 02 • 专业服务事务所</span>
-                      <h3 class="who-acc-title">专业服务机构</h3>
-                    </div>
-                  </div>
-                  <span class="who-acc-badge">点击查看详情（桌面端：悬停查看）</span>
                 </div>
-                <div class="who-acc-grid">
-                  <div class="who-acc-body">
-                    <div class="who-acc-content">
-                      <p class="who-acc-desc">法律、会计、财富管理、房产及旅游。</p>
-                      <div class="who-acc-action">
-                        <button type="button" class="who-acc-btn" data-scroll="apply" data-type="firm">
-                          <span>申请身份：: 专业服务机构</span>
-                          <i class="fa-solid fa-arrow-right ml-1"></i>
-                        </button>
-                      </div>
+
+                <div class="space-y-24 relative z-10">
+                    <!-- STEP 01 -->
+                    <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="1">
+                        <!-- Side A: Content Left -->
+                        <div class="col-span-5 text-right rtl:text-left pr-2 sm:pr-10 space-y-1.5 sm:space-y-2">
+                            <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block"
+                                data-i18n="partners.steps.s1.phaseFull">第一阶段 • 第 1 天</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight"
+                                data-i18n="partners.steps.s1.t">在线提交合作申请</h4>
+                            <p class="text-[10px] sm:text-xs text-neutral-600 font-light leading-relaxed"
+                                data-i18n="partners.steps.s1.d">填写在线简表，提供您的个人联系方式或企业业务概况。</p>
+                        </div>
+                        <!-- Central Circle Number -->
+                        <div class="col-span-2 flex justify-center relative">
+                            <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300">1</div>
+                        </div>
+                        <!-- Side B: Single Italic Line Right -->
+                        <div class="col-span-5 pl-2 sm:pl-10 text-left rtl:text-right">
+                            <p class="text-[10px] sm:text-xs text-neutral-500 font-light italic leading-relaxed"
+                                data-i18n="partners.steps.s1.note">仅需 2 分钟。迪拜合作招募团队将在 24 小时内完成首轮审核与对接。</p>
+                        </div>
                     </div>
-                  </div>
+
+                    <!-- STEP 02 -->
+                    <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="2">
+                        <!-- Side B: Single Italic Line Left -->
+                        <div class="col-span-5 text-right rtl:text-left pr-2 sm:pr-10">
+                            <p class="text-[10px] sm:text-xs text-neutral-500 font-light italic leading-relaxed"
+                                data-i18n="partners.steps.s2.note">由谢里夫集团全球合作伙伴总监在迪拜商务港（Business Bay）直接对接。</p>
+                        </div>
+                        <!-- Central Circle Number -->
+                        <div class="col-span-2 flex justify-center relative">
+                            <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300">2</div>
+                        </div>
+                        <!-- Side A: Content Right -->
+                        <div class="col-span-5 pl-2 sm:pl-10 space-y-1.5 sm:space-y-2 text-left rtl:text-right">
+                            <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block"
+                                data-i18n="partners.steps.s2.phaseFull">第二阶段 • 第 2-3 天</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight"
+                                data-i18n="partners.steps.s2.t">线上沟通与资质审核</h4>
+                            <p class="text-[10px] sm:text-xs text-neutral-600 font-light leading-relaxed"
+                                data-i18n="partners.steps.s2.d">通过视频会议或在迪拜总部面对面沟通，确立佣金层级、客户画像与合作模式。</p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 03 -->
+                    <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="3">
+                        <!-- Side A: Content Left -->
+                        <div class="col-span-5 text-right rtl:text-left pr-2 sm:pr-10 space-y-1.5 sm:space-y-2">
+                            <span class="font-serif font-bold text-xs sm:text-sm tracking-[0.2em] text-[#786142] uppercase block"
+                                data-i18n="partners.steps.s3.phaseFull">第三阶段 • 第 4 天</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight"
+                                data-i18n="partners.steps.s3.t">签署协议与正式入驻</h4>
+                            <p class="text-[10px] sm:text-xs text-neutral-600 font-light leading-relaxed"
+                                data-i18n="partners.steps.s3.d">签署官方合作协议，获取联合品牌推广物料，享有专属个案经理与极速绿通跟进。</p>
+                        </div>
+                        <!-- Central Circle Number -->
+                        <div class="col-span-2 flex justify-center relative">
+                            <div class="step-badge w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-xs sm:text-base flex items-center justify-center shadow-md z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-300">3</div>
+                        </div>
+                        <!-- Side B: Single Italic Line Right -->
+                        <div class="col-span-5 pl-2 sm:pl-10 text-left rtl:text-right">
+                            <p class="text-[10px] sm:text-xs text-neutral-500 font-light italic leading-relaxed"
+                                data-i18n="partners.steps.s3.note">受阿联酋法律严谨保护的正式协议，保障及时、透明、合规的佣金结算。</p>
+                        </div>
+                    </div>
+
+                    <!-- STEP 04 (Final Celebration Milestone Checkmark ✓) -->
+                    <div class="timeline-step grid grid-cols-12 gap-8 items-center relative" data-step="4">
+                        <div class="col-span-12 flex flex-col items-center justify-center text-center pt-4 sm:pt-6">
+                            <div id="final-check-badge" class="step-badge w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-neutral-200 text-neutral-600 font-serif font-bold text-lg sm:text-2xl flex items-center justify-center shadow-2xl z-20 border-2 sm:border-4 border-[#FAF6EE] transition-all duration-500">✓</div>
+                            <div class="mt-4 sm:mt-6 space-y-2 sm:space-y-2.5">
+                                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.3em] text-neutral-500 block transition-colors duration-300"
+                                    id="congrats-label" data-i18n="partners.steps.congrats">恭喜 • 合作伙伴身份已正式激活</span>
+                                <h4 class="font-serif text-lg sm:text-3xl font-bold text-neutral-900"
+                                    data-i18n="partners.steps.congratsTitle">开始引荐高净值客户，尊享行业顶尖佣金回报</h4>
+                                <p class="text-[11px] sm:text-sm text-neutral-600 font-light max-w-lg mx-auto px-4"
+                                    data-i18n="partners.steps.congratsDesc">
+                                涵盖 8 国投资入籍与 4 国黄金居留，迪拜法律与文案团队全程 100% 直办支持。
+                            </p>
+                                <div class="pt-3">
+                                    <button type="button" data-scroll="apply"
+                                        class="inline-flex items-center gap-2 px-7 py-3 bg-[#786142] hover:bg-neutral-900 text-white text-xs uppercase tracking-widest font-bold rounded-xl transition duration-300 shadow-md cursor-pointer">
+                                        <span data-i18n="partners.hero.apply">立即申请</span>
+                                        <i class="fa-solid fa-arrow-down text-[10px]"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-              </div>
-            </div>
-            <div class="who-acc-item" data-partner-type="individual" tabindex="0" role="button" aria-expanded="false" aria-label="拥有人脉的个人">
-              <div class="who-acc-bg" style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=1200');"></div>
-              <div class="who-acc-overlay"></div>
-              <div class="who-acc-main">
-                <div class="who-acc-header">
-                  <div class="who-acc-lead">
-                    <div class="who-acc-icon">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-                    </div>
-                    <div class="who-acc-meta">
-                      <span class="who-acc-pillar">领域 03 • 高净值关系网络</span>
-                      <h3 class="who-acc-title">拥有人脉的个人</h3>
-                    </div>
-                  </div>
-                  <span class="who-acc-badge">点击查看详情（桌面端：悬停查看）</span>
-                </div>
-                <div class="who-acc-grid">
-                  <div class="who-acc-body">
-                    <div class="who-acc-content">
-                      <p class="who-acc-desc">介绍有意办理第二护照或居留的人士。</p>
-                      <div class="who-acc-action">
-                        <button type="button" class="who-acc-btn" data-scroll="apply" data-type="individual">
-                          <span>申请身份：: 拥有人脉的个人</span>
-                          <i class="fa-solid fa-arrow-right ml-1"></i>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
         </div>
-      </div>
     </section>
 
     <!-- =========================================================================
-         SECTION 2: HOW IT WORKS (ROADMAP MAP ANIMATION IDENTICAL TO REFERENCE)
+         SECTION 3: PARTNERSHIP APPLICATION FORM (EXACT REAL ESTATE FORM DESIGN & STYLING)
          ========================================================================= -->
-    <section class="sec-timeline-wrapper relative overflow-hidden scroll-mt-36" id="sec-timeline">
-      <div class="timeline-logo-bg pointer-events-none select-none" aria-hidden="true">
-        <img src="/assets/images/logo.svg" alt="" class="w-full h-auto" width="180" height="56" loading="lazy" decoding="async">
-      </div>
+    <section class="py-24 px-6 bg-[#FAF6EE] relative overflow-hidden border-t border-neutral-200/80 scroll-mt-24 text-neutral-900" id="apply">
+        <!-- Subtle World Map Watermark Background -->
+        <div class="absolute inset-0 z-0 pointer-events-none bg-no-repeat bg-center bg-contain opacity-6"
+            style="background-image: url('/assets/images/World_map_-_low_resolution.svg'); filter: sepia(0.1) saturate(0.8) brightness(1.5) contrast(0.5);"></div>
+        <div class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-b from-[#FAF6EE] via-[#FAF6EE]/90 to-[#FAF6EE]"></div>
 
-      <div class="max-w-5xl mx-auto space-y-16 relative z-10 px-6">
-        <div class="text-center space-y-3 relative" style="text-align:center;margin-bottom:36px;">
-          <span class="text-xs font-bold uppercase tracking-[0.25em] text-luxury-gold flex items-center justify-center gap-2" style="display:inline-flex;align-items:center;gap:8px;color:#C5A880;font-size:11px;font-weight:700;letter-spacing:0.25em;">
-            <i class="fa-regular fa-clock"></i> <span>合作路线图</span>
-          </span>
-          <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-neutral-900 leading-tight" style="font-family:var(--font-serif);font-size:clamp(22px, 2.5vw, 34px);font-weight:700;color:#171717;margin:10px 0 8px;">
-            合作 <span class="italic text-[#786142] font-serif font-normal">流程与步骤</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-neutral-600 font-light max-w-xl mx-auto" style="font-size:13px;color:#525252;max-width:540px;margin:0 auto;line-height:1.55;">
-            只需 3 个清晰步骤，在 4 天内成为谢里夫集团官方授权合作伙伴。
-          </p>
-        </div>
-
-        <div class="relative pt-8 pb-12" id="timeline-track">
-          <!-- Central Track Line -->
-          <div class="timeline-central-line"></div>
-
-          <!-- Animated Central Floating Luxury Badge Node -->
-          <div class="central-passport-node" id="central-passport-node">
-            <div class="central-passport-card">
-              <div class="passport-crest">
-                <i class="fa-solid fa-handshake"></i>
-              </div>
-              <span class="passport-brand">SHARIF</span>
-              <span class="passport-sub">PARTNER</span>
+        <div class="max-w-6xl mx-auto relative z-10 space-y-10">
+            <!-- Section Heading -->
+            <div class="text-center space-y-3 max-w-3xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-[0.3em] text-[#786142] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-file-signature text-[10px]"></i>
+                    <span data-i18n="partners.form.badge">立即申请</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-neutral-900 leading-tight"
+                    ><span data-i18n="partners.form.titleLead">合作伙伴</span> <span class="italic text-[#786142] font-serif font-normal" data-i18n="partners.form.titleAccent">申请表</span></h2>
+                <div class="w-16 h-[2px] bg-[#786142] mx-auto my-2"></div>
+                <p class="text-xs md:text-sm text-neutral-600 font-light max-w-2xl mx-auto leading-relaxed"
+                    data-i18n="partners.form.sub">
+                    请在下方留下您的信息。我们的迪拜全球合作部将在 24 个工作小时内评估您的资料并与您联系。
+                </p>
             </div>
-          </div>
 
-          <div class="space-y-16 sm:space-y-20 relative z-10" style="display:flex;flex-direction:column;gap:56px;">
-            
-              <!-- Step 1 -->
-              <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="1">
-                <div class="col-span-5 text-end pe-2 sm:pe-12 space-y-1 sm:space-y-2 timeline-text-col">
-                  <span class="timeline-step-phase">第一阶段 • 第 1 天</span>
-                  <h4 class="timeline-step-heading">在线提交合作申请</h4>
-                  <p class="timeline-step-text hidden xs:block">填写在线简表，提供您的个人联系方式或企业业务概况。</p>
-                </div>
-                <div class="col-span-2 flex justify-center relative">
-                  <div class="step-badge">1</div>
-                </div>
-                <div class="col-span-5 text-start ps-2 sm:ps-12 timeline-note-col">
-                  <p class="timeline-step-note">仅需 2 分钟。迪拜合作招募团队将在 24 小时内完成首轮审核与对接。</p>
-                </div>
-              </div>
+            <!-- Form Container -->
+            <form class="space-y-6 max-w-5xl mx-auto" id="partnerForm" method="post" action="javascript:void(0)" novalidate>
+                <!-- Validation Alert Banner -->
+                <div id="partner-form-alert" role="alert"
+                    class="hidden text-xs text-red-700 font-bold text-center bg-red-50 p-3.5 rounded-xl border border-red-200 shadow-sm"><span data-i18n="partners.form.alert">提交前请填写以下所有带星号的必填信息。</span></div>
 
-              <!-- Step 2 -->
-              <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="2">
-                <div class="col-span-5 text-end pe-2 sm:pe-12 timeline-note-col">
-                  <p class="timeline-step-note">由谢里夫集团全球合作伙伴总监在迪拜商务港（Business Bay）直接对接。</p>
-                </div>
-                <div class="col-span-2 flex justify-center relative">
-                  <div class="step-badge">2</div>
-                </div>
-                <div class="col-span-5 text-start ps-2 sm:ps-12 space-y-1 sm:space-y-2 timeline-text-col">
-                  <span class="timeline-step-phase">第二阶段 • 第 2-3 天</span>
-                  <h4 class="timeline-step-heading">线上沟通与资质审核</h4>
-                  <p class="timeline-step-text hidden xs:block">通过视频会议或在迪拜总部面对面沟通，确立佣金层级、客户画像与合作模式。</p>
-                </div>
-              </div>
-
-              <!-- Step 3 -->
-              <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="3">
-                <div class="col-span-5 text-end pe-2 sm:pe-12 space-y-1 sm:space-y-2 timeline-text-col">
-                  <span class="timeline-step-phase">第三阶段 • 第 4 天</span>
-                  <h4 class="timeline-step-heading">签署协议与正式入驻</h4>
-                  <p class="timeline-step-text hidden xs:block">签署官方合作协议，获取联合品牌推广物料，享有专属个案经理与极速绿通跟进。</p>
-                </div>
-                <div class="col-span-2 flex justify-center relative">
-                  <div class="step-badge">3</div>
-                </div>
-                <div class="col-span-5 text-start ps-2 sm:ps-12 timeline-note-col">
-                  <p class="timeline-step-note">受阿联酋法律严谨保护的正式协议，保障及时、透明、合规的佣金结算。</p>
-                </div>
-              </div>
-
-              <!-- Final Celebration Milestone (Checkmark ✓) -->
-              <div class="timeline-step grid grid-cols-12 gap-8 items-center relative" data-step="4">
-                <div class="col-span-12 flex flex-col items-center justify-center text-center pt-4 sm:pt-8" style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-                  <div class="step-badge step-badge--final">✓</div>
-                  <div class="mt-4 sm:mt-6 space-y-2" style="margin-top:16px;">
-                    <span class="timeline-congrats-label" id="congrats-label">恭喜 • 合作伙伴身份已正式激活</span>
-                    <h4 class="timeline-congrats-title">开始引荐高净值客户，尊享行业顶尖佣金回报</h4>
-                    <p class="timeline-congrats-desc">涵盖 8 国投资入籍与 4 国黄金居留，迪拜法律与文案团队全程 100% 直办支持。</p>
-                    <div style="margin-top:18px;">
-                      <button class="btn btn--bronze btn--sm" type="button" data-scroll="apply" style="display:inline-flex;align-items:center;gap:8px;">
-                        <span>立即申请</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-                      </button>
+                <!-- Row 1: Full Name, Email Address, WhatsApp / Mobile Number -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-name">
+                            <span data-i18n="partners.form.name">姓名</span> <span class="text-red-500">*</span>
+                        </label>
+                        <input id="f-name" name="fullName" autocomplete="name"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="您的姓名" data-i18n-placeholder="partners.form.namePh" maxlength="80" required type="text" />
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errName">请输入姓名。</span></span>
                     </div>
-                  </div>
+
+                    <div class="field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-email">
+                            <span data-i18n="partners.form.email">电子邮箱</span> <span class="text-red-500">*</span>
+                        </label>
+                        <input id="f-email" name="email" autocomplete="email"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="partner@firm.com" data-i18n-placeholder="partners.form.emailPh" required type="email" dir="ltr" />
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errEmail">请输入有效的邮箱地址。</span></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-phone">
+                            <span data-i18n="partners.form.wa">WhatsApp / 手机号码</span> <span class="text-red-500">*</span>
+                        </label>
+                        <div class="flex" dir="ltr">
+                            <div class="custom-select-wrapper w-32 overflow-visible shrink-0" id="partner-dial-wrapper">
+                                <button type="button" id="partner-dial-btn" aria-haspopup="listbox" aria-expanded="false"
+                                    class="w-full bg-white/95 border border-neutral-300 rounded-l-xl px-2.5 py-3 text-left text-xs text-neutral-900 focus:outline-none flex justify-between items-center whitespace-nowrap shadow-sm cursor-pointer">
+                                    <span class="selected-country-span">🇦🇪 +971</span>
+                                    <i class="fa-solid fa-chevron-down text-[8px] text-neutral-500 ml-1"></i>
+                                </button>
+                                <div class="custom-select-dropdown p-2 bg-white border border-neutral-300 shadow-xl" id="partner-dial-dropdown">
+                                    <input type="text" id="partner-dial-search" data-i18n-placeholder="partners.form.dialSearchPh"
+                                        class="w-full p-2 mb-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-neutral-900 focus:outline-none"
+                                        placeholder="搜索国家或区号..." autocomplete="off" />
+                                    <div class="partner-dial-list max-h-40 overflow-y-auto" id="partner-dial-list"></div>
+                                </div>
+                            </div>
+                            <input type="hidden" name="dialCode" id="f-dial" class="dial-code-hidden-value" value="+971" />
+                            <input id="f-phone" name="phone" autocomplete="tel-national"
+                                class="w-full bg-white/95 border-y border-r border-neutral-300 rounded-r-xl px-3 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                                placeholder="50 123 4567" data-i18n-placeholder="partners.form.waPh" required type="tel" dir="ltr" />
+                        </div>
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errPhone">请输入有效的 WhatsApp 号码。</span></span>
+                    </div>
                 </div>
-              </div>
-          </div>
+
+                <!-- Row 2: Company Name, Job Title / Designation, Website or LinkedIn URL -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div id="company-field" class="field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-company">
+                            <span data-i18n="partners.form.company">公司名称</span> <span id="company-req-star" class="req text-red-500">*</span>
+                        </label>
+                        <input id="f-company" name="company" autocomplete="organization"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="公司或机构名称" data-i18n-placeholder="partners.form.companyPh" maxlength="120" type="text" />
+                        <span class="text-[10px] text-neutral-500 font-light mt-1 block"><span data-i18n="partners.form.companyHint">如以个人身份申请则无需填写。</span></span>
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-0.5 block"><span data-i18n="partners.form.errCompany">请输入公司名称。</span></span>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-job">
+                            <span data-i18n="partners.form.jobTitle">职位头衔</span>
+                        </label>
+                        <input id="f-job" name="job_title"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="董事总经理 / 合伙人" data-i18n-placeholder="partners.form.jobTitlePh" maxlength="80" type="text" />
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-web">
+                            <span data-i18n="partners.form.website">网站或领英链接</span>
+                        </label>
+                        <input id="f-web" name="website"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="https://linkedin.com/in/yourprofile" maxlength="120" type="text" dir="ltr" />
+                    </div>
+                </div>
+
+                <!-- Row 3: Country, City, Preferred Language -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-country">
+                            <span data-i18n="partners.form.country">国家</span> <span class="text-red-500">*</span>
+                        </label>
+                        <input id="f-country" name="country" autocomplete="country-name"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="阿联酋 / 中国" data-i18n-placeholder="partners.form.countryPh" maxlength="60" required type="text" />
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errCountry">请输入国家。</span></span>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-city">
+                            <span data-i18n="partners.form.city">所在城市</span>
+                        </label>
+                        <input id="f-city" name="city"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="迪拜 / 上海" data-i18n-placeholder="partners.form.cityPh" maxlength="60" type="text" />
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-preflang">
+                            <span data-i18n="partners.form.prefLang">首选沟通语言</span>
+                        </label>
+                        <select id="f-preflang" name="preferredLanguage" class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="english" data-i18n="partners.form.langEnglish">英语 (English)</option>
+                            <option value="arabic" data-i18n="partners.form.langArabic">阿拉伯语 (Arabic)</option>
+                            <option value="farsi" data-i18n="partners.form.langFarsi">波斯语 (Farsi)</option>
+                            <option value="russian" data-i18n="partners.form.langRussian">俄语 (Russian)</option>
+                            <option value="french" data-i18n="partners.form.langFrench">法语 (French)</option>
+                            <option value="hindi" data-i18n="partners.form.langHindi">印地语 / 乌尔都语</option>
+                            <option value="spanish" data-i18n="partners.form.langSpanish">西班牙语 (Spanish)</option>
+                            <option value="chinese" selected data-i18n="partners.form.langChinese">中文 (Mandarin)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 4: Programmes of Interest, Estimated Annual Referrals, How Did You Hear About Us -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-programmes">
+                            <span data-i18n="partners.form.programmes">意向合作项目</span>
+                        </label>
+                        <select id="f-programmes" name="programmes"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="all" selected data-i18n="partners.form.programmesOptAll">所有项目（投资入籍与居留）</option>
+                            <option value="cbi" data-i18n="partners.form.programmesOptCbi">投资入籍项目（加勒比与瓦努阿图）</option>
+                            <option value="rbi" data-i18n="partners.form.programmesOptRbi">居留与黄金签证（阿联酋、希腊、葡萄牙）</option>
+                            <option value="realestate" data-i18n="partners.form.programmesOptRealEstate">迪拜房产投资</option>
+                            <option value="education" data-i18n="partners.form.programmesOptEducation">全球教育咨询</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-referrals">
+                            <span data-i18n="partners.form.referrals">预计年推荐客户量</span>
+                        </label>
+                        <select id="f-referrals" name="referrals_per_year"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="1-5" data-i18n="partners.form.referralsOpt1">每年 1 – 5 位客户</option>
+                            <option value="5-15" selected data-i18n="partners.form.referralsOpt2">每年 5 – 15 位客户</option>
+                            <option value="15-30" data-i18n="partners.form.referralsOpt3">每年 15 – 30 位客户</option>
+                            <option value="30+" data-i18n="partners.form.referralsOpt4">每年 30 位以上客户</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-heard">
+                            <span data-i18n="partners.form.heardFrom">您从何处获悉我们？</span>
+                        </label>
+                        <select id="f-heard" name="heard_from"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="search" data-i18n="partners.form.heardOptSearch">谷歌 / 网络搜索</option>
+                            <option value="social" selected data-i18n="partners.form.heardOptSocial">领英 / 社交媒体</option>
+                            <option value="referral" data-i18n="partners.form.heardOptReferral">同行推荐 / 合作伙伴</option>
+                            <option value="event" data-i18n="partners.form.heardOptEvent">线上研讨会 / 行业会议</option>
+                            <option value="other" data-i18n="partners.form.heardOptOther">其他</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 5: Partner Category Selection ("I Am Applying As") -->
+                <div id="f-type-wrap" class="field space-y-2">
+                    <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold">
+                        <span data-i18n="partners.form.type">申请身份</span> <span class="text-red-500">*</span>
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Option 1: Agency / Consultancy -->
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="partner_type" value="agency" class="sr-only partner-type-radio" />
+                            <div class="partner-type-box bg-white/95 border border-neutral-300 hover:border-[#786142] rounded-xl p-4 flex items-center gap-3.5 transition-all duration-300 shadow-sm">
+                                <div class="partner-type-icon w-10 h-10 rounded-lg bg-luxury-gold/15 border border-luxury-gold/30 text-[#786142] flex items-center justify-center text-sm shrink-0 transition-colors">
+                                    <i class="fa-solid fa-building"></i>
+                                </div>
+                                <span class="text-xs font-bold text-neutral-900" data-i18n="partners.form.types.agency">中介 / 咨询机构</span>
+                            </div>
+                        </label>
+
+                        <!-- Option 2: Company / Firm -->
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="partner_type" value="firm" class="sr-only partner-type-radio" />
+                            <div class="partner-type-box bg-white/95 border border-neutral-300 hover:border-[#786142] rounded-xl p-4 flex items-center gap-3.5 transition-all duration-300 shadow-sm">
+                                <div class="partner-type-icon w-10 h-10 rounded-lg bg-luxury-gold/15 border border-luxury-gold/30 text-[#786142] flex items-center justify-center text-sm shrink-0 transition-colors">
+                                    <i class="fa-solid fa-briefcase"></i>
+                                </div>
+                                <span class="text-xs font-bold text-neutral-900" data-i18n="partners.form.types.firm">企业</span>
+                            </div>
+                        </label>
+
+                        <!-- Option 3: Individual With A Network -->
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="partner_type" value="individual" class="sr-only partner-type-radio" />
+                            <div class="partner-type-box bg-white/95 border border-neutral-300 hover:border-[#786142] rounded-xl p-4 flex items-center gap-3.5 transition-all duration-300 shadow-sm">
+                                <div class="partner-type-icon w-10 h-10 rounded-lg bg-luxury-gold/15 border border-luxury-gold/30 text-[#786142] flex items-center justify-center text-sm shrink-0 transition-colors">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <span class="text-xs font-bold text-neutral-900" data-i18n="partners.form.types.individual">拥有人脉的个人</span>
+                            </div>
+                        </label>
+                    </div>
+                    <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errType">请选择一项合作类别。</span></span>
+                </div>
+
+                <!-- Row 6: Confidential Notes / Network Summary -->
+                <div>
+                    <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-msg">
+                        <span data-i18n="partners.form.message">简要介绍您的人脉或业务</span>
+                        <span class="font-normal text-neutral-500 normal-case ml-1">(<span data-i18n="partners.common.optional">选填</span>)</span>
+                    </label>
+                    <textarea id="f-msg" name="message" maxlength="1000" rows="3"
+                        class="w-full bg-white/95 border border-neutral-300 rounded-xl p-4 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                        placeholder="请简述您的客户群体、重点业务国家或任何疑问..." data-i18n-placeholder="partners.form.messagePh"></textarea>
+                </div>
+
+                <!-- Honeypot Field -->
+                <div class="hidden" aria-hidden="true">
+                    <label>Company Website<input name="hp_url" tabindex="-1" autocomplete="off" /></label>
+                </div>
+
+                <!-- Row 7: Consent Checkbox -->
+                <div id="consent-field" class="field space-y-2 pt-2 border-t border-neutral-300/60">
+                    <label class="flex items-start space-x-3 rtl:space-x-reverse cursor-pointer">
+                        <input id="f-consent" name="consent" value="yes" required type="checkbox"
+                            class="mt-0.5 rounded border-neutral-300 text-[#786142] focus:ring-[#786142]" />
+                        <span class="text-xs text-neutral-600 font-light leading-relaxed"
+                            ><span data-i18n="partners.form.consentBefore">我同意谢里夫集团根据</span> <a href="/zh/privacypolicy/" class="text-[#786142] underline font-bold" data-i18n="partners.form.privacyLinkText">隐私政策</a>. <span class="text-red-500">*</span></span>
+                        </span>
+                    </label>
+                    <span class="field-error hidden text-[10px] text-red-600 font-medium block"><span data-i18n="partners.form.errConsent">请确认同意我们与您联系。</span></span>
+                </div>
+
+                <!-- Row 8: Submit Button -->
+                <div class="pt-2 text-center">
+                    <button type="submit"
+                        class="px-12 py-4 bg-[#786142] text-white text-xs uppercase tracking-widest font-bold hover:bg-neutral-900 transition duration-300 rounded-xl shadow-lg cursor-pointer"
+                        ><span data-i18n="partners.form.submit">提交申请</span> <span class="rtl-flip inline-block" aria-hidden="true">→</span></button>
+                </div>
+
+                <!-- Confidentiality Footer Note -->
+                <p class="text-center text-xs text-neutral-500 font-light flex items-center justify-center gap-2 pt-1">
+                    <i class="fa-solid fa-shield-halved text-[#786142]"></i>
+                    <span data-i18n="partners.form.footerNote">合作条款将在审核通过后通过正式书面协议提供。您的信息仅用于审核本申请及与您联系。</span>
+                </p>
+
+                <!-- Success Message Banner -->
+                <div id="partner-form-success"
+                    class="hidden text-xs text-green-700 font-bold text-center mt-3 bg-green-50 p-4 rounded-xl border border-green-200 shadow-sm"
+                    data-i18n="partners.form.successMsg">
+                    感谢您的申请！我们已成功收到您的合作申请，迪拜合作部门将在 24 个工作小时内与您联系。
+                </div>
+            </form>
         </div>
-      </div>
     </section>
 
-    <!-- =========================================================================
-         SECTION 3: PARTNERSHIP APPLICATION FORM (STANDALONE DEDICATED SECTION)
-         ========================================================================= -->
-    <section class="section section--apply-standalone scroll-mt-24 relative overflow-hidden" id="apply">
-      <div class="apply-map-bg" aria-hidden="true"></div>
-      <div class="apply-map-overlay" aria-hidden="true"></div>
-      <div class="container relative z-10">
-        <div class="sec-head" style="text-align:center;max-width:760px;margin:0 auto 40px;position:relative;z-index:10;">
-          <span class="eyebrow caps" style="justify-content:center;color:#786142;letter-spacing:0.25em;font-size:11.5px;font-weight:700;"><i class="fa-solid fa-file-signature" style="margin-inline-end:6px"></i><span>立即申请</span></span>
-          <h2 class="display h-lg font-serif" style="margin:14px 0 0;color:#171717;font-weight:700;">合作申请</h2>
-          <div style="width:64px;height:2px;background:#786142;margin:16px auto;"></div>
-          <p class="lede" style="margin:0 auto;color:#525252;line-height:1.6;font-size:14.5px;max-width:620px;">留下您的信息，我们的团队将与您联系。</p>
-        </div>
-        <div class="apply-form--standalone">
-          <form class="form" id="partnerForm" novalidate>
-      <div class="form-alert" role="alert" id="formAlert">请修改标出的字段。</div>
-      
-      <!-- Row 1: Full Name, Email, WhatsApp / Phone -->
-      <div class="form-grid-3">
-        <div class="field">
-          <label class="field-label-caps" for="f-name">姓名<span class="req">*</span></label>
-          <input class="input" id="f-name" name="fullName" autocomplete="name" placeholder="例如：张伟" maxlength="80">
-          <span class="err">请输入姓名。</span>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-email">电子邮箱<span class="req">*</span></label>
-          <input class="input" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@domain.com" dir="ltr">
-          <span class="err">请输入有效的邮箱地址。</span>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-phone">WhatsApp 号码<span class="req">*</span></label>
-          <div class="phone" dir="ltr">
-            <div class="custom-select-wrapper" id="partner-dial-wrapper">
-              <button class="custom-select-btn" type="button" aria-haspopup="listbox" aria-expanded="false" id="partner-dial-btn">
-                <span class="selected-country-span">🇦🇪 +971</span>
-                <i class="fa-solid fa-chevron-down" style="font-size:9px;margin-left:6px;opacity:0.6;"></i>
-              </button>
-              <div class="custom-select-dropdown" id="partner-dial-dropdown">
-                <input type="text" placeholder="搜索国家名称或区号..." id="partner-dial-search" autocomplete="off">
-                <div class="country-list-container" id="partner-dial-list"></div>
-              </div>
-            </div>
-            <input type="hidden" name="dialCode" id="f-dial" value="+971">
-            <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="50 123 4567" dir="ltr">
-          </div>
-          <span class="err">请输入有效的 WhatsApp 号码。</span>
-        </div>
-      </div>
-
-      <!-- Row 2: Company / Firm, Job Title, Website or LinkedIn -->
-      <div class="form-grid-3">
-        <div class="field" id="company-field">
-          <label class="field-label-caps" for="f-company">公司名称<span class="req">*</span></label>
-          <input class="input" id="f-company" name="company" autocomplete="organization" placeholder="例如：商务咨询有限公司" maxlength="120">
-          <span class="hint" style="font-size:11px;color:#737373;margin-top:3px;display:block;">个人无需填写。</span>
-          <span class="err">请输入公司名称。</span>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-job">职位头衔</label>
-          <input class="input" id="f-job" name="job_title" placeholder="例如：管理合伙人、业务总监" maxlength="80">
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-web">网站或领英链接</label>
-          <input class="input" id="f-web" name="website" placeholder="网站或领英个人主页链接" maxlength="120" dir="ltr">
-        </div>
-      </div>
-
-      <!-- Row 3: Country, City & Preferred Language -->
-      <div class="form-grid-3">
-        <div class="field">
-          <label class="field-label-caps" for="f-country">国家<span class="req">*</span></label>
-          <input class="input" id="f-country" name="country" autocomplete="country-name" placeholder="例如：中国、阿联酋、新加坡" maxlength="60">
-          <span class="err">请输入国家。</span>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-city">所在城市</label>
-          <input class="input" id="f-city" name="city" placeholder="例如：迪拜、上海、北京" maxlength="60">
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-preflang">首选沟通语言</label>
-          <select class="select" id="f-preflang" name="preferredLanguage">
-<option data-i18n="contact.selectLanguage" value="">请选择语言</option>
-<option value="english">English</option>
-<option value="chinese" selected="">中文 (Chinese)</option>
-<option value="arabic">العربية (Arabic)</option>
-<option value="farsi">فارسی (Persian)</option>
-<option value="russian">Русский (Russian)</option>
-<option value="french">Français (French)</option>
-<option value="hindi">हिन्दी (Hindi)</option>
-<option value="urdu">اردو (Urdu)</option>
-<option value="spanish">Español (Spanish)</option>
-</select>
-        </div>
-      </div>
-
-      <!-- Row 4: Programmes of Interest, Est. Annual Referrals, Heard From -->
-      <div class="form-grid-3">
-        <div class="field">
-          <label class="field-label-caps" for="f-programmes">意向合作项目</label>
-          <select class="select" id="f-programmes" name="programmes">
-            <option value="all">所有项目（投资入籍与居留）</option>
-            <option value="cbi">投资入籍项目（加勒比与瓦努阿图）</option>
-            <option value="rbi">居留与黄金签证（阿联酋、希腊、葡萄牙）</option>
-            <option value="realestate">迪拜房产投资</option>
-            <option value="education">全球教育咨询</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-referrals">预计年推荐客户量</label>
-          <select class="select" id="f-referrals" name="referrals_per_year">
-            <option value="1-5">每年 1 – 5 位客户</option>
-            <option value="5-15" selected>每年 5 – 15 位客户</option>
-            <option value="15-30">每年 15 – 30 位客户</option>
-            <option value="30+">每年 30 位以上客户</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-heard">您从何处获悉我们？</label>
-          <select class="select" id="f-heard" name="heard_from">
-            <option value="search">谷歌 / 网络搜索</option>
-            <option value="social" selected>领英 / 社交媒体</option>
-            <option value="referral">同行推荐 / 合作伙伴</option>
-            <option value="event">线上研讨会 / 行业会议</option>
-            <option value="other">其他</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Row 5: Partner Category / Type Selection -->
-      <fieldset class="field" id="f-type-wrap" style="margin:6px 0 22px;">
-        <legend class="field-label-caps">申请身份<span class="req">*</span></legend>
-        <div class="type-grid"><label class="type-card"><input type="radio" name="partner_type" value="agency"><span class="tc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg></span><span class="tc-l">中介 / 咨询机构</span></label><label class="type-card"><input type="radio" name="partner_type" value="firm"><span class="tc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><span class="tc-l">企业</span></label><label class="type-card"><input type="radio" name="partner_type" value="individual"><span class="tc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="tc-l">拥有人脉的个人</span></label></div>
-        <span class="err">请选择一项。</span>
-      </fieldset>
-
-      <!-- Row 6: Confidential Notes -->
-      <div class="field" style="margin-bottom:22px;">
-        <label class="field-label-caps" for="f-msg">简要介绍您的人脉或业务 <span class="opt" style="font-weight:normal;color:#737373;text-transform:none;">(选填)</span></label>
-        <textarea class="textarea" id="f-msg" name="message" maxlength="1000" rows="3" placeholder="请详细说明具体合作意向、预计客户规模或咨询问题..."></textarea>
-      </div>
-
-      <!-- Row 7: Consent Checkbox -->
-      <div class="field" id="consent-field" style="border-top:1px solid rgba(0,0,0,0.08);padding-top:16px;margin-bottom:20px;">
-        <label class="check" style="cursor:pointer;display:flex;align-items:flex-start;gap:10px;">
-          <input type="checkbox" id="f-consent" name="consent" value="yes" style="margin-top:3px;">
-          <span style="font-size:12.5px;color:#525252;line-height:1.6;">我同意谢里夫集团就本申请与我联系。<span class="req">*</span></span>
-        </label>
-        <span class="err">请确认同意我们与您联系。</span>
-      </div>
-
-      <div class="hp" aria-hidden="true"><label>Company Website<input name="hp_url" tabindex="-1" autocomplete="off"></label></div>
-
-      <!-- Row 8: Centered CTA Button -->
-      <div style="text-align:center;padding-top:6px;">
-        <button class="btn-program-submit" type="submit">提交申请 →</button>
-      </div>
-      <p class="consent-note" style="text-align:center;margin-top:16px;font-size:12px;color:#737373;display:flex;align-items:center;justify-content:center;gap:6px;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>合作条款在审核后以书面协议形式提供。 您的信息仅用于审核申请并与您联系。</span>
-      </p>
-    </form>
-        </div>
-      </div>
-    </section>
+    <!-- SCRIPTS: HERO SLIDESHOW, ACCORDION, TIMELINE SCROLL ANIMATION, DIAL CODES & FORM VALIDATION -->
+    
+</body>
+</html>
   </main>
-  <footer class="site-footer" id="siteFooter"></footer>
+  {{FOOTER}}
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/js/partners-i18n.js?v=20261029d"></script>
-  <script src="/assets/js/navbar.js?v=20261117"></script>
-  <script src="/assets/js/partners-app.js?v=20261130"></script>
+  <script src="/assets/js/partners-i18n.js?v=20261202_partner"></script>
+  <script defer src="/assets/js/language-switcher.js?v=20261202_partner"></script>
+  <script defer src="/assets/js/navbar.js?v=20261117_fix2"></script>
+  <script defer src="/assets/js/forms.js?v=20261202_partner"></script>
+  <script defer src="/assets/js/partners-app.js?v=20261202_partner"></script>
   <script defer src="/assets/js/whatsapp-widget.js"></script>
 </body>
 </html>

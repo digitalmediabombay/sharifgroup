@@ -311,6 +311,7 @@ function initCountryPickers() {
   const currentLang = (document.documentElement.lang || 'en').toLowerCase();
 
   document.querySelectorAll('.country-list-container').forEach(container => {
+    if (container.closest('#partnerForm')) return;
     // Re-populate if empty or if previously populated with un-aliased list
     if (container.children.length > 0 && container.getAttribute('data-multilingual') === 'true') return;
     container.innerHTML = '';
@@ -427,6 +428,7 @@ window.initCountryPickers = initCountryPickers;
 document.addEventListener('click', (e) => {
   if (!e.target.closest('.custom-select-wrapper') && !e.target.closest('.custom-select-dropdown')) {
     document.querySelectorAll('.custom-select-dropdown').forEach(d => {
+      if (d.closest('#partnerForm')) return;
       d.classList.remove('active');
       d.style.setProperty('display', 'none', 'important');
     });

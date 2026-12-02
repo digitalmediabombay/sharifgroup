@@ -29,6 +29,11 @@ module.exports = {
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
         serif: ['Playfair Display', 'serif']
+      },
+      opacity: {
+        '6': '0.06',
+        '92': '0.92',
+        '98': '0.98'
       }
     }
   },

@@ -670,22 +670,32 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = M.dir;
     document.body.className = 'lang-' + lang;
-    $('.skip').textContent = t('common.skip');
+    const skipEl = $('.skip');
+    if (skipEl) skipEl.textContent = t('common.skip');
 
-    // Mount Universal Navbar if available
-    if (typeof window.mountUniversalNavbar === 'function') {
-      window.mountUniversalNavbar('#siteHeader');
-      const legacyDrawer = $('#drawer');
-      if (legacyDrawer) legacyDrawer.style.display = 'none';
-    } else {
-      $('#siteHeader').innerHTML = headerHTML(false);
-      $('#drawer').innerHTML = navItems().map(i => `<a href="${i.h}">${esc(i.l)}</a>${i.about ? `<a class="drawer-sub is-active" href="${SITE + p}partners/">${esc(N.becomePartner)}</a>` : ''}`).join('') +
-        `<div class="drawer-ctas"><a href="${SITE + p}eligibilitychecker/">${esc(N.eligibilityChecker)}</a><a class="solid" href="${SITE + p}contact/">${esc(N.bookConsultation)}</a></div>`;
+    // Mount Universal Navigation only if legacy static container is present without SSR {{NAVBAR}}
+    const siteHeaderEl = $('#siteHeader');
+    if (siteHeaderEl && !document.getElementById('main-header')) {
+      if (typeof window.mountUniversalNavbar === 'function') {
+        window.mountUniversalNavbar('#siteHeader');
+        const legacyDrawer = $('#drawer');
+        if (legacyDrawer) legacyDrawer.style.display = 'none';
+      } else {
+        siteHeaderEl.innerHTML = headerHTML(false);
+        const drawerEl = $('#drawer');
+        if (drawerEl) {
+          drawerEl.innerHTML = navItems().map(i => `<a href="${i.h}">${esc(i.l)}</a>${i.about ? `<a class="drawer-sub is-active" href="${SITE + p}partners/">${esc(N.becomePartner)}</a>` : ''}`).join('') +
+            `<div class="drawer-ctas"><a href="${SITE + p}eligibilitychecker/">${esc(N.eligibilityChecker)}</a><a class="solid" href="${SITE + p}contact/">${esc(N.bookConsultation)}</a></div>`;
+        }
+      }
     }
 
-    // Mount Luxury 5-Column Video Canvas Footer
-    $('#siteFooter').innerHTML = footerHTML();
-    initFooterCanvas();
+    // Mount fallback footer only if SSR {{FOOTER}} is absent
+    const siteFooterEl = $('#siteFooter');
+    if (siteFooterEl && !document.querySelector('footer:not(#siteFooter)')) {
+      siteFooterEl.innerHTML = footerHTML();
+      initFooterCanvas();
+    }
 
     $('meta[name="description"]')?.setAttribute('content', M.description);
 
@@ -824,15 +834,30 @@
       clearInterval(heroSlideshowTimer);
       heroSlideshowTimer = null;
     }
-    const slides = document.querySelectorAll('.hero-slide');
-    if (!slides.length) return;
+    const slides = document.querySelectorAll('.contact-hero-slide');
+    if (slides.length > 1) {
+      let currentSlide = 0;
+      heroSlideshowTimer = setInterval(() => {
+        if (!slides[currentSlide]) return;
+        slides[currentSlide].style.opacity = '0';
+        currentSlide = (currentSlide + 1) % slides.length;
+        const nextSlide = slides[currentSlide];
+        if (!nextSlide) return;
+        if (nextSlide.dataset.bg && !nextSlide.style.backgroundImage) {
+          nextSlide.style.backgroundImage = nextSlide.dataset.bg;
+        }
+        nextSlide.style.opacity = '1';
+      }, 5000);
+      return;
+    }
+    const legacySlides = document.querySelectorAll('.hero-slide');
+    if (!legacySlides.length) return;
     let current = 0;
     heroSlideshowTimer = setInterval(() => {
-      if (!slides[current]) return;
-      slides[current].classList.remove('is-active');
-      current = (current + 1) % slides.length;
-      if (!slides[current]) return;
-      slides[current].classList.add('is-active');
+      if (!legacySlides[current]) return;
+      legacySlides[current].classList.remove('is-active');
+      current = (current + 1) % legacySlides.length;
+      if (legacySlides[current]) legacySlides[current].classList.add('is-active');
     }, 4500);
   }
 
@@ -884,545 +909,605 @@
   function overviewSectionHTML() {
     const O = L().partners.overview || I18N.en.partners.overview;
     const bgUrl = getPartnerImgUrl('dubai-office-2.webp');
+    const c = O.cards || I18N.en.partners.overview.cards;
 
     return `
-    <!-- =========================================================================
-         SECTION: PARTNERSHIP OVERVIEW (HERO CARD WITH BACKGROUND IMAGE & 2x2 GRID)
-         ========================================================================= -->
-    <section class="sec-overview-wrapper" id="overview">
-      <div class="container">
-        <div class="overview-hero-card neon-card-hover group cursor-pointer">
-          <div class="overview-card-bg" style="background-image: url('${bgUrl}');" aria-hidden="true"></div>
-          <div class="overview-card-overlay" aria-hidden="true"></div>
-          <div class="overview-card-content">
-            <!-- Left Column: Branding, Title, Subtitle, CTA -->
-            <div class="overview-col-left">
-              <div class="overview-badge">
-                <span class="overview-badge-icon icon-hover-box" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
-                  </svg>
-                </span>
-                <span class="overview-badge-text">${esc(O.badge)}</span>
-              </div>
-
-              <h2 class="overview-title">
-                ${esc(O.title)}
-                <span class="overview-title-highlight">${esc(O.titleHighlight)}</span>
-              </h2>
-
-              <div class="overview-gold-line" aria-hidden="true"></div>
-
-              <p class="overview-desc">${esc(O.desc)}</p>
-
-              <div class="overview-action">
-                <button type="button" class="overview-cta-btn" data-scroll="apply">
-                  <span>${esc(O.cta)}</span>
-                  <svg class="overview-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </button>
-              </div>
+    <!-- ======================================================================= -->
+    <!-- SECTION 2: OVERVIEW CARD                                                -->
+    <!-- ======================================================================= -->
+    <section class="py-20 px-4 sm:px-6 bg-white border-b border-neutral-200/60" id="overview">
+        <div class="max-w-7xl mx-auto">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-neutral-900 border border-neutral-800 neon-card-hover group">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105 opacity-45"
+                    style="background-image: url('${bgUrl}');">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-[#070e1a]/95 via-[#070e1a]/80 to-[#070e1a]/65"></div>
+                <div class="relative z-10 p-8 sm:p-12 md:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 text-white space-y-6">
+                        <div class="inline-flex items-center space-x-2 rtl:space-x-reverse px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] tracking-[0.2em] font-bold uppercase text-white shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-white/15 border border-white/25 text-white flex items-center justify-center icon-hover-box">
+                                <i class="fa-solid fa-handshake text-[9px]"></i>
+                            </span>
+                            <span data-i18n="partners.overview.badge">${esc(O.badge || 'PARTNERSHIP OVERVIEW')}</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl xl:text-5xl font-bold text-white leading-tight">
+                            <span data-i18n="partners.overview.title">${esc(O.title || 'Partnership Overview:')}</span> <br />
+                            <span class="italic text-[#C5A880] font-serif font-normal" data-i18n="partners.overview.titleHighlight">${esc(O.titleHighlight || 'Sharif Group')}</span>
+                        </h2>
+                        <p class="text-sm sm:text-base text-neutral-300 font-light leading-relaxed" data-i18n="partners.overview.desc">
+                            ${esc(O.desc || '')}
+                        </p>
+                        <div class="pt-2">
+                            <button type="button" data-scroll="apply"
+                                class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#786142] text-white text-xs font-bold uppercase tracking-widest hover:bg-luxury-gold transition duration-300 shadow-xl cursor-pointer">
+                                <span data-i18n="partners.overview.cta">${esc(O.cta || 'Apply As Partner')}</span>
+                                <i class="fa-solid fa-arrow-right rtl-flip text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                        <div class="about-feature-box rounded-2xl p-6 text-white backdrop-blur-md">
+                            <div class="inline-flex items-center space-x-2 rtl:space-x-reverse px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold uppercase tracking-[0.2em] text-white mb-4">
+                                <span class="feature-icon-pill w-5 h-5 rounded-full bg-white/15 border border-white/25 text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-globe text-[9px]"></i>
+                                </span>
+                                <span data-i18n="partners.overview.cards.network.title">${esc(c.network?.title || 'Global Network')}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed" data-i18n="partners.overview.cards.network.desc">
+                                ${esc(c.network?.desc || '')}
+                            </p>
+                        </div>
+                        <div class="about-feature-box rounded-2xl p-6 text-white backdrop-blur-md">
+                            <div class="inline-flex items-center space-x-2 rtl:space-x-reverse px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold uppercase tracking-[0.2em] text-white mb-4">
+                                <span class="feature-icon-pill w-5 h-5 rounded-full bg-white/15 border border-white/25 text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-shield-halved text-[9px]"></i>
+                                </span>
+                                <span data-i18n="partners.overview.cards.secure.title">${esc(c.secure?.title || 'Secure Programs')}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed" data-i18n="partners.overview.cards.secure.desc">
+                                ${esc(c.secure?.desc || '')}
+                            </p>
+                        </div>
+                        <div class="about-feature-box rounded-2xl p-6 text-white backdrop-blur-md">
+                            <div class="inline-flex items-center space-x-2 rtl:space-x-reverse px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold uppercase tracking-[0.2em] text-white mb-4">
+                                <span class="feature-icon-pill w-5 h-5 rounded-full bg-white/15 border border-white/25 text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-headset text-[9px]"></i>
+                                </span>
+                                <span data-i18n="partners.overview.cards.support.title">${esc(c.support?.title || 'Expert Support')}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed" data-i18n="partners.overview.cards.support.desc">
+                                ${esc(c.support?.desc || '')}
+                            </p>
+                        </div>
+                        <div class="about-feature-box rounded-2xl p-6 text-white backdrop-blur-md">
+                            <div class="inline-flex items-center space-x-2 rtl:space-x-reverse px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold uppercase tracking-[0.2em] text-white mb-4">
+                                <span class="feature-icon-pill w-5 h-5 rounded-full bg-white/15 border border-white/25 text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-chart-line text-[9px]"></i>
+                                </span>
+                                <span data-i18n="partners.overview.cards.commissions.title">${esc(c.commissions?.title || 'High Commissions')}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed" data-i18n="partners.overview.cards.commissions.desc">
+                                ${esc(c.commissions?.desc || '')}
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </div>
-
-            <!-- Right Column: 2x2 Glass Cards Grid -->
-            <div class="overview-col-right">
-              <div class="overview-cards-grid">
-                <!-- Card 1: Global Network -->
-                <div class="overview-feature-card about-feature-box">
-                  <div class="overview-feature-header">
-                    <div class="overview-feature-icon feature-icon-pill">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m11 17 2 2a1 1 0 0 0 1.4 0l4.3-4.3a1 1 0 0 0 0-1.4l-2.6-2.6a1 1 0 0 0-1.4 0L13 12"/>
-                        <path d="m13 12-4.3-4.3a1 1 0 0 0-1.4 0L4.7 10.3a1 1 0 0 0 0 1.4l2.6 2.6a1 1 0 0 0 1.4 0L11 12"/>
-                        <path d="M18 11V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v2"/>
-                        <path d="m2 14 4-2"/>
-                        <path d="m20 10 2 2"/>
-                      </svg>
-                    </div>
-                    <h3 class="overview-feature-title">${esc(O.cards.network.title)}</h3>
-                  </div>
-                  <p class="overview-feature-desc">${esc(O.cards.network.desc)}</p>
-                </div>
-
-                <!-- Card 2: Secure Programs -->
-                <div class="overview-feature-card about-feature-box">
-                  <div class="overview-feature-header">
-                    <div class="overview-feature-icon feature-icon-pill">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                        <polyline points="14 2 14 8 20 8"/>
-                        <circle cx="12" cy="15" r="2.5"/>
-                        <path d="M10.5 17.5 9 21l3-1 3 1-1.5-3.5"/>
-                      </svg>
-                    </div>
-                    <h3 class="overview-feature-title">${esc(O.cards.secure.title)}</h3>
-                  </div>
-                  <p class="overview-feature-desc">${esc(O.cards.secure.desc)}</p>
-                </div>
-
-                <!-- Card 3: Expert Support -->
-                <div class="overview-feature-card about-feature-box">
-                  <div class="overview-feature-header">
-                    <div class="overview-feature-icon feature-icon-pill">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="7" width="20" height="14" rx="2"/>
-                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-                      </svg>
-                    </div>
-                    <h3 class="overview-feature-title">${esc(O.cards.support.title)}</h3>
-                  </div>
-                  <p class="overview-feature-desc">${esc(O.cards.support.desc)}</p>
-                </div>
-
-                <!-- Card 4: High Commissions -->
-                <div class="overview-feature-card about-feature-box">
-                  <div class="overview-feature-header">
-                    <div class="overview-feature-icon feature-icon-pill">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/>
-                        <line x1="2" y1="12" x2="22" y2="12"/>
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                      </svg>
-                    </div>
-                    <h3 class="overview-feature-title">${esc(O.cards.commissions.title)}</h3>
-                  </div>
-                  <p class="overview-feature-desc">${esc(O.cards.commissions.desc)}</p>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
     </section>`;
   }
 
   function viewPartners() {
     document.title = L().meta.title;
-    const P = k => t(k);
-    const curLabels = CARD_LABELS[lang] || CARD_LABELS.en;
+    const H = L().partners.hero || I18N.en.partners.hero;
+    const W = L().partners.who || I18N.en.partners.who;
+    const ST = L().partners.steps || I18N.en.partners.steps;
+    const cards = W.cards || I18N.en.partners.who.cards;
+    const s1 = ST.s1 || (ST.items && ST.items[0]) || I18N.en.partners.steps.s1;
+    const s2 = ST.s2 || (ST.items && ST.items[1]) || I18N.en.partners.steps.s2;
+    const s3 = ST.s3 || (ST.items && ST.items[2]) || I18N.en.partners.steps.s3;
+    const hoverHint = W.hoverHint || (CARD_LABELS[lang]?.hover) || 'Hover to Expand';
+
     return `
-    <section class="hero hero--compact">
-      ${heroSlideshowHTML()}
-      <img class="hero-mark mark-white" src="${LOGO}" alt="" aria-hidden="true">
-      <div class="container hero-inner">
-        <span class="eyebrow caps">${I.handshake}${esc(P('hero.eyebrow'))}</span>
-        <h1 class="display h-xl" style="margin-top:14px">${P('hero.title')}</h1>
-        <p class="hero-sub caps">${esc(P('hero.sub'))}</p>
-        <p class="lede">${esc(P('hero.lede'))}</p>
-        <div class="btn-row" style="justify-content:center;margin-top:26px">
-          <button class="btn btn--bronze" type="button" data-scroll="apply">${esc(P('hero.apply'))}${I.down}</button>
+    <!-- ======================================================================= -->
+    <!-- SECTION 1: HERO                                                         -->
+    <!-- ======================================================================= -->
+    <section class="relative min-h-[55vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 bg-neutral-950 border-b border-neutral-800 overflow-hidden pt-36 pb-24">
+        <div id="partner-hero-slideshow" class="absolute inset-0 z-0 bg-[#0B0F19]">
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center opacity-100 transition-opacity duration-[1500ms] ease-in-out"
+                style="opacity: 1; background-image: url('${getPartnerImgUrl('partner-1.webp')}');"></div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-[1500ms] ease-in-out"
+                style="opacity: 0;" data-bg="url('${getPartnerImgUrl('partner-2.webp')}')"></div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-[1500ms] ease-in-out"
+                style="opacity: 0;" data-bg="url('${getPartnerImgUrl('partner-3.webp')}')"></div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-[1500ms] ease-in-out"
+                style="opacity: 0;" data-bg="url('${getPartnerImgUrl('partner-4.webp')}')"></div>
+            <div class="contact-hero-slide absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-[1500ms] ease-in-out"
+                style="opacity: 0;" data-bg="url('${getPartnerImgUrl('partner-5.webp')}')"></div>
         </div>
-      </div>
+        <div class="absolute inset-0 bg-black/45 z-[1]"></div>
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <span class="inline-flex items-center space-x-2 rtl:space-x-reverse px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] tracking-[0.25em] text-white uppercase font-semibold mb-6 shadow-sm">
+                <i class="fa-solid fa-handshake text-xs"></i> <span data-i18n="partners.hero.eyebrow">${esc(H.eyebrow || 'PARTNERSHIP')}</span>
+            </span>
+            <h1 class="font-serif text-white font-normal tracking-tight drop-shadow-xl text-5xl sm:text-7xl md:text-8xl py-1 sm:py-2">
+                <span class="contact-hero-glow font-serif text-5xl sm:text-7xl md:text-8xl cursor-pointer" data-i18n="partners.hero.titleText">${esc(H.titleText || 'Become A Partner')}</span>
+            </h1>
+            <p class="founder-hero-subtitle mt-6 text-white font-serif font-medium text-base sm:text-2xl md:text-3xl max-w-3xl mx-auto leading-snug tracking-wide drop-shadow-xl" data-i18n="partners.hero.sub">
+                ${esc(H.sub || '')}
+            </p>
+            <p class="founder-hero-desc mt-4 text-white/95 font-light text-xs sm:text-base max-w-2xl mx-auto leading-relaxed drop-shadow-lg" data-i18n="partners.hero.lede">
+                ${esc(H.lede || '')}
+            </p>
+            <div class="mt-8">
+                <button type="button" data-scroll="apply" id="partnerApplyBtn"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900/85 border border-luxury-gold/50 text-luxury-gold text-[11px] font-bold uppercase tracking-[0.22em] hover:bg-luxury-gold hover:text-neutral-950 transition-all duration-300 shadow-lg cursor-pointer">
+                    <span data-i18n="partners.hero.apply">${esc(H.apply || 'Apply Now')}</span> <i class="fa-solid fa-arrow-down text-[10px]"></i>
+                </button>
+            </div>
+        </div>
     </section>
 
     ${overviewSectionHTML()}
 
-    <!-- =========================================================================
-         SECTION 1: WHO WE WORK WITH (IMMERSIVE ACCORDION CARDS - MATCHING IMAGE 2)
-         ========================================================================= -->
-    <section class="section section--who scroll-mt-28" id="who">
-      <div class="container">
-        <!-- Centered Heading Intro matching Image 2 style -->
-        <div class="who-sec-head" style="text-align:center;max-width:760px;margin:0 auto 44px;">
-          <span class="text-xs font-bold uppercase tracking-[0.25em] text-luxury-gold flex items-center justify-center gap-2" style="display:inline-flex;align-items:center;gap:8px;color:#C5A880;font-size:11px;font-weight:700;letter-spacing:0.22em;">
-            <i class="fa-solid fa-handshake"></i> <span>SHARIF GROUP PARTNERS</span>
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight" style="font-family:var(--font-serif);font-size:clamp(28px, 4vw, 46px);font-weight:700;color:#ffffff;margin:14px 0 12px;line-height:1.2;">
-            ${esc(P('who.title'))}
-          </h2>
-          <p class="text-xs sm:text-sm text-neutral-400 max-w-xl mx-auto font-light leading-relaxed" style="font-size:14px;color:#a3a3a3;max-width:580px;margin:0 auto;line-height:1.6;">
-            ${esc(P('hero.sub') || '')}
-          </p>
-        </div>
-
-        <!-- Accordion Cards Stack (Itemized List with Glowing Active Card) -->
-        <div class="who-acc-container" id="who-accordion-container">
-          ${P('who.items').map((w, idx) => {
-            const bgImg = WHO_BG_IMAGES[w.k] || WHO_BG_IMAGES.agency;
-            const isAct = false;
-            return `
-            <div class="who-acc-item" data-partner-type="${w.k}" tabindex="0" role="button" aria-expanded="false" aria-label="${esc(w.t)}">
-              <div class="who-acc-bg" style="background-image: url('${bgImg}');"></div>
-              <div class="who-acc-overlay"></div>
-              <div class="who-acc-main">
-                <div class="who-acc-header">
-                  <div class="who-acc-lead">
-                    <div class="who-acc-icon">
-                      ${typeIcon[w.k]}
-                    </div>
-                    <div class="who-acc-meta">
-                      <span class="who-acc-pillar">${esc(curLabels.whoPillars[idx] || (curLabels.category + ' ' + pad2(idx + 1)))}</span>
-                      <h3 class="who-acc-title">${esc(w.t)}</h3>
-                    </div>
-                  </div>
-                  <span class="who-acc-badge">${esc(isAct ? curLabels.active : curLabels.hover)}</span>
-                </div>
-                <div class="who-acc-grid">
-                  <div class="who-acc-body">
-                    <div class="who-acc-content">
-                      <p class="who-acc-desc">${esc(w.d)}</p>
-                      <div class="who-acc-action">
-                        <button type="button" class="who-acc-btn" data-scroll="apply" data-type="${w.k}">
-                          <span>${esc(curLabels.applyFor)}: ${esc(w.t)}</span>
-                          <i class="fa-solid fa-arrow-right ml-1"></i>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>`;
-          }).join('')}
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         SECTION 2: HOW IT WORKS (ROADMAP MAP ANIMATION IDENTICAL TO REFERENCE)
-         ========================================================================= -->
-    <section class="sec-timeline-wrapper relative overflow-hidden scroll-mt-36" id="sec-timeline">
-      <div class="timeline-logo-bg pointer-events-none select-none" aria-hidden="true">
-        <img src="${LOGO}" alt="" class="w-full h-auto">
-      </div>
-
-      <div class="max-w-5xl mx-auto space-y-16 relative z-10 px-6">
-        <div class="text-center space-y-3 relative" style="text-align:center;margin-bottom:36px;">
-          <span class="text-xs font-bold uppercase tracking-[0.25em] text-luxury-gold flex items-center justify-center gap-2" style="display:inline-flex;align-items:center;gap:8px;color:#C5A880;font-size:11px;font-weight:700;letter-spacing:0.25em;">
-            <i class="fa-regular fa-clock"></i> <span>${esc(P('steps.timelineBadge'))}</span>
-          </span>
-          <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-neutral-900 leading-tight" style="font-family:var(--font-serif);font-size:clamp(22px, 2.5vw, 34px);font-weight:700;color:#171717;margin:10px 0 8px;">
-            ${P('steps.timelineTitle')}
-          </h2>
-          <p class="text-xs sm:text-sm text-neutral-600 font-light max-w-xl mx-auto" style="font-size:13px;color:#525252;max-width:540px;margin:0 auto;line-height:1.55;">
-            ${esc(P('steps.timelineDesc'))}
-          </p>
-        </div>
-
-        <div class="relative pt-8 pb-12" id="timeline-track">
-          <!-- Central Track Line -->
-          <div class="timeline-central-line"></div>
-
-          <!-- Animated Central Floating Luxury Badge Node -->
-          <div class="central-passport-node" id="central-passport-node">
-            <div class="central-passport-card">
-              <div class="passport-crest">
-                <i class="fa-solid fa-handshake"></i>
-              </div>
-              <span class="passport-brand">SHARIF</span>
-              <span class="passport-sub">PARTNER</span>
+    <!-- ======================================================================= -->
+    <!-- SECTION 3: WHO WE WORK WITH                                             -->
+    <!-- ======================================================================= -->
+    <section class="py-24 px-6 bg-[#050B14] border-b border-neutral-800" id="who">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="inline-flex items-center space-x-2 rtl:space-x-reverse px-4 py-1.5 rounded-full bg-white/5 border border-white/15 text-[10px] tracking-[0.25em] uppercase text-[#C5A880] font-bold">
+                    <i class="fa-solid fa-users-gear text-xs"></i> <span data-i18n="partners.who.badge">${esc(W.badge || 'SHARIF GROUP PARTNERS')}</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-white leading-tight">
+                    <span data-i18n="partners.who.titleLead">${esc(W.titleLead || 'Who We')}</span> <span class="italic text-[#C5A880] font-serif font-normal" data-i18n="partners.who.titleAccent">${esc(W.titleAccent || 'Work With')}</span>
+                </h2>
+                <div class="w-16 h-[2px] bg-[#C5A880] mx-auto opacity-80"></div>
+                <p class="text-neutral-400 font-light text-sm md:text-base max-w-2xl mx-auto leading-relaxed" data-i18n="partners.who.intro">
+                    ${esc(W.intro || '')}
+                </p>
             </div>
-          </div>
 
-          <div class="space-y-16 sm:space-y-20 relative z-10" style="display:flex;flex-direction:column;gap:56px;">
-            ${(() => {
-              const items = P('steps.items') || [];
-              const s1 = items[0] || {}, s2 = items[1] || {}, s3 = items[2] || {};
-              return `
-              <!-- Step 1 -->
-              <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="1">
-                <div class="col-span-5 text-end pe-2 sm:pe-12 space-y-1 sm:space-y-2 timeline-text-col">
-                  <span class="timeline-step-phase">${esc(s1.phase || 'PHASE 01')} • ${esc(s1.time || 'DAY 1')}</span>
-                  <h4 class="timeline-step-heading">${esc(s1.t)}</h4>
-                  <p class="timeline-step-text hidden xs:block">${esc(s1.d)}</p>
-                </div>
-                <div class="col-span-2 flex justify-center relative">
-                  <div class="step-badge">1</div>
-                </div>
-                <div class="col-span-5 text-start ps-2 sm:ps-12 timeline-note-col">
-                  <p class="timeline-step-note">${esc(s1.note)}</p>
-                </div>
-              </div>
-
-              <!-- Step 2 -->
-              <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="2">
-                <div class="col-span-5 text-end pe-2 sm:pe-12 timeline-note-col">
-                  <p class="timeline-step-note">${esc(s2.note)}</p>
-                </div>
-                <div class="col-span-2 flex justify-center relative">
-                  <div class="step-badge">2</div>
-                </div>
-                <div class="col-span-5 text-start ps-2 sm:ps-12 space-y-1 sm:space-y-2 timeline-text-col">
-                  <span class="timeline-step-phase">${esc(s2.phase || 'PHASE 02')} • ${esc(s2.time || 'DAYS 2-3')}</span>
-                  <h4 class="timeline-step-heading">${esc(s2.t)}</h4>
-                  <p class="timeline-step-text hidden xs:block">${esc(s2.d)}</p>
-                </div>
-              </div>
-
-              <!-- Step 3 -->
-              <div class="timeline-step grid grid-cols-12 gap-2 sm:gap-8 items-center relative" data-step="3">
-                <div class="col-span-5 text-end pe-2 sm:pe-12 space-y-1 sm:space-y-2 timeline-text-col">
-                  <span class="timeline-step-phase">${esc(s3.phase || 'PHASE 03')} • ${esc(s3.time || 'DAY 4')}</span>
-                  <h4 class="timeline-step-heading">${esc(s3.t)}</h4>
-                  <p class="timeline-step-text hidden xs:block">${esc(s3.d)}</p>
-                </div>
-                <div class="col-span-2 flex justify-center relative">
-                  <div class="step-badge">3</div>
-                </div>
-                <div class="col-span-5 text-start ps-2 sm:ps-12 timeline-note-col">
-                  <p class="timeline-step-note">${esc(s3.note)}</p>
-                </div>
-              </div>
-
-              <!-- Final Celebration Milestone (Checkmark ✓) -->
-              <div class="timeline-step grid grid-cols-12 gap-8 items-center relative" data-step="4">
-                <div class="col-span-12 flex flex-col items-center justify-center text-center pt-4 sm:pt-8" style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-                  <div class="step-badge step-badge--final">✓</div>
-                  <div class="mt-4 sm:mt-6 space-y-2" style="margin-top:16px;">
-                    <span class="timeline-congrats-label" id="congrats-label">${esc(P('steps.congrats'))}</span>
-                    <h4 class="timeline-congrats-title">${esc(P('steps.congratsTitle'))}</h4>
-                    <p class="timeline-congrats-desc">${esc(P('steps.congratsDesc'))}</p>
-                    <div style="margin-top:18px;">
-                      <button class="btn btn--bronze btn--sm" type="button" data-scroll="apply" style="display:inline-flex;align-items:center;gap:8px;">
-                        <span>${esc(P('hero.apply'))}</span>
-                        ${I.down}
-                      </button>
+            <div class="space-y-4 max-w-5xl mx-auto" id="partner-services-accordion">
+                ${[
+                  { id: 1, key: 'agency', icon: 'fa-building-columns', bg: WHO_BG_IMAGES.agency, data: cards.agency },
+                  { id: 2, key: 'firm', icon: 'fa-briefcase', bg: WHO_BG_IMAGES.firm, data: cards.firm },
+                  { id: 3, key: 'individual', icon: 'fa-user-tie', bg: WHO_BG_IMAGES.individual, data: cards.individual }
+                ].map(item => `
+                <div class="group relative rounded-2xl border border-white/10 overflow-hidden cursor-pointer transition-all duration-500 bg-neutral-900/40 hover:border-luxury-gold/60 hover:bg-neutral-900/75 shadow-lg partner-accordion-card"
+                    id="partner-scope-${item.id}" data-scope="${item.id}" data-partner-type="${item.key}">
+                    <div class="service-bg-img absolute inset-0 bg-cover bg-center opacity-30 transition-all duration-700"
+                        style="background-image: url('${item.bg}');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#050B14]/98 via-[#050B14]/85 to-[#050B14]/55"></div>
+                    <div class="relative z-10 p-6 sm:p-8 flex flex-col">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center space-x-5 rtl:space-x-reverse">
+                                <div class="service-icon-box w-12 h-12 rounded-xl bg-white/5 border border-white/10 text-neutral-400 flex items-center justify-center text-xl shrink-0 transition-all duration-500">
+                                    <i class="fa-solid ${item.icon} transition-transform duration-500"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-luxury-gold block mb-1"
+                                        data-i18n="partners.who.cards.${item.key}.pillar">${esc(item.data.pillar)}</span>
+                                    <h3 class="font-serif italic font-normal text-xl sm:text-3xl text-white tracking-wide leading-tight"
+                                        data-i18n="partners.who.cards.${item.key}.t">${esc(item.data.t)}</h3>
+                                </div>
+                            </div>
+                            <span class="service-view-badge text-[10px] font-bold uppercase tracking-widest text-neutral-400 border border-white/15 px-3 py-1 rounded-full shrink-0 transition-all duration-300"
+                                data-i18n="partners.who.hoverHint">${esc(hoverHint)}</span>
+                        </div>
+                        <div class="service-details grid transition-all duration-500 ease-out" style="grid-template-rows: 0fr; opacity: 0; margin-top: 0;">
+                            <div class="overflow-hidden border-t border-white/10 pt-5 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed space-y-3">
+                                <p data-i18n="partners.who.cards.${item.key}.p1">${esc(item.data.p1)}</p>
+                                <p data-i18n="partners.who.cards.${item.key}.p2">${esc(item.data.p2)}</p>
+                                <div class="pt-2">
+                                    <button type="button" data-scroll="apply" data-type="${item.key}"
+                                        class="px-5 py-2.5 rounded-full bg-luxury-gold text-white text-[11px] font-bold uppercase tracking-wider hover:bg-luxury-goldhover transition-all shadow-md inline-flex items-center gap-2 cursor-pointer">
+                                        <span data-i18n="partners.who.cards.${item.key}.applyCta">${esc(item.data.applyCta)}</span>
+                                        <i class="fa-solid fa-arrow-right rtl-flip text-[10px]"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                  </div>
-                </div>
-              </div>`;
-            })()}
-          </div>
+                </div>`).join('')}
+            </div>
         </div>
-      </div>
     </section>
 
-    <!-- =========================================================================
-         SECTION 3: PARTNERSHIP APPLICATION FORM (STANDALONE DEDICATED SECTION)
-         ========================================================================= -->
-    <section class="section section--apply-standalone scroll-mt-24 relative overflow-hidden" id="apply">
-      <div class="apply-map-bg" aria-hidden="true"></div>
-      <div class="apply-map-overlay" aria-hidden="true"></div>
-      <div class="container relative z-10">
-        <div class="sec-head" style="text-align:center;max-width:760px;margin:0 auto 40px;position:relative;z-index:10;">
-          <span class="eyebrow caps" style="justify-content:center;color:#786142;letter-spacing:0.25em;font-size:11.5px;font-weight:700;"><i class="fa-solid fa-file-signature" style="margin-inline-end:6px"></i><span>${esc(P('hero.apply'))}</span></span>
-          <h2 class="display h-lg font-serif" style="margin:14px 0 0;color:#171717;font-weight:700;">${P('form.title')}</h2>
-          <div style="width:64px;height:2px;background:#786142;margin:16px auto;"></div>
-          <p class="lede" style="margin:0 auto;color:#525252;line-height:1.6;font-size:14.5px;max-width:620px;">${esc(P('form.sub'))}</p>
+    <!-- ======================================================================= -->
+    <!-- SECTION 4: PARTNERSHIP TIMELINE                                         -->
+    <!-- ======================================================================= -->
+    <section class="py-24 px-6 bg-[#FAF6EE] relative overflow-hidden border-b border-neutral-200/60 scroll-mt-36" id="sec-timeline">
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-10 pointer-events-none z-0"
+            style="background-image: url('/assets/images/World_map_-_low_resolution.svg'); background-size: 95% auto;"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#FAF6EE]/92 via-transparent to-[#FAF6EE]/98 pointer-events-none z-0"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="inline-flex items-center space-x-2 rtl:space-x-reverse px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-[10px] tracking-[0.25em] uppercase text-[#786142] font-bold shadow-sm">
+                    <i class="fa-regular fa-clock"></i> <span data-i18n="partners.steps.timelineBadge">${esc(ST.timelineBadge || 'TIMELINE')}</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-neutral-900 leading-tight">
+                    <span data-i18n="partners.steps.timelineLead">${esc(ST.timelineLead || 'Partnership')}</span> <span class="italic text-[#786142] font-serif font-normal" data-i18n="partners.steps.timelineAccent">${esc(ST.timelineAccent || 'Roadmap & Steps')}</span>
+                </h2>
+                <div class="w-16 h-[2px] bg-[#C5A880] mx-auto opacity-80"></div>
+                <p class="text-neutral-600 font-light text-sm md:text-base max-w-2xl mx-auto leading-relaxed" data-i18n="partners.steps.timelineDesc">
+                    ${esc(ST.timelineDesc || '')}
+                </p>
+            </div>
+            <div class="relative mt-24" id="timeline-track">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 flex justify-center w-24 pointer-events-none z-20" id="central-passport-node" style="top: 0px;">
+                    <div class="w-16 h-16 rounded-full bg-white text-[#786142] border-4 border-luxury-gold shadow-xl flex items-center justify-center relative ring-4 ring-[#C5A880]/20">
+                        <i class="fa-solid fa-handshake text-2xl animate-pulse"></i>
+                        <div class="absolute -bottom-1.5 w-3 h-3 rounded-full bg-luxury-gold animate-ping"></div>
+                    </div>
+                </div>
+                <div class="hidden sm:block absolute left-1/2 -translate-x-1/2 top-0 w-1.5 bg-gradient-to-b from-amber-300 via-luxury-gold to-emerald-400 rounded-full z-0 shadow-sm opacity-90" id="timeline-central-line" style="height: 0px;"></div>
+                <div class="sm:hidden absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-neutral-200 z-0"></div>
+                <div class="space-y-16 sm:space-y-24 pt-16 sm:pt-20">
+                    <!-- Step 1 -->
+                    <div class="relative grid grid-cols-12 items-center gap-2 sm:gap-6 md:gap-12 timeline-step" data-step="1">
+                        <div class="col-span-5 md:text-right order-1">
+                            <span class="text-[9px] sm:text-xs font-bold tracking-widest uppercase text-[#786142] block mb-0.5 sm:mb-1" data-i18n="partners.steps.s1.phaseFull">${esc(s1.phaseFull || 'PHASE 01 • DAY 1')}</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight" data-i18n="partners.steps.s1.t">${esc(s1.t)}</h4>
+                            <p class="text-[10px] sm:text-xs text-neutral-600 font-light mt-1 sm:mt-2 leading-tight sm:leading-relaxed" data-i18n="partners.steps.s1.d">${esc(s1.d)}</p>
+                        </div>
+                        <div class="col-span-2 flex justify-center relative z-10 order-2">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 border-4 border-white text-neutral-600 font-serif font-bold flex items-center justify-center shadow-lg transition-all duration-300 step-badge text-sm sm:text-base">${n(1)}</div>
+                        </div>
+                        <div class="col-span-5 md:text-left order-3">
+                            <div class="inline-block bg-white/95 border border-neutral-200 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 shadow-sm w-full">
+                                <p class="text-[9px] sm:text-xs text-neutral-700 font-medium leading-tight sm:leading-relaxed" data-i18n="partners.steps.s1.note">${esc(s1.note)}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="relative grid grid-cols-12 items-center gap-2 sm:gap-6 md:gap-12 timeline-step" data-step="2">
+                        <div class="col-span-5 md:text-right order-1">
+                            <div class="inline-block bg-white/95 border border-neutral-200 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 shadow-sm w-full">
+                                <p class="text-[9px] sm:text-xs text-neutral-700 font-medium leading-tight sm:leading-relaxed" data-i18n="partners.steps.s2.note">${esc(s2.note)}</p>
+                            </div>
+                        </div>
+                        <div class="col-span-2 flex justify-center relative z-10 order-2">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 border-4 border-white text-neutral-600 font-serif font-bold flex items-center justify-center shadow-lg transition-all duration-300 step-badge text-sm sm:text-base">${n(2)}</div>
+                        </div>
+                        <div class="col-span-5 md:text-left order-3">
+                            <span class="text-[9px] sm:text-xs font-bold tracking-widest uppercase text-[#786142] block mb-0.5 sm:mb-1" data-i18n="partners.steps.s2.phaseFull">${esc(s2.phaseFull || 'PHASE 02 • DAYS 2-3')}</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight" data-i18n="partners.steps.s2.t">${esc(s2.t)}</h4>
+                            <p class="text-[10px] sm:text-xs text-neutral-600 font-light mt-1 sm:mt-2 leading-tight sm:leading-relaxed" data-i18n="partners.steps.s2.d">${esc(s2.d)}</p>
+                        </div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="relative grid grid-cols-12 items-center gap-2 sm:gap-6 md:gap-12 timeline-step" data-step="3">
+                        <div class="col-span-5 md:text-right order-1">
+                            <span class="text-[9px] sm:text-xs font-bold tracking-widest uppercase text-[#786142] block mb-0.5 sm:mb-1" data-i18n="partners.steps.s3.phaseFull">${esc(s3.phaseFull || 'PHASE 03 • DAY 4')}</span>
+                            <h4 class="font-serif font-bold text-sm sm:text-2xl text-neutral-900 leading-tight" data-i18n="partners.steps.s3.t">${esc(s3.t)}</h4>
+                            <p class="text-[10px] sm:text-xs text-neutral-600 font-light mt-1 sm:mt-2 leading-tight sm:leading-relaxed" data-i18n="partners.steps.s3.d">${esc(s3.d)}</p>
+                        </div>
+                        <div class="col-span-2 flex justify-center relative z-10 order-2">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 border-4 border-white text-neutral-600 font-serif font-bold flex items-center justify-center shadow-lg transition-all duration-300 step-badge text-sm sm:text-base">${n(3)}</div>
+                        </div>
+                        <div class="col-span-5 md:text-left order-3">
+                            <div class="inline-block bg-white/95 border border-neutral-200 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 shadow-sm w-full">
+                                <p class="text-[9px] sm:text-xs text-neutral-700 font-medium leading-tight sm:leading-relaxed" data-i18n="partners.steps.s3.note">${esc(s3.note)}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Step 4: Checkmark -->
+                    <div class="relative grid grid-cols-12 items-start gap-2 sm:gap-6 md:gap-12 timeline-step" data-step="4">
+                        <div class="col-span-12 flex flex-col items-center justify-center text-center relative z-10 space-y-4">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-neutral-200 border-4 border-white text-neutral-600 font-serif font-bold flex items-center justify-center shadow-xl transition-all duration-300 step-badge text-base sm:text-xl">✓</div>
+                            <div class="bg-white/95 border border-neutral-200 rounded-2xl p-6 sm:p-8 shadow-md max-w-xl mx-auto space-y-3 mt-4">
+                                <span class="text-[10px] sm:text-xs font-bold tracking-widest uppercase text-neutral-500 block transition-colors duration-300" id="congrats-label" data-i18n="partners.steps.congrats">${esc(ST.congrats || '')}</span>
+                                <h4 class="font-serif text-lg sm:text-3xl font-bold text-neutral-900" data-i18n="partners.steps.congratsTitle">${esc(ST.congratsTitle || '')}</h4>
+                                <p class="text-xs sm:text-sm text-neutral-600 font-light max-w-lg mx-auto" data-i18n="partners.steps.congratsDesc">${esc(ST.congratsDesc || '')}</p>
+                                <div class="pt-3">
+                                    <button type="button" data-scroll="apply" class="inline-flex items-center gap-2 px-7 py-3 bg-[#786142] hover:bg-neutral-900 text-white text-xs uppercase tracking-widest font-bold rounded-xl transition duration-300 shadow-md cursor-pointer">
+                                        <span data-i18n="partners.hero.apply">${esc(H.apply || 'Apply Now')}</span> <i class="fa-solid fa-arrow-down text-[10px]"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="apply-form--standalone">
-          ${formHTML()}
-        </div>
-      </div>
-    </section>`;
+    </section>
+
+    ${formHTML()}`;
   }
 
-
   function formHTML() {
-    const F = k => esc(t('form.' + k));
-    const PH = {
-      en: {
-        name: 'John Doe',
-        email: 'name@domain.com',
-        phone: '50 123 4567',
-        searchCountry: 'Search Code Or Country...',
-        company: 'E.g. Legal Partners LLC',
-        jobTitle: 'E.g. Managing Partner, Director',
-        website: 'Website Or LinkedIn Profile URL',
-        country: 'E.g. UAE, Saudi Arabia, UK',
-        city: 'E.g. Dubai, Riyadh, London',
-        message: 'Detail Any Specific Partnership Parameters, Portfolio Size, Or Questions...'
-      },
-      fa: {
-        name: 'مثال: علی احمدی',
-        email: 'name@domain.com',
-        phone: '۵۰ ۱۲۳ ۴۵۶۷',
-        searchCountry: 'جستجوی کد یا نام کشور...',
-        company: 'مثال: شرکت حقوقی پارس',
-        jobTitle: 'مثال: مدیر عامل، مشاور ارشد',
-        website: 'نشانی وب‌سایت یا لینکدین',
-        country: 'مثال: امارات، ترکیه، افغانستان',
-        city: 'مثال: دبی، استانبول، کابل',
-        message: 'توضیحات درباره جزئیات همکاری، تعداد تقریبی مراجعین یا پرسش‌ها...'
-      },
-      ar: {
-        name: 'مثال: محمد أحمد',
-        email: 'name@domain.com',
-        phone: '50 123 4567',
-        searchCountry: 'البحث عن الدولة أو الرمز...',
-        company: 'مثال: شركة المحاماة والاستشارات',
-        jobTitle: 'مثال: الشريك الإداري، المدير التنفيذي',
-        website: 'رابط الموقع أو الملف الشخصي على لينكد إن',
-        country: 'مثال: الإمارات، السعودية، مصر',
-        city: 'مثال: دبي، الرياض، القاهرة',
-        message: 'يرجى توضيح تفاصيل الشراكة، حجم العملاء المتوقع أو أي استفسار...'
-      },
-      zh: {
-        name: '例如：张伟',
-        email: 'name@domain.com',
-        phone: '50 123 4567',
-        searchCountry: '搜索国家名称或区号...',
-        company: '例如：商务咨询有限公司',
-        jobTitle: '例如：管理合伙人、业务总监',
-        website: '网站或领英个人主页链接',
-        country: '例如：中国、阿联酋、新加坡',
-        city: '例如：迪拜、上海、北京',
-        message: '请详细说明具体合作意向、预计客户规模或咨询问题...'
-      }
-    }[lang] || {
-      name: 'John Doe',
-      email: 'name@domain.com',
-      phone: '50 123 4567',
-      searchCountry: 'Search Code Or Country...',
-      company: 'E.g. Legal Partners LLC',
-      jobTitle: 'E.g. Managing Partner, Director',
-      website: 'Website Or LinkedIn Profile URL',
-      country: 'E.g. UAE, Saudi Arabia, UK',
-      city: 'E.g. Dubai, Riyadh, London',
-      message: 'Detail Any Specific Partnership Parameters, Portfolio Size, Or Questions...'
-    };
-    const types = Object.entries(t('form.types')).map(([k, v]) => `<label class="type-card"><input type="radio" name="partner_type" value="${k}"><span class="tc-ico">${typeIcon[k]}</span><span class="tc-l">${esc(v)}</span></label>`).join('');
-    return `<form class="form" id="partnerForm" novalidate>
-      <div class="form-alert" role="alert" id="formAlert">${F('alert')}</div>
-      
-      <!-- Row 1: Full Name, Email, WhatsApp / Phone -->
-      <div class="form-grid-3">
-        <div class="field">
-          <label class="field-label-caps" for="f-name">${F('name')}<span class="req">*</span></label>
-          <input class="input" id="f-name" name="fullName" autocomplete="name" placeholder="${esc(PH.name)}" maxlength="80">
-          <span class="err">${F('errName')}</span>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-email">${F('email')}<span class="req">*</span></label>
-          <input class="input" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="${esc(PH.email)}" dir="ltr">
-          <span class="err">${F('errEmail')}</span>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-phone">${F('wa')}<span class="req">*</span></label>
-          <div class="phone" dir="ltr">
-            <div class="custom-select-wrapper" id="partner-dial-wrapper">
-              <button class="custom-select-btn" type="button" aria-haspopup="listbox" aria-expanded="false" id="partner-dial-btn">
-                <span class="selected-country-span">🇦🇪 +971</span>
-                <i class="fa-solid fa-chevron-down" style="font-size:9px;margin-left:6px;opacity:0.6;"></i>
-              </button>
-              <div class="custom-select-dropdown" id="partner-dial-dropdown">
-                <input type="text" placeholder="${esc(PH.searchCountry)}" id="partner-dial-search" autocomplete="off">
-                <div class="country-list-container" id="partner-dial-list"></div>
-              </div>
+    const F = k => esc(t('form.' + k) || '');
+    const prefEn = lang === 'en' ? ' selected' : '';
+    const prefAr = lang === 'ar' ? ' selected' : '';
+    const prefFa = lang === 'fa' ? ' selected' : '';
+    const prefZh = lang === 'zh' ? ' selected' : '';
+    const optLabel = esc(t('common.optional') || 'optional');
+
+    return `
+    <!-- ======================================================================= -->
+    <!-- SECTION 5: PARTNER APPLICATION FORM                                     -->
+    <!-- ======================================================================= -->
+    <section class="py-24 px-6 bg-[#FAF6EE] relative overflow-hidden border-t border-neutral-200/80 scroll-mt-24 text-neutral-900" id="apply">
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-10 pointer-events-none z-0"
+            style="background-image: url('/assets/images/World_map_-_low_resolution.svg'); background-size: 95% auto;"></div>
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="inline-flex items-center space-x-2 rtl:space-x-reverse px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-[10px] tracking-[0.25em] uppercase text-[#786142] font-bold shadow-sm">
+                    <i class="fa-solid fa-file-signature text-xs"></i> <span data-i18n="partners.form.badge">${F('badge') || 'APPLY NOW'}</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-neutral-900 leading-tight">
+                    <span data-i18n="partners.form.titleLead">${F('titleLead') || 'Partnership'}</span> <span class="italic text-[#786142] font-serif font-normal" data-i18n="partners.form.titleAccent">${F('titleAccent') || 'Application'}</span>
+                </h2>
+                <div class="w-16 h-[2px] bg-[#C5A880] mx-auto opacity-80"></div>
+                <p class="text-neutral-600 font-light text-sm md:text-base max-w-2xl mx-auto leading-relaxed" data-i18n="partners.form.sub">
+                    ${F('sub')}
+                </p>
             </div>
-            <input type="hidden" name="dialCode" id="f-dial" value="+971">
-            <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="${esc(PH.phone)}" dir="ltr">
-          </div>
-          <span class="err">${F('errPhone')}</span>
-        </div>
-      </div>
 
-      <!-- Row 2: Company / Firm, Job Title, Website or LinkedIn -->
-      <div class="form-grid-3">
-        <div class="field" id="company-field">
-          <label class="field-label-caps" for="f-company">${F('company')}<span class="req">*</span></label>
-          <input class="input" id="f-company" name="company" autocomplete="organization" placeholder="${esc(PH.company)}" maxlength="120">
-          <span class="hint" style="font-size:11px;color:#737373;margin-top:3px;display:block;">${F('companyHint')}</span>
-          <span class="err">${F('errCompany')}</span>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-job">${F('jobTitle')}</label>
-          <input class="input" id="f-job" name="job_title" placeholder="${esc(PH.jobTitle)}" maxlength="80">
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-web">${F('website')}</label>
-          <input class="input" id="f-web" name="website" placeholder="${esc(PH.website)}" maxlength="120" dir="ltr">
-        </div>
-      </div>
+            <form class="space-y-6 max-w-5xl mx-auto" id="partnerForm" method="post" action="javascript:void(0)" novalidate>
+                <div id="partner-form-alert" role="alert"
+                    class="hidden text-xs text-red-700 font-bold text-center bg-red-50 p-3.5 rounded-xl border border-red-200 shadow-sm">
+                    <span data-i18n="partners.form.alert">${F('alert')}</span>
+                </div>
 
-      <!-- Row 3: Country, City & Preferred Language -->
-      <div class="form-grid-3">
-        <div class="field">
-          <label class="field-label-caps" for="f-country">${F('country')}<span class="req">*</span></label>
-          <input class="input" id="f-country" name="country" autocomplete="country-name" placeholder="${esc(PH.country)}" maxlength="60">
-          <span class="err">${F('errCountry')}</span>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-city">${F('city')}</label>
-          <input class="input" id="f-city" name="city" placeholder="${esc(PH.city)}" maxlength="60">
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-preflang">${F('prefLang')}</label>
-          <select class="select" id="f-preflang" name="preferredLanguage">
-            <option value="english" ${lang === 'en' ? 'selected' : ''}>${F('langEnglish')}</option>
-            <option value="arabic" ${lang === 'ar' ? 'selected' : ''}>${F('langArabic')}</option>
-            <option value="farsi" ${lang === 'fa' ? 'selected' : ''}>${F('langFarsi')}</option>
-            <option value="russian">${F('langRussian')}</option>
-            <option value="french">${F('langFrench')}</option>
-            <option value="hindi">${F('langHindi')}</option>
-            <option value="spanish">${F('langSpanish')}</option>
-            <option value="chinese" ${lang === 'zh' ? 'selected' : ''}>${F('langChinese')}</option>
-          </select>
-        </div>
-      </div>
+                <!-- Row 1 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-name">
+                            <span data-i18n="partners.form.name">${F('name')}</span> <span class="text-red-500">*</span>
+                        </label>
+                        <input id="f-name" name="fullName" autocomplete="name"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="${F('namePh')}" maxlength="80" required type="text" />
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errName">${F('errName')}</span></span>
+                    </div>
+                    <div class="field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-email">
+                            <span data-i18n="partners.form.email">${F('email')}</span> <span class="text-red-500">*</span>
+                        </label>
+                        <input id="f-email" name="email" autocomplete="email"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="${F('emailPh')}" required type="email" dir="ltr" />
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errEmail">${F('errEmail')}</span></span>
+                    </div>
+                    <div class="field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-phone">
+                            <span data-i18n="partners.form.wa">${F('wa')}</span> <span class="text-red-500">*</span>
+                        </label>
+                        <div class="flex" dir="ltr">
+                            <div class="custom-select-wrapper w-32 overflow-visible shrink-0" id="partner-dial-wrapper">
+                                <button type="button" id="partner-dial-btn" aria-haspopup="listbox" aria-expanded="false"
+                                    class="w-full bg-white/95 border border-neutral-300 rounded-l-xl px-2.5 py-3 text-left text-xs text-neutral-900 focus:outline-none flex justify-between items-center whitespace-nowrap shadow-sm cursor-pointer">
+                                    <span class="selected-country-span">🇦🇪 +971</span>
+                                    <i class="fa-solid fa-chevron-down text-[8px] text-neutral-500 ml-1"></i>
+                                </button>
+                                <div class="custom-select-dropdown p-2 bg-white border border-neutral-300 shadow-xl" id="partner-dial-dropdown">
+                                    <input type="text" id="partner-dial-search"
+                                        class="w-full p-2 mb-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-neutral-900 focus:outline-none"
+                                        placeholder="${F('dialSearchPh')}" autocomplete="off" />
+                                    <div class="partner-dial-list max-h-40 overflow-y-auto" id="partner-dial-list"></div>
+                                </div>
+                            </div>
+                            <input type="hidden" name="dialCode" id="f-dial" class="dial-code-hidden-value" value="+971" />
+                            <input id="f-phone" name="phone" autocomplete="tel-national"
+                                class="w-full bg-white/95 border-y border-r border-neutral-300 rounded-r-xl px-3 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                                placeholder="${F('waPh')}" required type="tel" dir="ltr" />
+                        </div>
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errPhone">${F('errPhone')}</span></span>
+                    </div>
+                </div>
 
-      <!-- Row 4: Programmes of Interest, Est. Annual Referrals, Heard From -->
-      <div class="form-grid-3">
-        <div class="field">
-          <label class="field-label-caps" for="f-programmes">${F('programmes')}</label>
-          <select class="select" id="f-programmes" name="programmes">
-            <option value="all">${F('programmesOptAll')}</option>
-            <option value="cbi">${F('programmesOptCbi')}</option>
-            <option value="rbi">${F('programmesOptRbi')}</option>
-            <option value="realestate">${F('programmesOptRealEstate')}</option>
-            <option value="education">${F('programmesOptEducation')}</option>
-          </select>
+                <!-- Row 2 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div id="company-field" class="field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-company">
+                            <span data-i18n="partners.form.company">${F('company')}</span> <span id="company-req-star" class="req text-red-500">*</span>
+                        </label>
+                        <input id="f-company" name="company" autocomplete="organization"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="${F('companyPh')}" maxlength="120" type="text" />
+                        <span class="text-[10px] text-neutral-500 mt-1 block font-light" data-i18n="partners.form.companyHint">${F('companyHint')}</span>
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errCompany">${F('errCompany')}</span></span>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-job">
+                            <span data-i18n="partners.form.jobTitle">${F('jobTitle')}</span>
+                        </label>
+                        <input id="f-job" name="job_title"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="${F('jobTitlePh')}" maxlength="80" type="text" />
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-web">
+                            <span data-i18n="partners.form.website">${F('website')}</span>
+                        </label>
+                        <input id="f-web" name="website"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="https://linkedin.com/in/yourprofile" maxlength="120" type="text" dir="ltr" />
+                    </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="field">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-country">
+                            <span data-i18n="partners.form.country">${F('country')}</span> <span class="text-red-500">*</span>
+                        </label>
+                        <input id="f-country" name="country" autocomplete="country-name"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="${F('countryPh')}" maxlength="60" required type="text" />
+                        <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errCountry">${F('errCountry')}</span></span>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-city">
+                            <span data-i18n="partners.form.city">${F('city')}</span>
+                        </label>
+                        <input id="f-city" name="city"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                            placeholder="${F('cityPh')}" maxlength="60" type="text" />
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-preflang">
+                            <span data-i18n="partners.form.prefLang">${F('prefLang')}</span>
+                        </label>
+                        <select id="f-preflang" name="preferredLanguage"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="english"${prefEn}>${F('langEnglish')}</option>
+                            <option value="arabic"${prefAr}>${F('langArabic')}</option>
+                            <option value="farsi"${prefFa}>${F('langFarsi')}</option>
+                            <option value="russian">${F('langRussian')}</option>
+                            <option value="french">${F('langFrench')}</option>
+                            <option value="hindi">${F('langHindi')}</option>
+                            <option value="spanish">${F('langSpanish')}</option>
+                            <option value="chinese"${prefZh}>${F('langChinese')}</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-programmes">
+                            <span data-i18n="partners.form.programmes">${F('programmes')}</span>
+                        </label>
+                        <select id="f-programmes" name="programmes"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="all" selected>${F('programmesOptAll')}</option>
+                            <option value="cbi">${F('programmesOptCbi')}</option>
+                            <option value="rbi">${F('programmesOptRbi')}</option>
+                            <option value="realestate">${F('programmesOptRealEstate')}</option>
+                            <option value="education">${F('programmesOptEducation')}</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-referrals">
+                            <span data-i18n="partners.form.referrals">${F('referrals')}</span>
+                        </label>
+                        <select id="f-referrals" name="referrals_per_year"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="1-5">${F('referralsOpt1')}</option>
+                            <option value="5-15" selected>${F('referralsOpt2')}</option>
+                            <option value="15-30">${F('referralsOpt3')}</option>
+                            <option value="30+">${F('referralsOpt4')}</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-heard">
+                            <span data-i18n="partners.form.heardFrom">${F('heardFrom')}</span>
+                        </label>
+                        <select id="f-heard" name="heard_from"
+                            class="w-full bg-white/95 border border-neutral-300 rounded-xl px-4 py-3 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm">
+                            <option value="search">${F('heardOptSearch')}</option>
+                            <option value="social" selected>${F('heardOptSocial')}</option>
+                            <option value="referral">${F('heardOptReferral')}</option>
+                            <option value="event">${F('heardOptEvent')}</option>
+                            <option value="other">${F('heardOptOther')}</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 5 -->
+                <div id="f-type-wrap" class="field space-y-2">
+                    <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold">
+                        <span data-i18n="partners.form.type">${F('type')}</span> <span class="text-red-500">*</span>
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="partner_type" value="agency" class="sr-only partner-type-radio" />
+                            <div class="partner-type-box bg-white/95 border border-neutral-300 hover:border-[#786142] rounded-xl p-4 flex items-center gap-3.5 transition-all duration-300 shadow-sm">
+                                <div class="partner-type-icon w-10 h-10 rounded-lg bg-luxury-gold/15 border border-luxury-gold/30 text-[#786142] flex items-center justify-center text-sm shrink-0 transition-colors">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                </div>
+                                <span class="text-xs font-bold text-neutral-900" data-i18n="partners.form.types.agency">${esc(t('form.types.agency'))}</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="partner_type" value="firm" class="sr-only partner-type-radio" />
+                            <div class="partner-type-box bg-white/95 border border-neutral-300 hover:border-[#786142] rounded-xl p-4 flex items-center gap-3.5 transition-all duration-300 shadow-sm">
+                                <div class="partner-type-icon w-10 h-10 rounded-lg bg-luxury-gold/15 border border-luxury-gold/30 text-[#786142] flex items-center justify-center text-sm shrink-0 transition-colors">
+                                    <i class="fa-solid fa-briefcase"></i>
+                                </div>
+                                <span class="text-xs font-bold text-neutral-900" data-i18n="partners.form.types.firm">${esc(t('form.types.firm'))}</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="partner_type" value="individual" class="sr-only partner-type-radio" />
+                            <div class="partner-type-box bg-white/95 border border-neutral-300 hover:border-[#786142] rounded-xl p-4 flex items-center gap-3.5 transition-all duration-300 shadow-sm">
+                                <div class="partner-type-icon w-10 h-10 rounded-lg bg-luxury-gold/15 border border-luxury-gold/30 text-[#786142] flex items-center justify-center text-sm shrink-0 transition-colors">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <span class="text-xs font-bold text-neutral-900" data-i18n="partners.form.types.individual">${esc(t('form.types.individual'))}</span>
+                            </div>
+                        </label>
+                    </div>
+                    <span class="field-error hidden text-[10px] text-red-600 font-medium mt-1 block"><span data-i18n="partners.form.errType">${F('errType')}</span></span>
+                </div>
+
+                <!-- Row 6 -->
+                <div>
+                    <label class="block text-[10px] uppercase tracking-wider text-neutral-700 font-bold mb-1.5" for="f-msg">
+                        <span data-i18n="partners.form.message">${F('message')}</span>
+                        <span class="font-normal text-neutral-500 normal-case ml-1">(<span data-i18n="partners.common.optional">${optLabel}</span>)</span>
+                    </label>
+                    <textarea id="f-msg" name="message" maxlength="1000" rows="3"
+                        class="w-full bg-white/95 border border-neutral-300 rounded-xl p-4 text-xs text-neutral-900 focus:outline-none focus:border-[#786142] transition shadow-sm"
+                        placeholder="${F('messagePh')}"></textarea>
+                </div>
+
+                <!-- Honeypot -->
+                <div class="hidden" aria-hidden="true">
+                    <label>Company Website<input name="hp_url" tabindex="-1" autocomplete="off" /></label>
+                </div>
+
+                <!-- Row 7 -->
+                <div id="consent-field" class="field space-y-2 pt-2 border-t border-neutral-300/60">
+                    <label class="flex items-start space-x-3 rtl:space-x-reverse cursor-pointer">
+                        <input id="f-consent" name="consent" value="yes" required type="checkbox"
+                            class="mt-0.5 rounded border-neutral-300 text-[#786142] focus:ring-[#786142]" />
+                        <span class="text-xs text-neutral-600 font-light leading-relaxed">
+                            <span data-i18n="partners.form.consentBefore">${F('consentBefore')}</span>
+                            <a href="${SITE + prefix()}privacypolicy/" class="text-[#786142] underline font-bold" data-i18n="partners.form.privacyLinkText">${F('privacyLinkText')}</a>.
+                            <span class="text-red-500">*</span>
+                        </span>
+                    </label>
+                    <span class="field-error hidden text-[10px] text-red-600 font-medium block"><span data-i18n="partners.form.errConsent">${F('errConsent')}</span></span>
+                </div>
+
+                <!-- Row 8 -->
+                <div class="pt-2 text-center">
+                    <button type="submit"
+                        class="px-12 py-4 bg-[#786142] text-white text-xs uppercase tracking-widest font-bold hover:bg-neutral-900 transition duration-300 rounded-xl shadow-lg cursor-pointer">
+                        <span data-i18n="partners.form.submit">${F('submit')}</span> <span class="rtl-flip inline-block" aria-hidden="true">→</span>
+                    </button>
+                </div>
+
+                <p class="text-center text-xs text-neutral-500 font-light flex items-center justify-center gap-2 pt-1">
+                    <i class="fa-solid fa-shield-halved text-[#786142]"></i>
+                    <span data-i18n="partners.form.footerNote">${F('footerNote')}</span>
+                </p>
+
+                <div id="partner-form-success"
+                    class="hidden text-xs text-green-700 font-bold text-center mt-3 bg-green-50 p-4 rounded-xl border border-green-200 shadow-sm">
+                    <span data-i18n="partners.form.successMsg">${F('successMsg')}</span>
+                </div>
+            </form>
         </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-referrals">${F('referrals')}</label>
-          <select class="select" id="f-referrals" name="referrals_per_year">
-            <option value="1-5">${F('referralsOpt1')}</option>
-            <option value="5-15" selected>${F('referralsOpt2')}</option>
-            <option value="15-30">${F('referralsOpt3')}</option>
-            <option value="30+">${F('referralsOpt4')}</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="field-label-caps" for="f-heard">${F('heardFrom')}</label>
-          <select class="select" id="f-heard" name="heard_from">
-            <option value="search">${F('heardOptSearch')}</option>
-            <option value="social" selected>${F('heardOptSocial')}</option>
-            <option value="referral">${F('heardOptReferral')}</option>
-            <option value="event">${F('heardOptEvent')}</option>
-            <option value="other">${F('heardOptOther')}</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Row 5: Partner Category / Type Selection -->
-      <fieldset class="field" id="f-type-wrap" style="margin:6px 0 22px;">
-        <legend class="field-label-caps">${F('type')}<span class="req">*</span></legend>
-        <div class="type-grid">${types}</div>
-        <span class="err">${F('errType')}</span>
-      </fieldset>
-
-      <!-- Row 6: Confidential Notes -->
-      <div class="field" style="margin-bottom:22px;">
-        <label class="field-label-caps" for="f-msg">${F('message')} <span class="opt" style="font-weight:normal;color:#737373;text-transform:none;">(${esc(t('common.optional'))})</span></label>
-        <textarea class="textarea" id="f-msg" name="message" maxlength="1000" rows="3" placeholder="${esc(PH.message)}"></textarea>
-      </div>
-
-      <!-- Row 7: Consent Checkbox -->
-      <div class="field" id="consent-field" style="border-top:1px solid rgba(0,0,0,0.08);padding-top:16px;margin-bottom:20px;">
-        <label class="check" style="cursor:pointer;display:flex;align-items:flex-start;gap:10px;">
-          <input type="checkbox" id="f-consent" name="consent" value="yes" style="margin-top:3px;">
-          <span style="font-size:12.5px;color:#525252;line-height:1.6;">${F('consent')}<span class="req">*</span></span>
-        </label>
-        <span class="err">${F('errConsent')}</span>
-      </div>
-
-      <div class="hp" aria-hidden="true"><label>Company Website<input name="hp_url" tabindex="-1" autocomplete="off"></label></div>
-
-      <!-- Row 8: Centered CTA Button -->
-      <div style="text-align:center;padding-top:6px;">
-        <button class="btn-program-submit" type="submit">${F('submit')} →</button>
-      </div>
-      <p class="consent-note" style="text-align:center;margin-top:16px;font-size:12px;color:#737373;display:flex;align-items:center;justify-content:center;gap:6px;">
-        ${I.shield}<span>${F('note')} ${F('privacy')}</span>
-      </p>
-    </form>`;
+    </section>`;
   }
 
   const toLatin = s => String(s || '').replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c));
 
   function bindForm(preType) {
     const form = $('#partnerForm'); if (!form) return;
+    if (form.dataset.bound === '1') {
+      if (preType) {
+        const r = form.querySelector(`input[name="partner_type"][value="${preType}"]`);
+        if (r) { r.checked = true; r.dispatchEvent(new Event('change')); }
+      }
+      return;
+    }
+    form.dataset.bound = '1';
 
     // Initialize searchable country dropdown with all 195 nations
     const dialBtn = $('#partner-dial-btn', form);
@@ -1493,20 +1578,27 @@
       const tp = (form.querySelector('input[name="partner_type"]:checked') || {}).value;
       const cf = $('#company-field');
       const compInput = $('#f-company');
+      const reqStar = $('#company-req-star');
       const isInd = tp === 'individual';
+      if (reqStar) reqStar.classList.toggle('hidden', isInd);
       if (cf) {
         cf.classList.toggle('is-optional', isInd);
         const reqEl = $('.req', cf);
-        if (reqEl) reqEl.style.display = isInd ? 'none' : '';
+        if (reqEl) reqEl.classList.toggle('hidden', isInd);
         if (isInd) {
           cf.classList.remove('has-err');
+          const ce = $('.field-error', cf);
+          if (ce) ce.classList.add('hidden');
         }
       }
       if (compInput) {
         if (isInd) {
+          compInput.removeAttribute('required');
           compInput.removeAttribute('aria-required');
           compInput.setAttribute('aria-invalid', 'false');
+          compInput.classList.remove('border-red-500');
         } else {
+          compInput.setAttribute('required', 'required');
           compInput.setAttribute('aria-required', 'true');
         }
       }
@@ -1554,13 +1646,23 @@
         const el = $('#' + id);
         if (!el) return;
         const field = el.classList.contains('field') ? el : el.closest('.field');
-        if (field) field.classList.toggle('has-err', !ok);
-        if (el.matches('input,select,textarea')) el.setAttribute('aria-invalid', String(!ok));
+        if (field) {
+          field.classList.toggle('has-err', !ok);
+          const errSpan = $('.field-error', field);
+          if (errSpan) errSpan.classList.toggle('hidden', ok);
+        }
+        if (el.matches('input,select,textarea')) {
+          el.setAttribute('aria-invalid', String(!ok));
+          el.classList.toggle('border-red-500', !ok);
+        }
         if (!ok && !first) first = el.matches('input,select,textarea') ? el : (field ? (field.querySelector('input') || field) : el);
       });
 
-      const alertEl = $('#formAlert');
-      if (alertEl) alertEl.classList.toggle('show', !!first);
+      const alertEl = $('#partner-form-alert') || $('#formAlert');
+      if (alertEl) {
+        alertEl.classList.toggle('hidden', !first);
+        alertEl.classList.toggle('show', !!first);
+      }
       if (first) { first.focus(); first.scrollIntoView({ block: 'center' }); return; }
 
       const apps = Array.isArray(store.get(K.apps, [])) ? store.get(K.apps, []) : [];
@@ -1671,7 +1773,8 @@
             btn.innerHTML = origBtnHtml;
           }
           if (alertEl) {
-            alertEl.textContent = t('form.saveError') || 'Submission could not be confirmed. Please check your connection and retry, or contact us directly on WhatsApp or contact@sharifgroup.ae. Your input has been preserved.';
+            alertEl.textContent = t('form.saveError') || 'Submission could not be confirmed. Please check your connection and retry, or contact us directly on WhatsApp or contact@sharifgroup.ae.';
+            alertEl.classList.remove('hidden');
             alertEl.classList.add('show');
             alertEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
           } else {
@@ -1692,12 +1795,15 @@
       const rawSteps = t('thanks.steps') || t('steps.items');
       const stepsList = Array.isArray(rawSteps) ? rawSteps : [];
       const applicantName = rec ? (rec.fullName || rec.name || '') : '';
-      const thanksTitle = t('thanks.title', { name: applicantName }) || (applicantName ? `Thank you, ${applicantName}!` : 'Thank you!');
+      const rawTitle = t('thanks.title', { name: applicantName }) || '';
+      const thanksTitle = applicantName
+        ? rawTitle
+        : (rawTitle.replace(/\s*[,،]?\s*([!！?？.]*)$/, '$1') || ({ en: 'Thank you!', fa: 'سپاسگزاریم!', ar: 'شكراً لك!', zh: '谢谢您！' }[lang] || 'Thank you!'));
       const thanksMsg = (last && last.dup)
         ? (t('thanks.already') || 'We already have an application with this email address. Our team will be in touch.')
         : (t('thanks.text') || 'We have received your application. Our partnerships team will contact you on WhatsApp or by email.');
 
-      return `<div class="container"><div class="thanks">
+      return `<div class="thanks-container"><div class="thanks">
         <div class="thanks-icon">${I.check || '<i class="fa-solid fa-check"></i>'}</div>
         <span class="eyebrow eyebrow--bronze caps">${esc(t('thanks.eyebrow') || 'Application received')}</span>
         <h1 class="display h-lg on-light" style="margin:10px 0 12px">${esc(thanksTitle)}</h1>
@@ -1708,7 +1814,7 @@
       </div></div>`;
     } catch (err) {
       console.error('viewThanks render error:', err);
-      return `<div class="container"><div class="thanks">
+      return `<div class="thanks-container"><div class="thanks">
         <div class="thanks-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></div>
         <span class="eyebrow eyebrow--bronze caps">Application received</span>
         <h1 class="display h-lg on-light" style="margin:10px 0 12px">Thank You!</h1>
@@ -1720,11 +1826,15 @@
 
   /* ---------- event bindings & scroll handling ---------- */
   document.addEventListener('click', e => {
-    if (!e.target.closest('.lang')) $$('.lang.open').forEach(b => { b.classList.remove('open'); $('.lang-btn', b).setAttribute('aria-expanded', 'false'); });
+    if (!e.target.closest('.lang')) $$('.lang.open').forEach(b => { b.classList.remove('open'); const lb = $('.lang-btn', b); if (lb) lb.setAttribute('aria-expanded', 'false'); });
     const sc = e.target.closest('[data-scroll]');
     if (sc) {
       const target = document.getElementById(sc.dataset.scroll);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (target) {
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
       if (sc.dataset.type) {
         const r = $(`#partnerForm input[name="partner_type"][value="${sc.dataset.type}"]`);
         if (r) {
@@ -1732,9 +1842,7 @@
           r.dispatchEvent(new Event('change'));
         }
       }
-      return;
     }
-    if (e.target.closest('a[href^="#/"]')) $('#drawer')?.classList.remove('open');
   });
 
   /* ---------- router ---------- */
@@ -1757,50 +1865,88 @@
   }
 
   function bindPartnerCards() {
-    const curLabels = CARD_LABELS[lang] || CARD_LABELS.en;
-    const whoCards = $$('.who-acc-item, .who-card');
+    const hoverText = t('who.hoverHint') || CARD_LABELS[lang]?.hover || 'Hover to Expand';
+    const activeText = CARD_LABELS[lang]?.active || 'Active Unit';
 
-    function setCardActive(card) {
-      if (!card) return;
-      whoCards.forEach(c => {
-        c.classList.remove('is-active');
-        c.setAttribute('aria-expanded', 'false');
-        const b = c.querySelector('.who-acc-badge, .partner-card-badge');
-        if (b) b.textContent = curLabels.hover;
-      });
-      card.classList.add('is-active');
-      card.setAttribute('aria-expanded', 'true');
-      const ab = card.querySelector('.who-acc-badge, .partner-card-badge');
-      if (ab) ab.textContent = curLabels.active;
+    function activateScope(activeCard) {
+      $$('.partner-accordion-card, [data-scope]').forEach(card => {
+        const details = $('.service-details', card);
+        const iconBox = $('.service-icon-box', card);
+        const icon = iconBox ? $('i', iconBox) : null;
+        const badge = $('.service-view-badge', card);
+        const bgImg = $('.service-bg-img', card);
 
-      const type = card.dataset.partnerType;
-      if (type) {
-        const radio = $(`#partnerForm input[name="partner_type"][value="${type}"]`);
-        if (radio && !radio.checked) {
-          radio.checked = true;
-          radio.dispatchEvent(new Event('change', { bubbles: true }));
+        if (card === activeCard) {
+          card.classList.add('is-active');
+          card.classList.remove('border-white/10');
+          card.style.borderColor = '#C5A880';
+          card.style.boxShadow = '0 0 35px rgba(197, 168, 128, 0.5), inset 0 0 15px rgba(197, 168, 128, 0.15)';
+          card.style.transform = 'translateY(-3px)';
+          if (bgImg) { bgImg.classList.remove('opacity-30'); bgImg.classList.add('opacity-75', 'scale-105'); }
+          if (details) { details.style.gridTemplateRows = '1fr'; details.style.opacity = '1'; details.style.marginTop = '1.25rem'; }
+          if (iconBox) {
+            iconBox.classList.remove('bg-white/5', 'text-neutral-400', 'border-white/10');
+            iconBox.classList.add('bg-luxury-gold', 'text-white', 'border-luxury-gold');
+            iconBox.style.boxShadow = '0 0 20px rgba(197, 168, 128, 0.8)';
+            iconBox.style.transform = 'scale(1.15)';
+          }
+          if (icon) icon.style.transform = 'rotate(12deg)';
+          if (badge) {
+            badge.textContent = activeText;
+            badge.classList.remove('border-white/15', 'text-neutral-400');
+            badge.classList.add('border-luxury-gold', 'text-luxury-gold', 'bg-luxury-gold/15');
+          }
+        } else {
+          deactivateCard(card);
         }
-      }
+      });
     }
 
     function deactivateCard(card) {
-      if (!card) return;
+      const details = $('.service-details', card);
+      const iconBox = $('.service-icon-box', card);
+      const icon = iconBox ? $('i', iconBox) : null;
+      const badge = $('.service-view-badge', card);
+      const bgImg = $('.service-bg-img', card);
+
       card.classList.remove('is-active');
-      card.setAttribute('aria-expanded', 'false');
-      const b = card.querySelector('.who-acc-badge, .partner-card-badge');
-      if (b) b.textContent = curLabels.hover;
+      card.classList.add('border-white/10');
+      card.style.borderColor = '';
+      card.style.boxShadow = 'none';
+      card.style.transform = 'none';
+      if (bgImg) { bgImg.classList.remove('opacity-75', 'scale-105'); bgImg.classList.add('opacity-30'); }
+      if (details) { details.style.gridTemplateRows = '0fr'; details.style.opacity = '0'; details.style.marginTop = '0'; }
+      if (iconBox) {
+        iconBox.classList.remove('bg-luxury-gold', 'text-white', 'border-luxury-gold');
+        iconBox.classList.add('bg-white/5', 'text-neutral-400', 'border-white/10');
+        iconBox.style.boxShadow = 'none';
+        iconBox.style.transform = 'none';
+      }
+      if (icon) icon.style.transform = 'none';
+      if (badge) {
+        badge.textContent = hoverText;
+        badge.classList.remove('border-luxury-gold', 'text-luxury-gold', 'bg-luxury-gold/15');
+        badge.classList.add('border-white/15', 'text-neutral-400');
+      }
     }
 
-    whoCards.forEach(card => {
-      card.addEventListener('mouseenter', () => setCardActive(card));
-      card.addEventListener('mouseleave', () => deactivateCard(card));
+    const accWrap = $('#partner-services-accordion');
+    if (accWrap && accWrap.dataset.bound !== '1') {
+      accWrap.dataset.bound = '1';
+      accWrap.addEventListener('mouseleave', () => {
+        $$('.partner-accordion-card, [data-scope]', accWrap).forEach(deactivateCard);
+      });
+    }
+
+    $$('.partner-accordion-card, [data-scope]').forEach(card => {
+      if (card.dataset.bound === '1') return;
+      card.dataset.bound = '1';
+      card.addEventListener('mouseenter', () => activateScope(card));
       card.addEventListener('click', e => {
-        if (e.target.closest('[data-scroll]')) return;
-        if (card.classList.contains('is-active')) {
-          deactivateCard(card);
-        } else {
-          setCardActive(card);
-        }
+        if (e.target.closest('button, a')) return;
+        const wasActive = card.classList.contains('is-active');
+        if (wasActive) deactivateCard(card);
+        else activateScope(card);
       });
     });
 
@@ -1808,111 +1954,118 @@
     if (form) {
       form.querySelectorAll('input[name="partner_type"]').forEach(input => {
         input.addEventListener('change', () => {
-          const val = input.value;
-          const matchingCard = $(`.who-acc-item[data-partner-type="${val}"], .who-card[data-partner-type="${val}"]`);
-          if (matchingCard && !matchingCard.classList.contains('is-active')) {
-            setCardActive(matchingCard);
-          }
+          const card = document.querySelector(`.partner-accordion-card[data-partner-type="${input.value}"]`);
+          if (card) activateScope(card);
         });
       });
     }
   }
 
   function updateTimeline() {
-    const passportNode = document.getElementById("central-passport-node");
-    const track = document.getElementById("timeline-track");
-    const steps = document.querySelectorAll(".timeline-step");
-
+    const passportNode = document.getElementById('central-passport-node');
+    const track = document.getElementById('timeline-track');
+    const centralLine = document.getElementById('timeline-central-line');
+    const steps = document.querySelectorAll('.timeline-step');
     if (!passportNode || !track || steps.length === 0) return;
 
     const trackRect = track.getBoundingClientRect();
     const viewportCenter = window.innerHeight / 2;
 
-    // Calculate max downward travel bound (stops precisely at final badge)
     const finalStep = steps[steps.length - 1];
     let maxTravel = trackRect.height;
     if (finalStep) {
-      const finalBadge = finalStep.querySelector(".step-badge");
+      const finalBadge = finalStep.querySelector('.step-badge');
       if (finalBadge) {
         const badgeRect = finalBadge.getBoundingClientRect();
         maxTravel = badgeRect.top + (badgeRect.height / 2) - trackRect.top;
       }
     }
 
-    // Terminate central line precisely at the center of the final milestone badge
-    const centralLine = track.querySelector(".timeline-central-line");
     if (centralLine && maxTravel > 0) {
-      centralLine.style.setProperty("bottom", "auto", "important");
-      centralLine.style.setProperty("height", `${maxTravel}px`, "important");
+      centralLine.style.height = `${maxTravel}px`;
     }
 
-    // Calculate travel relative to track container & clamp precisely to final tick
     let relativeY = viewportCenter - trackRect.top;
     relativeY = Math.max(0, Math.min(relativeY, maxTravel));
-
-    // Move passport node smoothly
     passportNode.style.top = `${relativeY}px`;
 
-    // Proximity threshold adapted for mobile vs desktop screens
+    const nodeCenterY = trackRect.top + relativeY;
     const proximityThreshold = window.innerWidth < 640 ? 80 : 110;
+    const arriveThreshold = 28;
 
-    // Check proximity to light up badges step by step
     steps.forEach((step) => {
-      const badge = step.querySelector(".step-badge");
+      const badge = step.querySelector('.step-badge');
       if (!badge) return;
-
       const badgeRect = badge.getBoundingClientRect();
       const badgeCenter = badgeRect.top + badgeRect.height / 2;
       const stepNum = step.dataset.step;
+      const label = document.getElementById('congrats-label');
 
-      if (Math.abs(viewportCenter - badgeCenter) < proximityThreshold) {
-        // Active Light-Up State (Yellow/Golden Glow)
-        badge.classList.remove("bg-neutral-200", "text-neutral-600", "badge-passed-green");
-        badge.classList.add("bg-amber-500", "text-neutral-950", "ring-4", "ring-amber-300/60", "scale-110", "shadow-xl");
-
-        if (stepNum === "4") {
-          const label = document.getElementById("congrats-label");
+      if (stepNum === '4') {
+        if (nodeCenterY >= badgeCenter - arriveThreshold) {
+          badge.classList.remove('bg-neutral-200', 'text-neutral-600', 'bg-amber-500', 'text-neutral-950', 'ring-amber-300/60');
+          badge.classList.add('badge-passed-green', 'ring-4', 'ring-emerald-300/60', 'scale-110', 'shadow-xl');
           if (label) {
-            label.style.color = "#d97706";
+            label.classList.remove('text-neutral-500', 'text-amber-600');
+            label.classList.add('text-emerald-600');
+          }
+        } else {
+          badge.classList.remove('badge-passed-green', 'bg-amber-500', 'text-white', 'text-neutral-950', 'ring-4', 'ring-emerald-300/60', 'ring-amber-300/60', 'scale-110', 'shadow-xl');
+          badge.classList.add('bg-neutral-200', 'text-neutral-600');
+          if (label) {
+            label.classList.remove('text-emerald-600', 'text-amber-600');
+            label.classList.add('text-neutral-500');
           }
         }
-      } else if (badgeCenter < viewportCenter) {
-        // Passed State
-        badge.classList.remove("bg-neutral-200", "text-neutral-600", "bg-amber-500", "ring-4", "ring-amber-300/60", "scale-110", "shadow-xl");
+        return;
+      }
 
-        if (stepNum === "4") {
-          badge.classList.add("bg-amber-500", "text-neutral-950");
-        } else {
-          badge.classList.add("badge-passed-green");
-        }
+      if (Math.abs(nodeCenterY - badgeCenter) < proximityThreshold) {
+        badge.classList.remove('bg-neutral-200', 'text-neutral-600', 'badge-passed-green');
+        badge.classList.add('bg-amber-500', 'text-neutral-950', 'ring-4', 'ring-amber-300/60', 'scale-110', 'shadow-xl');
+      } else if (badgeCenter < nodeCenterY) {
+        badge.classList.remove('bg-neutral-200', 'text-neutral-600', 'bg-amber-500', 'ring-4', 'ring-amber-300/60', 'scale-110', 'shadow-xl');
+        badge.classList.add('badge-passed-green');
       } else {
-        // Upcoming State (Default Gray)
-        badge.classList.remove("bg-amber-500", "badge-passed-green", "text-white", "text-neutral-950", "ring-4", "ring-amber-300/60", "scale-110", "shadow-xl");
-        badge.classList.add("bg-neutral-200", "text-neutral-600");
+        badge.classList.remove('bg-amber-500', 'badge-passed-green', 'text-white', 'text-neutral-950', 'ring-4', 'ring-amber-300/60', 'scale-110', 'shadow-xl');
+        badge.classList.add('bg-neutral-200', 'text-neutral-600');
       }
     });
   }
 
-  window.addEventListener("scroll", updateTimeline, { passive: true });
-  window.addEventListener("resize", updateTimeline, { passive: true });
-  window.addEventListener("load", updateTimeline, { passive: true });
+  window.addEventListener('scroll', updateTimeline, { passive: true });
+  window.addEventListener('resize', updateTimeline, { passive: true });
+  window.addEventListener('load', updateTimeline, { passive: true });
 
   function render() {
     const r = parseRoute();
     const main = $('#main');
     if (!main) return;
-    let html;
-    if (r.page === 'thanks') html = viewThanks();
-    else html = viewPartners();
-    main.innerHTML = html;
-    bindForm();
-    if (r.page !== 'thanks') {
+
+    if (r.page === 'partners') {
+      const hasSsrDom = !DEMO && !!document.getElementById('partnerForm') && !!document.getElementById('partner-scope-1') && !!document.getElementById('sec-timeline');
+      document.body.classList.remove('bg-[#FAF6EE]', 'text-neutral-900');
+      document.body.classList.add('bg-neutral-950', 'text-white');
+      if (!hasSsrDom) {
+        main.innerHTML = viewPartners();
+      }
       initHeroSlideshow();
       bindPartnerCards();
+      bindForm();
       updateTimeline();
       requestAnimationFrame(updateTimeline);
       setTimeout(updateTimeline, 60);
       setTimeout(updateTimeline, 250);
+    } else if (r.page === 'thanks') {
+      document.body.classList.remove('bg-neutral-950', 'text-white');
+      document.body.classList.add('bg-[#FAF6EE]', 'text-neutral-900');
+      main.innerHTML = viewThanks();
+    } else {
+      main.innerHTML = viewPartners();
+      initHeroSlideshow();
+      bindPartnerCards();
+      bindForm();
+      updateTimeline();
     }
   }
 
@@ -1922,5 +2075,5 @@
   window.addEventListener('popstate', () => { $('#drawer')?.classList.remove('open'); route(); });
 
   renderShell();
-  route();
+  render();
 })();
