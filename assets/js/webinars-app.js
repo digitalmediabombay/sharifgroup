@@ -2207,9 +2207,8 @@
 
     <!-- SECTION 3: HOW TO JOIN LIVE (SCROLL-SYNCED TIMELINE + PRIVACY STRIP) -->
     <section class="py-24 px-6 bg-[#FAF6EE] relative overflow-hidden border-b border-neutral-200/60 scroll-mt-36" id="sec-timeline">
-      <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden" aria-hidden="true">
-        <img src="${imgRel('logo.svg')}" alt="" class="events-timeline-logo w-[320px] sm:w-[440px] max-w-[75%] h-auto select-none object-contain" />
-      </div>
+      <div class="absolute inset-0 opacity-10 pointer-events-none bg-no-repeat bg-center bg-contain"
+        style="background-image: url('${imgRel('World_map_-_low_resolution.svg')}'); filter: sepia(0.2) contrast(0.8);"></div>
 
       <div class="max-w-5xl mx-auto space-y-16 relative z-10">
         <div class="text-center space-y-4 relative">
@@ -2293,11 +2292,8 @@
     </section>
 
     <!-- SECTION 4: PRIVATE CONSULTATION CTA BAND -->
-    <section class="py-20 px-6 bg-[#FAF6EE] relative overflow-hidden border-t border-neutral-200/80">
-      <div class="events-cta-map absolute inset-0 z-0 pointer-events-none bg-no-repeat bg-center bg-contain"
-        style="background-image: url('${imgRel('World_map_-_low_resolution.svg')}');"></div>
-      <div class="events-cta-map-fade absolute inset-0 z-0 pointer-events-none"></div>
-      <div class="max-w-6xl mx-auto relative z-10">
+    <section class="py-20 px-6 bg-white relative overflow-hidden">
+      <div class="max-w-6xl mx-auto">
         <div class="rounded-[2.5rem] bg-gradient-to-r from-[#050B14] via-[#0B1528] to-[#050B14] border border-luxury-gold/35 p-8 sm:p-12 md:p-14 shadow-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 neon-card-hover group">
           <div class="space-y-3 max-w-2xl text-left rtl:text-right">
             <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-luxury-gold flex items-center gap-2">
@@ -2643,11 +2639,7 @@
         ${others.length ? `<section class="block"><h2 class="block-title"><span class="bt-icon"><i class="fa-solid fa-layer-group"></i></span><span>${esc(t('detail.other'))}</span></h2><div class="section--navy other-sessions-box" style="border-radius:24px;padding:12px 18px 22px">${others.map(sessionRow).join('')}</div></section>` : ''}
       </div>
     </div></div>
-    <section class="section section--cream section--tight relative overflow-hidden">
-      <div class="events-cta-map absolute inset-0 z-0 pointer-events-none bg-no-repeat bg-center bg-contain" style="background-image: url('${imgRel('World_map_-_low_resolution.svg')}');"></div>
-      <div class="events-cta-map-fade absolute inset-0 z-0 pointer-events-none"></div>
-      <div class="container relative z-10">${ctaBand()}</div>
-    </section>`;
+    <section class="section section--cream section--tight"><div class="container">${ctaBand()}</div></section>`;
   }
   function joinCard(w) {
     const st = linkState(w), live = w.event_status === 'live', held = st === 'held', inactive = held || st === 'cancelled' || st === 'postponed';

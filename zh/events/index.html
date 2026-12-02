@@ -29,11 +29,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/assets/css/tailwind.min.css?v=20261202_events3">
-  <link rel="stylesheet" href="/assets/css/multilingual.css?v=20261202_events3">
-  <link rel="stylesheet" href="/assets/css/webinars.css?v=20261202_events3">
-  <link rel="stylesheet" href="/assets/css/events.css?v=20261202_events3">
-  <link rel="stylesheet" href="/assets/css/navbar.css?v=20261202_events3">
+  <link rel="stylesheet" href="/assets/css/tailwind.min.css?v=20261202_events4">
+  <link rel="stylesheet" href="/assets/css/multilingual.css?v=20261202_events4">
+  <link rel="stylesheet" href="/assets/css/webinars.css?v=20261202_events4">
+  <link rel="stylesheet" href="/assets/css/events.css?v=20261202_events4">
+  <link rel="stylesheet" href="/assets/css/navbar.css?v=20261202_events4">
 </head>
 <body class="bg-neutral-950 text-white font-sans antialiased events-list-view lang-zh">
   <!-- Google Tag Manager (noscript) -->
@@ -430,9 +430,8 @@
 
     <!-- SECTION 3: HOW TO JOIN LIVE (SCROLL-SYNCED TIMELINE + PRIVACY STRIP) -->
     <section class="py-24 px-6 bg-[#FAF6EE] relative overflow-hidden border-b border-neutral-200/60 scroll-mt-36" id="sec-timeline">
-      <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden" aria-hidden="true">
-        <img src="/assets/images/logo.svg" alt="" class="events-timeline-logo w-[320px] sm:w-[440px] max-w-[75%] h-auto select-none object-contain" />
-      </div>
+      <div class="absolute inset-0 opacity-10 pointer-events-none bg-no-repeat bg-center bg-contain"
+        style="background-image: url('/assets/images/World_map_-_low_resolution.svg'); filter: sepia(0.2) contrast(0.8);"></div>
 
       <div class="max-w-5xl mx-auto space-y-16 relative z-10">
         <div class="text-center space-y-4 relative">
@@ -547,10 +546,8 @@
     </section>
 
     <!-- SECTION 4: PRIVATE CONSULTATION CTA BAND -->
-    <section class="py-20 px-6 bg-[#FAF6EE] relative overflow-hidden border-t border-neutral-200/80">
-      <div class="events-cta-map absolute inset-0 z-0 pointer-events-none bg-no-repeat bg-center bg-contain" style="background-image: url('/assets/images/World_map_-_low_resolution.svg');"></div>
-      <div class="events-cta-map-fade absolute inset-0 z-0 pointer-events-none"></div>
-      <div class="max-w-6xl mx-auto relative z-10">
+    <section class="py-20 px-6 bg-white relative overflow-hidden">
+      <div class="max-w-6xl mx-auto">
         <div class="rounded-[2.5rem] bg-gradient-to-r from-[#050B14] via-[#0B1528] to-[#050B14] border border-luxury-gold/35 p-8 sm:p-12 md:p-14 shadow-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 neon-card-hover group">
           <div class="space-y-3 max-w-2xl text-left rtl:text-right">
             <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-luxury-gold flex items-center gap-2">
@@ -578,10 +575,10 @@
   <div class="demo-panel" id="demoPanel" role="dialog" aria-label="Demo controls" style="display:none"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/js/webinars-i18n.js?v=20261202_events3"></script>
-  <script src="/assets/js/webinars-data.js?v=20261202_events3"></script>
-  <script src="/assets/js/navbar.js?v=20261202_events3"></script>
-  <script src="/assets/js/webinars-app.js?v=20261202_events3"></script>
+  <script src="/assets/js/webinars-i18n.js?v=20261202_events4"></script>
+  <script src="/assets/js/webinars-data.js?v=20261202_events4"></script>
+  <script src="/assets/js/navbar.js?v=20261202_events4"></script>
+  <script src="/assets/js/webinars-app.js?v=20261202_events4"></script>
   <script defer src="/assets/js/whatsapp-widget.js"></script>
 </body>
 </html>

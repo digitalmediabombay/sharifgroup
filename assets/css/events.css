@@ -291,20 +291,6 @@ html[lang="zh"] .contact-hero-glow {
   background: linear-gradient(270deg, rgba(5, 11, 20, 0.80) 0%, rgba(9, 18, 34, 0.58) 55%, rgba(5, 11, 20, 0.36) 100%);
 }
 
-.events-timeline-logo {
-  opacity: 0.085;
-  filter: sepia(0.15) contrast(0.9);
-}
-
-.events-cta-map {
-  opacity: 0.095;
-  filter: sepia(0.18) contrast(0.82);
-}
-
-.events-cta-map-fade {
-  background: linear-gradient(to bottom, #FAF6EE 0%, rgba(250, 246, 238, 0.25) 35%, rgba(250, 246, 238, 0.25) 65%, #FAF6EE 100%);
-}
-
 .session-scope-item.is-active .service-details {
   grid-template-rows: 1fr;
   opacity: 1;
