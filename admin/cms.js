@@ -234,9 +234,9 @@ const Webinars = {
       room_opens_min_before: Number(s.room_opens_min_before) || 10,
       event_status: s.event_status || 'upcoming',
       registration_open: s.registration_open !== undefined ? !!s.registration_open : true,
+      reg_status: s.reg_status || ((s.registration_open !== undefined ? s.registration_open : true) ? 'open' : 'closed'),
       capacity: Number(s.capacity) || 100,
-      // RULE: Session 01 is public, Session 02+ is registrants only
-      join_visibility: session_no === 1 ? 'public' : 'registrants',
+      join_visibility: (s.join_visibility === 'public' || s.join_visibility === 'registrants') ? s.join_visibility : (session_no === 1 ? 'public' : 'registrants'),
       join_url: s.join_url || '',
       speakers: Array.isArray(s.speakers) && s.speakers.length ? s.speakers : [
         { key: 'expert', photo: '' },
@@ -325,11 +325,8 @@ const Webinars = {
     if (idx === -1) return false;
     const session = list[idx];
     Object.assign(session, patch);
-    // Enforce access rule: Session 01 is public; Session 02+ is registrants only
-    if (Number(session.session_no) === 1) {
-      session.join_visibility = 'public';
-    } else {
-      session.join_visibility = 'registrants';
+    if (session.join_visibility !== 'public' && session.join_visibility !== 'registrants') {
+      session.join_visibility = Number(session.session_no) === 1 ? 'public' : 'registrants';
     }
     list[idx] = this.normalizeSession(session, idx);
     return this.save(list);

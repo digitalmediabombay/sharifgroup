@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Amiri:wght@400;700&family=Vazirmatn:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <script src="/assets/js/webinars-data.js?v=20261118"></script>
@@ -1168,6 +1168,371 @@
         transform: translateY(0);
       }
     }
+
+    /* ── MULTILINGUAL SITE-CONTENT-STYLE STUDIO ── */
+    .studio-wrap {
+      margin-top: 34px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+    }
+
+    .studio-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 18px 24px;
+      background: rgba(20, 22, 28, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .studio-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .studio-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .studio-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .studio-pill.is-dirty {
+      color: var(--gold-bright);
+      background: rgba(184, 151, 106, 0.14);
+      border-color: rgba(184, 151, 106, 0.4);
+    }
+
+    .studio-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .s-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .s-btn:hover {
+      border-color: var(--border-h);
+      background: var(--card-hover);
+      color: var(--cream);
+    }
+
+    .s-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .s-btn-green {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.42);
+      color: #86efac;
+    }
+
+    .s-btn-green:hover {
+      background: rgba(34, 197, 94, 0.22);
+      color: #ffffff;
+    }
+
+    .s-btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border-color: var(--gold-bright);
+      color: #111111;
+    }
+
+    .s-btn-gold:hover {
+      filter: brightness(1.08);
+      color: #111111;
+    }
+
+    .s-btn-danger {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .s-btn-danger:hover {
+      background: rgba(239, 68, 68, 0.2);
+      color: #ffffff;
+    }
+
+    .studio-draft-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 24px;
+      background: rgba(184, 151, 106, 0.1);
+      border-bottom: 1px solid rgba(184, 151, 106, 0.3);
+      font-size: 12.5px;
+      color: var(--cream);
+    }
+
+    .studio-draft-banner.show {
+      display: flex;
+    }
+
+    .studio-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 24px;
+      background: rgba(26, 28, 34, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .studio-filters {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .studio-select,
+    .studio-search {
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .studio-select:focus,
+    .studio-search:focus {
+      border-color: var(--gold-bright);
+    }
+
+    .studio-select {
+      min-width: 260px;
+      font-weight: 600;
+    }
+
+    .studio-search {
+      min-width: 220px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .lang-tabs {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .lang-tab {
+      position: relative;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-tab:hover {
+      border-color: var(--border-h);
+      color: var(--cream);
+    }
+
+    .lang-tab.active {
+      background: var(--gold-bright);
+      color: #111111;
+      border-color: var(--gold-bright);
+    }
+
+    .lang-tab.has-edits::after {
+      content: '●';
+      margin-left: 5px;
+      font-size: 9px;
+      color: var(--amber);
+    }
+
+    .lang-tab.active.has-edits::after {
+      color: #111111;
+    }
+
+    .studio-body {
+      padding: 24px;
+    }
+
+    .studio-section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .studio-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .studio-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .studio-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .studio-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .studio-grid-2,
+      .studio-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .studio-field {
+      margin-bottom: 14px;
+    }
+
+    .studio-field label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .studio-field-key {
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .studio-input,
+    .studio-textarea,
+    .studio-field-select {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .studio-textarea {
+      min-height: 80px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .studio-input:focus,
+    .studio-textarea:focus,
+    .studio-field-select:focus {
+      border-color: var(--gold-bright);
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .studio-input[dir="rtl"],
+    .studio-textarea[dir="rtl"] {
+      font-family: 'Vazirmatn', 'Cairo', 'Amiri', sans-serif;
+      text-align: right;
+    }
+
+    .studio-repeat-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .studio-repeat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
   </style>
 </head>
 
@@ -1265,8 +1630,13 @@
               <i class="fa-solid fa-arrow-up-right-from-square"></i> /webinars/
             </a>
           </div>
-          <div style="font-size:12px; color:var(--gold-bright);">
-            <i class="fa-solid fa-circle-check"></i> Connected to Single Source of Truth
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="s-btn" onclick="openInStudio('series_meta')">
+              <i class="fa-solid fa-pen-to-square"></i> Edit Header Copy (4 Langs)
+            </button>
+            <div style="font-size:12px; color:var(--gold-bright);">
+              <i class="fa-solid fa-circle-check"></i> Connected to Single Source of Truth
+            </div>
           </div>
         </div>
       </div>
@@ -1359,6 +1729,68 @@
       <div class="sessions-pipeline" id="sessionsPipelineContainer">
         <!-- Session cards rendered by JS -->
       </div>
+
+      <!-- 3A. SITE-CONTENT-STYLE MULTILINGUAL WEBINAR STUDIO -->
+      <section class="studio-wrap" id="studioSection">
+        <div class="studio-topbar">
+          <div class="studio-title-group">
+            <div class="studio-title">
+              <i class="fa-solid fa-language" style="color:var(--gold-bright); margin-right:8px;"></i>
+              Multilingual Content &amp; Session Studio
+            </div>
+            <span class="studio-pill" id="studioSeriesBadge">Active Series</span>
+            <span class="studio-pill is-dirty" id="unsavedIndicator" style="display:none;">Unsaved changes</span>
+          </div>
+          <div class="studio-actions">
+            <button class="s-btn" id="btnHistory" type="button">
+              <i class="fa-solid fa-clock-rotate-left"></i> History &amp; Rollback
+            </button>
+            <button class="s-btn s-btn-green" id="btnSaveDraft" type="button">
+              <i class="fa-solid fa-floppy-disk"></i> Save Draft
+            </button>
+            <button class="s-btn s-btn-gold" id="btnPublish" type="button">
+              <i class="fa-solid fa-rocket"></i> Publish Live
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-draft-banner" id="studioDraftBanner">
+          <div>
+            <i class="fa-solid fa-file-pen" style="color:var(--gold-bright); margin-right:6px;"></i>
+            <strong>Unpublished Draft Available:</strong>
+            <span id="studioDraftMeta">Saved changes exist in draft storage.</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="s-btn s-btn-gold" id="btnResumeDraft" style="padding:6px 12px; font-size:12px;">
+              Resume Draft
+            </button>
+            <button type="button" class="s-btn s-btn-danger" id="btnDiscardDraft" style="padding:6px 12px; font-size:12px;">
+              Discard Draft
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-toolbar">
+          <div class="studio-filters">
+            <select id="pageSelector" class="studio-select" aria-label="Select webinar page or session"></select>
+            <input type="text" id="searchInput" class="studio-search" placeholder="Search fields on this page...">
+            <a id="btnOpenLivePage" href="/events/" target="_blank" rel="noopener" class="s-btn" style="padding:8px 12px;">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Page
+            </a>
+          </div>
+          <div class="lang-tabs" id="langTabs">
+            <button class="lang-tab active" data-lang="en" type="button">EN</button>
+            <button class="lang-tab" data-lang="ar" type="button">AR</button>
+            <button class="lang-tab" data-lang="fa" type="button">FA</button>
+            <button class="lang-tab" data-lang="zh" type="button">ZH</button>
+          </div>
+        </div>
+
+        <div class="studio-body" id="studioBody">
+          <div id="studioSharedPanel"></div>
+          <div id="studioFieldsContainer"></div>
+        </div>
+      </section>
 
       <!-- 3B. STAGED DRAFTS QUEUE -->
       <div id="stagedSeriesSection" style="display:none; margin-top:30px;">
@@ -1522,57 +1954,19 @@
           </select>
         </div>
 
-        <!-- 5. SPEAKERS -->
-        <div class="modal-form-group">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <label class="modal-label" style="margin-bottom:0;">
-              <i class="fa-solid fa-users" style="color:var(--gold-bright); margin-right:4px"></i>
-              Session Speakers
-            </label>
-            <button type="button" onclick="insertDefaultSpeakers()" style="font-size:11.5px; color:var(--gold-bright); background:rgba(184,151,106,0.12); border:1px solid rgba(184,151,106,0.3); border-radius:6px; padding:4px 10px; cursor:pointer;">
-              <i class="fa-solid fa-user-check"></i> Fill Sharif Group Consultants
-            </button>
-          </div>
-
-          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px;">
-            <div style="font-size:11.5px; font-weight:700; color:var(--gold-bright); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-              <i class="fa-solid fa-user-tie"></i> Speaker 1
+        <!-- 5. MULTILINGUAL SPEAKERS NOTE -->
+        <div class="modal-form-group" style="background:rgba(184,151,106,0.08); border:1px solid rgba(184,151,106,0.28); border-radius:12px; padding:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:12.5px; font-weight:700; color:var(--gold-bright); margin-bottom:3px;">
+              <i class="fa-solid fa-language"></i> Multilingual Speakers &amp; Session Text
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px;">
-              <div>
-                <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Full Name</label>
-                <input type="text" id="ctrlSp1Name" class="modal-input" placeholder="e.g. Mohammad Borsalani">
-              </div>
-              <div>
-                <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Title / Role</label>
-                <input type="text" id="ctrlSp1Role" class="modal-input" placeholder="e.g. Senior Consultant, Caribbean Programs">
-              </div>
-            </div>
-            <div>
-              <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Affiliation / Department</label>
-              <input type="text" id="ctrlSp1Affil" class="modal-input" placeholder="e.g. Sharif Group Dubai">
+            <div style="font-size:11.5px; color:var(--muted);">
+              Edit speakers, titles, agenda, and descriptions per language (EN / AR / FA / ZH) in the Studio without overwriting other languages.
             </div>
           </div>
-
-          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:12px; padding:14px;">
-            <div style="font-size:11.5px; font-weight:700; color:var(--gold-bright); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-              <i class="fa-solid fa-user-tie"></i> Speaker 2 (Optional)
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px;">
-              <div>
-                <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Full Name</label>
-                <input type="text" id="ctrlSp2Name" class="modal-input" placeholder="e.g. Mehdi Yarahmadi">
-              </div>
-              <div>
-                <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Title / Role</label>
-                <input type="text" id="ctrlSp2Role" class="modal-input" placeholder="e.g. Dominica Passport Specialist">
-              </div>
-            </div>
-            <div>
-              <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Affiliation / Department</label>
-              <input type="text" id="ctrlSp2Affil" class="modal-input" placeholder="e.g. Sharif Group Dubai">
-            </div>
-          </div>
+          <button type="button" class="s-btn" onclick="jumpFromQuickModalToStudio()">
+            <i class="fa-solid fa-arrow-down"></i> Open in Studio
+          </button>
         </div>
 
         <!-- 6. HERO OVERRIDE TOGGLE -->
@@ -1595,6 +1989,50 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ═══ CROSS-LANGUAGE REMINDER MODAL ════════════════════════════════ -->
+  <div class="modal-backdrop" id="langReminderModal">
+    <div class="control-modal-card" style="max-width:480px;">
+      <button class="modal-close-btn" type="button" onclick="closeLangReminderModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-header-box">
+        <div class="modal-title-main">
+          <i class="fa-solid fa-language"></i>
+          <span>Publish Single Language?</span>
+        </div>
+      </div>
+      <p style="font-size:13.5px; color:var(--text); line-height:1.65; margin-bottom:18px;">
+        You edited <strong id="editedLangLabel" style="color:var(--gold-bright);">EN</strong> only. Update the same speakers/text fields in the other languages (EN / AR / FA / ZH), or publish <strong id="editedLangLabel2" style="color:var(--gold-bright);">EN</strong> live now?
+      </p>
+      <div class="modal-footer-btns">
+        <button type="button" class="btn-modal-cancel" id="btnReviewOtherLangs">Cancel &amp; Edit Other Languages</button>
+        <button type="button" class="btn-modal-save" id="btnProceedSingleLang">
+          <i class="fa-solid fa-rocket"></i> <span>Publish Now</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ HISTORY & ROLLBACK MODAL ═════════════════════════════════════ -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="control-modal-card" style="max-width:640px;">
+      <button class="modal-close-btn" type="button" onclick="closeHistoryModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-header-box">
+        <div class="modal-title-main">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Publish History &amp; Rollback</span>
+        </div>
+        <div class="modal-session-subtitle">Restore any prior live snapshot atomically across JSON feeds &amp; event pages.</div>
+      </div>
+      <div id="historyListContainer" style="max-height:55vh; overflow-y:auto;"></div>
+      <div class="modal-footer-btns">
+        <button type="button" class="btn-modal-cancel" onclick="closeHistoryModal()">Close</button>
+      </div>
     </div>
   </div>
 
@@ -1738,10 +2176,25 @@
           const titleAr = (w.ar && w.ar.title) || '';
           const titleZh = (w.zh && w.zh.title) || '';
 
+          const locClone = {};
+          ['en', 'ar', 'fa', 'zh'].forEach(function (lg) {
+            const b = (w[lg] && typeof w[lg] === 'object') ? w[lg] : {};
+            locClone[lg] = {
+              title: b.title || '',
+              excerpt: b.excerpt || '',
+              series_tag: b.series_tag || '',
+              body: Array.isArray(b.body) ? b.body.slice() : [],
+              outcomes: Array.isArray(b.outcomes) ? b.outcomes.slice() : [],
+              agenda: Array.isArray(b.agenda) ? b.agenda.map(function (a) { return Object.assign({}, a); }) : [],
+              speakers: Array.isArray(b.speakers) ? b.speakers.map(function (sp) { return Object.assign({}, sp); }) : []
+            };
+          });
+
           return {
             session_no: sNo,
             id: w.id || ('WEB0' + sNo),
             slug: w.slug || '',
+            series: w.series || seriesSlug,
             category: w.category || seriesCategory,
             subcategory: w.subcategory || seriesSubcat,
             title: titleEn,
@@ -1749,6 +2202,7 @@
             title_fa: titleFa,
             title_ar: titleAr,
             title_zh: titleZh,
+            excerpt: (w.en && w.en.excerpt) || w.excerpt || '',
             start_utc: startUtc,
             date_formatted: dateFormatted,
             time_utc: timeUtc,
@@ -1756,13 +2210,16 @@
             time_kabul: timeKabul,
             time_istanbul: timeIstanbul,
             duration_min: durationMin,
+            capacity: parseInt(w.capacity || 100, 10),
             event_status: derivedStatus,
             registration_open: regOpen,
+            reg_status: w.reg_status || (regOpen ? 'open' : 'soon'),
             join_visibility: joinVis,
             join_url: joinUrl,
             has_join_url: Boolean(joinUrl),
             is_hero: false,
-            speakers: (w.speakers && Array.isArray(w.speakers)) ? w.speakers : []
+            speakers: (w.speakers && Array.isArray(w.speakers)) ? w.speakers : [],
+            locales: locClone
           };
         });
 
@@ -1821,6 +2278,8 @@
 
         return {
           success: true,
+          langs: ['en', 'ar', 'fa', 'zh'],
+          is_staged: false,
           series: {
             id: seriesSlug,
             slug: seriesSlug,
@@ -1834,8 +2293,13 @@
             is_active: true,
             is_complete: isComplete
           },
+          series_meta: (typeof window.SGCMS_SERIES_META === 'object' && window.SGCMS_SERIES_META)
+            ? window.SGCMS_SERIES_META
+            : { series_id: seriesSlug, locales: { en: {}, ar: {}, fa: {}, zh: {} } },
           featured_hero_session: hero,
           sessions: sessions,
+          history: [],
+          draft: null,
           transition: {
             is_series_complete: isComplete,
             notice: isComplete
@@ -1864,15 +2328,19 @@
       }
 
       // ── 5. LOAD ACTIVE SERIES DATA ──────────────────────────────────────
-      window.loadActiveSeries = async function () {
+      window.loadActiveSeries = async function (requestedSeriesId) {
         const refreshIco = document.getElementById('refreshIcon');
         if (refreshIco) refreshIco.classList.add('fa-spin');
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const seriesParam = requestedSeriesId || urlParams.get('series_id') || '';
+        const apiUrl = '/admin/api/webinar-get-active.php' + (seriesParam ? ('?series_id=' + encodeURIComponent(seriesParam)) : '');
 
         let loaded = false;
 
         // Strategy 1: Fetch from backend PHP API
         try {
-          const res = await fetch('/admin/api/webinar-get-active.php', {
+          const res = await fetch(apiUrl, {
             credentials: 'include',
             headers: {
               'Authorization': 'Bearer ' + token,
@@ -1887,6 +2355,7 @@
               if (data && data.success && Array.isArray(data.sessions) && data.sessions.length > 0) {
                 currentSeriesData = data;
                 renderSeriesDashboard(data);
+                initStudioFromData(data);
                 loaded = true;
               }
             }
@@ -1902,6 +2371,7 @@
             if (clientData) {
               currentSeriesData = clientData;
               renderSeriesDashboard(clientData);
+              initStudioFromData(clientData);
               loaded = true;
             }
           } catch (err) {
@@ -1922,6 +2392,7 @@
                 if (clientData) {
                   currentSeriesData = clientData;
                   renderSeriesDashboard(clientData);
+                  initStudioFromData(clientData);
                   loaded = true;
                 }
               }
@@ -1988,9 +2459,14 @@
                   '</div>' +
                 '</div>' +
                 '<div class="session-right-actions">' +
-                  '<button type="button" class="btn-create-series" onclick="activateStagedSeries(\'' + escapeHtml(item.series_id || '') + '\')">' +
-                    '<i class="fa-solid fa-rocket"></i> <span>Activate Live</span>' +
-                  '</button>' +
+                  '<div class="session-action-buttons-row">' +
+                    '<a href="/admin/webinars.html?series_id=' + encodeURIComponent(item.series_id || '') + '#studioSection" class="btn-session-control">' +
+                      '<i class="fa-solid fa-pen-to-square"></i> <span>Edit in Studio</span>' +
+                    '</a>' +
+                    '<button type="button" class="btn-create-series" onclick="activateStagedSeries(\'' + escapeHtml(item.series_id || '') + '\')">' +
+                      '<i class="fa-solid fa-rocket"></i> <span>Activate Live</span>' +
+                    '</button>' +
+                  '</div>' +
                 '</div>' +
               '</div>';
           }).join('');
@@ -2005,30 +2481,36 @@
         }
         const rawSessions = Array.isArray(item.full_sessions) && item.full_sessions.length ? item.full_sessions : (item.sessions || []);
         const mappedSessions = rawSessions.map(function (s, idx) {
-          const en = s.en || {};
-          const fa = s.fa || {};
+          if (s && (s.locales || s.en || s.ar || s.fa || s.zh)) {
+            const locMap = {};
+            ['en', 'ar', 'fa', 'zh'].forEach(function (lg) {
+              locMap[lg] = (s.locales && s.locales[lg]) || s[lg] || {};
+            });
+            return {
+              session_no: s.session_no || (idx + 1),
+              id: s.id || ('WEB' + pad2(idx + 1)),
+              slug: s.slug || '',
+              start_utc: s.start_utc || '',
+              duration_min: s.duration_min || 65,
+              capacity: s.capacity || 100,
+              join_visibility: s.join_visibility || 'public',
+              join_url: s.join_url || '',
+              registration_open: typeof s.registration_open === 'boolean' ? s.registration_open : (idx === 0),
+              reg_status: s.reg_status || ((idx === 0) ? 'open' : 'soon'),
+              locales: locMap
+            };
+          }
           return {
             session_no: s.session_no || (idx + 1),
-            title: en.title || s.title || ('Session ' + (idx + 1)),
-            title_en: en.title || s.title || ('Session ' + (idx + 1)),
-            title_fa: fa.title || '',
+            title: s.title || ('Session ' + (idx + 1)),
+            title_en: s.title_en || s.title || ('Session ' + (idx + 1)),
             slug: s.slug || '',
             start_utc: s.start_utc || '',
             duration_min: s.duration_min || 65,
             capacity: s.capacity || 100,
             join_visibility: s.join_visibility || 'public',
             join_url: s.join_url || '',
-            registration_open: typeof s.registration_open === 'boolean' ? s.registration_open : true,
-            excerpt: en.excerpt || s.excerpt || '',
-            excerpt_en: en.excerpt || s.excerpt || '',
-            excerpt_fa: fa.excerpt || '',
-            body: en.body || s.body || [],
-            body_en: en.body || s.body || [],
-            body_fa: fa.body || [],
-            outcomes: en.outcomes || s.outcomes || [],
-            outcomes_en: en.outcomes || s.outcomes || [],
-            outcomes_fa: fa.outcomes || [],
-            speakers: Array.isArray(s.speakers) ? s.speakers : []
+            registration_open: typeof s.registration_open === 'boolean' ? s.registration_open : true
           };
         });
         try {
@@ -2052,15 +2534,18 @@
                 primary_language: item.primary_language || 'en',
                 session_count: mappedSessions.length
               },
+              series_meta: item.series_meta || {},
               sessions: mappedSessions
             })
           });
           const data = await res.json();
           if (res.ok && data && data.success) {
             showToast(data.message || 'Staged series activated live!', 'success');
+            window.history.replaceState(null, '', '/admin/webinars.html');
             await loadActiveSeries();
           } else {
-            showToast((data && data.error) ? data.error : 'Failed to activate staged series.', 'error');
+            const msg = (data && Array.isArray(data.details) && data.details.length) ? data.details.join(' ') : ((data && data.error) ? data.error : 'Failed to activate staged series.');
+            showToast(msg, 'error');
           }
         } catch (err) {
           showToast('Network error activating staged series.', 'error');
@@ -2199,8 +2684,11 @@
             '<a href="' + detailUrl + '" target="_blank" class="btn-session-link" title="Open public session page">' +
             '<i class="fa-solid fa-arrow-up-right-from-square"></i> Live Page' +
             '</a>' +
+            '<button type="button" class="btn-session-control" onclick="openInStudio(\'session:' + s.session_no + '\')">' +
+            '<i class="fa-solid fa-language"></i> Studio' +
+            '</button>' +
             '<button type="button" class="btn-session-control" onclick="openSessionControlModal(' + s.session_no + ')">' +
-            '<i class="fa-solid fa-sliders"></i> Manage Controls' +
+            '<i class="fa-solid fa-sliders"></i> Quick Controls' +
             '</button>' +
             '</div>' +
             '</div>' +
@@ -2314,26 +2802,15 @@
         document.getElementById('ctrlEventStatus').value = s.event_status || 'upcoming';
         document.getElementById('ctrlSetAsHero').checked = Boolean(s.is_hero);
 
-        // Populate speakers
-        const sp1 = (s.speakers && s.speakers[0]) || {};
-        const sp2 = (s.speakers && s.speakers[1]) || {};
-        document.getElementById('ctrlSp1Name').value = sp1.name || '';
-        document.getElementById('ctrlSp1Role').value = sp1.title || sp1.role || '';
-        document.getElementById('ctrlSp1Affil').value = sp1.affiliation || '';
-        document.getElementById('ctrlSp2Name').value = sp2.name || '';
-        document.getElementById('ctrlSp2Role').value = sp2.title || sp2.role || '';
-        document.getElementById('ctrlSp2Affil').value = sp2.affiliation || '';
-
         document.getElementById('sessionControlModal').classList.add('show');
       };
 
-      window.insertDefaultSpeakers = function () {
-        document.getElementById('ctrlSp1Name').value = 'Mohammad Borsalani';
-        document.getElementById('ctrlSp1Role').value = 'Senior Consultant, Caribbean Citizenship Programs';
-        document.getElementById('ctrlSp1Affil').value = 'Sharif Group Dubai';
-        document.getElementById('ctrlSp2Name').value = 'Mehdi Yarahmadi';
-        document.getElementById('ctrlSp2Role').value = 'Dominica Passport Program Specialist';
-        document.getElementById('ctrlSp2Affil').value = 'Sharif Group Dubai';
+      window.jumpFromQuickModalToStudio = function () {
+        const sNo = document.getElementById('ctrlSessionNo').value;
+        closeSessionControlModal();
+        if (typeof window.openInStudio === 'function') {
+          window.openInStudio('session:' + sNo);
+        }
       };
 
       window.closeSessionControlModal = function () {
@@ -2389,30 +2866,6 @@
           }
         }
 
-        // Build speakers payload
-        const sp1Name = document.getElementById('ctrlSp1Name').value.trim();
-        const sp1Role = document.getElementById('ctrlSp1Role').value.trim();
-        const sp1Affil = document.getElementById('ctrlSp1Affil').value.trim();
-        const sp2Name = document.getElementById('ctrlSp2Name').value.trim();
-        const sp2Role = document.getElementById('ctrlSp2Role').value.trim();
-        const sp2Affil = document.getElementById('ctrlSp2Affil').value.trim();
-
-        const speakers = [];
-        if (sp1Name) {
-          speakers.push({
-            name: sp1Name,
-            title: sp1Role || 'Senior Consultant, Caribbean Citizenship Programs',
-            affiliation: sp1Affil || 'Sharif Group Dubai'
-          });
-        }
-        if (sp2Name) {
-          speakers.push({
-            name: sp2Name,
-            title: sp2Role || 'Dominica Passport Program Specialist',
-            affiliation: sp2Affil || 'Sharif Group Dubai'
-          });
-        }
-
         const payload = {
           session_no: sessionNo,
           id: sessionId,
@@ -2422,8 +2875,7 @@
           event_status: eventStatus,
           set_as_hero: setAsHero,
           start_utc: startUtc,
-          duration_min: sessionDuration,
-          speakers: speakers
+          duration_min: sessionDuration
         };
 
         try {
@@ -2467,7 +2919,6 @@
                 s.join_visibility = joinVisibility;
                 s.registration_open = regOpen;
                 s.event_status = eventStatus;
-                s.speakers = speakers;
                 if (setAsHero) {
                   currentSeriesData.sessions.forEach(function (item) { item.is_hero = false; });
                   s.is_hero = true;
@@ -2575,6 +3026,882 @@
           showToast('Network error while releasing pin.', 'error');
         }
       };
+
+      // ── 8B. SITE-CONTENT-STYLE MULTILINGUAL STUDIO CONTROLLER ───────────
+      const STUDIO_LANGS = ['en', 'ar', 'fa', 'zh'];
+      const STUDIO_DEFAULT_SPEAKERS = {
+        en: [
+          { name: 'Mohammad Borsalani', title: 'Senior Consultant, Caribbean Citizenship Programs', affiliation: 'Sharif Group Dubai' },
+          { name: 'Mehdi Yarahmadi', title: 'Dominica Passport Program Specialist', affiliation: 'Sharif Group Dubai' }
+        ],
+        fa: [
+          { name: 'محمد برسلانی', title: 'مشاور ارشد برنامه‌های شهروندی حوزه کارائیب', affiliation: 'شریف گروپ دبی' },
+          { name: 'مهدی یاراحمدی', title: 'کارشناس برنامه پاسپورت دومینیکا', affiliation: 'شریف گروپ دبی' }
+        ],
+        ar: [
+          { name: 'محمد برسلاني', title: 'مستشار أول لبرامج الجنسية في دول الكاريبي', affiliation: 'شريف جروب دبي' },
+          { name: 'مهدي يار أحمدي', title: 'خبير برنامج جواز سفر دومينيكا', affiliation: 'شريف جروب دبي' }
+        ],
+        zh: [
+          { name: '穆罕默德·巴尔塞拉尼 (Mohammad Borsalani)', title: '加勒比公民身份项目资深顾问', affiliation: '迪拜谢里夫集团' },
+          { name: '迈赫迪·亚拉赫马迪 (Mehdi Yarahmadi)', title: '多米尼克护照项目专家', affiliation: '迪拜谢里夫集团' }
+        ]
+      };
+
+      const studioState = {
+        seriesId: 'dominica-pilot',
+        seriesMeta: { series_id: 'dominica-pilot', locales: { en: {}, ar: {}, fa: {}, zh: {} } },
+        sessions: [],
+        heroSessionNo: null,
+        isStaged: false,
+        serverDraft: null,
+        history: [],
+        activePage: 'session:1',
+        activeLang: 'en',
+        searchQuery: '',
+        dirty: false,
+        dirtyByLang: new Set(),
+        slugUnlocked: {}
+      };
+
+      function normalizeClientLocaleBlock(raw) {
+        const b = (raw && typeof raw === 'object') ? raw : {};
+        return {
+          title: b.title || '',
+          excerpt: b.excerpt || '',
+          series_tag: b.series_tag || '',
+          body: Array.isArray(b.body) ? b.body.slice() : [],
+          outcomes: Array.isArray(b.outcomes) ? b.outcomes.slice() : [],
+          agenda: Array.isArray(b.agenda) ? b.agenda.map(function (a) { return Object.assign({}, a); }) : [],
+          speakers: Array.isArray(b.speakers) ? b.speakers.map(function (sp) { return Object.assign({}, sp); }) : []
+        };
+      }
+
+      function cloneSessionsForStudio(rawList) {
+        return (rawList || []).map(function (s, idx) {
+          const sNo = parseInt(s.session_no || (idx + 1), 10);
+          const srcLocs = (s.locales && typeof s.locales === 'object') ? s.locales : s;
+          const locs = {};
+          STUDIO_LANGS.forEach(function (lg) {
+            locs[lg] = normalizeClientLocaleBlock(srcLocs[lg]);
+          });
+          if (!locs.en.title && s.title_en) locs.en.title = s.title_en;
+          if (!locs.en.excerpt && s.excerpt) locs.en.excerpt = s.excerpt;
+          if (!locs.fa.title && s.title_fa) locs.fa.title = s.title_fa;
+          if (!locs.fa.excerpt && s.excerpt_fa) locs.fa.excerpt = s.excerpt_fa;
+          if (!locs.ar.title && s.title_ar) locs.ar.title = s.title_ar;
+          if (!locs.zh.title && s.title_zh) locs.zh.title = s.title_zh;
+          if (!locs.en.speakers.length && Array.isArray(s.speakers) && s.speakers.length) {
+            locs.en.speakers = s.speakers.map(function (sp) { return Object.assign({}, sp); });
+          }
+          return {
+            session_no: sNo,
+            id: s.id || ('WEB' + pad2(sNo)),
+            slug: s.slug || ('session-' + sNo),
+            series: s.series || studioState.seriesId,
+            category: s.category || 'Citizenship',
+            subcategory: s.subcategory || 'dominica',
+            start_utc: s.start_utc || '',
+            duration_min: parseInt(s.duration_min || 65, 10),
+            capacity: parseInt(s.capacity || 100, 10),
+            event_status: s.event_status || 'upcoming',
+            registration_open: Boolean(s.registration_open),
+            reg_status: s.reg_status || (s.registration_open ? 'open' : 'soon'),
+            join_visibility: s.join_visibility || 'public',
+            join_url: s.join_url || '',
+            is_hero: Boolean(s.is_hero),
+            locales: locs
+          };
+        });
+      }
+
+      function normalizeMetaForStudio(rawMeta, seriesId, seriesName) {
+        const m = (rawMeta && typeof rawMeta === 'object') ? rawMeta : {};
+        const srcLocs = (m.locales && typeof m.locales === 'object') ? m.locales : {};
+        const locales = {};
+        STUDIO_LANGS.forEach(function (lg) {
+          locales[lg] = Object.assign({}, (srcLocs[lg] && typeof srcLocs[lg] === 'object') ? srcLocs[lg] : {});
+        });
+        return {
+          series_id: m.series_id || seriesId,
+          series_name: m.series_name || seriesName || '',
+          category: m.category || '',
+          subcategory: m.subcategory || '',
+          locales: locales
+        };
+      }
+
+      function initStudioFromData(data) {
+        if (!data || !Array.isArray(data.sessions) || !data.sessions.length) return;
+        const ser = data.series || {};
+        studioState.seriesId = ser.id || ser.slug || (data.sessions[0] && data.sessions[0].series) || 'dominica-pilot';
+        studioState.isStaged = Boolean(data.is_staged);
+        studioState.sessions = cloneSessionsForStudio(data.sessions);
+        studioState.seriesMeta = normalizeMetaForStudio(data.series_meta, studioState.seriesId, ser.title || '');
+        studioState.heroSessionNo = (data.featured_hero_session && data.featured_hero_session.is_manual_pin) ? Number(data.featured_hero_session.session_no) : null;
+        studioState.serverDraft = data.draft || null;
+        studioState.history = Array.isArray(data.history) ? data.history : [];
+        studioState.dirty = false;
+        studioState.dirtyByLang.clear();
+
+        const validPages = ['series_meta'].concat(studioState.sessions.map(function (s) { return 'session:' + s.session_no; }));
+        const urlPage = new URLSearchParams(window.location.search).get('page');
+        if (urlPage && validPages.indexOf(urlPage) !== -1) {
+          studioState.activePage = urlPage;
+        } else if (validPages.indexOf(studioState.activePage) === -1) {
+          studioState.activePage = studioState.sessions[0] ? ('session:' + studioState.sessions[0].session_no) : 'series_meta';
+        }
+
+        const badge = document.getElementById('studioSeriesBadge');
+        if (badge) {
+          badge.textContent = studioState.isStaged ? ('Staged Draft: ' + studioState.seriesId) : ('Live Series: ' + studioState.seriesId);
+          badge.classList.toggle('is-dirty', studioState.isStaged);
+        }
+
+        const banner = document.getElementById('studioDraftBanner');
+        const bannerMeta = document.getElementById('studioDraftMeta');
+        if (banner) {
+          if (studioState.serverDraft && Array.isArray(studioState.serverDraft.sessions) && studioState.serverDraft.sessions.length) {
+            if (bannerMeta) {
+              bannerMeta.textContent = 'Saved ' + (studioState.serverDraft.updated_at || '') + (studioState.serverDraft.updated_by ? (' by ' + studioState.serverDraft.updated_by) : '');
+            }
+            banner.classList.add('show');
+          } else {
+            banner.classList.remove('show');
+          }
+        }
+
+        updateDirtyIndicator();
+        populateStudioPageSelector();
+        renderStudioLangTabs();
+        renderStudioWorkspace();
+      }
+
+      window.openInStudio = function (pageKey) {
+        if (pageKey) {
+          studioState.activePage = pageKey;
+          const sel = document.getElementById('pageSelector');
+          if (sel) sel.value = pageKey;
+          renderStudioWorkspace();
+        }
+        const el = document.getElementById('studioSection');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+
+      function markStudioDirty(langCode) {
+        studioState.dirty = true;
+        if (langCode && STUDIO_LANGS.indexOf(langCode) !== -1) {
+          studioState.dirtyByLang.add(langCode);
+        }
+        updateDirtyIndicator();
+        renderStudioLangTabs();
+      }
+
+      function updateDirtyIndicator() {
+        const ind = document.getElementById('unsavedIndicator');
+        if (ind) ind.style.display = studioState.dirty ? 'inline-block' : 'none';
+      }
+
+      function populateStudioPageSelector() {
+        const sel = document.getElementById('pageSelector');
+        if (!sel) return;
+        const opts = ['<option value="series_meta">Main Events / Series Header (/events/)</option>'];
+        studioState.sessions.forEach(function (s) {
+          const tEn = (s.locales && s.locales.en && s.locales.en.title) || (s.locales && s.locales.fa && s.locales.fa.title) || ('Session ' + pad2(s.session_no));
+          const shortTitle = tEn.length > 42 ? tEn.slice(0, 42) + '…' : tEn;
+          opts.push('<option value="session:' + s.session_no + '">Session ' + pad2(s.session_no) + ' — ' + escapeHtml(shortTitle) + '</option>');
+        });
+        sel.innerHTML = opts.join('');
+        sel.value = studioState.activePage;
+      }
+
+      function renderStudioLangTabs() {
+        document.querySelectorAll('#langTabs .lang-tab').forEach(function (btn) {
+          const lg = btn.dataset.lang;
+          btn.classList.toggle('active', lg === studioState.activeLang);
+          btn.classList.toggle('has-edits', studioState.dirtyByLang.has(lg));
+        });
+        updateStudioLiveLink();
+      }
+
+      function getCurrentStudioSession() {
+        if (!studioState.activePage.startsWith('session:')) return null;
+        const sNo = parseInt(studioState.activePage.split(':')[1], 10);
+        return studioState.sessions.find(function (s) { return Number(s.session_no) === sNo; }) || null;
+      }
+
+      function updateStudioLiveLink() {
+        const a = document.getElementById('btnOpenLivePage');
+        if (!a) return;
+        const pref = studioState.activeLang === 'en' ? '' : ('/' + studioState.activeLang);
+        const sess = getCurrentStudioSession();
+        if (sess && sess.slug && !studioState.isStaged) {
+          a.href = pref + '/events/' + encodeURIComponent(sess.slug) + '/';
+        } else {
+          a.href = pref + '/events/';
+        }
+      }
+
+      function getDubaiPartsFromUtc(utcStr) {
+        if (!utcStr) return { date: '', time: '', dubai: '--', kabul: '--', istanbul: '--' };
+        const d = new Date(utcStr);
+        if (isNaN(d.getTime())) return { date: '', time: '', dubai: '--', kabul: '--', istanbul: '--' };
+        try {
+          const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d);
+          const dateVal = parts.find(p => p.type === 'year').value + '-' + parts.find(p => p.type === 'month').value + '-' + parts.find(p => p.type === 'day').value;
+          const timeVal = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
+          const fmt = function (tz) { return new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(d); };
+          return { date: dateVal, time: timeVal, dubai: fmt('Asia/Dubai') + ' GST', kabul: fmt('Asia/Kabul') + ' AFT', istanbul: fmt('Europe/Istanbul') + ' TRT' };
+        } catch (_) {
+          return { date: '', time: '', dubai: '--', kabul: '--', istanbul: '--' };
+        }
+      }
+
+      function renderStudioSharedPanel() {
+        const panel = document.getElementById('studioSharedPanel');
+        if (!panel) return;
+        const sess = getCurrentStudioSession();
+        if (!sess) {
+          panel.innerHTML = '';
+          return;
+        }
+        const tInfo = getDubaiPartsFromUtc(sess.start_utc);
+        const unlocked = Boolean(studioState.slugUnlocked[sess.session_no] || studioState.isStaged);
+        const isHero = studioState.heroSessionNo !== null ? (Number(studioState.heroSessionNo) === Number(sess.session_no)) : Boolean(sess.is_hero);
+
+        panel.innerHTML =
+          '<div class="studio-section-card">' +
+            '<div class="studio-section-head">' +
+              '<div class="studio-section-title"><i class="fa-solid fa-sliders"></i> Shared Session Controls — Session ' + pad2(sess.session_no) + ' (Applies to All 4 Languages)</div>' +
+              '<span style="font-size:11.5px; color:var(--muted);">Dubai: <strong id="stPrevDubai" style="color:var(--cream);">' + tInfo.dubai + '</strong> · Kabul: <strong id="stPrevKabul" style="color:var(--cream);">' + tInfo.kabul + '</strong> · Istanbul: <strong id="stPrevIstanbul" style="color:var(--cream);">' + tInfo.istanbul + '</strong></span>' +
+            '</div>' +
+            '<div class="studio-grid-3">' +
+              '<div class="studio-field">' +
+                '<label>URL Slug ' + (unlocked ? '' : '<button type="button" id="btnUnlockSlug" style="background:none;border:none;color:var(--gold-bright);cursor:pointer;font-size:11px;text-decoration:underline;">Unlock</button>') + '</label>' +
+                '<input type="text" id="stSlug" class="studio-input" dir="ltr" value="' + escapeHtml(sess.slug) + '"' + (unlocked ? '' : ' readonly style="opacity:0.7;cursor:not-allowed;"') + '>' +
+              '</div>' +
+              '<div class="studio-field">' +
+                '<label>Lifecycle Status</label>' +
+                '<select id="stStatus" class="studio-field-select">' +
+                  '<option value="upcoming"' + (sess.event_status === 'upcoming' ? ' selected' : '') + '>Upcoming</option>' +
+                  '<option value="live"' + (sess.event_status === 'live' ? ' selected' : '') + '>Live Now</option>' +
+                  '<option value="ended"' + (sess.event_status === 'ended' ? ' selected' : '') + '>Ended / Held</option>' +
+                  '<option value="postponed"' + (sess.event_status === 'postponed' ? ' selected' : '') + '>Postponed</option>' +
+                  '<option value="cancelled"' + (sess.event_status === 'cancelled' ? ' selected' : '') + '>Cancelled</option>' +
+                '</select>' +
+              '</div>' +
+              '<div class="studio-field">' +
+                '<label>Registration Form</label>' +
+                '<select id="stRegStatus" class="studio-field-select">' +
+                  '<option value="open"' + (sess.registration_open ? ' selected' : '') + '>Registration Open</option>' +
+                  '<option value="soon"' + (!sess.registration_open && sess.reg_status !== 'closed' ? ' selected' : '') + '>Coming Soon (Auto-opens on cascade)</option>' +
+                  '<option value="closed"' + (!sess.registration_open && sess.reg_status === 'closed' ? ' selected' : '') + '>Closed by Admin</option>' +
+                '</select>' +
+              '</div>' +
+              '<div class="studio-field">' +
+                '<label>Date (Dubai GST)</label>' +
+                '<input type="date" id="stDate" class="studio-input" value="' + escapeHtml(tInfo.date) + '">' +
+              '</div>' +
+              '<div class="studio-field">' +
+                '<label>Time (Dubai GST)</label>' +
+                '<input type="time" id="stTime" class="studio-input" value="' + escapeHtml(tInfo.time) + '">' +
+              '</div>' +
+              '<div class="studio-field">' +
+                '<label>Duration (Min) &amp; Capacity</label>' +
+                '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
+                  '<input type="number" id="stDuration" class="studio-input" min="10" max="360" value="' + escapeHtml(String(sess.duration_min || 65)) + '" title="Duration minutes">' +
+                  '<input type="number" id="stCapacity" class="studio-input" min="1" max="5000" value="' + escapeHtml(String(sess.capacity || 100)) + '" title="Capacity">' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="studio-grid-2" style="margin-top:4px;">' +
+              '<div class="studio-field">' +
+                '<label>Meeting Join URL</label>' +
+                '<input type="url" id="stJoinUrl" class="studio-input" dir="ltr" placeholder="https://zoom.us/j/..." value="' + escapeHtml(sess.join_url || '') + '">' +
+              '</div>' +
+              '<div class="studio-field">' +
+                '<label>Join Link Visibility &amp; Hero Spotlight</label>' +
+                '<div style="display:flex; gap:10px; align-items:center;">' +
+                  '<select id="stVisibility" class="studio-field-select" style="flex:1;">' +
+                    '<option value="public"' + (sess.join_visibility === 'public' ? ' selected' : '') + '>Public (Visible to all)</option>' +
+                    '<option value="registrants"' + (sess.join_visibility === 'registrants' ? ' selected' : '') + '>Registrants Only (Locked)</option>' +
+                  '</select>' +
+                  '<label style="display:flex; align-items:center; gap:6px; margin:0; font-size:12px; cursor:pointer; white-space:nowrap;">' +
+                    '<input type="checkbox" id="stHeroPin"' + (isHero ? ' checked' : '') + '> Pin as Hero' +
+                  '</label>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        const unlockBtn = document.getElementById('btnUnlockSlug');
+        if (unlockBtn) {
+          unlockBtn.addEventListener('click', function () {
+            if (confirm('Changing a live session URL slug alters its public permalink across EN/AR/FA/ZH. Unlock slug input?')) {
+              studioState.slugUnlocked[sess.session_no] = true;
+              renderStudioSharedPanel();
+            }
+          });
+        }
+        document.getElementById('stSlug').addEventListener('input', function (e) {
+          sess.slug = e.target.value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+          markStudioDirty(null);
+          updateStudioLiveLink();
+        });
+        document.getElementById('stStatus').addEventListener('change', function (e) {
+          sess.event_status = e.target.value;
+          markStudioDirty(null);
+        });
+        document.getElementById('stRegStatus').addEventListener('change', function (e) {
+          sess.reg_status = e.target.value;
+          sess.registration_open = (e.target.value === 'open');
+          markStudioDirty(null);
+        });
+        const syncSharedDateTime = function () {
+          const dv = document.getElementById('stDate').value;
+          const tv = document.getElementById('stTime').value;
+          if (dv && tv) {
+            const pD = new Date(dv + 'T' + tv + ':00+04:00');
+            if (!isNaN(pD.getTime())) {
+              sess.start_utc = pD.toISOString().replace(/\.\d{3}Z$/, 'Z');
+              const ti = getDubaiPartsFromUtc(sess.start_utc);
+              document.getElementById('stPrevDubai').textContent = ti.dubai;
+              document.getElementById('stPrevKabul').textContent = ti.kabul;
+              document.getElementById('stPrevIstanbul').textContent = ti.istanbul;
+              markStudioDirty(null);
+            }
+          }
+        };
+        document.getElementById('stDate').addEventListener('change', syncSharedDateTime);
+        document.getElementById('stTime').addEventListener('change', syncSharedDateTime);
+        document.getElementById('stDuration').addEventListener('input', function (e) {
+          sess.duration_min = Math.max(10, parseInt(e.target.value || '65', 10));
+          markStudioDirty(null);
+        });
+        document.getElementById('stCapacity').addEventListener('input', function (e) {
+          sess.capacity = Math.max(1, parseInt(e.target.value || '100', 10));
+          markStudioDirty(null);
+        });
+        document.getElementById('stJoinUrl').addEventListener('input', function (e) {
+          sess.join_url = e.target.value.trim();
+          markStudioDirty(null);
+        });
+        document.getElementById('stVisibility').addEventListener('change', function (e) {
+          sess.join_visibility = e.target.value;
+          markStudioDirty(null);
+        });
+        document.getElementById('stHeroPin').addEventListener('change', function (e) {
+          studioState.heroSessionNo = e.target.checked ? Number(sess.session_no) : null;
+          markStudioDirty(null);
+        });
+      }
+
+      function fieldMatchesSearch(label, key, valueText) {
+        if (!studioState.searchQuery) return true;
+        const q = studioState.searchQuery;
+        return (label + ' ' + key + ' ' + valueText).toLowerCase().indexOf(q) !== -1;
+      }
+
+      function renderStudioFieldsContainer() {
+        const container = document.getElementById('studioFieldsContainer');
+        if (!container) return;
+        const lg = studioState.activeLang;
+        const dir = (lg === 'ar' || lg === 'fa') ? 'rtl' : 'ltr';
+
+        if (studioState.activePage === 'series_meta') {
+          const loc = studioState.seriesMeta.locales[lg] || (studioState.seriesMeta.locales[lg] = {});
+          const groups = [
+            {
+              title: 'Hero Section Copy (' + lg.toUpperCase() + ')',
+              icon: 'fa-heading',
+              fields: [
+                { key: 'eyebrow', label: 'Hero Eyebrow Pill', type: 'input', placeholder: 'Leave blank for default theme label' },
+                { key: 'hero_title', label: 'Hero Main Title', type: 'input', placeholder: 'e.g. Events' },
+                { key: 'hero_sub', label: 'Hero Italic Subtitle', type: 'input', placeholder: 'Short series positioning line' },
+                { key: 'lede', label: 'Hero Description Paragraph', type: 'textarea', placeholder: 'Introductory description below headline' }
+              ]
+            },
+            {
+              title: 'Upcoming Sessions Header & Banner (' + lg.toUpperCase() + ')',
+              icon: 'fa-layer-group',
+              fields: [
+                { key: 'series_tag', label: 'Series Tag Pill', type: 'input', placeholder: 'e.g. Series 01 · Dominica' },
+                { key: 'series_title', label: 'Series Card Headline', type: 'input', placeholder: 'e.g. Dominica Pilot Series' },
+                { key: 'series_text', label: 'Series Overview Text', type: 'textarea', placeholder: 'Explains series cadence and focus' },
+                { key: 'series_prompt', label: 'Accordion Hint Line', type: 'input', placeholder: 'Hover or tap instruction text' }
+              ]
+            },
+            {
+              title: 'Bottom Private Consultation Card (' + lg.toUpperCase() + ')',
+              icon: 'fa-comments',
+              fields: [
+                { key: 'cta_badge', label: 'CTA Eyebrow Badge', type: 'input', placeholder: 'PRIVATE 1-ON-1 ADVISORY' },
+                { key: 'cta_title', label: 'CTA Headline', type: 'input', placeholder: 'Prefer a private conversation?' },
+                { key: 'cta_text', label: 'CTA Description', type: 'textarea', placeholder: 'Private consultation invite paragraph' },
+                { key: 'cta_btn', label: 'CTA Button Label', type: 'input', placeholder: 'Book Consultation' }
+              ]
+            }
+          ];
+
+          const htmlParts = [];
+          groups.forEach(function (grp) {
+            const visible = grp.fields.filter(function (f) { return fieldMatchesSearch(f.label, f.key, loc[f.key] || ''); });
+            if (!visible.length) return;
+            htmlParts.push('<div class="studio-section-card"><div class="studio-section-head"><div class="studio-section-title"><i class="fa-solid ' + grp.icon + '"></i> ' + escapeHtml(grp.title) + '</div><span style="font-size:11px;color:var(--muted);">Editing: ' + lg.toUpperCase() + '</span></div>');
+            visible.forEach(function (f) {
+              const val = loc[f.key] || '';
+              htmlParts.push('<div class="studio-field"><label>' + escapeHtml(f.label) + '<span class="studio-field-key">series_meta.' + lg + '.' + f.key + '</span></label>');
+              if (f.type === 'textarea') {
+                htmlParts.push('<textarea class="studio-textarea" dir="' + dir + '" data-meta-key="' + f.key + '" placeholder="' + escapeHtml(f.placeholder) + '">' + escapeHtml(val) + '</textarea>');
+              } else {
+                htmlParts.push('<input type="text" class="studio-input" dir="' + dir + '" data-meta-key="' + f.key + '" placeholder="' + escapeHtml(f.placeholder) + '" value="' + escapeHtml(val) + '">');
+              }
+              htmlParts.push('</div>');
+            });
+            htmlParts.push('</div>');
+          });
+          container.innerHTML = htmlParts.join('') || '<div class="studio-section-card" style="color:var(--muted);">No matching fields found for your search filter.</div>';
+
+          container.querySelectorAll('[data-meta-key]').forEach(function (el) {
+            el.addEventListener('input', function (e) {
+              const k = e.target.dataset.metaKey;
+              loc[k] = e.target.value;
+              markStudioDirty(lg);
+            });
+          });
+          return;
+        }
+
+        // Session Page Per-Language Copy Editor
+        const sess = getCurrentStudioSession();
+        if (!sess) {
+          container.innerHTML = '';
+          return;
+        }
+        const loc = sess.locales[lg] || (sess.locales[lg] = normalizeClientLocaleBlock({}));
+        const outParts = [];
+
+        // 1. Core Headline & Summary
+        if (fieldMatchesSearch('Session Title Excerpt Tag', 'title excerpt series_tag', (loc.title || '') + ' ' + (loc.excerpt || '') + ' ' + (loc.series_tag || ''))) {
+          outParts.push(
+            '<div class="studio-section-card">' +
+              '<div class="studio-section-head"><div class="studio-section-title"><i class="fa-solid fa-font"></i> Headline &amp; Summary (' + lg.toUpperCase() + ')</div><span style="font-size:11px;color:var(--muted);">Session ' + pad2(sess.session_no) + ' · ' + lg.toUpperCase() + '</span></div>' +
+              '<div class="studio-grid-2">' +
+                '<div class="studio-field"><label>Session Title<span class="studio-field-key">' + lg + '.title</span></label><input type="text" class="studio-input" dir="' + dir + '" id="fldLocTitle" value="' + escapeHtml(loc.title) + '" placeholder="Enter session title in ' + lg.toUpperCase() + '"></div>' +
+                '<div class="studio-field"><label>Series Tag Label<span class="studio-field-key">' + lg + '.series_tag</span></label><input type="text" class="studio-input" dir="' + dir + '" id="fldLocTag" value="' + escapeHtml(loc.series_tag) + '" placeholder="e.g. Series 01 · Dominica"></div>' +
+              '</div>' +
+              '<div class="studio-field" style="margin-bottom:0;"><label>Short Excerpt / Meta Description<span class="studio-field-key">' + lg + '.excerpt</span></label><textarea class="studio-textarea" dir="' + dir + '" id="fldLocExcerpt" placeholder="Short summary shown on hero &amp; session cards...">' + escapeHtml(loc.excerpt) + '</textarea></div>' +
+            '</div>'
+          );
+        }
+
+        // 2. About Paragraphs (body[])
+        if (fieldMatchesSearch('About Body Paragraphs Overview', 'body', (loc.body || []).join(' '))) {
+          outParts.push(
+            '<div class="studio-section-card">' +
+              '<div class="studio-section-head">' +
+                '<div class="studio-section-title"><i class="fa-solid fa-align-left"></i> About Paragraphs (' + lg.toUpperCase() + ')</div>' +
+                '<button type="button" class="s-btn" id="btnAddPara" style="padding:6px 11px;font-size:12px;"><i class="fa-solid fa-plus"></i> Add Paragraph</button>' +
+              '</div>' +
+              (loc.body.length ? loc.body.map(function (pText, idx) {
+                return '<div class="studio-repeat-item">' +
+                  '<div class="studio-repeat-top"><span>Paragraph ' + (idx + 1) + '</span><button type="button" class="s-btn s-btn-danger" data-del-para="' + idx + '" style="padding:4px 9px;font-size:11px;">Remove</button></div>' +
+                  '<textarea class="studio-textarea" dir="' + dir + '" data-para-idx="' + idx + '">' + escapeHtml(pText) + '</textarea>' +
+                '</div>';
+              }).join('') : '<div style="font-size:12.5px;color:var(--muted);">No paragraphs yet in ' + lg.toUpperCase() + '. Click "+ Add Paragraph".</div>') +
+            '</div>'
+          );
+        }
+
+        // 3. Learning Outcomes (outcomes[])
+        if (fieldMatchesSearch('Learning Outcomes Bullets What You Will Learn', 'outcomes', (loc.outcomes || []).join(' '))) {
+          outParts.push(
+            '<div class="studio-section-card">' +
+              '<div class="studio-section-head">' +
+                '<div class="studio-section-title"><i class="fa-solid fa-graduation-cap"></i> Learning Outcomes (' + lg.toUpperCase() + ')</div>' +
+                '<button type="button" class="s-btn" id="btnAddOutcome" style="padding:6px 11px;font-size:12px;"><i class="fa-solid fa-plus"></i> Add Outcome</button>' +
+              '</div>' +
+              (loc.outcomes.length ? loc.outcomes.map(function (oText, idx) {
+                return '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">' +
+                  '<input type="text" class="studio-input" dir="' + dir + '" data-outcome-idx="' + idx + '" value="' + escapeHtml(oText) + '">' +
+                  '<button type="button" class="s-btn s-btn-danger" data-del-outcome="' + idx + '" style="padding:9px 11px;" title="Remove"><i class="fa-solid fa-trash"></i></button>' +
+                '</div>';
+              }).join('') : '<div style="font-size:12.5px;color:var(--muted);">No outcomes added in ' + lg.toUpperCase() + '. Click "+ Add Outcome".</div>') +
+            '</div>'
+          );
+        }
+
+        // 4. Agenda Rows (agenda[])
+        if (fieldMatchesSearch('Agenda Schedule Topics Outline', 'agenda', (loc.agenda || []).map(function (a) { return (a.time || '') + ' ' + (a.topic || ''); }).join(' '))) {
+          outParts.push(
+            '<div class="studio-section-card">' +
+              '<div class="studio-section-head">' +
+                '<div class="studio-section-title"><i class="fa-solid fa-list-check"></i> Agenda Outline (' + lg.toUpperCase() + ')</div>' +
+                '<button type="button" class="s-btn" id="btnAddAgenda" style="padding:6px 11px;font-size:12px;"><i class="fa-solid fa-plus"></i> Add Agenda Row</button>' +
+              '</div>' +
+              (loc.agenda.length ? loc.agenda.map(function (ag, idx) {
+                return '<div style="display:grid;grid-template-columns:120px 1fr auto;gap:8px;align-items:center;margin-bottom:8px;">' +
+                  '<input type="text" class="studio-input" dir="' + dir + '" data-ag-time="' + idx + '" placeholder="0–10 min" value="' + escapeHtml(ag.time || ag.t || '') + '">' +
+                  '<input type="text" class="studio-input" dir="' + dir + '" data-ag-topic="' + idx + '" placeholder="Topic description..." value="' + escapeHtml(ag.topic || ag.l || '') + '">' +
+                  '<button type="button" class="s-btn s-btn-danger" data-del-agenda="' + idx + '" style="padding:9px 11px;" title="Remove"><i class="fa-solid fa-trash"></i></button>' +
+                '</div>';
+              }).join('') : '<div style="font-size:12.5px;color:var(--muted);">No agenda items in ' + lg.toUpperCase() + '. Click "+ Add Agenda Row".</div>') +
+            '</div>'
+          );
+        }
+
+        // 5. Per-Language Speakers Editor (NEVER clobbers other languages!)
+        if (fieldMatchesSearch('Speakers Presenters Hosts Affiliation Role', 'speakers', (loc.speakers || []).map(function (sp) { return (sp.name || '') + ' ' + (sp.title || '') + ' ' + (sp.affiliation || ''); }).join(' '))) {
+          outParts.push(
+            '<div class="studio-section-card">' +
+              '<div class="studio-section-head">' +
+                '<div class="studio-section-title"><i class="fa-solid fa-users"></i> Session Speakers — ' + lg.toUpperCase() + ' Only</div>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                  '<button type="button" class="s-btn" id="btnPresetSpCur" style="padding:6px 11px;font-size:11.5px;"><i class="fa-solid fa-user-check"></i> Fill Consultants (' + lg.toUpperCase() + ')</button>' +
+                  '<button type="button" class="s-btn" id="btnPresetSpAll" style="padding:6px 11px;font-size:11.5px;"><i class="fa-solid fa-globe"></i> Fill All 4 Langs</button>' +
+                  '<button type="button" class="s-btn s-btn-gold" id="btnAddSpeaker" style="padding:6px 11px;font-size:11.5px;"><i class="fa-solid fa-plus"></i> Add Speaker</button>' +
+                '</div>' +
+              '</div>' +
+              (loc.speakers.length ? loc.speakers.map(function (sp, idx) {
+                return '<div class="studio-repeat-item">' +
+                  '<div class="studio-repeat-top"><span>Speaker ' + (idx + 1) + ' (' + lg.toUpperCase() + ')</span><button type="button" class="s-btn s-btn-danger" data-del-sp="' + idx + '" style="padding:4px 9px;font-size:11px;">Remove</button></div>' +
+                  '<div class="studio-grid-3">' +
+                    '<div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">Full Name</label><input type="text" class="studio-input" dir="' + dir + '" data-sp-name="' + idx + '" value="' + escapeHtml(sp.name || '') + '" placeholder="Name in ' + lg.toUpperCase() + '"></div>' +
+                    '<div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">Title / Role</label><input type="text" class="studio-input" dir="' + dir + '" data-sp-title="' + idx + '" value="' + escapeHtml(sp.title || sp.role || '') + '" placeholder="Role in ' + lg.toUpperCase() + '"></div>' +
+                    '<div><label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">Affiliation</label><input type="text" class="studio-input" dir="' + dir + '" data-sp-affil="' + idx + '" value="' + escapeHtml(sp.affiliation || '') + '" placeholder="Organization in ' + lg.toUpperCase() + '"></div>' +
+                  '</div>' +
+                '</div>';
+              }).join('') : '<div style="font-size:12.5px;color:var(--muted);">No speakers listed for ' + lg.toUpperCase() + '. Click "+ Add Speaker" or fill default consultants.</div>') +
+            '</div>'
+          );
+        }
+
+        container.innerHTML = outParts.join('') || '<div class="studio-section-card" style="color:var(--muted);">No matching fields found for your search filter.</div>';
+
+        // Wire event listeners for current session fields
+        const elT = document.getElementById('fldLocTitle');
+        if (elT) elT.addEventListener('input', function (e) { loc.title = e.target.value; populateStudioPageSelector(); markStudioDirty(lg); });
+        const elTag = document.getElementById('fldLocTag');
+        if (elTag) elTag.addEventListener('input', function (e) { loc.series_tag = e.target.value; markStudioDirty(lg); });
+        const elEx = document.getElementById('fldLocExcerpt');
+        if (elEx) elEx.addEventListener('input', function (e) { loc.excerpt = e.target.value; markStudioDirty(lg); });
+
+        // Body paragraphs
+        const btnPara = document.getElementById('btnAddPara');
+        if (btnPara) btnPara.addEventListener('click', function () { loc.body.push(''); markStudioDirty(lg); renderStudioFieldsContainer(); });
+        container.querySelectorAll('[data-para-idx]').forEach(function (el) {
+          el.addEventListener('input', function (e) { loc.body[parseInt(e.target.dataset.paraIdx, 10)] = e.target.value; markStudioDirty(lg); });
+        });
+        container.querySelectorAll('[data-del-para]').forEach(function (el) {
+          el.addEventListener('click', function (e) { loc.body.splice(parseInt(e.currentTarget.dataset.delPara, 10), 1); markStudioDirty(lg); renderStudioFieldsContainer(); });
+        });
+
+        // Outcomes
+        const btnOut = document.getElementById('btnAddOutcome');
+        if (btnOut) btnOut.addEventListener('click', function () { loc.outcomes.push(''); markStudioDirty(lg); renderStudioFieldsContainer(); });
+        container.querySelectorAll('[data-outcome-idx]').forEach(function (el) {
+          el.addEventListener('input', function (e) { loc.outcomes[parseInt(e.target.dataset.outcomeIdx, 10)] = e.target.value; markStudioDirty(lg); });
+        });
+        container.querySelectorAll('[data-del-outcome]').forEach(function (el) {
+          el.addEventListener('click', function (e) { loc.outcomes.splice(parseInt(e.currentTarget.dataset.delOutcome, 10), 1); markStudioDirty(lg); renderStudioFieldsContainer(); });
+        });
+
+        // Agenda
+        const btnAg = document.getElementById('btnAddAgenda');
+        if (btnAg) btnAg.addEventListener('click', function () { loc.agenda.push({ time: '', topic: '' }); markStudioDirty(lg); renderStudioFieldsContainer(); });
+        container.querySelectorAll('[data-ag-time]').forEach(function (el) {
+          el.addEventListener('input', function (e) { loc.agenda[parseInt(e.target.dataset.agTime, 10)].time = e.target.value; markStudioDirty(lg); });
+        });
+        container.querySelectorAll('[data-ag-topic]').forEach(function (el) {
+          el.addEventListener('input', function (e) { loc.agenda[parseInt(e.target.dataset.agTopic, 10)].topic = e.target.value; markStudioDirty(lg); });
+        });
+        container.querySelectorAll('[data-del-agenda]').forEach(function (el) {
+          el.addEventListener('click', function (e) { loc.agenda.splice(parseInt(e.currentTarget.dataset.delAgenda, 10), 1); markStudioDirty(lg); renderStudioFieldsContainer(); });
+        });
+
+        // Speakers
+        const btnSp = document.getElementById('btnAddSpeaker');
+        if (btnSp) btnSp.addEventListener('click', function () { loc.speakers.push({ name: '', title: '', affiliation: '' }); markStudioDirty(lg); renderStudioFieldsContainer(); });
+        const btnPresetCur = document.getElementById('btnPresetSpCur');
+        if (btnPresetCur) btnPresetCur.addEventListener('click', function () {
+          loc.speakers = (STUDIO_DEFAULT_SPEAKERS[lg] || STUDIO_DEFAULT_SPEAKERS.en).map(function (sp) { return Object.assign({}, sp); });
+          markStudioDirty(lg);
+          renderStudioFieldsContainer();
+          showToast('Filled localized Sharif consultants for ' + lg.toUpperCase() + '.', 'success');
+        });
+        const btnPresetAll = document.getElementById('btnPresetSpAll');
+        if (btnPresetAll) btnPresetAll.addEventListener('click', function () {
+          STUDIO_LANGS.forEach(function (code) {
+            sess.locales[code].speakers = (STUDIO_DEFAULT_SPEAKERS[code] || STUDIO_DEFAULT_SPEAKERS.en).map(function (sp) { return Object.assign({}, sp); });
+            studioState.dirtyByLang.add(code);
+          });
+          studioState.dirty = true;
+          updateDirtyIndicator();
+          renderStudioLangTabs();
+          renderStudioFieldsContainer();
+          showToast('Filled localized Sharif consultants across EN, AR, FA, and ZH.', 'success');
+        });
+        container.querySelectorAll('[data-sp-name]').forEach(function (el) {
+          el.addEventListener('input', function (e) { loc.speakers[parseInt(e.target.dataset.spName, 10)].name = e.target.value; markStudioDirty(lg); });
+        });
+        container.querySelectorAll('[data-sp-title]').forEach(function (el) {
+          el.addEventListener('input', function (e) { loc.speakers[parseInt(e.target.dataset.spTitle, 10)].title = e.target.value; markStudioDirty(lg); });
+        });
+        container.querySelectorAll('[data-sp-affil]').forEach(function (el) {
+          el.addEventListener('input', function (e) { loc.speakers[parseInt(e.target.dataset.spAffil, 10)].affiliation = e.target.value; markStudioDirty(lg); });
+        });
+        container.querySelectorAll('[data-del-sp]').forEach(function (el) {
+          el.addEventListener('click', function (e) { loc.speakers.splice(parseInt(e.currentTarget.dataset.delSp, 10), 1); markStudioDirty(lg); renderStudioFieldsContainer(); });
+        });
+      }
+
+      function renderStudioWorkspace() {
+        updateStudioLiveLink();
+        renderStudioSharedPanel();
+        renderStudioFieldsContainer();
+      }
+
+      async function saveStudioDraft() {
+        const btn = document.getElementById('btnSaveDraft');
+        if (btn) btn.disabled = true;
+        try {
+          const res = await fetch('/admin/api/webinar-series-save.php', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + token,
+              'X-CMS-Token': token,
+              'X-Auth-Token': token
+            },
+            body: JSON.stringify({
+              action: 'save_draft',
+              series_id: studioState.seriesId,
+              hero_session_no: studioState.heroSessionNo,
+              series_meta: studioState.seriesMeta,
+              sessions: studioState.sessions
+            })
+          });
+          const data = await res.json();
+          if (res.ok && data && data.success) {
+            studioState.dirty = false;
+            updateDirtyIndicator();
+            showToast(data.message || 'Draft saved cleanly.', 'success');
+          } else {
+            showToast((data && data.error) ? data.error : 'Failed to save draft.', 'error');
+          }
+        } catch (err) {
+          showToast('Network error saving draft.', 'error');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      async function executePublishLive() {
+        const btn = document.getElementById('btnPublish');
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Publishing…';
+        }
+        try {
+          let res, data;
+          if (studioState.isStaged) {
+            res = await fetch('/admin/api/webinar-create-series.php', {
+              method: 'POST',
+              credentials: 'include',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + token,
+                'X-CMS-Token': token,
+                'X-Auth-Token': token
+              },
+              body: JSON.stringify({
+                action: 'activate',
+                series: {
+                  series_id: studioState.seriesId,
+                  series_name: studioState.seriesMeta.series_name || studioState.seriesId,
+                  category: (studioState.sessions[0] && studioState.sessions[0].category) || 'Citizenship',
+                  subcategory: (studioState.sessions[0] && studioState.sessions[0].subcategory) || 'grenada',
+                  session_count: studioState.sessions.length
+                },
+                series_meta: studioState.seriesMeta,
+                sessions: studioState.sessions
+              })
+            });
+          } else {
+            res = await fetch('/admin/api/webinar-series-save.php', {
+              method: 'POST',
+              credentials: 'include',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + token,
+                'X-CMS-Token': token,
+                'X-Auth-Token': token
+              },
+              body: JSON.stringify({
+                action: 'publish_live',
+                series_id: studioState.seriesId,
+                hero_session_no: studioState.heroSessionNo,
+                series_meta: studioState.seriesMeta,
+                sessions: studioState.sessions,
+                cleanup_removed_slugs: true
+              })
+            });
+          }
+          data = await res.json();
+          if (res.ok && data && data.success) {
+            studioState.dirty = false;
+            studioState.dirtyByLang.clear();
+            studioState.isStaged = false;
+            updateDirtyIndicator();
+            if (window.location.search.indexOf('series_id=') !== -1) {
+              window.history.replaceState(null, '', '/admin/webinars.html');
+            }
+            showToast(data.message || 'Published live across all 4 languages!', 'success');
+            await loadActiveSeries();
+          } else {
+            const msg = (data && Array.isArray(data.details) && data.details.length)
+              ? data.details.join(' ')
+              : ((data && data.error) ? data.error : 'Failed to publish live.');
+            showToast(msg, 'error');
+          }
+        } catch (err) {
+          showToast('Network error publishing webinar series.', 'error');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-rocket"></i> Publish Live';
+          }
+        }
+      }
+
+      function attemptPublishLive() {
+        if (studioState.dirtyByLang.size === 1) {
+          const editedLg = Array.from(studioState.dirtyByLang)[0].toUpperCase();
+          document.getElementById('editedLangLabel').textContent = editedLg;
+          document.getElementById('editedLangLabel2').textContent = editedLg;
+          document.getElementById('langReminderModal').classList.add('show');
+          return;
+        }
+        executePublishLive();
+      }
+
+      window.closeLangReminderModal = function () {
+        document.getElementById('langReminderModal').classList.remove('show');
+      };
+
+      window.closeHistoryModal = function () {
+        document.getElementById('historyModal').classList.remove('show');
+      };
+
+      function openHistoryModal() {
+        const box = document.getElementById('historyListContainer');
+        if (!box) return;
+        if (!studioState.history.length) {
+          box.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px;">No snapshots recorded yet. A snapshot is automatically captured every time you Publish Live.</div>';
+        } else {
+          box.innerHTML = studioState.history.map(function (h) {
+            return '<div class="history-row">' +
+              '<div>' +
+                '<div style="font-size:13px;font-weight:700;color:var(--cream);">' + escapeHtml(h.note || h.id) + '</div>' +
+                '<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">' + escapeHtml(h.created_at || '') + ' · ' + escapeHtml(h.publisher || 'Admin') + ' · ' + (h.session_count || 0) + ' sessions (' + escapeHtml(h.series_id || '') + ')</div>' +
+              '</div>' +
+              '<button type="button" class="s-btn" data-rollback-id="' + escapeHtml(h.id) + '" style="padding:7px 12px;font-size:12px;"><i class="fa-solid fa-rotate-left"></i> Restore</button>' +
+            '</div>';
+          }).join('');
+          box.querySelectorAll('[data-rollback-id]').forEach(function (btn) {
+            btn.addEventListener('click', async function (e) {
+              const sid = e.currentTarget.dataset.rollbackId;
+              if (!confirm('Restore live webinar pages to snapshot "' + sid + '"?')) return;
+              try {
+                const res = await fetch('/admin/api/webinar-series-save.php', {
+                  method: 'POST',
+                  credentials: 'include',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token,
+                    'X-CMS-Token': token,
+                    'X-Auth-Token': token
+                  },
+                  body: JSON.stringify({ action: 'rollback', snapshot_id: sid })
+                });
+                const d = await res.json();
+                if (res.ok && d && d.success) {
+                  closeHistoryModal();
+                  showToast('Restored snapshot cleanly!', 'success');
+                  await loadActiveSeries();
+                } else {
+                  showToast((d && d.error) ? d.error : 'Rollback failed.', 'error');
+                }
+              } catch (_) {
+                showToast('Network error during rollback.', 'error');
+              }
+            });
+          });
+        }
+        document.getElementById('historyModal').classList.add('show');
+      }
+
+      // Bind Studio toolbar controls once
+      document.getElementById('pageSelector').addEventListener('change', function (e) {
+        studioState.activePage = e.target.value;
+        renderStudioWorkspace();
+      });
+      document.getElementById('searchInput').addEventListener('input', function (e) {
+        studioState.searchQuery = e.target.value.trim().toLowerCase();
+        renderStudioFieldsContainer();
+      });
+      document.querySelectorAll('#langTabs .lang-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          studioState.activeLang = btn.dataset.lang;
+          renderStudioLangTabs();
+          renderStudioFieldsContainer();
+        });
+      });
+      document.getElementById('btnSaveDraft').addEventListener('click', saveStudioDraft);
+      document.getElementById('btnPublish').addEventListener('click', attemptPublishLive);
+      document.getElementById('btnHistory').addEventListener('click', openHistoryModal);
+      document.getElementById('btnReviewOtherLangs').addEventListener('click', closeLangReminderModal);
+      document.getElementById('btnProceedSingleLang').addEventListener('click', function () {
+        closeLangReminderModal();
+        executePublishLive();
+      });
+      document.getElementById('btnResumeDraft').addEventListener('click', function () {
+        if (studioState.serverDraft && Array.isArray(studioState.serverDraft.sessions)) {
+          studioState.sessions = cloneSessionsForStudio(studioState.serverDraft.sessions);
+          studioState.seriesMeta = normalizeMetaForStudio(studioState.serverDraft.series_meta, studioState.seriesId, '');
+          if (typeof studioState.serverDraft.hero_session_no !== 'undefined') {
+            studioState.heroSessionNo = studioState.serverDraft.hero_session_no;
+          }
+          studioState.dirty = true;
+          updateDirtyIndicator();
+          populateStudioPageSelector();
+          renderStudioWorkspace();
+          document.getElementById('studioDraftBanner').classList.remove('show');
+          showToast('Loaded unpublished draft into Studio.', 'success');
+        }
+      });
+      document.getElementById('btnDiscardDraft').addEventListener('click', async function () {
+        if (!confirm('Discard the saved draft permanently? Live pages will remain unchanged.')) return;
+        try {
+          const res = await fetch('/admin/api/webinar-series-save.php', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + token,
+              'X-CMS-Token': token,
+              'X-Auth-Token': token
+            },
+            body: JSON.stringify({ action: 'discard_draft' })
+          });
+          if (res.ok) {
+            studioState.serverDraft = null;
+            document.getElementById('studioDraftBanner').classList.remove('show');
+            showToast('Unpublished draft discarded.', 'success');
+          }
+        } catch (_) {}
+      });
 
       // ── 9. UTILITIES ───────────────────────────────────────────────────
       function pad2(num) {

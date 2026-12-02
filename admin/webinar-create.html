@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Vazirmatn:wght@400;500;600;700&display=swap">
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Vazirmatn:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="/assets/js/webinars-data.js?v=20261118"></script>
 
@@ -961,6 +961,228 @@
         align-items: stretch;
       }
     }
+
+    /* ── BLANK N-SESSION MULTILINGUAL STUDIO ADDITIONS ── */
+    .count-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .count-custom-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .count-custom-box input {
+      width: 64px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--cream);
+      font-weight: 700;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .sc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(26, 28, 34, 0.95);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .sc-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .sc-page-select {
+      min-width: 260px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid var(--border-h);
+      color: var(--cream);
+      font-weight: 600;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+
+    .sc-lang-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sc-lang-tab {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sc-lang-tab.active {
+      background: var(--gold-bright);
+      color: #111111;
+      border-color: var(--gold-bright);
+    }
+
+    .sc-lang-tab.has-content::after {
+      content: '●';
+      margin-left: 5px;
+      font-size: 8px;
+      color: var(--green);
+    }
+
+    .sc-lang-tab.active.has-content::after {
+      color: #111111;
+    }
+
+    .sc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .sc-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sc-card-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sc-repeat-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .sc-repeat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--gold-bright);
+      color: var(--cream);
+    }
+
+    .btn-mini-danger {
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .btn-mini-danger:hover {
+      background: rgba(239, 68, 68, 0.16);
+      color: #ffffff;
+    }
+
+    .input-text[dir="rtl"],
+    .input-textarea[dir="rtl"] {
+      font-family: 'Vazirmatn', 'Cairo', sans-serif;
+      text-align: right;
+    }
+
+    .lang-status-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .lang-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .lang-chip.ready {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.4);
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .warn-banner {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--amber-dim);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .warn-banner.show {
+      display: block;
+    }
   </style>
 </head>
 
@@ -1040,31 +1262,19 @@
     <!-- ═══════════════ STEP 1: SERIES FOUNDATIONS ═══════════════ -->
     <section class="wizard-panel active" id="panelStep1">
       <div class="panel-header">
-        <h2>1. Define Series Foundations</h2>
-        <p>Set the high-level program identity, target country, primary language, and the number of chronological
-          sessions.</p>
+        <h2>1. Define Series Foundations &amp; Session Count</h2>
+        <p>Choose your series identity, how many sessions (N) to create, and launch a clean blank multilingual studio across EN, AR, FA, and ZH.</p>
       </div>
 
       <div class="form-row">
         <div class="form-group">
-          <label for="seriesTitle">Series Title / Name <span class="tip">Required</span></label>
+          <label for="seriesTitle">Series Internal / Display Name <span class="tip">Required</span></label>
           <input type="text" class="input-text" id="seriesTitle"
-            placeholder="e.g. Grenada Second Passport Series (Afghans)" autocomplete="off">
+            placeholder="e.g. Grenada Second Passport Series (2027)" autocomplete="off">
         </div>
         <div class="form-group">
           <label for="seriesId">Series Identifier (Slug) <span class="tip">Auto-generated</span></label>
           <input type="text" class="input-text" id="seriesId" placeholder="e.g. grenada-2027" autocomplete="off">
-        </div>
-      </div>
-
-      <div class="form-row full">
-        <div class="form-group">
-          <label for="seriesTag">Series Tag <span class="tip">Shown on hero banner, session cards &amp; event pages —
-              Required</span></label>
-          <input type="text" class="input-text" id="seriesTag" placeholder="e.g. Series 01 · Dominica"
-            autocomplete="off">
-          <div class="permalink-preview" style="margin-top:6px;">Auto-suggested from program selection. You can
-            customize this.</div>
         </div>
       </div>
 
@@ -1082,48 +1292,48 @@
           <select class="input-select" id="seriesSubcat">
             <option value="grenada" selected>Grenada</option>
             <option value="dominica">Dominica</option>
-            <option value="st-kitts">St. Kitts & Nevis</option>
+            <option value="st-kitts">St. Kitts &amp; Nevis</option>
             <option value="st-lucia">St. Lucia</option>
-            <option value="antigua">Antigua & Barbuda</option>
+            <option value="antigua">Antigua &amp; Barbuda</option>
             <option value="vanuatu">Vanuatu</option>
             <option value="turkey">Turkey</option>
             <option value="uae">UAE Golden Visa</option>
             <option value="portugal">Portugal</option>
             <option value="greece">Greece</option>
+            <option value="custom">Other / Custom Program...</option>
           </select>
+          <input type="text" class="input-text" id="seriesCustomCountry" placeholder="Enter custom country/program slug" style="display:none; margin-top:8px;">
         </div>
         <div class="form-group">
-          <label>Primary Language</label>
+          <label>Primary Delivery Language <span class="tip">All 4 editable in Step 2</span></label>
           <div class="lang-pills">
-            <div class="lang-pill active" data-lang="en" onclick="selectLang('en')">
-              <i class="fa-solid fa-circle-check" style="color:var(--gold-bright); margin-right:4px;"></i> English
-            </div>
-            <div class="lang-pill disabled" data-lang="fa" onclick="selectLang('fa')" style="opacity:0.45; cursor:not-allowed;" title="Locked for Phase 1">
-              <i class="fa-solid fa-lock" style="font-size:10px; margin-right:4px;"></i> Persian (فارسی)
-            </div>
-            <div class="lang-pill disabled" data-lang="ar" onclick="selectLang('ar')" style="opacity:0.45; cursor:not-allowed;" title="Locked for Phase 1">
-              <i class="fa-solid fa-lock" style="font-size:10px; margin-right:4px;"></i> Arabic (العربية)
-            </div>
-            <div class="lang-pill disabled" data-lang="zh" onclick="selectLang('zh')" style="opacity:0.45; cursor:not-allowed;" title="Locked for Phase 1">
-              <i class="fa-solid fa-lock" style="font-size:10px; margin-right:4px;"></i> Chinese (中文)
-            </div>
+            <div class="lang-pill active" data-lang="en" onclick="selectPrimaryLang('en')">English</div>
+            <div class="lang-pill" data-lang="fa" onclick="selectPrimaryLang('fa')">Persian (فارسی)</div>
+            <div class="lang-pill" data-lang="ar" onclick="selectPrimaryLang('ar')">Arabic (العربية)</div>
+            <div class="lang-pill" data-lang="zh" onclick="selectPrimaryLang('zh')">Chinese (中文)</div>
           </div>
           <div style="font-size:11.5px; color:var(--muted); margin-top:6px;">
-            <i class="fa-solid fa-circle-info" style="color:var(--gold-bright)"></i> Other languages are temporarily locked while English webinars are live.
+            <i class="fa-solid fa-language" style="color:var(--gold-bright)"></i> Step 2 creates blank EN, AR, FA &amp; ZH forms for every session.
           </div>
         </div>
       </div>
 
       <div class="form-row full" style="margin-top: 10px;">
         <div class="form-group">
-          <label>Number of Sessions in this Series <span class="tip">Each session gets a dedicated page</span></label>
-          <div class="segmented-counts" id="sessionCountPicker">
-            <div class="count-btn" data-count="1" onclick="setSessionCount(1)">1 Session</div>
-            <div class="count-btn" data-count="2" onclick="setSessionCount(2)">2 Sessions</div>
-            <div class="count-btn active" data-count="3" onclick="setSessionCount(3)">3 Sessions (Recommended)</div>
-            <div class="count-btn" data-count="4" onclick="setSessionCount(4)">4 Sessions</div>
-            <div class="count-btn" data-count="5" onclick="setSessionCount(5)">5 Sessions</div>
-            <div class="count-btn" data-count="6" onclick="setSessionCount(6)">6 Sessions</div>
+          <label>How Many Sessions in This Series? <span class="tip">Each session creates a card on /events/ &amp; dedicated pages</span></label>
+          <div class="count-picker-row">
+            <div class="segmented-counts" id="sessionCountPicker" style="flex:1; min-width:300px;">
+              <div class="count-btn" data-count="1" onclick="setSessionCount(1)">1 Session</div>
+              <div class="count-btn" data-count="2" onclick="setSessionCount(2)">2 Sessions</div>
+              <div class="count-btn active" data-count="3" onclick="setSessionCount(3)">3 Sessions</div>
+              <div class="count-btn" data-count="4" onclick="setSessionCount(4)">4 Sessions</div>
+              <div class="count-btn" data-count="5" onclick="setSessionCount(5)">5 Sessions</div>
+              <div class="count-btn" data-count="6" onclick="setSessionCount(6)">6 Sessions</div>
+            </div>
+            <div class="count-custom-box">
+              <span>Custom (1–10):</span>
+              <input type="number" id="sessionCountInput" min="1" max="10" value="3">
+            </div>
           </div>
         </div>
       </div>
@@ -1131,181 +1341,50 @@
       <div class="panel-bottom-nav">
         <div></div>
         <button type="button" class="btn-primary" onclick="goToStep2()">
-          <span>Continue to Session Studio</span>
+          <span>Open Blank Multilingual Studio</span>
           <i class="fa-solid fa-arrow-right"></i>
         </button>
       </div>
     </section>
 
-    <!-- ═══════════════ STEP 2: SESSION STUDIO ═══════════════ -->
+    <!-- ═══════════════ STEP 2: SITE-CONTENT-STYLE BLANK STUDIO ═══════════════ -->
     <section class="wizard-panel" id="panelStep2">
       <div class="panel-header">
-        <h2>2. Session-by-Session Studio</h2>
-        <p>Craft individual session titles, dates, multi-timezone clocks, outcomes, and agenda items.</p>
+        <h2>2. Blank Series &amp; Session Studio (EN / AR / FA / ZH)</h2>
+        <p>Select any page (`Series Main Header` or `Session 01..N`) and switch languages cleanly. All copy starts blank—fill only what belongs to your new series.</p>
       </div>
 
-      <!-- Tab Strip per Session -->
-      <div class="session-tab-strip" id="sessionTabStrip">
-        <!-- Generated dynamically -->
-      </div>
-
-      <!-- Session Form Fields for Active Tab -->
-      <div id="sessionFormContainer">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="sTitle">Session Title (Primary Delivery Language) <span class="tip">Required</span></label>
-            <input type="text" class="input-text" id="sTitle" placeholder="عنوان جلسه..." autocomplete="off">
-          </div>
-          <div class="form-group">
-            <label for="sTitleEn">English Title / Canonical Name <span class="tip">For meta & slugs</span></label>
-            <input type="text" class="input-text" id="sTitleEn" placeholder="e.g. Grenada Second Passport for Afghans"
-              autocomplete="off">
-          </div>
+      <div class="sc-toolbar">
+        <div class="sc-toolbar-left">
+          <select id="studioPageSelect" class="sc-page-select" aria-label="Select series page or session"></select>
+          <div id="studioCompletionPill" style="font-size:0.75rem; color:var(--muted);"></div>
         </div>
-
-        <div class="form-row full">
-          <div class="form-group">
-            <label for="sSlug">Session URL Slug <span class="tip">Auto-derived, editable</span></label>
-            <input type="text" class="input-text" id="sSlug" placeholder="e.g. grenada-second-passport-for-afghans"
-              autocomplete="off">
-            <div class="permalink-preview">
-              Live Session URL: <strong
-                id="previewUrlText">https://sharifgroup.ae/events/grenada-second-passport-for-afghans/</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-row tri" style="margin-top: 10px;">
-          <div class="form-group">
-            <label for="sDate">Event Date <span class="tip">Required</span></label>
-            <input type="date" class="input-text" id="sDate">
-          </div>
-          <div class="form-group">
-            <label for="sTime">Start Time (Local) <span class="tip">Required</span></label>
-            <input type="time" class="input-text" id="sTime" value="19:30">
-          </div>
-          <div class="form-group">
-            <label for="sTimezone">Base Input Timezone</label>
-            <select class="input-select" id="sTimezone">
-              <option value="Asia/Dubai" selected>Dubai (GST · UTC+4)</option>
-              <option value="Asia/Kabul">Kabul (AFT · UTC+4:30)</option>
-              <option value="Europe/Istanbul">Istanbul (TRT · UTC+3)</option>
-              <option value="UTC">UTC / GMT (UTC+0)</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Live Multi-Timezone Converter -->
-        <div class="tz-live-bar">
-          <div class="tz-item">
-            <div class="tz-city">Dubai (GST)</div>
-            <div class="tz-time dubai" id="tzDubai">19:30 GST</div>
-          </div>
-          <div class="tz-item">
-            <div class="tz-city">Kabul (AFT)</div>
-            <div class="tz-time kabul" id="tzKabul">20:00 AFT</div>
-          </div>
-          <div class="tz-item">
-            <div class="tz-city">Istanbul (TRT)</div>
-            <div class="tz-time" id="tzIstanbul">18:30 TRT</div>
-          </div>
-          <div class="tz-item">
-            <div class="tz-city">UTC / Zulu</div>
-            <div class="tz-time" id="tzUtc">15:30Z</div>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="sDuration">Duration (Minutes)</label>
-            <input type="number" class="input-text" id="sDuration" value="65" min="20" max="180">
-          </div>
-          <div class="form-group">
-            <label for="sCapacity">Room Capacity</label>
-            <input type="number" class="input-text" id="sCapacity" value="100" min="10" max="1000">
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="sExcerpt">Lead Excerpt / Summary <span class="tip">1–2 sentences for card & hero</span></label>
-            <textarea class="input-textarea" id="sExcerpt" rows="2"
-              placeholder="Concise session summary displayed on the events list card and hero..."></textarea>
-          </div>
-          <div class="form-group">
-            <label for="sBody">About / Description <span class="tip">2 paragraphs detailing the program</span></label>
-            <textarea class="input-textarea" id="sBody" rows="4" placeholder="Full session overview and key topics (separate paragraphs with a blank line)..."></textarea>
-          </div>
-        </div>
-
-        <!-- Key Outcomes (Bullet points) -->
-        <div class="form-group" style="margin-bottom: 22px;">
-          <label>Key Learning Outcomes (What Attendees Will Learn) <span class="tip">Bullet points on detail
-              page</span></label>
-          <div class="outcomes-list" id="outcomesContainer"></div>
-          <button type="button" class="btn-add-outcome" onclick="addOutcomeField('')">
-            <i class="fa-solid fa-plus"></i> Add Outcome Bullet
-          </button>
-        </div>
-
-        <!-- Speakers Presets -->
-        <div class="form-group" style="margin-bottom: 22px;">
-          <label>Speakers & Presenters</label>
-          <div class="speaker-preset-banner">
-            <span style="font-size: 0.8rem; color: var(--cream);">
-              <i class="fa-solid fa-bolt" style="color: var(--gold-bright); margin-right: 6px;"></i>
-              Quick Preset: Sharif Group Dubai Senior Consultants
-            </span>
-            <button type="button" class="preset-btn" onclick="loadDefaultSpeakers()">
-              <i class="fa-solid fa-user-check"></i> Insert Sharif Group Consultants
-            </button>
-          </div>
-          <div class="form-row" id="speakersRow">
-            <div class="form-group">
-              <label for="sp1Name">Speaker 1</label>
-              <input type="text" class="input-text" id="sp1Name" value="Mohammad Borsalani">
-              <input type="text" class="input-text" id="sp1Title"
-                value="Senior Consultant, Caribbean Citizenship Programs" style="margin-top:6px; font-size:0.8rem;">
-            </div>
-            <div class="form-group">
-              <label for="sp2Name">Speaker 2</label>
-              <input type="text" class="input-text" id="sp2Name" value="Mehdi Yarahmadi">
-              <input type="text" class="input-text" id="sp2Title" value="Passport Program Specialist"
-                style="margin-top:6px; font-size:0.8rem;">
-            </div>
-          </div>
-        </div>
-
-        <!-- Optional Join Link & Registration -->
-        <div class="form-row">
-          <div class="form-group">
-            <label for="sJoinUrl">Live Meeting URL (Optional) <span class="tip">Can be added later in
-                Controls</span></label>
-            <input type="url" class="input-text" id="sJoinUrl"
-              placeholder="https://zoom.us/j/... or https://meet.google.com/...">
-          </div>
-          <div class="form-group">
-            <label for="sJoinVis">Join Visibility</label>
-            <select class="input-select" id="sJoinVis">
-              <option value="public" selected>Public (Show Join button to all attendees when live)</option>
-              <option value="registrants">Registrants Only (Show Join button after form submission)</option>
-            </select>
-          </div>
+        <div class="sc-lang-tabs" id="scLangTabs">
+          <button type="button" class="sc-lang-tab active" data-lang="en">EN</button>
+          <button type="button" class="sc-lang-tab" data-lang="ar">AR</button>
+          <button type="button" class="sc-lang-tab" data-lang="fa">FA</button>
+          <button type="button" class="sc-lang-tab" data-lang="zh">ZH</button>
         </div>
       </div>
+
+      <div id="step2Workspace"></div>
 
       <div class="panel-bottom-nav">
         <button type="button" class="btn-secondary" onclick="switchStep(1)">
           <i class="fa-solid fa-arrow-left"></i>
-          <span>Back to Foundations</span>
+          <span>Back to Series Setup</span>
         </button>
-        <div style="display: flex; gap: 10px;">
-          <button type="button" class="btn-secondary" id="btnNextSessionTab" onclick="goNextSessionTab()">
-            <span>Next Session</span>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn-secondary" id="btnStep2Stage" onclick="submitSeries('stage')">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Save Blank/Partial Draft</span>
+          </button>
+          <button type="button" class="btn-secondary" id="btnNextStudioPage" onclick="goNextStudioPage()">
+            <span>Next Page</span>
             <i class="fa-solid fa-arrow-right"></i>
           </button>
           <button type="button" class="btn-primary" onclick="goToStep3()">
-            <span>Proceed to Review & Launch</span>
+            <span>Review &amp; Launch</span>
             <i class="fa-solid fa-check-double"></i>
           </button>
         </div>
@@ -1315,59 +1394,48 @@
     <!-- ═══════════════ STEP 3: REVIEW & LAUNCH ═══════════════ -->
     <section class="wizard-panel" id="panelStep3">
       <div class="panel-header">
-        <h2>3. Review & Launch Series</h2>
-        <p>Verify all sessions and launch immediately to the website or save as a staged draft.</p>
+        <h2>3. Completeness Matrix, Review &amp; Launch</h2>
+        <p>Check EN / AR / FA / ZH readiness across your Series Header and all sessions, save as a staged draft, or launch live.</p>
       </div>
 
       <div class="review-grid">
-        <!-- Series Meta Card -->
         <div class="review-meta-card">
           <div class="review-meta-item">
-            <div class="review-meta-label">Series Name</div>
+            <div class="review-meta-label">Series Display Name</div>
             <div class="review-meta-val" id="revSeriesTitle">—</div>
           </div>
           <div class="review-meta-item">
             <div class="review-meta-label">Identifier (Slug)</div>
-            <div class="review-meta-val" id="revSeriesId" style="font-family: monospace; color: var(--gold-bright);">—
-            </div>
+            <div class="review-meta-val" id="revSeriesId" style="font-family: monospace; color: var(--gold-bright);">—</div>
           </div>
           <div class="review-meta-item">
-            <div class="review-meta-label">Series Tag</div>
-            <div class="review-meta-val" id="revSeriesTag" style="color: var(--gold-bright);">—</div>
-          </div>
-          <div class="review-meta-item">
-            <div class="review-meta-label">Target Program & Country</div>
+            <div class="review-meta-label">Target Program &amp; Country</div>
             <div class="review-meta-val" id="revProgram">—</div>
           </div>
           <div class="review-meta-item">
-            <div class="review-meta-label">Primary Language</div>
+            <div class="review-meta-label">Primary Delivery Language</div>
             <div class="review-meta-val" id="revLanguage">—</div>
           </div>
           <div class="review-meta-item">
-            <div class="review-meta-label">Total Sessions</div>
+            <div class="review-meta-label">Total Sessions (N)</div>
             <div class="review-meta-val" id="revCount">—</div>
           </div>
         </div>
 
-        <!-- Sessions Timeline List -->
-        <div class="review-sessions-timeline" id="revSessionsList">
-          <!-- Filled dynamically -->
-        </div>
+        <div class="review-sessions-timeline" id="revSessionsList"></div>
       </div>
 
-      <!-- Launch Strategy Actions -->
       <div class="launch-band">
         <div class="launch-text">
-          <h3>Ready to publish your webinar series?</h3>
-          <p>Choose <strong>Activate Series</strong> to push live to the website hero and events pipeline immediately,
-            or <strong>Save Staged Draft</strong> to queue it up safely.</p>
+          <h3>Ready to save or launch this webinar series?</h3>
+          <p><strong>Save as Staged Draft</strong> keeps partial multilingual work safely queued without changing the live website. <strong>Activate Series Live</strong> archives the old series and creates all session pages cleanly.</p>
         </div>
         <div class="launch-buttons">
           <button type="button" class="btn-secondary" id="btnStageDraft" onclick="submitSeries('stage')">
             <i class="fa-solid fa-floppy-disk"></i>
             <span>Save as Staged Draft</span>
           </button>
-          <button type="button" class="btn-primary" id="btnActivateLive" onclick="openConfirmModal()">
+          <button type="button" class="btn-primary" id="btnActivateLive" onclick="prepareActivateLaunch()">
             <i class="fa-solid fa-rocket"></i>
             <span>Activate Series on Live Website</span>
           </button>
@@ -1377,7 +1445,7 @@
       <div class="panel-bottom-nav">
         <button type="button" class="btn-secondary" onclick="switchStep(2)">
           <i class="fa-solid fa-arrow-left"></i>
-          <span>Back to Session Studio</span>
+          <span>Back to Studio</span>
         </button>
       </div>
     </section>
@@ -1388,16 +1456,16 @@
   <div class="modal-backdrop" id="confirmModal">
     <div class="modal-box">
       <h3 class="modal-title">Confirm Live Series Launch</h3>
+      <div class="warn-banner" id="incompleteLangWarn"></div>
       <p class="modal-desc">
-        Activating this series will publish it to the live website on <code>/events/</code> and <code>/webinars/</code>.
+        Activating this series publishes all <strong id="confirmSessionCount">3</strong> sessions live to <code>/events/</code> across EN, AR, FA, and ZH.
         <br><br>
-        The current active series (<strong id="confirmOldSeriesName">Dominica Pilot</strong>) will be safely archived
-        with all historical records preserved.
+        The outgoing active series (<strong id="confirmOldSeriesName">Dominica Pilot</strong>) will be safely archived and a rollback snapshot will be saved automatically.
       </p>
       <div class="modal-actions">
         <button type="button" class="btn-secondary" onclick="closeConfirmModal()">Cancel</button>
         <button type="button" class="btn-primary" id="btnConfirmPublish" onclick="submitSeries('activate')">
-          <i class="fa-solid fa-rocket"></i> Yes, Activate Live Now
+          <i class="fa-solid fa-rocket"></i> Yes, Launch Series Live Now
         </button>
       </div>
     </div>
@@ -1414,7 +1482,6 @@
     (() => {
       'use strict';
 
-      // ── 1. AUTHENTICATION GUARD ──────────────────────────────────────────
       const token = localStorage.getItem('sgcms_token') || sessionStorage.getItem('sgcms_token');
       const userStr = localStorage.getItem('sgcms_user') || sessionStorage.getItem('sgcms_user') || localStorage.getItem('sgcms_auth') || sessionStorage.getItem('sgcms_auth');
       if (!token || !userStr) {
@@ -1422,75 +1489,181 @@
         return;
       }
 
-      // ── 2. STATE ────────────────────────────────────────────────────────
+      const LANGS = ['en', 'ar', 'fa', 'zh'];
+      const DEFAULT_SPEAKERS_BY_LANG = {
+        en: [
+          { name: 'Mohammad Borsalani', title: 'Senior Consultant, Caribbean Citizenship Programs', affiliation: 'Sharif Group Dubai' },
+          { name: 'Mehdi Yarahmadi', title: 'Passport Program Specialist', affiliation: 'Sharif Group Dubai' }
+        ],
+        fa: [
+          { name: 'محمد برسلانی', title: 'مشاور ارشد برنامه‌های شهروندی حوزه کارائیب', affiliation: 'شریف گروپ دبی' },
+          { name: 'مهدی یاراحمدی', title: 'کارشناس برنامه شهروندی', affiliation: 'شریف گروپ دبی' }
+        ],
+        ar: [
+          { name: 'محمد برسلاني', title: 'مستشار أول لبرامج الجنسية', affiliation: 'شريف جروب دبي' },
+          { name: 'مهدي يار أحمدي', title: 'خبير برامج الجوازات', affiliation: 'شريف جروب دبي' }
+        ],
+        zh: [
+          { name: '穆罕默德·巴尔塞拉尼 (Mohammad Borsalani)', title: '资深公民身份项目顾问', affiliation: '迪拜谢里夫集团' },
+          { name: '迈赫迪·亚拉赫马迪 (Mehdi Yarahmadi)', title: '护照项目专家', affiliation: '迪拜谢里夫集团' }
+        ]
+      };
+      const STANDARD_AGENDA_BY_LANG = {
+        en: [
+          { time: '0–5', topic: 'Welcome and introductory poll' },
+          { time: '5–10', topic: 'About Sharif Group & speakers' },
+          { time: '10–40', topic: 'Main program & presentation' },
+          { time: '40–45', topic: 'Next steps: private consultation' },
+          { time: '45–60', topic: 'Live Q&A session' },
+          { time: '60–65', topic: 'Summary & next session' }
+        ],
+        fa: [
+          { time: '۰–۵', topic: 'خوشامدگویی و نظرسنجی آغازین' },
+          { time: '۵–۱۰', topic: 'معرفی شریف گروپ و سخنرانان' },
+          { time: '۱۰–۴۰', topic: 'محتوای اصلی و تحلیل برنامه' },
+          { time: '۴۰–۴۵', topic: 'قدم بعدی: مشاوره خصوصی' },
+          { time: '۴۵–۶۰', topic: 'پرسش و پاسخ زنده' },
+          { time: '۶۰–۶۵', topic: 'جمع‌بندی و معرفی جلسه بعد' }
+        ],
+        ar: [
+          { time: '0–5', topic: 'الترحيب واستطلاع افتتاحي' },
+          { time: '5–10', topic: 'تعريف بمجموعة شريف والمتحدثين' },
+          { time: '10–40', topic: 'العرض الرئيسي وتفاصيل البرنامج' },
+          { time: '40–45', topic: 'الخطوات التالية والاستشارة الخاصة' },
+          { time: '45–60', topic: 'جلسة أسئلة وأجوبة مباشرة' },
+          { time: '60–65', topic: 'الملخص والجلسة القادمة' }
+        ],
+        zh: [
+          { time: '0–5', topic: '欢迎致辞与开场互动' },
+          { time: '5–10', topic: '谢里夫集团及主讲人介绍' },
+          { time: '10–40', topic: '核心项目与政策深度解析' },
+          { time: '40–45', topic: '下一步规划：一对一私人咨询' },
+          { time: '45–60', topic: '现场实时问答' },
+          { time: '60–65', topic: '总结与下场预告' }
+        ]
+      };
+
+      const $ = id => document.getElementById(id);
+
       let currentStep = 1;
       let sessionCount = 3;
-      let currentSessionIdx = 0;
-      let selectedLang = 'en';
+      let selectedPrimaryLang = 'en';
+      let activeStudioPage = 'series_meta';
+      let activeStudioLang = 'en';
       let activeSeriesData = null;
 
-      // Sessions data store in memory
+      function createEmptyLocaleBlock() {
+        return {
+          title: '',
+          series_tag: '',
+          excerpt: '',
+          body: [],
+          outcomes: [],
+          agenda: [],
+          speakers: []
+        };
+      }
+
+      function createEmptySeriesMeta() {
+        return {
+          locales: {
+            en: {},
+            ar: {},
+            fa: {},
+            zh: {}
+          }
+        };
+      }
+
+      let seriesMeta = createEmptySeriesMeta();
       let sessionsData = [];
 
-      // Initialize blank session
+      // TZ calculation utilities
+      function getTzWallMs(utcMs, timeZone) {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+        }).formatToParts(new Date(utcMs));
+        const map = {};
+        for (const p of parts) {
+          if (p.type !== 'literal') map[p.type] = parseInt(p.value, 10);
+        }
+        return Date.UTC(map.year, (map.month || 1) - 1, map.day || 1, map.hour || 0, map.minute || 0, map.second || 0);
+      }
+
+      function computeStartUtc(dateStr, timeStr, tzName) {
+        if (!dateStr || !timeStr) return '';
+        try {
+          const dParts = dateStr.split('-').map(Number);
+          const tParts = timeStr.split(':').map(Number);
+          if (dParts.length !== 3 || tParts.length < 2 || dParts.some(Number.isNaN) || tParts.some(Number.isNaN)) return '';
+          const tz = tzName || 'UTC';
+          const utcGuess = Date.UTC(dParts[0], dParts[1] - 1, dParts[2], tParts[0], tParts[1], 0);
+          if (tz === 'UTC' || tz === 'Etc/UTC') return new Date(utcGuess).toISOString().replace(/\.\d{3}Z$/, 'Z');
+          const off1 = getTzWallMs(utcGuess, tz) - utcGuess;
+          let utcMs = utcGuess - off1;
+          const off2 = getTzWallMs(utcMs, tz) - utcMs;
+          if (off2 !== off1) utcMs = utcGuess - off2;
+          return new Date(utcMs).toISOString().replace(/\.\d{3}Z$/, 'Z');
+        } catch (e) {
+          return '';
+        }
+      }
+
       function createBlankSession(sNo) {
         const now = new Date();
         now.setDate(now.getDate() + (sNo * 7));
         const dateStr = now.toISOString().slice(0, 10);
-
         return {
           session_no: sNo,
-          title: '',
-          title_en: '',
+          id: 'WEB' + String(sNo).padStart(2, '0'),
           slug: '',
+          slugCustom: false,
           date: dateStr,
           time: '19:30',
           timezone: 'Asia/Dubai',
           start_utc: computeStartUtc(dateStr, '19:30', 'Asia/Dubai'),
           duration_min: 65,
           capacity: 100,
-          join_visibility: 'public',
+          join_visibility: sNo === 1 ? 'public' : 'registrants',
+          reg_status: sNo === 1 ? 'open' : 'soon',
+          registration_open: sNo === 1,
           join_url: '',
-          excerpt: '',
-          body: '',
-          outcomes: [
-            'Program overview and eligibility criteria',
-            'Investment options and complete cost breakdown',
-            'Required documents, passport, and source of funds proof',
-            'Live interactive Q&A with Senior Consultants'
-          ],
-          speakers: [
-            { name: 'Mohammad Borsalani', title: 'Senior Consultant, Caribbean Citizenship Programs', affiliation: 'Sharif Group Dubai' },
-            { name: 'Mehdi Yarahmadi', title: 'Dominica & Caribbean Passport Specialist', affiliation: 'Sharif Group Dubai' }
-          ]
+          locales: {
+            en: createEmptyLocaleBlock(),
+            ar: createEmptyLocaleBlock(),
+            fa: createEmptyLocaleBlock(),
+            zh: createEmptyLocaleBlock()
+          }
         };
       }
 
-      function initSessionsStore(count) {
-        const newArr = [];
-        for (let i = 1; i <= count; i++) {
-          if (sessionsData[i - 1]) {
-            newArr.push(sessionsData[i - 1]);
-          } else {
-            newArr.push(createBlankSession(i));
-          }
-        }
-        sessionsData = newArr;
+      function sessionHasAnyContent(s) {
+        if (!s || !s.locales) return false;
+        return LANGS.some(lg => {
+          const b = s.locales[lg] || {};
+          return Boolean((b.title && b.title.trim()) || (b.excerpt && b.excerpt.trim()) || (b.body && b.body.length) || (b.speakers && b.speakers.length));
+        });
       }
 
-      // ── 3. DOM ELEMENTS ─────────────────────────────────────────────────
-      const $ = id => document.getElementById(id);
+      function initSessionsStore(count) {
+        const nextArr = [];
+        for (let i = 1; i <= count; i++) {
+          if (sessionsData[i - 1]) {
+            sessionsData[i - 1].session_no = i;
+            nextArr.push(sessionsData[i - 1]);
+          } else {
+            nextArr.push(createBlankSession(i));
+          }
+        }
+        sessionsData = nextArr;
+      }
 
-      // ── 4. LOAD CURRENT LIVE SERIES ─────────────────────────────────────
       async function loadActiveSeries() {
         try {
           const res = await fetch('/admin/api/webinar-list-series.php', {
             credentials: 'include',
-            headers: {
-              'Authorization': `Bearer ${token}`,
-              'X-CMS-Token': token,
-              'X-Auth-Token': token
-            }
+            headers: { 'Authorization': `Bearer ${token}`, 'X-CMS-Token': token, 'X-Auth-Token': token }
           });
           if (res.status === 401) {
             window.location.replace('/admin/index.html');
@@ -1506,14 +1679,18 @@
             $('activeSeriesTag').textContent = 'No Live Series';
             $('activeNoticeTitle').textContent = 'No active series currently set on live website.';
           }
+
+          // Resume staged series if ?series_id= passed
+          const sid = new URLSearchParams(window.location.search).get('series_id');
+          if (sid && data && Array.isArray(data.staged_series)) {
+            const match = data.staged_series.find(x => x.series_id === sid);
+            if (match) loadStagedIntoCreator(match);
+          }
         } catch (e) {
-          console.warn('Could not load series catalog:', e);
-          console.warn('Could not load series catalog from API, trying client fallback:', e);
-          if (typeof window.SGCMS_WEBINARS !== 'undefined' && Array.isArray(window.SGCMS_WEBINARS) && window.SGCMS_WEBINARS.length > 0) {
+          if (typeof window.SGCMS_WEBINARS !== 'undefined' && Array.isArray(window.SGCMS_WEBINARS) && window.SGCMS_WEBINARS.length) {
             const first = window.SGCMS_WEBINARS[0];
             const subcat = first.subcategory || 'Dominica';
             const name = subcat.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) + ' Series';
-            activeSeriesData = { series_id: first.series || 'dominica-pilot', series_name: name, total_sessions: window.SGCMS_WEBINARS.length };
             $('activeSeriesTag').textContent = `Live: ${name}`;
             $('activeNoticeTitle').textContent = `Current Active Series: ${name}`;
             $('confirmOldSeriesName').textContent = name;
@@ -1521,22 +1698,133 @@
         }
       }
 
-      // ── 5. STEP SWITCHING ───────────────────────────────────────────────
+      function loadStagedIntoCreator(item) {
+        $('seriesTitle').value = item.series_name || '';
+        $('seriesId').value = item.series_id || '';
+        $('seriesId').dataset.custom = '1';
+        if (item.category) $('seriesCategory').value = item.category;
+        if (item.subcategory) {
+          const optExists = Array.from($('seriesSubcat').options).some(o => o.value === item.subcategory);
+          if (optExists) {
+            $('seriesSubcat').value = item.subcategory;
+          } else {
+            $('seriesSubcat').value = 'custom';
+            $('seriesCustomCountry').style.display = 'block';
+            $('seriesCustomCountry').value = item.subcategory;
+          }
+        }
+        if (item.primary_language) selectPrimaryLang(item.primary_language);
+        seriesMeta = item.series_meta && item.series_meta.locales ? JSON.parse(JSON.stringify(item.series_meta)) : createEmptySeriesMeta();
+        const rawList = Array.isArray(item.full_sessions) && item.full_sessions.length ? item.full_sessions : [];
+        if (rawList.length) {
+          sessionCount = rawList.length;
+          sessionsData = rawList.map((s, idx) => {
+            const blank = createBlankSession(idx + 1);
+            blank.slug = s.slug || '';
+            blank.slugCustom = Boolean(s.slug);
+            blank.start_utc = s.start_utc || blank.start_utc;
+            blank.duration_min = s.duration_min || 65;
+            blank.capacity = s.capacity || 100;
+            blank.join_visibility = s.join_visibility || blank.join_visibility;
+            blank.reg_status = s.reg_status || blank.reg_status;
+            blank.registration_open = typeof s.registration_open === 'boolean' ? s.registration_open : blank.registration_open;
+            blank.join_url = s.join_url || '';
+            if (blank.start_utc) {
+              const dObj = new Date(blank.start_utc);
+              if (!isNaN(dObj.getTime())) {
+                const dp = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(dObj);
+                blank.date = dp.find(p => p.type === 'year').value + '-' + dp.find(p => p.type === 'month').value + '-' + dp.find(p => p.type === 'day').value;
+                blank.time = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', minute: '2-digit', hour12: false }).format(dObj);
+              }
+            }
+            LANGS.forEach(lg => {
+              const src = (s.locales && s.locales[lg]) || s[lg] || {};
+              blank.locales[lg] = {
+                title: src.title || '',
+                series_tag: src.series_tag || '',
+                excerpt: src.excerpt || '',
+                body: Array.isArray(src.body) ? src.body.slice() : [],
+                outcomes: Array.isArray(src.outcomes) ? src.outcomes.slice() : [],
+                agenda: Array.isArray(src.agenda) ? src.agenda.map(a => Object.assign({}, a)) : [],
+                speakers: Array.isArray(src.speakers) ? src.speakers.map(sp => Object.assign({}, sp)) : []
+              };
+            });
+            return blank;
+          });
+          syncCountUi(sessionCount);
+        }
+        showToast('Resumed staged draft "' + (item.series_name || item.series_id) + '".');
+      }
+
+      function syncCountUi(count) {
+        $('sessionCountInput').value = count;
+        document.querySelectorAll('#sessionCountPicker .count-btn').forEach(btn => {
+          btn.classList.toggle('active', parseInt(btn.dataset.count, 10) === count);
+        });
+      }
+
+      window.setSessionCount = function (count) {
+        const nextCount = Math.max(1, Math.min(10, parseInt(count, 10) || 1));
+        if (nextCount < sessionsData.length) {
+          const losingContent = sessionsData.slice(nextCount).some(sessionHasAnyContent);
+          if (losingContent && !confirm(`Reducing sessions from ${sessionsData.length} to ${nextCount} will drop content typed in Session(s) ${nextCount + 1}..${sessionsData.length}. Continue?`)) {
+            syncCountUi(sessionsData.length);
+            return;
+          }
+        }
+        sessionCount = nextCount;
+        syncCountUi(sessionCount);
+        initSessionsStore(sessionCount);
+        const valid = ['series_meta'].concat(sessionsData.map(s => 'session:' + s.session_no));
+        if (!valid.includes(activeStudioPage)) {
+          activeStudioPage = 'series_meta';
+        }
+        if (currentStep === 2) renderStep2Studio();
+        if (currentStep === 3) renderReviewMatrix();
+      };
+
+      $('sessionCountInput').addEventListener('change', e => setSessionCount(e.target.value));
+
+      window.selectPrimaryLang = function (lg) {
+        if (!LANGS.includes(lg)) return;
+        selectedPrimaryLang = lg;
+        activeStudioLang = lg;
+        document.querySelectorAll('.lang-pills .lang-pill').forEach(p => {
+          p.classList.toggle('active', p.dataset.lang === lg);
+        });
+      };
+
+      $('seriesTitle').addEventListener('input', e => {
+        const title = e.target.value.trim();
+        if (!$('seriesId').dataset.custom) {
+          $('seriesId').value = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        }
+      });
+      $('seriesId').addEventListener('input', () => { $('seriesId').dataset.custom = '1'; });
+      $('seriesSubcat').addEventListener('change', e => {
+        $('seriesCustomCountry').style.display = (e.target.value === 'custom') ? 'block' : 'none';
+      });
+
+      function validateStep1() {
+        const title = $('seriesTitle').value.trim();
+        if (!title) {
+          showToast('Please enter a Series Name.', true);
+          $('seriesTitle').focus();
+          return false;
+        }
+        return true;
+      }
+
       window.switchStep = function (step) {
         if (step !== 1 && !validateStep1()) {
           if (currentStep !== 1) switchStep(1);
           return;
         }
-        if (currentStep === 2 && step !== 2) {
-          saveCurrentSessionFromUI();
-        }
         if (step === 2) {
-          renderSessionTabs();
-          loadSessionToUI(currentSessionIdx);
+          renderStep2Studio();
         } else if (step === 3) {
           renderReviewMatrix();
         }
-
         currentStep = step;
         ['stepIndicator1', 'stepIndicator2', 'stepIndicator3'].forEach((id, idx) => {
           const el = $(id);
@@ -1544,432 +1832,548 @@
           else if (idx + 1 < step) el.className = 'step-item completed';
           else el.className = 'step-item';
         });
-
         ['panelStep1', 'panelStep2', 'panelStep3'].forEach((id, idx) => {
           $(id).className = (idx + 1 === step) ? 'wizard-panel active' : 'wizard-panel';
         });
-
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
 
-      window.goToStep2 = function () {
-        switchStep(2);
-      };
+      window.goToStep2 = function () { switchStep(2); };
+      window.goToStep3 = function () { switchStep(3); };
 
-      window.goToStep3 = function () {
-        switchStep(3);
-      };
-
-      function validateStep1() {
-        const title = $('seriesTitle').value.trim();
-        if (!title) {
-          showToast('Please enter a Series Title/Name.', true);
-          $('seriesTitle').focus();
-          return false;
+      window.goNextStudioPage = function () {
+        const order = ['series_meta'].concat(sessionsData.map(s => 'session:' + s.session_no));
+        const pos = order.indexOf(activeStudioPage);
+        if (pos !== -1 && pos < order.length - 1) {
+          activeStudioPage = order[pos + 1];
+          renderStep2Studio();
+          window.scrollTo({ top: 100, behavior: 'smooth' });
         }
-        return true;
+      };
+
+      function localeHasContent(pageKey, lg) {
+        if (pageKey === 'series_meta') {
+          const b = (seriesMeta.locales && seriesMeta.locales[lg]) || {};
+          return Object.values(b).some(v => v && String(v).trim().length > 0);
+        }
+        const sNo = parseInt(pageKey.split(':')[1], 10);
+        const s = sessionsData.find(x => x.session_no === sNo);
+        if (!s || !s.locales || !s.locales[lg]) return false;
+        const b = s.locales[lg];
+        return Boolean((b.title && b.title.trim()) || (b.excerpt && b.excerpt.trim()) || (b.body && b.body.length) || (b.outcomes && b.outcomes.length) || (b.agenda && b.agenda.length) || (b.speakers && b.speakers.length));
       }
 
-      // ── 6. STEP 1 CONTROLS ──────────────────────────────────────────────
-      window.setSessionCount = function (count) {
-        sessionCount = count;
-        document.querySelectorAll('#sessionCountPicker .count-btn').forEach(btn => {
-          btn.classList.toggle('active', parseInt(btn.dataset.count) === count);
+      function renderStep2Studio() {
+        const sel = $('studioPageSelect');
+        const opts = ['<option value="series_meta">Main Events / Series Header (/events/)</option>'];
+        sessionsData.forEach(s => {
+          const t = (s.locales.en && s.locales.en.title) || (s.locales[selectedPrimaryLang] && s.locales[selectedPrimaryLang].title) || '';
+          opts.push(`<option value="session:${s.session_no}">Session ${String(s.session_no).padStart(2, '0')} — ${escapeHtml(t || '(Blank Page)')}</option>`);
         });
-        initSessionsStore(count);
-      };
+        sel.innerHTML = opts.join('');
+        sel.value = activeStudioPage;
 
-      window.selectLang = function (lang) {
-        if (lang !== 'en') {
-          showToast('Other languages are locked for now. English is active.', true);
+        const order = ['series_meta'].concat(sessionsData.map(s => 'session:' + s.session_no));
+        $('btnNextStudioPage').style.display = (order.indexOf(activeStudioPage) < order.length - 1) ? 'inline-flex' : 'none';
+
+        // Update lang tabs & completeness pill
+        document.querySelectorAll('#scLangTabs .sc-lang-tab').forEach(btn => {
+          const lg = btn.dataset.lang;
+          btn.classList.toggle('active', lg === activeStudioLang);
+          btn.classList.toggle('has-content', localeHasContent(activeStudioPage, lg));
+        });
+        $('studioCompletionPill').innerHTML = LANGS.map(lg => {
+          const ok = localeHasContent(activeStudioPage, lg);
+          return `<span class="lang-chip ${ok ? 'ready' : ''}" style="margin-right:4px;">${lg.toUpperCase()} ${ok ? '✓' : '○'}</span>`;
+        }).join('');
+
+        const ws = $('step2Workspace');
+        const lg = activeStudioLang;
+        const dir = (lg === 'ar' || lg === 'fa') ? 'rtl' : 'ltr';
+
+        if (activeStudioPage === 'series_meta') {
+          const loc = seriesMeta.locales[lg] || (seriesMeta.locales[lg] = {});
+          const fieldSpec = [
+            { sec: 'Hero Banner Copy', items: [
+              { k: 'eyebrow', l: 'Hero Eyebrow Pill', type: 'input', ph: `Enter eyebrow label in ${lg.toUpperCase()}...` },
+              { k: 'hero_title', l: 'Hero Main Title', type: 'input', ph: `Enter main title in ${lg.toUpperCase()}...` },
+              { k: 'hero_sub', l: 'Hero Italic Subtitle', type: 'input', ph: `Enter subtitle in ${lg.toUpperCase()}...` },
+              { k: 'lede', l: 'Hero Intro Paragraph', type: 'textarea', ph: `Enter intro description in ${lg.toUpperCase()}...` }
+            ]},
+            { sec: 'Upcoming Series Section', items: [
+              { k: 'series_tag', l: 'Series Tag Pill', type: 'input', ph: `e.g. Series 02 · Country (${lg.toUpperCase()})` },
+              { k: 'series_title', l: 'Series Card Headline', type: 'input', ph: `Series headline in ${lg.toUpperCase()}...` },
+              { k: 'series_text', l: 'Series Overview Paragraph', type: 'textarea', ph: `Series explanation in ${lg.toUpperCase()}...` },
+              { k: 'series_prompt', l: 'Interactive Accordion Hint', type: 'input', ph: `Hover or tap prompt in ${lg.toUpperCase()}...` }
+            ]},
+            { sec: 'Bottom Consultation CTA', items: [
+              { k: 'cta_badge', l: 'CTA Eyebrow Badge', type: 'input', ph: `Private 1-on-1 Advisory (${lg.toUpperCase()})...` },
+              { k: 'cta_title', l: 'CTA Headline', type: 'input', ph: `Consultation headline in ${lg.toUpperCase()}...` },
+              { k: 'cta_text', l: 'CTA Description', type: 'textarea', ph: `Consultation copy in ${lg.toUpperCase()}...` },
+              { k: 'cta_btn', l: 'CTA Button Text', type: 'input', ph: `Book Consultation (${lg.toUpperCase()})...` }
+            ]}
+          ];
+
+          ws.innerHTML = fieldSpec.map(g => `
+            <div class="sc-card">
+              <div class="sc-card-head">
+                <div class="sc-card-title"><i class="fa-solid fa-heading"></i> ${escapeHtml(g.sec)} (${lg.toUpperCase()})</div>
+                <span style="font-size:0.74rem; color:var(--muted);">Blank unless filled</span>
+              </div>
+              ${g.items.map(f => `
+                <div class="form-group" style="margin-bottom:12px;">
+                  <label>${escapeHtml(f.l)} <span class="tip">${lg}.${f.k}</span></label>
+                  ${f.type === 'textarea'
+                    ? `<textarea class="input-textarea" dir="${dir}" data-sm-key="${f.k}" rows="2" placeholder="${escapeHtml(f.ph)}">${escapeHtml(loc[f.k] || '')}</textarea>`
+                    : `<input type="text" class="input-text" dir="${dir}" data-sm-key="${f.k}" value="${escapeHtml(loc[f.k] || '')}" placeholder="${escapeHtml(f.ph)}">`
+                  }
+                </div>
+              `).join('')}
+            </div>
+          `).join('');
+
+          ws.querySelectorAll('[data-sm-key]').forEach(el => {
+            el.addEventListener('input', e => {
+              loc[e.target.dataset.smKey] = e.target.value;
+              refreshStudioDotsOnly();
+            });
+          });
           return;
         }
-        selectedLang = 'en';
-        document.querySelectorAll('.lang-pills .lang-pill').forEach(p => {
-          p.classList.toggle('active', p.dataset.lang === 'en');
-        });
-      };
 
-      $('seriesTitle').addEventListener('input', e => {
-        const title = e.target.value.trim();
-        if (!$('seriesId').dataset.custom) {
-          const autoSlug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-          $('seriesId').value = autoSlug;
-        }
-      });
+        // Session 1..N Editor
+        const sNo = parseInt(activeStudioPage.split(':')[1], 10);
+        const sess = sessionsData.find(x => x.session_no === sNo);
+        if (!sess) return;
+        const loc = sess.locales[lg] || (sess.locales[lg] = createEmptyLocaleBlock());
 
-      $('seriesId').addEventListener('input', () => {
-        $('seriesId').dataset.custom = '1';
-      });
+        ws.innerHTML = `
+          <!-- SHARED SCHEDULE / SLUG / LINKS (APPLIES TO ALL 4 LANGS) -->
+          <div class="sc-card">
+            <div class="sc-card-head">
+              <div class="sc-card-title"><i class="fa-solid fa-sliders"></i> Shared Session ${String(sess.session_no).padStart(2, '0')} Schedule &amp; Link Controls (All 4 Languages)</div>
+              <span style="font-size:0.74rem; color:var(--gold-bright);">Live Permalink: <strong id="scPermalink">https://sharifgroup.ae/${lg === 'en' ? '' : lg + '/'}events/${escapeHtml(sess.slug || 'session-' + sess.session_no)}/</strong></span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="scSlug">Session URL Slug <span class="tip">Required before live launch</span></label>
+                <input type="text" class="input-text" id="scSlug" dir="ltr" value="${escapeHtml(sess.slug)}" placeholder="e.g. grenada-citizenship-overview">
+              </div>
+              <div class="form-group">
+                <label for="scJoinUrl">Meeting Join URL (Optional)</label>
+                <input type="url" class="input-text" id="scJoinUrl" dir="ltr" value="${escapeHtml(sess.join_url)}" placeholder="https://zoom.us/j/...">
+              </div>
+            </div>
+            <div class="form-row tri">
+              <div class="form-group">
+                <label for="scDate">Event Date</label>
+                <input type="date" class="input-text" id="scDate" value="${escapeHtml(sess.date)}">
+              </div>
+              <div class="form-group">
+                <label for="scTime">Start Time</label>
+                <input type="time" class="input-text" id="scTime" value="${escapeHtml(sess.time)}">
+              </div>
+              <div class="form-group">
+                <label for="scTz">Input Timezone</label>
+                <select class="input-select" id="scTz">
+                  <option value="Asia/Dubai"${sess.timezone === 'Asia/Dubai' ? ' selected' : ''}>Dubai (GST · UTC+4)</option>
+                  <option value="Asia/Kabul"${sess.timezone === 'Asia/Kabul' ? ' selected' : ''}>Kabul (AFT · UTC+4:30)</option>
+                  <option value="Europe/Istanbul"${sess.timezone === 'Europe/Istanbul' ? ' selected' : ''}>Istanbul (TRT · UTC+3)</option>
+                  <option value="UTC"${sess.timezone === 'UTC' ? ' selected' : ''}>UTC / GMT</option>
+                </select>
+              </div>
+            </div>
+            <div class="tz-live-bar" style="margin-bottom:14px;">
+              <div class="tz-item"><div class="tz-city">Dubai (GST)</div><div class="tz-time dubai" id="scTzDubai">--</div></div>
+              <div class="tz-item"><div class="tz-city">Kabul (AFT)</div><div class="tz-time kabul" id="scTzKabul">--</div></div>
+              <div class="tz-item"><div class="tz-city">Istanbul (TRT)</div><div class="tz-time" id="scTzIst">--</div></div>
+              <div class="tz-item"><div class="tz-city">UTC</div><div class="tz-time" id="scTzUtc">--</div></div>
+            </div>
+            <div class="form-row" style="grid-template-columns: 1fr 1fr 1.2fr 1.2fr;">
+              <div class="form-group">
+                <label for="scDur">Duration (min)</label>
+                <input type="number" class="input-text" id="scDur" min="10" max="360" value="${sess.duration_min}">
+              </div>
+              <div class="form-group">
+                <label for="scCap">Capacity</label>
+                <input type="number" class="input-text" id="scCap" min="1" max="5000" value="${sess.capacity}">
+              </div>
+              <div class="form-group">
+                <label for="scVis">Link Visibility</label>
+                <select class="input-select" id="scVis">
+                  <option value="public"${sess.join_visibility === 'public' ? ' selected' : ''}>Public Access</option>
+                  <option value="registrants"${sess.join_visibility === 'registrants' ? ' selected' : ''}>Registrants Only</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="scReg">Initial Registration</label>
+                <select class="input-select" id="scReg">
+                  <option value="open"${sess.reg_status === 'open' ? ' selected' : ''}>Open</option>
+                  <option value="soon"${sess.reg_status === 'soon' ? ' selected' : ''}>Coming Soon (Auto-Cascade)</option>
+                  <option value="closed"${sess.reg_status === 'closed' ? ' selected' : ''}>Closed</option>
+                </select>
+              </div>
+            </div>
+          </div>
 
-      // ── Series Tag auto-suggest ──────────────────────────────────────────
-      function updateSeriesTagSuggestion() {
-        const sub = $('seriesSubcat');
-        const subcatText = sub ? (sub.options[sub.selectedIndex]?.text || 'Program') : 'Program';
-        const suggested = `Series 01 · ${subcatText}`;
-        if (!$('seriesTag').dataset.custom) {
-          $('seriesTag').value = suggested;
-        }
-      }
-      $('seriesSubcat').addEventListener('change', updateSeriesTagSuggestion);
-      $('seriesTag').addEventListener('input', () => { $('seriesTag').dataset.custom = '1'; });
-      // Initial suggestion on page load
-      updateSeriesTagSuggestion();
+          <!-- PER-LANGUAGE BLANK EDITORIAL FORM -->
+          <div class="sc-card">
+            <div class="sc-card-head">
+              <div class="sc-card-title"><i class="fa-solid fa-font"></i> Session ${String(sess.session_no).padStart(2, '0')} Editorial Copy — ${lg.toUpperCase()}</div>
+              <span style="font-size:0.74rem; color:var(--muted);">Starts blank · Fill in ${lg.toUpperCase()}</span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="scLocTitle">Session Title (${lg.toUpperCase()})</label>
+                <input type="text" class="input-text" id="scLocTitle" dir="${dir}" value="${escapeHtml(loc.title)}" placeholder="Enter session title in ${lg.toUpperCase()}...">
+              </div>
+              <div class="form-group">
+                <label for="scLocTag">Session Series Tag (${lg.toUpperCase()})</label>
+                <input type="text" class="input-text" id="scLocTag" dir="${dir}" value="${escapeHtml(loc.series_tag)}" placeholder="e.g. Series 02 · Country">
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="scLocExcerpt">Short Excerpt / Summary (${lg.toUpperCase()})</label>
+              <textarea class="input-textarea" id="scLocExcerpt" dir="${dir}" rows="2" placeholder="Concise summary for card &amp; meta description in ${lg.toUpperCase()}...">${escapeHtml(loc.excerpt)}</textarea>
+            </div>
+          </div>
 
-      // ── 7. STEP 2: SESSION STUDIO ───────────────────────────────────────
-      function renderSessionTabs() {
-        const container = $('sessionTabStrip');
-        container.innerHTML = '';
-        sessionsData.forEach((s, idx) => {
-          const btn = document.createElement('div');
-          btn.className = `session-tab ${idx === currentSessionIdx ? 'active' : ''}`;
-          btn.innerHTML = `
-          <span>Session ${s.session_no}</span>
-          ${s.title ? '<i class="fa-solid fa-circle-check session-tab-check"></i>' : ''}
+          <!-- ABOUT PARAGRAPHS -->
+          <div class="sc-card">
+            <div class="sc-card-head">
+              <div class="sc-card-title"><i class="fa-solid fa-align-left"></i> About Paragraphs (${lg.toUpperCase()})</div>
+              <button type="button" class="btn-mini" id="scAddPara"><i class="fa-solid fa-plus"></i> Add Paragraph</button>
+            </div>
+            ${loc.body.length ? loc.body.map((p, i) => `
+              <div class="sc-repeat-card">
+                <div class="sc-repeat-top"><span>Paragraph ${i + 1}</span><button type="button" class="btn-mini btn-mini-danger" data-del-para="${i}">Remove</button></div>
+                <textarea class="input-textarea" dir="${dir}" data-para-idx="${i}" rows="2" placeholder="Enter paragraph ${i + 1} in ${lg.toUpperCase()}...">${escapeHtml(p)}</textarea>
+              </div>
+            `).join('') : `<div style="font-size:0.8rem; color:var(--muted);">Blank — click "+ Add Paragraph" to write overview text in ${lg.toUpperCase()}.</div>`}
+          </div>
+
+          <!-- LEARNING OUTCOMES -->
+          <div class="sc-card">
+            <div class="sc-card-head">
+              <div class="sc-card-title"><i class="fa-solid fa-graduation-cap"></i> Learning Outcomes (${lg.toUpperCase()})</div>
+              <button type="button" class="btn-mini" id="scAddOutcome"><i class="fa-solid fa-plus"></i> Add Outcome</button>
+            </div>
+            ${loc.outcomes.length ? loc.outcomes.map((o, i) => `
+              <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
+                <input type="text" class="input-text" dir="${dir}" data-out-idx="${i}" value="${escapeHtml(o)}" placeholder="Key learning outcome in ${lg.toUpperCase()}...">
+                <button type="button" class="btn-mini btn-mini-danger" data-del-out="${i}" title="Remove"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            `).join('') : `<div style="font-size:0.8rem; color:var(--muted);">Blank — click "+ Add Outcome" to add takeaways in ${lg.toUpperCase()}.</div>`}
+          </div>
+
+          <!-- AGENDA -->
+          <div class="sc-card">
+            <div class="sc-card-head">
+              <div class="sc-card-title"><i class="fa-solid fa-list-check"></i> Agenda Outline (${lg.toUpperCase()})</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-mini" id="scLoadStdAgenda"><i class="fa-solid fa-wand-magic-sparkles"></i> Load Standard Agenda (${lg.toUpperCase()})</button>
+                <button type="button" class="btn-mini" id="scAddAgenda"><i class="fa-solid fa-plus"></i> Add Row</button>
+              </div>
+            </div>
+            ${loc.agenda.length ? loc.agenda.map((ag, i) => `
+              <div style="display:grid; grid-template-columns:120px 1fr auto; gap:8px; align-items:center; margin-bottom:8px;">
+                <input type="text" class="input-text" dir="${dir}" data-ag-time="${i}" value="${escapeHtml(ag.time || '')}" placeholder="0–10">
+                <input type="text" class="input-text" dir="${dir}" data-ag-topic="${i}" value="${escapeHtml(ag.topic || '')}" placeholder="Topic in ${lg.toUpperCase()}...">
+                <button type="button" class="btn-mini btn-mini-danger" data-del-ag="${i}"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            `).join('') : `<div style="font-size:0.8rem; color:var(--muted);">Blank — click "+ Add Row" or "Load Standard Agenda".</div>`}
+          </div>
+
+          <!-- PER-LANGUAGE SPEAKERS -->
+          <div class="sc-card">
+            <div class="sc-card-head">
+              <div class="sc-card-title"><i class="fa-solid fa-users"></i> Session Speakers (${lg.toUpperCase()} Only)</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-mini" id="scFillSpCur"><i class="fa-solid fa-user-check"></i> Fill Consultants (${lg.toUpperCase()})</button>
+                <button type="button" class="btn-mini" id="scFillSpAll"><i class="fa-solid fa-globe"></i> Fill All 4 Langs</button>
+                <button type="button" class="btn-mini" id="scAddSp"><i class="fa-solid fa-plus"></i> Add Speaker</button>
+              </div>
+            </div>
+            ${loc.speakers.length ? loc.speakers.map((sp, i) => `
+              <div class="sc-repeat-card">
+                <div class="sc-repeat-top"><span>Speaker ${i + 1} (${lg.toUpperCase()})</span><button type="button" class="btn-mini btn-mini-danger" data-del-sp="${i}">Remove</button></div>
+                <div class="form-row tri">
+                  <input type="text" class="input-text" dir="${dir}" data-sp-name="${i}" value="${escapeHtml(sp.name || '')}" placeholder="Full Name (${lg.toUpperCase()})">
+                  <input type="text" class="input-text" dir="${dir}" data-sp-title="${i}" value="${escapeHtml(sp.title || '')}" placeholder="Title / Role (${lg.toUpperCase()})">
+                  <input type="text" class="input-text" dir="${dir}" data-sp-affil="${i}" value="${escapeHtml(sp.affiliation || '')}" placeholder="Affiliation (${lg.toUpperCase()})">
+                </div>
+              </div>
+            `).join('') : `<div style="font-size:0.8rem; color:var(--muted);">Blank — click "+ Add Speaker" to enter speakers in ${lg.toUpperCase()}, or click "Fill Consultants".</div>`}
+          </div>
         `;
-          btn.onclick = () => {
-            saveCurrentSessionFromUI();
-            currentSessionIdx = idx;
-            renderSessionTabs();
-            loadSessionToUI(idx);
+
+        // Shared event bindings
+        const updateClocks = () => {
+          const utc = computeStartUtc(sess.date, sess.time, sess.timezone);
+          if (!utc) return;
+          sess.start_utc = utc;
+          const dt = new Date(utc);
+          const f = (tz, lbl) => {
+            try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tz }).format(dt) + ' ' + lbl; }
+            catch (_) { return '--'; }
           };
-          container.appendChild(btn);
+          $('scTzDubai').textContent = f('Asia/Dubai', 'GST');
+          $('scTzKabul').textContent = f('Asia/Kabul', 'AFT');
+          $('scTzIst').textContent = f('Europe/Istanbul', 'TRT');
+          $('scTzUtc').textContent = f('UTC', 'Z');
+        };
+        updateClocks();
+
+        $('scSlug').addEventListener('input', e => {
+          const v = e.target.value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+          sess.slug = v;
+          sess.slugCustom = v.length > 0;
+          $('scPermalink').textContent = `https://sharifgroup.ae/${lg === 'en' ? '' : lg + '/'}events/${v || ('session-' + sess.session_no)}/`;
+        });
+        $('scJoinUrl').addEventListener('input', e => { sess.join_url = e.target.value.trim(); });
+        $('scDate').addEventListener('change', e => { sess.date = e.target.value; updateClocks(); });
+        $('scTime').addEventListener('change', e => { sess.time = e.target.value; updateClocks(); });
+        $('scTz').addEventListener('change', e => { sess.timezone = e.target.value; updateClocks(); });
+        $('scDur').addEventListener('input', e => { sess.duration_min = Math.max(10, parseInt(e.target.value || '65', 10)); });
+        $('scCap').addEventListener('input', e => { sess.capacity = Math.max(1, parseInt(e.target.value || '100', 10)); });
+        $('scVis').addEventListener('change', e => { sess.join_visibility = e.target.value; });
+        $('scReg').addEventListener('change', e => {
+          sess.reg_status = e.target.value;
+          sess.registration_open = (e.target.value === 'open');
         });
 
-        // Update next tab button text
-        const isLast = (currentSessionIdx === sessionsData.length - 1);
-        $('btnNextSessionTab').style.display = isLast ? 'none' : 'inline-flex';
-      }
-
-      window.goNextSessionTab = function () {
-        saveCurrentSessionFromUI();
-        if (currentSessionIdx < sessionsData.length - 1) {
-          currentSessionIdx++;
-          renderSessionTabs();
-          loadSessionToUI(currentSessionIdx);
-          window.scrollTo({ top: 120, behavior: 'smooth' });
-        }
-      };
-
-      function loadSessionToUI(idx) {
-        const s = sessionsData[idx];
-        if (!s) return;
-
-        $('sTitle').value = s.title || '';
-        $('sTitleEn').value = s.title_en || '';
-        $('sSlug').value = s.slug || '';
-        if (s.slugCustom) {
-          $('sSlug').dataset.custom = '1';
-        } else {
-          delete $('sSlug').dataset.custom;
-        }
-        $('sDate').value = s.date || '';
-        $('sTime').value = s.time || '19:30';
-        $('sTimezone').value = s.timezone || 'Asia/Dubai';
-        $('sDuration').value = s.duration_min || 65;
-        $('sCapacity').value = s.capacity || 100;
-        $('sJoinUrl').value = s.join_url || '';
-        $('sJoinVis').value = s.join_visibility || 'public';
-        $('sExcerpt').value = s.excerpt || '';
-        $('sBody').value = s.body || '';
-
-        updatePermalinkPreview();
-        updateTimezoneClocks();
-        renderOutcomes(s.outcomes || []);
-
-        const sp1 = (s.speakers && s.speakers[0]) || {};
-        const sp2 = (s.speakers && s.speakers[1]) || {};
-        $('sp1Name').value = sp1.name || '';
-        $('sp1Title').value = sp1.title || '';
-        $('sp2Name').value = sp2.name || '';
-        $('sp2Title').value = sp2.title || '';
-      }
-
-      function saveCurrentSessionFromUI() {
-        const s = sessionsData[currentSessionIdx];
-        if (!s) return;
-
-        s.title = $('sTitle').value.trim();
-        s.title_en = $('sTitleEn').value.trim();
-        s.slug = $('sSlug').value.trim();
-        s.date = $('sDate').value;
-        s.time = $('sTime').value;
-        s.timezone = $('sTimezone').value;
-        s.duration_min = parseInt($('sDuration').value) || 65;
-        s.capacity = parseInt($('sCapacity').value) || 100;
-        s.join_url = $('sJoinUrl').value.trim();
-        s.join_visibility = $('sJoinVis').value;
-        s.excerpt = $('sExcerpt').value.trim();
-        s.body = $('sBody').value.trim();
-
-        // Collect outcomes
-        s.outcomes = [];
-        document.querySelectorAll('#outcomesContainer input').forEach(inp => {
-          const v = inp.value.trim();
-          if (v) s.outcomes.push(v);
+        // Localized fields bindings
+        $('scLocTitle').addEventListener('input', e => {
+          loc.title = e.target.value;
+          if (lg === 'en' && !sess.slugCustom) {
+            const auto = loc.title.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            sess.slug = auto;
+            $('scSlug').value = auto;
+            $('scPermalink').textContent = `https://sharifgroup.ae/events/${auto || ('session-' + sess.session_no)}/`;
+          }
+          refreshStudioDotsOnly();
         });
+        $('scLocTag').addEventListener('input', e => { loc.series_tag = e.target.value; refreshStudioDotsOnly(); });
+        $('scLocExcerpt').addEventListener('input', e => { loc.excerpt = e.target.value; refreshStudioDotsOnly(); });
 
-        // Collect speakers per session
-        const spList = [];
-        const sp1Name = $('sp1Name').value.trim();
-        const sp1Title = $('sp1Title').value.trim();
-        const sp2Name = $('sp2Name').value.trim();
-        const sp2Title = $('sp2Title').value.trim();
-        if (sp1Name) {
-          spList.push({
-            name: sp1Name,
-            title: sp1Title || 'Senior Consultant, Caribbean Citizenship Programs',
-            affiliation: (s.speakers && s.speakers[0] && s.speakers[0].affiliation) || 'Sharif Group Dubai'
+        $('scAddPara').addEventListener('click', () => { loc.body.push(''); renderStep2Studio(); });
+        ws.querySelectorAll('[data-para-idx]').forEach(el => el.addEventListener('input', e => { loc.body[parseInt(e.target.dataset.paraIdx, 10)] = e.target.value; refreshStudioDotsOnly(); }));
+        ws.querySelectorAll('[data-del-para]').forEach(el => el.addEventListener('click', e => { loc.body.splice(parseInt(e.currentTarget.dataset.delPara, 10), 1); renderStep2Studio(); }));
+
+        $('scAddOutcome').addEventListener('click', () => { loc.outcomes.push(''); renderStep2Studio(); });
+        ws.querySelectorAll('[data-out-idx]').forEach(el => el.addEventListener('input', e => { loc.outcomes[parseInt(e.target.dataset.outIdx, 10)] = e.target.value; refreshStudioDotsOnly(); }));
+        ws.querySelectorAll('[data-del-out]').forEach(el => el.addEventListener('click', e => { loc.outcomes.splice(parseInt(e.currentTarget.dataset.delOut, 10), 1); renderStep2Studio(); }));
+
+        $('scAddAgenda').addEventListener('click', () => { loc.agenda.push({ time: '', topic: '' }); renderStep2Studio(); });
+        $('scLoadStdAgenda').addEventListener('click', () => {
+          loc.agenda = (STANDARD_AGENDA_BY_LANG[lg] || STANDARD_AGENDA_BY_LANG.en).map(a => Object.assign({}, a));
+          renderStep2Studio();
+          showToast(`Loaded standard ${lg.toUpperCase()} agenda outline.`);
+        });
+        ws.querySelectorAll('[data-ag-time]').forEach(el => el.addEventListener('input', e => { loc.agenda[parseInt(e.target.dataset.agTime, 10)].time = e.target.value; refreshStudioDotsOnly(); }));
+        ws.querySelectorAll('[data-ag-topic]').forEach(el => el.addEventListener('input', e => { loc.agenda[parseInt(e.target.dataset.agTopic, 10)].topic = e.target.value; refreshStudioDotsOnly(); }));
+        ws.querySelectorAll('[data-del-ag]').forEach(el => el.addEventListener('click', e => { loc.agenda.splice(parseInt(e.currentTarget.dataset.delAg, 10), 1); renderStep2Studio(); }));
+
+        $('scAddSp').addEventListener('click', () => { loc.speakers.push({ name: '', title: '', affiliation: '' }); renderStep2Studio(); });
+        $('scFillSpCur').addEventListener('click', () => {
+          loc.speakers = (DEFAULT_SPEAKERS_BY_LANG[lg] || DEFAULT_SPEAKERS_BY_LANG.en).map(sp => Object.assign({}, sp));
+          renderStep2Studio();
+          showToast(`Filled Sharif consultants in ${lg.toUpperCase()}.`);
+        });
+        $('scFillSpAll').addEventListener('click', () => {
+          LANGS.forEach(c => {
+            sess.locales[c].speakers = (DEFAULT_SPEAKERS_BY_LANG[c] || DEFAULT_SPEAKERS_BY_LANG.en).map(sp => Object.assign({}, sp));
           });
-        }
-        if (sp2Name) {
-          spList.push({
-            name: sp2Name,
-            title: sp2Title || 'Passport Program Specialist',
-            affiliation: (s.speakers && s.speakers[1] && s.speakers[1].affiliation) || 'Sharif Group Dubai'
-          });
-        }
-        s.speakers = spList;
-
-        // Compute UTC timestamp
-        s.start_utc = computeStartUtc(s.date, s.time, s.timezone);
-      }
-
-      // Auto-generate slug from English title
-      $('sTitleEn').addEventListener('input', e => {
-        if (!$('sSlug').dataset.custom) {
-          const v = e.target.value.trim();
-          const auto = v.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-          $('sSlug').value = auto;
-          updatePermalinkPreview();
-        }
-      });
-
-      $('sSlug').addEventListener('input', () => {
-        const hasVal = $('sSlug').value.trim().length > 0;
-        if (hasVal) {
-          $('sSlug').dataset.custom = '1';
-        } else {
-          delete $('sSlug').dataset.custom;
-        }
-        if (sessionsData[currentSessionIdx]) {
-          sessionsData[currentSessionIdx].slugCustom = hasVal;
-        }
-        updatePermalinkPreview();
-      });
-
-      function updatePermalinkPreview() {
-        const slug = $('sSlug').value.trim() || 'session-slug';
-        $('previewUrlText').textContent = `https://sharifgroup.ae/events/${slug}/`;
-      }
-
-      // Timezone computation & live converter (OS-timezone independent via Intl IANA parts)
-      function getTzWallMs(utcMs, timeZone) {
-        const parts = new Intl.DateTimeFormat('en-GB', {
-          timeZone,
-          year: 'numeric',
-          month: '2-digit',
-          day: '2-digit',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hourCycle: 'h23'
-        }).formatToParts(new Date(utcMs));
-        const map = {};
-        for (const p of parts) {
-          if (p.type !== 'literal') map[p.type] = parseInt(p.value, 10);
-        }
-        return Date.UTC(map.year, (map.month || 1) - 1, map.day || 1, map.hour || 0, map.minute || 0, map.second || 0);
-      }
-
-      function computeStartUtc(dateStr, timeStr, tzName) {
-        if (!dateStr || !timeStr) return '';
-        try {
-          const dParts = dateStr.split('-').map(Number);
-          const tParts = timeStr.split(':').map(Number);
-          if (dParts.length !== 3 || tParts.length < 2 || dParts.some(Number.isNaN) || tParts.some(Number.isNaN)) {
-            return '';
-          }
-          const tz = tzName || 'UTC';
-          const utcGuess = Date.UTC(dParts[0], dParts[1] - 1, dParts[2], tParts[0], tParts[1], 0);
-          if (tz === 'UTC' || tz === 'Etc/UTC') {
-            return new Date(utcGuess).toISOString().replace(/\.\d{3}Z$/, 'Z');
-          }
-          const offset1 = getTzWallMs(utcGuess, tz) - utcGuess;
-          let utcMs = utcGuess - offset1;
-          const offset2 = getTzWallMs(utcMs, tz) - utcMs;
-          if (offset2 !== offset1) {
-            utcMs = utcGuess - offset2;
-          }
-          return new Date(utcMs).toISOString().replace(/\.\d{3}Z$/, 'Z');
-        } catch (e) {
-          return '';
-        }
-      }
-
-      function updateTimezoneClocks() {
-        const d = $('sDate').value;
-        const tm = $('sTime').value;
-        const tz = $('sTimezone').value || 'Asia/Dubai';
-        if (!d || !tm) return;
-
-        try {
-          const utcIso = computeStartUtc(d, tm, tz);
-          if (!utcIso) return;
-          const dt = new Date(utcIso);
-          const fmt = (tzId, suff) => {
-            try {
-              const str = new Intl.DateTimeFormat('en-GB', {
-                hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tzId
-              }).format(dt);
-              return `${str} ${suff}`;
-            } catch (e) { return `${tm} ${suff}`; }
-          };
-
-          $('tzDubai').textContent = fmt('Asia/Dubai', 'GST');
-          $('tzKabul').textContent = fmt('Asia/Kabul', 'AFT');
-          $('tzIstanbul').textContent = fmt('Europe/Istanbul', 'TRT');
-          $('tzUtc').textContent = fmt('UTC', 'UTC');
-        } catch (e) { }
-      }
-
-      ['sDate', 'sTime', 'sTimezone'].forEach(id => {
-        $(id).addEventListener('change', updateTimezoneClocks);
-        $(id).addEventListener('input', updateTimezoneClocks);
-      });
-
-      // Outcomes manager
-      function renderOutcomes(list) {
-        const c = $('outcomesContainer');
-        c.innerHTML = '';
-        if (!list || !list.length) {
-          list = ['Program overview and eligibility criteria'];
-        }
-        list.forEach((item, idx) => {
-          window.addOutcomeField(item);
+          renderStep2Studio();
+          showToast('Filled localized Sharif consultants across EN, AR, FA, and ZH.');
         });
+        ws.querySelectorAll('[data-sp-name]').forEach(el => el.addEventListener('input', e => { loc.speakers[parseInt(e.target.dataset.spName, 10)].name = e.target.value; refreshStudioDotsOnly(); }));
+        ws.querySelectorAll('[data-sp-title]').forEach(el => el.addEventListener('input', e => { loc.speakers[parseInt(e.target.dataset.spTitle, 10)].title = e.target.value; refreshStudioDotsOnly(); }));
+        ws.querySelectorAll('[data-sp-affil]').forEach(el => el.addEventListener('input', e => { loc.speakers[parseInt(e.target.dataset.spAffil, 10)].affiliation = e.target.value; refreshStudioDotsOnly(); }));
+        ws.querySelectorAll('[data-del-sp]').forEach(el => el.addEventListener('click', e => { loc.speakers.splice(parseInt(e.currentTarget.dataset.delSp, 10), 1); renderStep2Studio(); }));
       }
 
-      window.addOutcomeField = function (val = '') {
-        const c = $('outcomesContainer');
-        const div = document.createElement('div');
-        div.className = 'outcome-item';
-        div.innerHTML = `
-        <input type="text" class="input-text" value="${escapeHtml(val)}" placeholder="e.g. Investment options and cost breakdown...">
-        <button type="button" class="btn-remove-outcome" title="Remove bullet" onclick="this.parentElement.remove()">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      `;
-        c.appendChild(div);
-      };
+      function refreshStudioDotsOnly() {
+        document.querySelectorAll('#scLangTabs .sc-lang-tab').forEach(btn => {
+          btn.classList.toggle('has-content', localeHasContent(activeStudioPage, btn.dataset.lang));
+        });
+        $('studioCompletionPill').innerHTML = LANGS.map(lg => {
+          const ok = localeHasContent(activeStudioPage, lg);
+          return `<span class="lang-chip ${ok ? 'ready' : ''}" style="margin-right:4px;">${lg.toUpperCase()} ${ok ? '✓' : '○'}</span>`;
+        }).join('');
+      }
 
-      window.loadDefaultSpeakers = function () {
-        $('sp1Name').value = 'Mohammad Borsalani';
-        $('sp1Title').value = 'Senior Consultant, Caribbean Citizenship Programs';
-        $('sp2Name').value = 'Mehdi Yarahmadi';
-        $('sp2Title').value = 'Dominica & Caribbean Passport Specialist';
-        showToast('Loaded Sharif Group Senior Consultants preset.');
-      };
+      $('studioPageSelect').addEventListener('change', e => {
+        activeStudioPage = e.target.value;
+        renderStep2Studio();
+      });
+      document.querySelectorAll('#scLangTabs .sc-lang-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeStudioLang = btn.dataset.lang;
+          renderStep2Studio();
+        });
+      });
 
-      // ── 8. STEP 3: REVIEW MATRIX ────────────────────────────────────────
       function renderReviewMatrix() {
         const sTitle = $('seriesTitle').value.trim();
         const sId = $('seriesId').value.trim();
         const cat = $('seriesCategory').value;
-        const sub = $('seriesSubcat').options[$('seriesSubcat').selectedIndex].text;
+        const subRaw = $('seriesSubcat').value === 'custom' ? ($('seriesCustomCountry').value.trim() || 'custom') : $('seriesSubcat').options[$('seriesSubcat').selectedIndex].text;
 
-        $('revSeriesTitle').textContent = sTitle;
-        $('revSeriesId').textContent = sId;
-        if ($('revSeriesTag')) $('revSeriesTag').textContent = $('seriesTag').value.trim() || '—';
-        $('revProgram').textContent = `${sub} (${cat})`;
-        $('revLanguage').textContent = selectedLang.toUpperCase();
+        $('revSeriesTitle').textContent = sTitle || '—';
+        $('revSeriesId').textContent = sId || '(auto-generated)';
+        $('revProgram').textContent = `${subRaw} (${cat})`;
+        $('revLanguage').textContent = selectedPrimaryLang.toUpperCase();
         $('revCount').textContent = `${sessionsData.length} Sessions`;
 
         const container = $('revSessionsList');
         container.innerHTML = '';
 
+        // 1. Series Main Header readiness card
+        const metaCard = document.createElement('div');
+        metaCard.className = 'timeline-card';
+        metaCard.innerHTML = `
+          <div class="timeline-badge"><i class="fa-solid fa-layer-group" style="font-size:1rem;"></i><span>PAGE</span></div>
+          <div class="timeline-body" style="flex:1;">
+            <h4 class="timeline-title">Main Events / Series Header (/events/)</h4>
+            <div class="lang-status-badges">
+              ${LANGS.map(lg => {
+                const ok = localeHasContent('series_meta', lg);
+                return `<span class="lang-chip ${ok ? 'ready' : ''}">${lg.toUpperCase()} ${ok ? 'Customized ✓' : 'Theme Default ○'}</span>`;
+              }).join('')}
+            </div>
+          </div>
+          <button type="button" class="btn-mini" onclick="jumpToMatrixTarget('series_meta','en')">Edit Header</button>
+        `;
+        container.appendChild(metaCard);
+
+        // 2. Sessions 1..N readiness cards
         sessionsData.forEach((s, idx) => {
           const sNo = idx + 1;
+          const displayTitle = (s.locales.en && s.locales.en.title) || (s.locales[selectedPrimaryLang] && s.locales[selectedPrimaryLang].title) || `(Blank Session ${sNo})`;
+          const slugDisplay = s.slug || '(missing slug)';
           const card = document.createElement('div');
           card.className = 'timeline-card';
           card.innerHTML = `
-          <div class="timeline-badge">
-            ${sNo}
-            <span>SES</span>
-          </div>
-          <div class="timeline-body">
-            <h4 class="timeline-title">${escapeHtml(s.title || s.title_en || `Session ${sNo}`)}</h4>
-            <div class="timeline-meta">
-              <span><i class="fa-solid fa-calendar"></i> ${s.date || 'TBD'} · ${s.time || '19:30'}</span>
-              <span><i class="fa-solid fa-link"></i> /events/${escapeHtml(s.slug || 'session-' + sNo)}/</span>
-              <span><i class="fa-solid fa-users"></i> ${s.capacity} Capacity</span>
-              <span><i class="fa-solid fa-clock"></i> ${s.duration_min} min</span>
+            <div class="timeline-badge">${sNo}<span>SES</span></div>
+            <div class="timeline-body" style="flex:1;">
+              <h4 class="timeline-title">${escapeHtml(displayTitle)}</h4>
+              <div class="timeline-meta">
+                <span><i class="fa-solid fa-calendar"></i> ${s.date || 'TBD'} · ${s.time || '19:30'}</span>
+                <span style="${s.slug ? '' : 'color:var(--amber);'}"><i class="fa-solid fa-link"></i> /events/${escapeHtml(slugDisplay)}/</span>
+                <span><i class="fa-solid fa-users"></i> ${s.capacity} Cap</span>
+              </div>
+              <div class="lang-status-badges">
+                ${LANGS.map(lg => {
+                  const hasT = Boolean(s.locales[lg] && s.locales[lg].title && s.locales[lg].title.trim());
+                  return `<span class="lang-chip ${hasT ? 'ready' : ''}">${lg.toUpperCase()} ${hasT ? 'Ready ✓' : 'Blank ○'}</span>`;
+                }).join('')}
+              </div>
             </div>
-          </div>
-        `;
+            <button type="button" class="btn-mini" onclick="jumpToMatrixTarget('session:${sNo}','en')">Edit Session</button>
+          `;
           container.appendChild(card);
         });
       }
 
-      // ── 9. CONFIRMATION & SUBMIT ────────────────────────────────────────
-      window.openConfirmModal = function () {
-        $('confirmModal').classList.add('open');
+      window.jumpToMatrixTarget = function (pageKey, lg) {
+        activeStudioPage = pageKey;
+        activeStudioLang = lg || 'en';
+        switchStep(2);
       };
+
       window.closeConfirmModal = function () {
         $('confirmModal').classList.remove('open');
       };
 
-      window.submitSeries = async function (action) {
-        closeConfirmModal();
-        saveCurrentSessionFromUI();
-
-        const sTitle = $('seriesTitle').value.trim();
-        const sId = $('seriesId').value.trim();
-        const cat = $('seriesCategory').value;
-        const sub = $('seriesSubcat').value;
-
-        if (!sTitle) {
-          showToast('Series Title is required.', true);
+      window.prepareActivateLaunch = function () {
+        if (!validateStep1()) {
           switchStep(1);
           return;
         }
+        const seenSlugs = new Set();
+        const missingLangs = new Set();
+        for (const s of sessionsData) {
+          if (!s.slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s.slug)) {
+            showToast(`Session ${s.session_no} requires a valid lowercase hyphenated URL slug before launching live.`, true);
+            jumpToMatrixTarget('session:' + s.session_no, 'en');
+            return;
+          }
+          if (seenSlugs.has(s.slug)) {
+            showToast(`Duplicate session slug "${s.slug}". Each session needs a unique URL.`, true);
+            jumpToMatrixTarget('session:' + s.session_no, 'en');
+            return;
+          }
+          seenSlugs.add(s.slug);
 
-        // Prepare payload
+          const hasAnyTitle = LANGS.some(lg => s.locales[lg] && s.locales[lg].title && s.locales[lg].title.trim());
+          if (!hasAnyTitle) {
+            showToast(`Session ${s.session_no} needs a title in at least one language before launching live.`, true);
+            jumpToMatrixTarget('session:' + s.session_no, 'en');
+            return;
+          }
+          LANGS.forEach(lg => {
+            if (!(s.locales[lg] && s.locales[lg].title && s.locales[lg].title.trim())) {
+              missingLangs.add(lg.toUpperCase());
+            }
+          });
+        }
+
+        $('confirmSessionCount').textContent = String(sessionsData.length);
+        const warnEl = $('incompleteLangWarn');
+        if (missingLangs.size > 0) {
+          warnEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> <strong>Untranslated Languages Detected:</strong> Some sessions still have blank titles in <strong>${Array.from(missingLangs).join(', ')}</strong>. Visitors on those language editions will fall back to English unless completed first.`;
+          warnEl.classList.add('show');
+        } else {
+          warnEl.classList.remove('show');
+        }
+        $('confirmModal').classList.add('open');
+      };
+
+      window.submitSeries = async function (action) {
+        closeConfirmModal();
+        if (!validateStep1()) {
+          switchStep(1);
+          return;
+        }
+        const sTitle = $('seriesTitle').value.trim();
+        const sId = $('seriesId').value.trim();
+        const cat = $('seriesCategory').value;
+        const sub = $('seriesSubcat').value === 'custom'
+          ? (($('seriesCustomCountry').value.trim() || 'custom').toLowerCase().replace(/[^a-z0-9-]+/g, '-'))
+          : $('seriesSubcat').value;
+
+        seriesMeta.series_name = sTitle;
+        seriesMeta.category = cat;
+        seriesMeta.subcategory = sub;
+
         const payload = {
-          action: action, // 'activate' or 'stage'
+          action: action,
           series: {
             series_id: sId,
             series_name: sTitle,
-            series_tag: ($('seriesTag').value.trim() || `Series 01 · ${$('seriesSubcat').options[$('seriesSubcat').selectedIndex].text}`),
             category: cat,
             subcategory: sub,
-            primary_language: selectedLang,
+            primary_language: selectedPrimaryLang,
             session_count: sessionsData.length
           },
-          sessions: sessionsData.map((s, idx) => {
-            return {
-              session_no: idx + 1,
-              title: s.title || s.title_en || `Session ${idx + 1}`,
-              title_en: s.title_en || s.title || `Session ${idx + 1}`,
-              slug: s.slug || `${sId}-session-${idx + 1}`,
-              start_utc: s.start_utc || computeStartUtc(s.date, s.time, s.timezone),
-              duration_min: s.duration_min || 65,
-              capacity: s.capacity || 100,
-              join_visibility: s.join_visibility || 'public',
-              join_url: s.join_url || '',
-              registration_open: true,
-              excerpt: s.excerpt || '',
-              excerpt_en: s.excerpt || '',
-              body: s.body ? s.body.split(/\r?\n\s*\r?\n/) : [],
-              body_en: s.body ? s.body.split(/\r?\n\s*\r?\n/) : [],
-              outcomes: s.outcomes || [],
-              outcomes_en: s.outcomes || [],
-              speakers: Array.isArray(s.speakers) ? s.speakers : []
-            };
-          })
+          series_meta: seriesMeta,
+          sessions: sessionsData.map(s => ({
+            session_no: s.session_no,
+            id: s.id,
+            slug: s.slug,
+            start_utc: s.start_utc || computeStartUtc(s.date, s.time, s.timezone),
+            duration_min: s.duration_min || 65,
+            capacity: s.capacity || 100,
+            join_visibility: s.join_visibility || 'public',
+            reg_status: s.reg_status || 'open',
+            registration_open: Boolean(s.registration_open),
+            join_url: s.join_url || '',
+            locales: s.locales
+          }))
         };
 
-        const btn = (action === 'activate') ? $('btnActivateLive') : $('btnStageDraft');
+        const btn = (action === 'activate') ? $('btnActivateLive') : ($('btnStageDraft') || $('btnStep2Stage'));
         const origHtml = btn.innerHTML;
         btn.disabled = true;
         btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Processing...`;
@@ -1986,18 +2390,20 @@
             },
             body: JSON.stringify(payload)
           });
-
           const data = await res.json();
           btn.disabled = false;
           btn.innerHTML = origHtml;
 
           if (data.success) {
-            showToast(data.message || 'Series successfully saved!');
+            showToast(data.message || 'Series saved successfully!');
             setTimeout(() => {
-              window.location.href = '/admin/webinars.html';
-            }, 1200);
+              window.location.href = (action === 'stage' && data.series_id)
+                ? (`/admin/webinars.html?series_id=${encodeURIComponent(data.series_id)}#studioSection`)
+                : '/admin/webinars.html';
+            }, 900);
           } else {
-            showToast(data.error || 'Failed to create series.', true);
+            const msg = Array.isArray(data.details) && data.details.length ? data.details.join(' ') : (data.error || 'Failed to save series.');
+            showToast(msg, true);
           }
         } catch (err) {
           btn.disabled = false;
@@ -2006,7 +2412,6 @@
         }
       };
 
-      // ── 10. UTILITIES ───────────────────────────────────────────────────
       function showToast(msg, isErr = false) {
         const t = $('toast');
         $('toastMsg').textContent = msg;
@@ -2018,25 +2423,21 @@
         return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
-      // Reset button
       $('btnResetAll').addEventListener('click', () => {
-        if (confirm('Are you sure you want to reset this creation form? Any unsaved changes will be cleared.')) {
+        if (confirm('Reset this blank series form? All unsaved fields will clear.')) {
           $('seriesTitle').value = '';
           $('seriesId').value = '';
           delete $('seriesId').dataset.custom;
-          delete $('seriesTag').dataset.custom;
-          updateSeriesTagSuggestion();
+          seriesMeta = createEmptySeriesMeta();
           sessionsData = [];
-          currentSessionIdx = 0;
+          activeStudioPage = 'series_meta';
           setSessionCount(3);
           switchStep(1);
-          showToast('Form reset to default.');
+          showToast('Studio reset to blank state.');
         }
       });
 
-      // Initial setup
       initSessionsStore(3);
-      loadSessionToUI(0);
       loadActiveSeries();
     })();
   </script>

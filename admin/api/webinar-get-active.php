@@ -6,7 +6,7 @@
  * and the auto-derived hero session currently promoted on the live website.
  */
 
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/webinar-lib.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     jsonResponse(['error' => 'Method not allowed. Only GET is accepted.'], 405);
@@ -15,41 +15,25 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 startSecureSession();
 $adminUser = requireAdminAuth();
 
-$rootDir = realpath(dirname(__DIR__, 2));
+$rootDir = sgWebRootDir();
+$requestedSeriesId = isset($_GET['series_id']) ? trim((string)$_GET['series_id']) : '';
 
-// ── 1. READ WEBINARS DATA (Single Source of Truth) ──────────────────────
-$webinars = [];
+// ── 1. READ WEBINARS DATA (Active Live or Requested Staged Series) ────────
+$loaded = sgWebLoadLiveSessions($rootDir);
+$webinars = $loaded['sessions'] ?? [];
+$seriesMeta = $loaded['series_meta'] ?? [];
+$isStagedPreview = false;
 
-// Source A: data/sgcms_webinars.json
-$jsonFile = $rootDir . '/data/sgcms_webinars.json';
-if (file_exists($jsonFile)) {
-    $raw = @file_get_contents($jsonFile);
-    $decoded = json_decode($raw, true);
-    if (!empty($decoded['sgcms_webinars']) && is_array($decoded['sgcms_webinars'])) {
-        $webinars = $decoded['sgcms_webinars'];
-    } elseif (!empty($decoded) && is_array($decoded)) {
-        $webinars = $decoded;
-    }
-}
-
-// Source B: published_content.json fallback
-if (empty($webinars)) {
-    $pubSnapshot = readPublishedSnapshot();
-    if (!empty($pubSnapshot['sgcms_webinars']) && is_array($pubSnapshot['sgcms_webinars'])) {
-        $webinars = $pubSnapshot['sgcms_webinars'];
-    }
-}
-
-// Source C: assets/js/webinars-data.js fallback
-if (empty($webinars)) {
-    $jsFile = $rootDir . '/assets/js/webinars-data.js';
-    if (file_exists($jsFile)) {
-        $rawJs = @file_get_contents($jsFile);
-        if (preg_match('/window\.SGCMS_WEBINARS\s*=\s*(\[.*?\])\s*;/s', $rawJs, $matches)) {
-            $decJs = json_decode($matches[1], true);
-            if (!empty($decJs) && is_array($decJs)) {
-                $webinars = $decJs;
+if ($requestedSeriesId !== '') {
+    $catData = sgWebReadJsonFile($rootDir . '/data/sgcms_series_catalog.json', ['catalog' => []]);
+    foreach (($catData['catalog'] ?? []) as $catItem) {
+        if (($catItem['series_id'] ?? '') === $requestedSeriesId && in_array(strtolower((string)($catItem['status'] ?? '')), ['staged', 'draft'], true)) {
+            if (!empty($catItem['full_sessions']) && is_array($catItem['full_sessions'])) {
+                $webinars = $catItem['full_sessions'];
+                $seriesMeta = sgWebSanitizeSeriesMeta($catItem['series_meta'] ?? ['series_name' => $catItem['series_name'] ?? ''], $requestedSeriesId);
+                $isStagedPreview = true;
             }
+            break;
         }
     }
 }
@@ -63,37 +47,53 @@ if (empty($webinars) || !is_array($webinars)) {
     ], 404);
 }
 
-// ── 2. READ REALTIME SCHEDULE OVERRIDES ──────────────────────────────────
+// ── 2. READ REALTIME SCHEDULE OVERRIDES (For Live Series) ───────────────
 $schedule = null;
-$draftSnapshot = readDraftSnapshot();
-if (!empty($draftSnapshot['sgcms_webinar_schedule'])) {
-    $schedule = $draftSnapshot['sgcms_webinar_schedule'];
-} else {
-    $pubSnapshot = readPublishedSnapshot();
-    if (!empty($pubSnapshot['sgcms_webinar_schedule'])) {
-        $schedule = $pubSnapshot['sgcms_webinar_schedule'];
-    }
-}
-
-$activeSessionNoOverride = !empty($schedule['active_session_no']) ? (int)$schedule['active_session_no'] : null;
-
-// Apply session schedule overrides if present
-if (!empty($schedule['sessions']) && is_array($schedule['sessions'])) {
-    foreach ($webinars as &$wItem) {
-        $sNum = (int)($wItem['session_no'] ?? 0);
-        if (!empty($schedule['sessions'][$sNum])) {
-            $ovr = $schedule['sessions'][$sNum];
-            if (!empty($ovr['start_utc'])) $wItem['start_utc'] = $ovr['start_utc'];
-            if (isset($ovr['join_url'])) $wItem['join_url'] = trim($ovr['join_url']);
-            if (isset($ovr['reg_status'])) {
-                $wItem['registration_open'] = ($ovr['reg_status'] === 'open');
-            }
-            if (!empty($ovr['event_status'])) {
-                $wItem['event_status'] = $ovr['event_status'];
-            }
+$activeSessionNoOverride = null;
+if (!$isStagedPreview) {
+    $draftSnapshot = readDraftSnapshot();
+    if (!empty($draftSnapshot['sgcms_webinar_schedule'])) {
+        $schedule = $draftSnapshot['sgcms_webinar_schedule'];
+    } else {
+        $pubSnapshot = readPublishedSnapshot();
+        if (!empty($pubSnapshot['sgcms_webinar_schedule'])) {
+            $schedule = $pubSnapshot['sgcms_webinar_schedule'];
         }
     }
-    unset($wItem);
+
+    $activeSessionNoOverride = !empty($schedule['active_session_no']) ? (int)$schedule['active_session_no'] : null;
+
+    if (!empty($schedule['sessions']) && is_array($schedule['sessions'])) {
+        foreach ($webinars as &$wItem) {
+            $sNum = (int)($wItem['session_no'] ?? 0);
+            if (!empty($schedule['sessions'][$sNum])) {
+                $ovr = $schedule['sessions'][$sNum];
+                if (!empty($ovr['start_utc'])) $wItem['start_utc'] = $ovr['start_utc'];
+                if (isset($ovr['join_url'])) $wItem['join_url'] = trim($ovr['join_url']);
+                if (isset($ovr['join_visibility'])) $wItem['join_visibility'] = $ovr['join_visibility'];
+                if (isset($ovr['duration_min'])) $wItem['duration_min'] = (int)$ovr['duration_min'];
+                if (isset($ovr['reg_status'])) {
+                    $wItem['reg_status'] = $ovr['reg_status'];
+                    $wItem['registration_open'] = ($ovr['reg_status'] === 'open');
+                }
+                if (!empty($ovr['event_status'])) {
+                    $wItem['event_status'] = $ovr['event_status'];
+                }
+                if (!empty($ovr['speakers_by_lang']) && is_array($ovr['speakers_by_lang'])) {
+                    foreach (SG_WEB_LANGS as $lg) {
+                        if (isset($ovr['speakers_by_lang'][$lg]) && is_array($ovr['speakers_by_lang'][$lg])) {
+                            if (!isset($wItem[$lg]) || !is_array($wItem[$lg])) $wItem[$lg] = [];
+                            $wItem[$lg]['speakers'] = $ovr['speakers_by_lang'][$lg];
+                        }
+                    }
+                    if (!empty($ovr['speakers_by_lang']['en'])) {
+                        $wItem['speakers'] = $ovr['speakers_by_lang']['en'];
+                    }
+                }
+            }
+        }
+        unset($wItem);
+    }
 }
 
 // ── 3. PROCESS SESSIONS & MULTI-TIMEZONE CONVERSIONS ─────────────────────
@@ -162,10 +162,16 @@ foreach ($webinars as $w) {
     $regOpen = !empty($w['registration_open']) && !in_array($derivedStatus, ['ended', 'cancelled', 'postponed'], true);
     $regStatusVal = strtolower(trim((string)($w['reg_status'] ?? '')));
 
+    $locBlocks = [];
+    foreach (SG_WEB_LANGS as $lg) {
+        $locBlocks[$lg] = sgWebSanitizeLocaleBlock($w[$lg] ?? []);
+    }
+
     $processedSessions[] = [
         'session_no'        => $sNo,
         'id'                => $w['id'] ?? ('WEB0' . $sNo),
         'slug'              => $w['slug'] ?? '',
+        'series'            => $w['series'] ?? $seriesSlug,
         'category'          => $w['category'] ?? $seriesCategory,
         'subcategory'       => $w['subcategory'] ?? $seriesSubcat,
         'title'             => $titleEn,
@@ -176,6 +182,7 @@ foreach ($webinars as $w) {
         'excerpt'           => $excerptEn,
         'excerpt_fa'        => $excerptFa,
         'start_utc'         => $dtUtc->format('Y-m-d\TH:i:s\Z'),
+        'date_confirmed'    => isset($w['date_confirmed']) ? (bool)$w['date_confirmed'] : true,
         'date_formatted'    => $dtUtc->format('l, j M Y'),
         'date_day_num'      => $dtUtc->format('j'),
         'date_month'        => $dtUtc->format('M'),
@@ -185,14 +192,17 @@ foreach ($webinars as $w) {
         'time_kabul'        => $dtKabul->format('H:i') . ' AFT',
         'time_istanbul'     => $dtIstanbul->format('H:i') . ' TRT',
         'duration_min'      => $durationMin,
+        'capacity'          => (int)($w['capacity'] ?? 100),
         'event_status'      => $derivedStatus,
         'registration_open' => $regOpen,
         'reg_status'        => $regStatusVal,
         'join_visibility'   => $w['join_visibility'] ?? 'public',
         'join_url'          => $joinUrl,
         'has_join_url'      => !empty($joinUrl),
+        'image'             => $w['image'] ?? '',
         'is_hero'           => false, // will be marked below
-        'speakers'          => $w['speakers'] ?? []
+        'speakers'          => $w['speakers'] ?? [],
+        'locales'           => $locBlocks
     ];
 }
 
@@ -310,12 +320,20 @@ $seriesData = [
     'public_webinar_url' => '/webinars/'
 ];
 
+$activeDraft = !$isStagedPreview ? sgWebReadDraft($rootDir) : null;
+$historyList = sgWebListHistory($rootDir);
+
 // ── 6. RESPONSE ─────────────────────────────────────────────────────────
 jsonResponse([
     'success'               => true,
+    'langs'                 => SG_WEB_LANGS,
+    'is_staged'             => $isStagedPreview,
     'series'                => $seriesData,
+    'series_meta'           => $seriesMeta,
     'featured_hero_session' => $heroSession,
     'sessions'              => $processedSessions,
+    'draft'                 => $activeDraft,
+    'history'               => $historyList,
     'transition'            => [
         'is_series_complete'    => $isSeriesComplete,
         'can_create_new_series' => $isSeriesComplete,

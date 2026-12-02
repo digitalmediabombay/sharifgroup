@@ -695,45 +695,77 @@
     return /yarahmad|یار\s*احمد|يار\s*أحمد|亚拉赫马迪/i.test(name);
   };
 
-  const localizeSpeaker = (sp, targetLang) => {
+  const isExactDefaultSpeaker = (sp, idx) => {
+    if (!sp || typeof sp !== 'object' || Array.isArray(sp)) return false;
+    const spName = String(sp.name || '').trim();
+    const spTitle = String(sp.title || sp.role || '').trim();
+    const spAffil = String(sp.affiliation || '').trim();
+    return Object.values(DEFAULT_SPEAKERS_BY_LANG).some(pair => {
+      const def = pair[idx];
+      if (!def) return false;
+      return spName === def.name && (!spTitle || spTitle === def.title) && (!spAffil || spAffil === def.affiliation);
+    });
+  };
+
+  const localizeSpeaker = (sp, targetLang, preferExplicit = false) => {
     if (!sp) return sp;
     const tgt = targetLang || (typeof lang !== 'undefined' ? lang : 'en') || 'en';
     const defs = DEFAULT_SPEAKERS_BY_LANG[tgt] || DEFAULT_SPEAKERS_BY_LANG.en;
-    
+
     if (Array.isArray(sp)) {
       const [k] = sp;
       if (k === 'host') return null;
       if (k === 'expert' || isBorsalani(k)) return defs[0];
       if (k === 'expert2' || isYarahmadi(k)) return defs[1];
     }
-    
-    const name = typeof sp === 'string' ? sp : (sp.name || '');
-    if (isBorsalani(name)) {
-      return {
-        name: defs[0].name,
-        title: defs[0].title,
-        affiliation: defs[0].affiliation,
-        note: (sp && typeof sp === 'object') ? (sp.note || '') : ''
-      };
+
+    if (typeof sp === 'string') {
+      if (isBorsalani(sp)) return defs[0];
+      if (isYarahmadi(sp)) return defs[1];
+      return { name: sp, title: '', affiliation: '' };
     }
-    if (isYarahmadi(name)) {
-      return {
-        name: defs[1].name,
-        title: defs[1].title,
-        affiliation: defs[1].affiliation,
-        note: (sp && typeof sp === 'object') ? (sp.note || '') : ''
-      };
+
+    // If explicitly saved for this locale in CRM, preserve custom names/roles/affiliations verbatim
+    // unless it is literally the unmodified default consultant tuple from another locale
+    const name = String(sp.name || '');
+    if (isBorsalani(name) && (!preferExplicit || isExactDefaultSpeaker(sp, 0))) {
+      if (isExactDefaultSpeaker(sp, 0) || !preferExplicit) {
+        const customTitle = sp.title || sp.role || '';
+        const keepCustomTitle = customTitle && !Object.values(DEFAULT_SPEAKERS_BY_LANG).some(p => p[0] && p[0].title === customTitle);
+        const customAffil = sp.affiliation || '';
+        const keepCustomAffil = customAffil && !Object.values(DEFAULT_SPEAKERS_BY_LANG).some(p => p[0] && p[0].affiliation === customAffil);
+        return {
+          name: (preferExplicit && name) ? name : defs[0].name,
+          title: keepCustomTitle ? customTitle : defs[0].title,
+          affiliation: keepCustomAffil ? customAffil : defs[0].affiliation,
+          note: sp.note || ''
+        };
+      }
+    }
+    if (isYarahmadi(name) && (!preferExplicit || isExactDefaultSpeaker(sp, 1))) {
+      if (isExactDefaultSpeaker(sp, 1) || !preferExplicit) {
+        const customTitle = sp.title || sp.role || '';
+        const keepCustomTitle = customTitle && !Object.values(DEFAULT_SPEAKERS_BY_LANG).some(p => p[1] && p[1].title === customTitle);
+        const customAffil = sp.affiliation || '';
+        const keepCustomAffil = customAffil && !Object.values(DEFAULT_SPEAKERS_BY_LANG).some(p => p[1] && p[1].affiliation === customAffil);
+        return {
+          name: (preferExplicit && name) ? name : defs[1].name,
+          title: keepCustomTitle ? customTitle : defs[1].title,
+          affiliation: keepCustomAffil ? customAffil : defs[1].affiliation,
+          note: sp.note || ''
+        };
+      }
     }
     return sp;
   };
 
-  const localizeSpeakers = (list, targetLang) => {
+  const localizeSpeakers = (list, targetLang, preferExplicit = false) => {
     const tgt = targetLang || (typeof lang !== 'undefined' ? lang : 'en') || 'en';
     if (!Array.isArray(list) || !list.length) {
       return (DEFAULT_SPEAKERS_BY_LANG[tgt] || DEFAULT_SPEAKERS_BY_LANG.en).slice();
     }
     return list
-      .map(sp => localizeSpeaker(sp, tgt))
+      .map(sp => localizeSpeaker(sp, tgt, preferExplicit))
       .filter(Boolean)
       .filter(sp => {
         if (Array.isArray(sp)) return sp[0] !== 'host';
@@ -921,15 +953,33 @@
       "谁可以申请，以及下一步该怎么做"
     ]
   };
+  const seriesMetaLoc = seriesId => {
+    const meta = (typeof window !== 'undefined' && window.SGCMS_SERIES_META && typeof window.SGCMS_SERIES_META === 'object')
+      ? window.SGCMS_SERIES_META
+      : null;
+    if (!meta || (seriesId && meta.series_id && meta.series_id !== seriesId)) return { cur: {}, en: {} };
+    const locs = meta.locales && typeof meta.locales === 'object' ? meta.locales : {};
+    const curLoc = locs[lang] && typeof locs[lang] === 'object' ? locs[lang] : {};
+    const enLoc = locs.en && typeof locs.en === 'object' ? locs.en : {};
+    return { cur: curLoc, en: enLoc };
+  };
+  const M = (seriesId, key, fallback) => {
+    const { cur, en } = seriesMetaLoc(seriesId);
+    const v = (cur && cur[key]) || (en && en[key]) || '';
+    return (v && String(v).trim()) ? String(v) : fallback;
+  };
+
   const C = w => {
-    if (!w) return { title: '', excerpt: '', series_tag: '', speakers: [], outcomes: [], agenda: [] };
+    if (!w) return { title: '', excerpt: '', series_tag: '', speakers: [], outcomes: [], agenda: [], hasExplicitSpeakers: false };
     const cur = w[lang] || {};
     const en = w.en || {};
-    const isS1 = Number(w.session_no) === 1 || w.slug === 'dominica-second-passport-for-afghans';
+    const isPilotSeries = !w.series || w.series === 'dominica-pilot';
+    const isS1 = isPilotSeries && (Number(w.session_no) === 1 || w.slug === 'dominica-second-passport-for-afghans');
     const defOutcomes = isS1 ? (DEFAULT_OUTCOMES[lang] || DEFAULT_OUTCOMES.en) : [];
     const rawOutcomes = (Array.isArray(cur.outcomes) && cur.outcomes.length)
       ? cur.outcomes
       : ((Array.isArray(en.outcomes) && en.outcomes.length) ? en.outcomes : (Array.isArray(w.outcomes) && w.outcomes.length ? w.outcomes : defOutcomes));
+    const hasExplicitSpeakers = Array.isArray(cur.speakers) && cur.speakers.length > 0;
     return {
       title: cur.title || en.title || w.title || ('Session ' + w.session_no),
       excerpt: cur.excerpt || en.excerpt || w.excerpt || '',
@@ -937,16 +987,17 @@
       body: (Array.isArray(cur.body) && cur.body.length) ? cur.body : (Array.isArray(en.body) && en.body.length ? en.body : (Array.isArray(w.body) ? w.body : [])),
       outcomes: rawOutcomes,
       agenda: (Array.isArray(cur.agenda) && cur.agenda.length) ? cur.agenda : ((Array.isArray(en.agenda) && en.agenda.length) ? en.agenda : (Array.isArray(w.agenda) && w.agenda.length ? w.agenda : null)),
+      hasExplicitSpeakers,
       speakers: (() => {
         let rawSpeakers = [];
-        if (Array.isArray(cur.speakers) && cur.speakers.length) {
+        if (hasExplicitSpeakers) {
           rawSpeakers = cur.speakers;
         } else if (Array.isArray(w.speakers) && w.speakers.length) {
           rawSpeakers = w.speakers;
         } else if (Array.isArray(en.speakers) && en.speakers.length) {
           rawSpeakers = en.speakers;
         }
-        return localizeSpeakers(rawSpeakers, lang);
+        return localizeSpeakers(rawSpeakers, lang, hasExplicitSpeakers);
       })()
     };
   };
@@ -1866,13 +1917,21 @@
     const dateMainText = `${dLong(d, TZ.kabul)}${solarSuffix}`;
     const featImg = f.image || webinarImg(f.session_no);
     const featLangLabel = sessionLanguageLabel(f);
-    const seriesTagDisplay = fc.series_tag || t('list.seriesTag');
-    const seriesTitleDisplay = f.series_title || (activeSeriesId === 'dominica-pilot' ? t('list.seriesTitle') : (fc.series_tag || humanizeSeriesId(activeSeriesId)));
-    const seriesSubText = activeSeriesId === 'dominica-pilot'
-      ? `${t('list.seriesText')} ${t('list.seriesPrompt') || ''}`.trim()
-      : `${esc(seriesTagDisplay)} · ${t('list.seriesPrompt') || ''}`.trim();
+    const heroEyebrow = M(activeSeriesId, 'eyebrow', t('list.eyebrow'));
+    const heroMainTitle = M(activeSeriesId, 'hero_title', t('list.title'));
+    const heroSubDisplay = M(activeSeriesId, 'hero_sub', t('list.heroSub') || t('list.sub'));
+    const heroLedeDisplay = M(activeSeriesId, 'lede', t('list.lede'));
+    const seriesTagDisplay = M(activeSeriesId, 'series_tag', fc.series_tag || t('list.seriesTag'));
+    const seriesTitleDisplay = M(activeSeriesId, 'series_title', f.series_title || (activeSeriesId === 'dominica-pilot' ? t('list.seriesTitle') : (fc.series_tag || humanizeSeriesId(activeSeriesId))));
+    const seriesBaseText = M(activeSeriesId, 'series_text', activeSeriesId === 'dominica-pilot' ? t('list.seriesText') : seriesTagDisplay);
+    const seriesPromptText = M(activeSeriesId, 'series_prompt', t('list.seriesPrompt') || '');
+    const seriesSubText = `${seriesBaseText} ${seriesPromptText}`.trim();
+    const ctaBadgeDisplay = M(activeSeriesId, 'cta_badge', t('list.ctaBadge') || 'PRIVATE 1-ON-1 ADVISORY');
+    const customCtaTitle = M(activeSeriesId, 'cta_title', '');
+    const ctaTextDisplay = M(activeSeriesId, 'cta_text', t('list.ctaText'));
+    const ctaBtnDisplay = M(activeSeriesId, 'cta_btn', t('list.ctaBtn'));
 
-    document.title = L().meta.title;
+    document.title = M(activeSeriesId, 'hero_title', '') ? `${heroMainTitle} | Sharif Group Dubai` : L().meta.title;
     return `
     <!-- HERO SECTION -->
     <section class="relative min-h-[55vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 bg-neutral-950 border-b border-neutral-800 overflow-hidden pt-36 pb-24">
@@ -1886,16 +1945,16 @@
 
       <div class="relative z-10 max-w-4xl mx-auto space-y-4">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-900/80 border border-luxury-gold/40 text-luxury-gold text-[10px] uppercase font-bold tracking-[0.25em] shadow-lg">
-          <i class="fa-solid fa-video text-xs"></i> <span>${esc(t('list.eyebrow'))}</span>
+          <i class="fa-solid fa-video text-xs"></i> <span>${esc(heroEyebrow)}</span>
         </div>
         <h1 class="font-serif text-white font-normal tracking-tight drop-shadow-xl text-5xl sm:text-7xl md:text-8xl py-1 sm:py-2">
-          <span class="contact-hero-glow font-serif text-5xl sm:text-7xl md:text-8xl">${esc(t('list.title'))}</span>
+          <span class="contact-hero-glow font-serif text-5xl sm:text-7xl md:text-8xl">${esc(heroMainTitle)}</span>
         </h1>
         <p class="founder-hero-subtitle font-serif text-base sm:text-xl text-neutral-300 italic font-normal mt-2 sm:mt-3">
-          ${esc(t('list.heroSub') || t('list.sub'))}
+          ${esc(heroSubDisplay)}
         </p>
         <p class="founder-hero-desc text-xs sm:text-sm text-neutral-300 font-light max-w-2xl mx-auto leading-relaxed pt-2">
-          ${esc(t('list.lede'))}
+          ${esc(heroLedeDisplay)}
         </p>
         <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
           <button type="button" data-scroll-target="next-session"
@@ -2224,19 +2283,21 @@
           <div class="space-y-3 max-w-2xl text-left rtl:text-right">
             <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-luxury-gold flex items-center gap-2">
               <i class="fa-solid fa-headset"></i>
-              <span>${esc(t('list.ctaBadge') || 'PRIVATE 1-ON-1 ADVISORY')}</span>
+              <span>${esc(ctaBadgeDisplay)}</span>
             </span>
             <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
-              ${t('list.ctaTitlePrefix') && t('list.ctaTitleAccent')
-                ? `${esc(t('list.ctaTitlePrefix'))} <span class="italic text-[#C5A880] font-serif font-normal">${esc(t('list.ctaTitleAccent'))}</span>`
-                : esc(t('list.ctaTitle'))}
+              ${customCtaTitle
+                ? esc(customCtaTitle)
+                : (t('list.ctaTitlePrefix') && t('list.ctaTitleAccent')
+                    ? `${esc(t('list.ctaTitlePrefix'))} <span class="italic text-[#C5A880] font-serif font-normal">${esc(t('list.ctaTitleAccent'))}</span>`
+                    : esc(t('list.ctaTitle')))}
             </h2>
-            <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">${esc(t('list.ctaText'))}</p>
+            <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">${esc(ctaTextDisplay)}</p>
           </div>
           <div class="shrink-0">
             <a href="${SITE + prefix()}contact/"
               class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#786142] hover:bg-luxury-gold text-white text-xs font-bold uppercase tracking-widest transition duration-300 shadow-xl cursor-pointer">
-              <span>${esc(t('list.ctaBtn'))}</span>
+              <span>${esc(ctaBtnDisplay)}</span>
               <i class="fa-solid fa-arrow-right text-xs rtl-flip"></i>
             </a>
           </div>
@@ -2443,7 +2504,8 @@
     const w = byslug(slug);
     if (!w) return viewNotFound();
     const c = C(w), d = startOf(w);
-    const isFirst = Number(w.session_no) === 1;
+    const isPilotSeries = !w.series || w.series === 'dominica-pilot';
+    const isFirst = isPilotSeries && Number(w.session_no) === 1;
     document.title = `${c.title || ('Session ' + w.session_no)} | ${L().nav.webinars} | Sharif Group`;
     const others = webinars().filter(x => (x.series === w.series || !x.series) && x.id !== w.id);
     const bodyParas = (Array.isArray(c.body) ? c.body : (typeof c.body === 'string' ? [c.body] : [])).filter(Boolean);
@@ -2455,9 +2517,9 @@
     const defaultTwoSpeakers = DEFAULT_SPEAKERS_BY_LANG[lang] || DEFAULT_SPEAKERS_BY_LANG.en;
     let speakersList = (Array.isArray(c.speakers) && c.speakers.length)
       ? c.speakers
-      : ((Array.isArray(w.speakers) && w.speakers.length) ? w.speakers : defaultTwoSpeakers);
-    speakersList = localizeSpeakers(speakersList, lang);
+      : localizeSpeakers(((Array.isArray(w.speakers) && w.speakers.length) ? w.speakers : defaultTwoSpeakers), lang, false);
     if (!speakersList.length) speakersList = defaultTwoSpeakers;
+    const detailSeriesTag = c.series_tag || M(w.series, 'series_tag', t('list.seriesTag'));
 
     // Dynamic Meta, OpenGraph & Schema.org Event Injection
     try {
@@ -2511,7 +2573,7 @@
       ${heroSlideshowHTML()}
       <div class="container hero-inner">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="${SITE + prefix()}">${esc(t('detail.home'))}</a>${I.crumb}<a href="${SITE + prefix()}events/">${esc(L().nav.webinars)}</a>${I.crumb}<span aria-current="page">${esc(t('common.sessionN', { n: pad2(w.session_no) }))}</span></nav>
-        <div class="hero-eyebrow-row"><span class="eyebrow caps">${I.spark} ${esc(c.series_tag || t('list.seriesTag'))} · ${esc(t('common.sessionN', { n: pad2(w.session_no) }))}</span>${statusBadge(w)}</div>
+        <div class="hero-eyebrow-row"><span class="eyebrow caps">${I.spark} ${esc(detailSeriesTag)} · ${esc(t('common.sessionN', { n: pad2(w.session_no) }))}</span>${statusBadge(w)}</div>
         <h1 class="display h-lg">${esc(c.title || ('Session ' + w.session_no))}</h1>
         <p class="lede">${esc(c.excerpt || '')}</p>
         <div class="hero-meta">
@@ -2538,7 +2600,10 @@
       <div class="d-form" id="register">${formCard(w)}</div>
       <div class="d-main">
         <section class="block"><h2 class="block-title"><span class="bt-icon"><i class="fa-solid fa-circle-info"></i></span><span>${esc(t('detail.about'))}</span></h2><div class="prose card card--prose">${bodyParas.length ? bodyParas.map(p => `<p>${esc(p)}</p>`).join('') : `<p>${esc(c.excerpt || '')}</p>`}</div></section>
-        <section class="block"><h2 class="block-title"><span class="bt-icon"><i class="fa-solid fa-graduation-cap"></i></span><span>${esc(t('detail.learn'))}</span></h2><ul class="learn">${(outcomeItems.length ? outcomeItems : (DEFAULT_OUTCOMES[lang] || DEFAULT_OUTCOMES.en)).map(o => `<li><div class="learn-ico"><i class="fa-solid fa-check"></i></div><span>${esc(o)}</span></li>`).join('')}</ul></section>
+        ${(() => {
+          const finalOutcomes = outcomeItems.length ? outcomeItems : (isPilotSeries ? (DEFAULT_OUTCOMES[lang] || DEFAULT_OUTCOMES.en) : []);
+          return finalOutcomes.length ? `<section class="block"><h2 class="block-title"><span class="bt-icon"><i class="fa-solid fa-graduation-cap"></i></span><span>${esc(t('detail.learn'))}</span></h2><ul class="learn">${finalOutcomes.map(o => `<li><div class="learn-ico"><i class="fa-solid fa-check"></i></div><span>${esc(o)}</span></li>`).join('')}</ul></section>` : '';
+        })()}
         <section class="block"><h2 class="block-title"><span class="bt-icon"><i class="fa-solid fa-list-check"></i></span><span>${esc(t('detail.agenda'))}</span></h2><ol class="agenda">${agendaList.map(a => `<li><span class="ag-time">${esc(a.time || a.t || '')}</span><span class="ag-label">${esc(a.topic || a.l || '')}</span></li>`).join('')}</ol></section>
         <section class="block"><h2 class="block-title"><span class="bt-icon"><i class="fa-solid fa-users"></i></span><span>${esc(t('detail.speakers'))}</span></h2><div class="speakers">
           ${speakersList.map(sp => {
@@ -3298,13 +3363,17 @@
         if (!feed) return;
         const list = Array.isArray(feed) ? feed : (feed && feed.sgcms_webinars);
         if (Array.isArray(list) && list.length >= 1 && list[0] && (list[0].slug || list[0].id)) {
+          const incomingMeta = (!Array.isArray(feed) && feed && typeof feed.series_meta === 'object') ? feed.series_meta : null;
           let prevSig = '';
           let nextSig = '';
           try {
-            prevSig = JSON.stringify(window.SGCMS_WEBINARS || null);
-            nextSig = JSON.stringify(list);
+            prevSig = JSON.stringify({ w: window.SGCMS_WEBINARS || null, m: window.SGCMS_SERIES_META || null });
+            nextSig = JSON.stringify({ w: list, m: incomingMeta || window.SGCMS_SERIES_META || null });
           } catch (_) {}
           window.SGCMS_WEBINARS = list;
+          if (incomingMeta) {
+            window.SGCMS_SERIES_META = incomingMeta;
+          }
           if (!prevSig || prevSig !== nextSig) {
             route();
           }

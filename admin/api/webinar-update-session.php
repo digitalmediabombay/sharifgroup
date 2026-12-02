@@ -8,7 +8,7 @@
  * ZERO static HTML files are modified, preventing any regression or file corruption.
  */
 
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/webinar-lib.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     jsonResponse(['error' => 'Method not allowed. Only POST is accepted.'], 405);
@@ -52,29 +52,19 @@ $registrationOpen = isset($body['registration_open']) ? (bool)$body['registratio
 $setAsHero = isset($body['set_as_hero']) ? (bool)$body['set_as_hero'] : null;
 $startUtc = isset($body['start_utc']) ? trim($body['start_utc']) : null;
 $durationMin = isset($body['duration_min']) ? max(10, (int)$body['duration_min']) : null;
-$speakers = isset($body['speakers']) && is_array($body['speakers']) ? $body['speakers'] : null;
+$speakers = isset($body['speakers']) && is_array($body['speakers']) ? sgWebSanitizeSpeakers($body['speakers']) : null;
+$speakersByLang = isset($body['speakers_by_lang']) && is_array($body['speakers_by_lang']) ? $body['speakers_by_lang'] : null;
+$speakerLocale = isset($body['locale']) ? strtolower(trim((string)$body['locale'])) : null;
+if ($speakerLocale !== null && !in_array($speakerLocale, SG_WEB_LANGS, true)) {
+    $speakerLocale = null;
+}
+$applySpeakersAll = !empty($body['apply_speakers_all_langs']);
 
 // ── 2. READ WEBINARS (Single Source of Truth) ───────────────────────────
-$rootDir = realpath(dirname(__DIR__, 2));
-$jsonFile = $rootDir . '/data/sgcms_webinars.json';
-$webinars = [];
-
-if (file_exists($jsonFile)) {
-    $raw = @file_get_contents($jsonFile);
-    $decoded = json_decode($raw, true);
-    if (!empty($decoded['sgcms_webinars']) && is_array($decoded['sgcms_webinars'])) {
-        $webinars = $decoded['sgcms_webinars'];
-    } elseif (!empty($decoded) && is_array($decoded)) {
-        $webinars = $decoded;
-    }
-}
-
-if (empty($webinars)) {
-    $pubSnapshot = readPublishedSnapshot();
-    if (!empty($pubSnapshot['sgcms_webinars']) && is_array($pubSnapshot['sgcms_webinars'])) {
-        $webinars = $pubSnapshot['sgcms_webinars'];
-    }
-}
+$rootDir = sgWebRootDir();
+$loaded = sgWebLoadLiveSessions($rootDir);
+$webinars = $loaded['sessions'] ?? [];
+$seriesMeta = $loaded['series_meta'] ?? [];
 
 if (empty($webinars)) {
     jsonResponse(['success' => false, 'error' => 'No webinar sessions found to update.'], 404);
@@ -132,39 +122,73 @@ if ($durationMin !== null) {
     $targetSession['duration_min'] = $durationMin;
 }
 
-if ($speakers !== null) {
-    $targetSession['speakers'] = $speakers;
-    foreach (['en', 'fa', 'ar', 'zh'] as $lgCode) {
-        if (isset($targetSession[$lgCode]) && is_array($targetSession[$lgCode])) {
-            $targetSession[$lgCode]['speakers'] = $speakers;
+if ($speakersByLang !== null) {
+    foreach (SG_WEB_LANGS as $lgCode) {
+        if (isset($speakersByLang[$lgCode]) && is_array($speakersByLang[$lgCode])) {
+            if (!isset($targetSession[$lgCode]) || !is_array($targetSession[$lgCode])) {
+                $targetSession[$lgCode] = [];
+            }
+            $targetSession[$lgCode]['speakers'] = sgWebSanitizeSpeakers($speakersByLang[$lgCode]);
+        }
+    }
+    if (!empty($targetSession['en']['speakers'])) {
+        $targetSession['speakers'] = $targetSession['en']['speakers'];
+    }
+} elseif ($speakers !== null) {
+    if ($speakerLocale !== null) {
+        if (!isset($targetSession[$speakerLocale]) || !is_array($targetSession[$speakerLocale])) {
+            $targetSession[$speakerLocale] = [];
+        }
+        $targetSession[$speakerLocale]['speakers'] = $speakers;
+        if ($speakerLocale === 'en') {
+            $targetSession['speakers'] = $speakers;
+        }
+    } else {
+        $targetSession['speakers'] = $speakers;
+        foreach (SG_WEB_LANGS as $lgCode) {
+            if (!isset($targetSession[$lgCode]) || !is_array($targetSession[$lgCode])) {
+                $targetSession[$lgCode] = [];
+            }
+            if ($lgCode === 'en' || $applySpeakersAll || empty($targetSession[$lgCode]['speakers'])) {
+                $targetSession[$lgCode]['speakers'] = $speakers;
+            }
         }
     }
 }
 
 $targetSession['updated_at'] = date('Y-m-d H:i:s');
 
-// ── 4. HANDLE HERO OVERRIDE IN SCHEDULE ─────────────────────────────────
+// ── 4. HANDLE HERO OVERRIDE & SCHEDULE STATE ────────────────────────────
 $draftSnapshot = readDraftSnapshot();
 $schedule = $draftSnapshot['sgcms_webinar_schedule'] ?? [];
 if (!is_array($schedule)) $schedule = [];
-
 if (!isset($schedule['sessions']) || !is_array($schedule['sessions'])) {
     $schedule['sessions'] = [];
 }
-
 if (!isset($schedule['sessions'][$actualSessionNo])) {
     $schedule['sessions'][$actualSessionNo] = [];
 }
 
-// Persist session-specific overrides into schedule
 if ($joinUrl !== null) $schedule['sessions'][$actualSessionNo]['join_url'] = $joinUrl;
 if ($eventStatus !== null) $schedule['sessions'][$actualSessionNo]['event_status'] = $eventStatus;
 if ($registrationOpen !== null) $schedule['sessions'][$actualSessionNo]['reg_status'] = $registrationOpen ? 'open' : 'closed';
 if (!empty($startUtc)) $schedule['sessions'][$actualSessionNo]['start_utc'] = $startUtc;
 if ($durationMin !== null) $schedule['sessions'][$actualSessionNo]['duration_min'] = $durationMin;
-if ($speakers !== null) $schedule['sessions'][$actualSessionNo]['speakers'] = $speakers;
+if ($speakersByLang !== null) {
+    $cleanByLang = [];
+    foreach (SG_WEB_LANGS as $lgCode) {
+        if (isset($targetSession[$lgCode]['speakers'])) {
+            $cleanByLang[$lgCode] = $targetSession[$lgCode]['speakers'];
+        }
+    }
+    $schedule['sessions'][$actualSessionNo]['speakers_by_lang'] = $cleanByLang;
+} elseif ($speakers !== null && ($speakerLocale === null || $speakerLocale === 'en')) {
+    $schedule['sessions'][$actualSessionNo]['speakers'] = $speakers;
+    if ($applySpeakersAll) {
+        $schedule['sessions'][$actualSessionNo]['apply_speakers_all_langs'] = true;
+    }
+}
 
-// Handle explicit hero flag
 if ($setAsHero === true) {
     $schedule['active_session_no'] = $actualSessionNo;
 } elseif ($setAsHero === false) {
@@ -173,77 +197,28 @@ if ($setAsHero === true) {
     }
 }
 
-// ── 5. ATOMIC PERSISTENCE (Zero HTML touched) ───────────────────────────
-$catalogData = ['sgcms_webinars' => $webinars];
-$jsonEncoded = json_encode($catalogData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-
-// A. Write data/sgcms_webinars.json (Internal Storage)
-if (!is_dir($rootDir . '/data')) {
-    @mkdir($rootDir . '/data', 0755, true);
-}
-@file_put_contents($rootDir . '/data/sgcms_webinars.json', $jsonEncoded, LOCK_EX);
-
-// A2. Write assets/data/webinars.json (PUBLIC feed - unrestricted by Apache .htaccess)
-$pubDataDir = $rootDir . '/assets/data';
-if (!is_dir($pubDataDir)) {
-    @mkdir($pubDataDir, 0755, true);
-}
-@file_put_contents($pubDataDir . '/webinars.json', $jsonEncoded, LOCK_EX);
-
-// B. Write assets/js/webinars-data.js (Client cache-busting timestamp included)
-$activeSeriesId = !empty($webinars[0]['series']) ? $webinars[0]['series'] : 'dominica-pilot';
 $heroSessionNo = !empty($schedule['active_session_no']) ? (int)$schedule['active_session_no'] : null;
+$publisher = !empty($adminUser['name']) ? (string)$adminUser['name'] : (!empty($adminUser['email']) ? (string)$adminUser['email'] : 'Admin');
 
-$jsContent = "/* Auto-generated by Sharif Group CMS */\n";
-$jsContent .= "window.SGCMS_DATA_VERSION = " . time() . ";\n";
-$jsContent .= "window.SGCMS_WEBINARS = " . json_encode($webinars, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ";\n";
-$jsContent .= "window.SGCMS_ACTIVE_SERIES = " . json_encode($activeSeriesId) . ";\n";
-$jsContent .= "window.SGCMS_HERO_SESSION_NO = " . ($heroSessionNo !== null ? (int)$heroSessionNo : "null") . ";\n";
-@file_put_contents($rootDir . '/assets/js/webinars-data.js', $jsContent, LOCK_EX);
-
-// C. Demo mirror if present
-$demoJs = $rootDir . '/Sharif-Webinars-Demo_1/sharif-webinars-demo/assets/js/webinars-data.js';
-if (file_exists($demoJs)) {
-    @file_put_contents($demoJs, $jsContent, LOCK_EX);
-}
-
-// D. Sync snapshots
-foreach (['draft_content.json', 'published_content.json'] as $fSnap) {
-    $snapPath = $rootDir . '/admin/api/' . $fSnap;
-    if (file_exists($snapPath)) {
-        $rawSnap = @file_get_contents($snapPath);
-        $decSnap = json_decode($rawSnap, true);
-        if (is_array($decSnap)) {
-            $decSnap['sgcms_webinars'] = $webinars;
-            $decSnap['sgcms_webinar_schedule'] = $schedule;
-            $enc = json_encode($decSnap, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-            @file_put_contents($snapPath, $enc, LOCK_EX);
-            if ($fSnap === 'published_content.json') {
-                if (!is_dir($pubDataDir)) @mkdir($pubDataDir, 0755, true);
-                @file_put_contents($pubDataDir . '/published_content.json', $enc, LOCK_EX);
-            }
-        }
-    }
-}
-
-// E. Run comprehensive SSG artifact regeneration (locales JSON + pre-rendered HTML countdown targets)
-$regenScript = __DIR__ . '/webinars-regen.php';
-if (file_exists($regenScript)) {
-    require_once $regenScript;
-    if (function_exists('regenerateWebinars')) {
-        @regenerateWebinars($rootDir, [
-            'sgcms_webinars' => $webinars,
-            'sgcms_webinar_schedule' => $schedule
-        ]);
-    } elseif (function_exists('regenerateWebinarArtifacts')) {
-        @regenerateWebinarArtifacts($webinars, $heroSessionNo);
-    }
-}
+// ── 5. ATOMIC PERSISTENCE VIA SHARED PUBLISHER (Zero HTML touched) ──────
+sgWebPublishLive(
+    $rootDir,
+    $webinars,
+    $seriesMeta,
+    $heroSessionNo,
+    $schedule,
+    $publisher,
+    "Quick update Session {$actualSessionNo}",
+    false,
+    [],
+    false,
+    false
+);
 
 // ── 6. RETURN SUCCESS ───────────────────────────────────────────────────
 jsonResponse([
     'success'         => true,
     'message'         => "Session {$actualSessionNo} updated successfully.",
     'session'         => $targetSession,
-    'hero_session_no' => $schedule['active_session_no'] ?? null
+    'hero_session_no' => $heroSessionNo
 ]);
