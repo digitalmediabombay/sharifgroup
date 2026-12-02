@@ -2039,6 +2039,7 @@
   <!-- ═══ TOAST CONTAINER ══════════════════════════════════════════════ -->
   <div class="toast-container" id="toastContainer"></div>
 
+  <script src="/assets/js/webinars-i18n.js?v=20261202"></script>
   <script>
     (function () {
       'use strict';
@@ -2385,6 +2386,10 @@
             const resJs = await fetch('/assets/js/webinars-data.js?v=' + Date.now());
             if (resJs.ok) {
               const jsText = await resJs.text();
+              const matchMeta = jsText.match(/window\.SGCMS_SERIES_META\s*=\s*(\{[\s\S]*?\});/);
+              if (matchMeta) {
+                try { window.SGCMS_SERIES_META = JSON.parse(matchMeta[1]); } catch (_) {}
+              }
               const match = jsText.match(/window\.SGCMS_WEBINARS\s*=\s*(\[[\s\S]*?\]);/);
               if (match) {
                 const parsed = JSON.parse(match[1]);
@@ -3115,12 +3120,37 @@
         });
       }
 
+      function defaultLocaleMetaFromI18n(lg) {
+        const list = window.WEBINAR_I18N && window.WEBINAR_I18N[lg] && window.WEBINAR_I18N[lg].webinars && window.WEBINAR_I18N[lg].webinars.list;
+        if (!list) return {};
+        return {
+          eyebrow: list.eyebrow || '',
+          hero_title: list.title || '',
+          hero_sub: list.heroSub || list.sub || '',
+          lede: list.lede || '',
+          series_tag: list.seriesTag || '',
+          up_title: list.upTitle || '',
+          series_title: list.seriesTitle || '',
+          series_text: list.seriesText || '',
+          series_prompt: list.seriesPrompt || '',
+          cta_badge: list.ctaBadge || '',
+          cta_title: list.ctaTitle || '',
+          cta_text: list.ctaText || '',
+          cta_btn: list.ctaBtn || ''
+        };
+      }
+
       function normalizeMetaForStudio(rawMeta, seriesId, seriesName) {
         const m = (rawMeta && typeof rawMeta === 'object') ? rawMeta : {};
         const srcLocs = (m.locales && typeof m.locales === 'object') ? m.locales : {};
         const locales = {};
         STUDIO_LANGS.forEach(function (lg) {
-          locales[lg] = Object.assign({}, (srcLocs[lg] && typeof srcLocs[lg] === 'object') ? srcLocs[lg] : {});
+          const existing = (srcLocs[lg] && typeof srcLocs[lg] === 'object') ? Object.assign({}, srcLocs[lg]) : {};
+          if (seriesId === 'dominica-pilot' && Object.keys(existing).length === 0) {
+            locales[lg] = defaultLocaleMetaFromI18n(lg);
+          } else {
+            locales[lg] = existing;
+          }
         });
         return {
           series_id: m.series_id || seriesId,
@@ -3426,6 +3456,7 @@
               icon: 'fa-layer-group',
               fields: [
                 { key: 'series_tag', label: 'Series Tag Pill', type: 'input', placeholder: 'e.g. Series 01 · Dominica' },
+                { key: 'up_title', label: 'Upcoming Section Heading', type: 'input', placeholder: 'e.g. Upcoming <em>Sessions</em> (use <em>...</em> for gold italic)' },
                 { key: 'series_title', label: 'Series Card Headline', type: 'input', placeholder: 'e.g. Dominica Pilot Series' },
                 { key: 'series_text', label: 'Series Overview Text', type: 'textarea', placeholder: 'Explains series cadence and focus' },
                 { key: 'series_prompt', label: 'Accordion Hint Line', type: 'input', placeholder: 'Hover or tap instruction text' }

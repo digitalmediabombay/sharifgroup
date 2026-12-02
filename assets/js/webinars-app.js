@@ -1922,6 +1922,7 @@
     const heroSubDisplay = M(activeSeriesId, 'hero_sub', t('list.heroSub') || t('list.sub'));
     const heroLedeDisplay = M(activeSeriesId, 'lede', t('list.lede'));
     const seriesTagDisplay = M(activeSeriesId, 'series_tag', fc.series_tag || t('list.seriesTag'));
+    const upTitleDisplay = M(activeSeriesId, 'up_title', t('list.upTitle'));
     const seriesTitleDisplay = M(activeSeriesId, 'series_title', f.series_title || (activeSeriesId === 'dominica-pilot' ? t('list.seriesTitle') : (fc.series_tag || humanizeSeriesId(activeSeriesId))));
     const seriesBaseText = M(activeSeriesId, 'series_text', activeSeriesId === 'dominica-pilot' ? t('list.seriesText') : seriesTagDisplay);
     const seriesPromptText = M(activeSeriesId, 'series_prompt', t('list.seriesPrompt') || '');
@@ -2161,7 +2162,7 @@
             <span>${esc(seriesTagDisplay)}</span>
           </span>
           <h2 class="font-serif text-3xl md:text-5xl font-bold text-white leading-tight">
-            ${renderEmHeading(t('list.upTitle'), 'dark')}
+            ${renderEmHeading(upTitleDisplay, 'dark')}
           </h2>
           <div class="w-16 h-[2px] bg-[#C5A880] mx-auto mt-2"></div>
           <p class="text-xs md:text-sm text-neutral-400 font-light leading-relaxed">
@@ -2287,7 +2288,7 @@
             </span>
             <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
               ${customCtaTitle
-                ? esc(customCtaTitle)
+                ? renderEmHeading(customCtaTitle, 'dark')
                 : (t('list.ctaTitlePrefix') && t('list.ctaTitleAccent')
                     ? `${esc(t('list.ctaTitlePrefix'))} <span class="italic text-[#C5A880] font-serif font-normal">${esc(t('list.ctaTitleAccent'))}</span>`
                     : esc(t('list.ctaTitle')))}

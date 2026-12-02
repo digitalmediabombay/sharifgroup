@@ -193,7 +193,7 @@ if (!function_exists('sgWebSanitizeSeriesMeta')) {
         $raw = is_array($raw) ? $raw : [];
         $keys = [
             'eyebrow', 'hero_title', 'hero_sub', 'lede',
-            'series_tag', 'series_title', 'series_text', 'series_prompt',
+            'series_tag', 'up_title', 'series_title', 'series_text', 'series_prompt',
             'cta_badge', 'cta_title', 'cta_text', 'cta_btn'
         ];
         $srcLocales = isset($raw['locales']) && is_array($raw['locales']) ? $raw['locales'] : $raw;
@@ -216,6 +216,82 @@ if (!function_exists('sgWebSanitizeSeriesMeta')) {
             'category'    => trim((string)($raw['category'] ?? '')),
             'subcategory' => trim((string)($raw['subcategory'] ?? '')),
             'locales'     => $locales,
+        ];
+    }
+}
+
+if (!function_exists('sgWebDefaultDominicaMeta')) {
+    /**
+     * Baseline live Events header copy for legacy dominica-pilot so CRM opens pre-populated.
+     */
+    function sgWebDefaultDominicaMeta(): array {
+        return [
+            'series_id'   => 'dominica-pilot',
+            'series_name' => 'Dominica Pilot Series',
+            'category'    => 'Citizenship',
+            'subcategory' => 'dominica',
+            'locales'     => [
+                'en' => [
+                    'eyebrow'       => 'Live Sessions & Insights',
+                    'hero_title'    => 'Events',
+                    'hero_sub'      => 'Sharif Group Dubai • Live Online Webinars • Free Specialist Q&A',
+                    'lede'          => 'Free, live online sessions where our specialists explain citizenship and residency pathways clearly — and answer your questions. Join directly from your phone or computer with no app required and full privacy.',
+                    'series_tag'    => 'Series 01 · Dominica',
+                    'up_title'      => 'Upcoming <em>Sessions</em>',
+                    'series_title'  => 'Dominica Pilot Series',
+                    'series_text'   => 'Three sessions, two weeks apart — from the basics to documents and your own questions. Every session is free and in Persian.',
+                    'series_prompt' => 'Hover or tap any session below to see full details.',
+                    'cta_badge'     => 'PRIVATE 1-ON-1 ADVISORY',
+                    'cta_title'     => 'Prefer a private conversation?',
+                    'cta_text'      => 'Book a confidential consultation with our team in Business Bay, Dubai — in person, by phone or online. Our advisors will review your goals and recommend the best citizenship or residency option for your family.',
+                    'cta_btn'       => 'Book Consultation',
+                ],
+                'ar' => [
+                    'eyebrow'       => 'جلسات مباشرة ورؤى',
+                    'hero_title'    => 'الفعاليات',
+                    'hero_sub'      => 'مجموعة شريف دبي • ندوات مباشرة عبر الإنترنت • أسئلة وأجوبة مجانية مع الخبراء',
+                    'lede'          => 'جلسات مباشرة ومجانية عبر الإنترنت يشرح فيها خبراؤنا مسارات الجنسية والإقامة بوضوح ويجيبون عن أسئلتكم — مباشرة من هاتفك أو حاسوبك دون الحاجة لتطبيق وبخصوصية تامة.',
+                    'series_tag'    => 'السلسلة 01 · دومينيكا',
+                    'up_title'      => 'الجلسات <em>القادمة</em>',
+                    'series_title'  => 'السلسلة التجريبية لدومينيكا',
+                    'series_text'   => 'ثلاث جلسات بفاصل أسبوعين — من الأساسيات إلى المستندات وأسئلتكم الخاصة. جميع الجلسات مجانية وباللغة الفارسية.',
+                    'series_prompt' => 'مرّر المؤشر أو اضغط على أي جلسة أدناه لعرض التفاصيل الكاملة.',
+                    'cta_badge'     => 'استشارة خاصة فردية',
+                    'cta_title'     => 'تفضّل محادثة خاصة؟',
+                    'cta_text'      => 'احجز استشارة سرية مع فريقنا في الخليج التجاري بدبي — حضورياً أو هاتفياً أو عبر الإنترنت، وسيناقش مستشارونا أهدافكم لترشيح أفضل خيار لأسرتكم.',
+                    'cta_btn'       => 'حجز استشارة',
+                ],
+                'fa' => [
+                    'eyebrow'       => 'جلسه‌های زنده و دانستنی‌ها',
+                    'hero_title'    => 'رویدادها',
+                    'hero_sub'      => 'شریف گروپ دبی • وبینارهای زنده آنلاین • پرسش و پاسخ رایگان با کارشناسان',
+                    'lede'          => 'جلسه‌های آنلاین، زنده و رایگان که در آن کارشناسان ما مسیرهای شهروندی و اقامت را روشن توضیح می‌دهند و به پرسش‌های شما پاسخ می‌دهند — بدون نیاز به نصب برنامه و با حفظ کامل حریم خصوصی.',
+                    'series_tag'    => 'مجموعه ۰۱ · دومینیکا',
+                    'up_title'      => 'جلسه‌های <em>پیش رو</em>',
+                    'series_title'  => 'مجموعه آزمایشی دومینیکا',
+                    'series_text'   => 'سه جلسه با فاصله دو هفته — از آشنایی کلی تا مدارک و پرسش‌های خود شما. همه جلسه‌ها رایگان و به زبان فارسی است.',
+                    'series_prompt' => 'برای مشاهده جزئیات کامل، نشانگر را روی هر جلسه ببرید یا لمس کنید.',
+                    'cta_badge'     => 'مشاوره خصوصی یک‌به‌یک',
+                    'cta_title'     => 'گفت‌وگوی خصوصی را ترجیح می‌دهید؟',
+                    'cta_text'      => 'یک مشاوره محرمانه با تیم ما در بیزنس بی دبی رزرو کنید — حضوری، تلفنی یا آنلاین تا بهترین مسیر شهروندی یا اقامت را برای خانواده شما بررسی کنیم.',
+                    'cta_btn'       => 'رزرو مشاوره',
+                ],
+                'zh' => [
+                    'eyebrow'       => '直播讲座与洞察',
+                    'hero_title'    => '活动',
+                    'hero_sub'      => '迪拜谢里夫集团 • 在线实时讲座 • 专家免费现场答疑',
+                    'lede'          => '免费在线直播讲座：我们的专家清晰讲解入籍与居留路径，并现场解答您的问题——通过手机或电脑浏览器即可直接参加，无需安装任何应用，全程严格保密。',
+                    'series_tag'    => '系列 01 · 多米尼克',
+                    'up_title'      => '即将<em>开讲</em>',
+                    'series_title'  => '多米尼克试点系列',
+                    'series_text'   => '共三场，每两周一场——从基础知识到申请材料，再到您的个人问题。全部免费，以波斯语进行。',
+                    'series_prompt' => '将鼠标悬停或点击下方任意场次即可查看完整详情。',
+                    'cta_badge'     => '一对一私密顾问咨询',
+                    'cta_title'     => '更希望私下沟通？',
+                    'cta_text'      => '预约与我们迪拜商业湾团队的保密咨询——到访、电话或线上均可。我们的顾问将全面评估您的目标，为您推荐最适合的方案。',
+                    'cta_btn'       => '预约咨询',
+                ],
+            ],
         ];
     }
 }
@@ -359,6 +435,9 @@ if (!function_exists('sgWebLoadLiveSessions')) {
         }
 
         $seriesId = !empty($webinars[0]['series']) ? (string)$webinars[0]['series'] : 'dominica-pilot';
+        if ((!$seriesMeta || !is_array($seriesMeta)) && $seriesId === 'dominica-pilot') {
+            $seriesMeta = sgWebDefaultDominicaMeta();
+        }
         return [
             'sessions'    => is_array($webinars) ? $webinars : [],
             'series_meta' => sgWebSanitizeSeriesMeta($seriesMeta, $seriesId),
