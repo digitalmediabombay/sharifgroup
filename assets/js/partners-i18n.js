@@ -328,7 +328,8 @@ window.PARTNER_I18N = {
             "t": "Agreement & Portal Access",
             "d": "Formal agreement signed and access to partner collaterals and case tracking."
           }
-        ]
+        ],
+        "titleAnonymous": "Thank you!"
       },
       "demo": {
         "fab": "Demo controls",
@@ -712,7 +713,8 @@ window.PARTNER_I18N = {
             "t": "عقد قرارداد و آغاز همکاری",
             "d": "قرارداد رسمی همکاری تنظیم و دسترسی به پورتال پرونده‌ها فعال می‌شود."
           }
-        ]
+        ],
+        "titleAnonymous": "با تشکر از شما!"
       },
       "demo": {
         "fab": "کنترل دمو",
@@ -1096,7 +1098,8 @@ window.PARTNER_I18N = {
             "t": "توقيع الاتفاقية وتفعيل الشراكة",
             "d": "توقيع اتفاقية الشراكة الرسمية وبدء استلام ملفات العملاء مباشرة."
           }
-        ]
+        ],
+        "titleAnonymous": "شكراً لك!"
       },
       "demo": {
         "fab": "تحكم العرض",
@@ -1480,7 +1483,8 @@ window.PARTNER_I18N = {
             "t": "签署协议与正式合作",
             "d": "完成合规协议签署，享受项目全权直办与高额佣金结算。"
           }
-        ]
+        ],
+        "titleAnonymous": "谢谢您！"
       },
       "demo": {
         "fab": "演示控制",

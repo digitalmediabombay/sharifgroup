@@ -7192,7 +7192,8 @@
         }
       ],
       "back": "Back to partner page",
-      "home": "Go to homepage"
+      "home": "Go to homepage",
+      "titleAnonymous": "Thank you!"
     },
     "demo": {
       "fab": "Demo controls",

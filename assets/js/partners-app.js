@@ -1467,7 +1467,7 @@
                             class="mt-0.5 rounded border-neutral-300 text-[#786142] focus:ring-[#786142]" />
                         <span class="text-xs text-neutral-600 font-light leading-relaxed">
                             <span data-i18n="partners.form.consentBefore">${F('consentBefore')}</span>
-                            <a href="${SITE + prefix()}privacypolicy/" class="text-[#786142] underline font-bold" data-i18n="partners.form.privacyLinkText">${F('privacyLinkText')}</a>.
+                            <a href="${SITE + prefix()}privacypolicy/" class="text-[#786142] underline font-bold" data-i18n="partners.form.privacyLinkText">${F('privacyLinkText')}</a>${lang === 'zh' ? '。' : '.'}
                             <span class="text-red-500">*</span>
                         </span>
                     </label>
@@ -1517,13 +1517,27 @@
     const dialHidden = $('#f-dial', form);
 
     if (dialList && Array.isArray(COUNTRY_CODES)) {
-      dialList.innerHTML = COUNTRY_CODES.map(c => `
-        <div class="country-item" data-code="${c.code}" data-flag="${c.flag}" data-name="${esc(c.name.toLowerCase())}">
+      const countryListSource = (Array.isArray(window.DEFAULT_COUNTRY_CODES) && window.DEFAULT_COUNTRY_CODES.length)
+        ? window.DEFAULT_COUNTRY_CODES
+        : COUNTRY_CODES;
+      const normSearch = (typeof window.normalizeSearchText === 'function')
+        ? window.normalizeSearchText
+        : s => String(s || '').toLowerCase();
+
+      dialList.innerHTML = countryListSource.map(c => {
+        const aliases = Array.isArray(c.aliases) ? c.aliases : [];
+        let displayName = c.name;
+        if (lang === 'fa' && aliases[0]) displayName = `${c.name} (${aliases[0]})`;
+        else if (lang === 'ar' && aliases[1]) displayName = `${c.name} (${aliases[1]})`;
+        else if (lang === 'zh' && aliases[2]) displayName = `${c.name} (${aliases[2]})`;
+        const searchIndex = normSearch([c.name, c.code, c.code.replace('+', ''), ...aliases].join(' '));
+        return `
+        <div class="country-item" data-code="${c.code}" data-flag="${c.flag}" data-name="${esc(c.name.toLowerCase())}" data-search="${esc(searchIndex)}">
           <span>${c.flag}</span>
           <span class="country-code">${c.code}</span>
-          <span class="country-name">${esc(c.name)}</span>
-        </div>
-      `).join('');
+          <span class="country-name">${esc(displayName)}</span>
+        </div>`;
+      }).join('');
 
       $$('.country-item', dialList).forEach(item => {
         item.addEventListener('click', e => {
@@ -1558,10 +1572,15 @@
     }
 
     if (dialSearch && dialList) {
+      const normSearch = (typeof window.normalizeSearchText === 'function')
+        ? window.normalizeSearchText
+        : s => String(s || '').toLowerCase();
       dialSearch.addEventListener('input', () => {
-        const q = dialSearch.value.toLowerCase().trim();
+        const rawQ = dialSearch.value.trim();
+        const q = normSearch(rawQ);
         $$('.country-item', dialList).forEach(it => {
-          const match = it.dataset.name.includes(q) || it.dataset.code.includes(q);
+          const idx = it.dataset.search || it.dataset.name || '';
+          const match = !rawQ || idx.includes(q) || (it.dataset.code || '').includes(rawQ);
           it.style.display = match ? 'flex' : 'none';
         });
       });
@@ -1795,10 +1814,9 @@
       const rawSteps = t('thanks.steps') || t('steps.items');
       const stepsList = Array.isArray(rawSteps) ? rawSteps : [];
       const applicantName = rec ? (rec.fullName || rec.name || '') : '';
-      const rawTitle = t('thanks.title', { name: applicantName }) || '';
       const thanksTitle = applicantName
-        ? rawTitle
-        : (rawTitle.replace(/\s*[,،]?\s*([!！?？.]*)$/, '$1') || ({ en: 'Thank you!', fa: 'سپاسگزاریم!', ar: 'شكراً لك!', zh: '谢谢您！' }[lang] || 'Thank you!'));
+        ? (t('thanks.title', { name: applicantName }) || `Thank you, ${applicantName}!`)
+        : (t('thanks.titleAnonymous') || { en: 'Thank you!', fa: 'با تشکر از شما!', ar: 'شكراً لك!', zh: '谢谢您！' }[lang] || 'Thank you!');
       const thanksMsg = (last && last.dup)
         ? (t('thanks.already') || 'We already have an application with this email address. Our team will be in touch.')
         : (t('thanks.text') || 'We have received your application. Our partnerships team will contact you on WhatsApp or by email.');
