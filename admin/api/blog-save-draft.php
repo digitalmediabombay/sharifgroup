@@ -141,12 +141,18 @@ foreach ($languages as $lng) {
 // Global combined canonical FAQs (defaults to English or first non-empty)
 $globalFaqs = !empty($langData['en']['faqs']) ? $langData['en']['faqs'] : $cleanEnFaqs;
 
-$targetPrograms = is_array($body['target_programs'] ?? null) ? $body['target_programs'] : [
-    $program,
+$broadCats = ['citizenship', 'residency', 'golden-visa', 'general', 'all', 'company', 'sharif', 'insights'];
+$rawTargets = is_array($body['target_programs'] ?? null) ? $body['target_programs'] : [
     $subcategory,
-    strtolower($category)
+    $program
 ];
-$targetPrograms = array_values(array_unique(array_filter($targetPrograms)));
+$targetPrograms = [];
+foreach ($rawTargets as $tp) {
+    $normTp = strtolower(trim((string)$tp));
+    if ($normTp !== '' && !in_array($normTp, $broadCats, true) && !in_array($normTp, $targetPrograms, true)) {
+        $targetPrograms[] = $normTp;
+    }
+}
 
 // Build unified blog object conforming to Sharif Group schema
 $blogItem = [

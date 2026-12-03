@@ -153,12 +153,18 @@ if (!empty($body['en']['title']) || !empty($body['slug'])) {
 
     $globalFaqs = !empty($langData['en']['faqs']) ? $langData['en']['faqs'] : $cleanEnFaqs;
 
-    $targetPrograms = is_array($body['target_programs'] ?? null) ? $body['target_programs'] : [
-        $program,
+    $broadCats = ['citizenship', 'residency', 'golden-visa', 'general', 'all', 'company', 'sharif', 'insights'];
+    $rawTargets = is_array($body['target_programs'] ?? null) ? $body['target_programs'] : [
         $subcategory,
-        strtolower($category)
+        $program
     ];
-    $targetPrograms = array_values(array_unique(array_filter($targetPrograms)));
+    $targetPrograms = [];
+    foreach ($rawTargets as $tp) {
+        $normTp = strtolower(trim((string)$tp));
+        if ($normTp !== '' && !in_array($normTp, $broadCats, true) && !in_array($normTp, $targetPrograms, true)) {
+            $targetPrograms[] = $normTp;
+        }
+    }
 
     $blogItem = [
         'id'              => $id,
@@ -191,6 +197,13 @@ if (!empty($body['en']['title']) || !empty($body['slug'])) {
             $blogItem = $existing;
             if (function_exists('ssgSanitizeBlogItemMedia')) {
                 ssgSanitizeBlogItemMedia($blogItem, $rootDir);
+            }
+            if (is_array($blogItem['target_programs'] ?? null)) {
+                $broadCats = ['citizenship', 'residency', 'golden-visa', 'general', 'all', 'company', 'sharif', 'insights'];
+                $blogItem['target_programs'] = array_values(array_filter($blogItem['target_programs'], function($tp) use ($broadCats) {
+                    $n = strtolower(trim((string)$tp));
+                    return $n !== '' && !in_array($n, $broadCats, true);
+                }));
             }
             break;
         }

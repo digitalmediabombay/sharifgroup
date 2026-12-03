@@ -1711,11 +1711,14 @@
       regenerateSlugFromTitle();
     }
 
-    const targetPrograms = [
-      blogState.subcategory ? blogState.program : null,
-      blogState.subcategory,
-      (blogState.category || '').toLowerCase()
-    ].filter(Boolean);
+    const broadCategories = new Set(['citizenship', 'residency', 'golden-visa', 'general', 'all', 'company', 'sharif', 'insights']);
+    const targetPrograms = [];
+    [blogState.subcategory, blogState.program].forEach(function(val) {
+      const norm = (val || '').trim().toLowerCase();
+      if (norm && !broadCategories.has(norm) && !targetPrograms.includes(norm)) {
+        targetPrograms.push(norm);
+      }
+    });
 
     // Normalize and clean FAQs per language
     const cleanFaqs = {};

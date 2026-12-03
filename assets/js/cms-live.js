@@ -1064,52 +1064,81 @@
 
     var readMoreLabel = (l === 'ar') ? 'اقرأ الدليل الكامل' : ((l === 'fa') ? 'مشاهده راهنمای کامل' : ((l === 'zh') ? '阅读完整指南' : 'Read Full Guide'));
 
-    // Filter matching blogs
-    var matchedBlogs = blogs.filter(function(b) {
-      if (!b) return false;
-      var status = (b['status_' + l] || b.status_en || b.status || (b.en && b.en.status) || 'published').toLowerCase();
-      return (status !== 'draft' && status !== 'hidden' && status === 'published');
-    });
+    var PROGRAM_ALIASES = {
+      dominica: ['dominica', 'dominicacitizenship'],
+      stkitts: ['stkitts', 'saintkitts', 'stkittsandnevis', 'saintkittsandnevis', 'stkittsnevis'],
+      grenada: ['grenada', 'grenadacitizenship'],
+      stlucia: ['stlucia', 'saintlucia', 'stluciacitizenship', 'saintluciacitizenship'],
+      antiguaandbarbuda: ['antiguaandbarbuda', 'antigua', 'antiguabarbuda'],
+      vanuatu: ['vanuatu', 'vanuatucitizenship'],
+      'sao-tome-and-principe': ['saotomeandprincipe', 'saotome', 'saotomeprincipe'],
+      nauru: ['nauru', 'naurucitizenship'],
+      uae: ['uae', 'uaegoldenvisa', 'unitedarabemirates'],
+      portugal: ['portugal', 'portugalgoldenvisa'],
+      greece: ['greece', 'greecegoldenvisa'],
+      panama: ['panama', 'panamaresidency', 'panamaqualifiedinvestor'],
+      realestate: ['realestate', 'dubairealestate', 'dubai'],
+      educationaladvisory: ['educationaladvisory', 'educational', 'education']
+    };
+    var BROAD_CATEGORY_TOKENS = {
+      citizenship: 1,
+      allcitizenship: 1,
+      residency: 1,
+      allresidency: 1,
+      goldenvisa: 1,
+      general: 1,
+      all: 1,
+      company: 1,
+      sharif: 1,
+      insights: 1,
+      sharifgroupinsights: 1
+    };
+    var targetAliases = PROGRAM_ALIASES[pageKey] || [pageKey.replace(/[^a-z0-9]/g, '')];
 
-    matchedBlogs = matchedBlogs.filter(function(b) {
+    function normProgTok(val) {
+      return String(val || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    function matchesProgramToken(rawVal, blogCat) {
+      var tok = normProgTok(rawVal);
+      if (!tok || BROAD_CATEGORY_TOKENS[tok]) return false;
+      if (tok === 'advisory') {
+        return pageKey === 'educationaladvisory' && (blogCat || '').toLowerCase().indexOf('educat') !== -1;
+      }
+      return targetAliases.indexOf(tok) !== -1;
+    }
+
+    // Filter matching blogs strictly to this specific program/service page
+    var matchedBlogs = blogs.filter(function(b) {
       if (!b) return false;
       var status = (b['status_' + l] || b.status_en || b.status || (b.en && b.en.status) || 'published').toLowerCase();
       if (status === 'draft' || status === 'hidden' || status !== 'published') return false;
 
-      // 1. Check target_programs array (explicit targets selected in CMS)
+      var bCat = b.category || '';
+
+      // 1. Check explicit program-specific targets (ignoring generic 'citizenship' / 'residency' category tags)
       if (Array.isArray(b.target_programs) && b.target_programs.length) {
         for (var i = 0; i < b.target_programs.length; i++) {
-          var tp = (b.target_programs[i] || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-          var pk = pageKey.replace(/[^a-z0-9]/g, '');
-          if (tp === pk || (pk && tp.indexOf(pk) !== -1) || (tp && pk.indexOf(tp) !== -1)) return true;
-          if (tp === 'citizenship' || tp === 'allcitizenship') {
-            if (isCitizenship) return true;
-          }
-          if (tp === 'residency' || tp === 'allresidency') {
-            if (isResidency) return true;
-          }
+          if (matchesProgramToken(b.target_programs[i], bCat)) return true;
         }
       }
 
-      // 2. Check subcategory
-      if (b.subcategory) {
-        var sc = (b.subcategory || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-        var pk = pageKey.replace(/[^a-z0-9]/g, '');
-        if (sc === pk || (pk && sc.indexOf(pk) !== -1) || (sc && pk.indexOf(sc) !== -1)) return true;
-      }
+      // 2. Check program field
+      if (b.program && matchesProgramToken(b.program, bCat)) return true;
 
-      // 3. Check tags
+      // 3. Check subcategory
+      if (b.subcategory && matchesProgramToken(b.subcategory, bCat)) return true;
+
+      // 4. Check tags
       if (Array.isArray(b.tags)) {
         for (var t = 0; t < b.tags.length; t++) {
-          var tag = (b.tags[t] || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-          var pk = pageKey.replace(/[^a-z0-9]/g, '');
-          if (tag === pk) return true;
+          if (matchesProgramToken(b.tags[t], bCat)) return true;
         }
       }
 
-      // 4. Fallback: Category match for standalone pages (Real Estate, Educational Advisory)
-      if (pageKey === 'realestate' && (b.category || '').toLowerCase().indexOf('estate') !== -1) return true;
-      if (pageKey === 'educationaladvisory' && (b.category || '').toLowerCase().indexOf('educat') !== -1) return true;
+      // 5. Fallback: Category match strictly for standalone advisory pages (Real Estate, Educational Advisory)
+      if (pageKey === 'realestate' && bCat.toLowerCase().indexOf('estate') !== -1) return true;
+      if (pageKey === 'educationaladvisory' && bCat.toLowerCase().indexOf('educat') !== -1) return true;
 
       return false;
     });
@@ -1123,7 +1152,7 @@
       });
     }
 
-    // Inspect dynamic cards in program slider
+    // Inspect dynamic cards in program slider and purge stale/off-program cards
     var dynamicCards = slider.querySelectorAll('[data-cms-blog-id], [data-cms-slug], .dynamic-program-blog');
     for (var d = 0; d < dynamicCards.length; d++) {
       var dCard = dynamicCards[d];
@@ -1143,7 +1172,7 @@
           if (shouldRemove) break;
         }
       }
-      if (shouldRemove || (_data && !validProgMap[dId] && !validProgMap[dSlug])) {
+      if (shouldRemove || (!validProgMap[dId] && !validProgMap[dSlug])) {
         dCard.remove();
       }
     }
@@ -1160,8 +1189,8 @@
 
     if (!matchedBlogs.length) return;
 
-    // Prepend matched blogs to the slider (newest first)
-    matchedBlogs.forEach(function(b) {
+    // Prepend matched blogs to the slider (preserve newest-first ordering)
+    matchedBlogs.slice().reverse().forEach(function(b) {
       var ld = b[l] || b.en || b;
       var title = (ld && ld.title) || (b.en && b.en.title) || b.title || '';
       if (!title || isCorrupted(title)) {

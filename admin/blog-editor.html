@@ -1793,11 +1793,14 @@
         }
       });
 
-      const targetPrograms = [
-        blogState.subcategory ? blogState.program : null,
-        blogState.subcategory,
-        (blogState.category || '').toLowerCase()
-      ].filter(Boolean);
+      const broadCategories = new Set(['citizenship', 'residency', 'golden-visa', 'general', 'all', 'company', 'sharif', 'insights']);
+      const targetPrograms = [];
+      [blogState.subcategory, blogState.program].forEach(val => {
+        const norm = (val || '').trim().toLowerCase();
+        if (norm && !broadCategories.has(norm) && !targetPrograms.includes(norm)) {
+          targetPrograms.push(norm);
+        }
+      });
 
       return {
         id: blogState.id,
@@ -1986,9 +1989,9 @@
     function populateFormWithBlog(blog, faqsMap) {
       blogState.id = blog.id;
       blogState.slug = blog.slug || '';
-      blogState.program = blog.program || blog.subcategory || 'dominica';
+      blogState.program = blog.program || blog.subcategory || ((blog.category || '').toLowerCase()) || 'citizenship';
       blogState.category = blog.category || 'Citizenship';
-      blogState.subcategory = blog.subcategory || blog.program || '';
+      blogState.subcategory = blog.subcategory || '';
       blogState.featured_img = blog.featured_img || '';
       blogState.publish_date = blog.publish_date || new Date().toISOString().split('T')[0];
 
