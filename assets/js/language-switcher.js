@@ -618,7 +618,7 @@
             'zh': '套房、大厦、城市、国家'
         },
         'notes': {
-            'en': '...Detail any specific family parameters',
+            'en': 'Detail any specific family parameters',
             'ar': 'تفاصيل متطلبات العائلة أو أي استفسار خاص...',
             'fa': 'جزئیات شرایط خانواده یا یادداشت‌های خاص...',
             'zh': '填写您的具体家庭需求或咨询细节...'

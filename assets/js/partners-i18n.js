@@ -4,8 +4,8 @@ window.PARTNER_I18N = {
       "dir": "ltr",
       "code": "EN",
       "name": "English",
-      "title": "Become a Partner | Sharif Group Dubai",
-      "description": "Partner with Sharif Group, Dubai. Agencies, firms and introducers can apply to refer clients for second citizenship and residency."
+      "title": "Become a Partner | Citizenship & Golden Visa Referral Program - Sharif Group Dubai",
+      "description": "Partner with Sharif Group Dubai to offer trusted second passports, citizenship by investment, and UAE Golden Visas. Fast 4-day onboarding, full legal support, and high referral commissions for agencies, firms, and individuals."
     },
     "nav": {
       "citizenship": "Citizenship",
@@ -389,8 +389,8 @@ window.PARTNER_I18N = {
       "dir": "rtl",
       "code": "FA",
       "name": "فارسی",
-      "title": "همکاری با ما | شریف گروپ دبی",
-      "description": "همکاری با شریف گروپ دبی. آژانس‌ها، شرکت‌ها و معرف‌ها می‌توانند برای معرفی مشتری در شهروندی دوم و اقامت درخواست بدهند."
+      "title": "همکاری با ما | برنامه معرفی و شراکت - شریف گروپ دبی",
+      "description": "با شریف گروپ دبی همکار شوید و پاسپورت دوم معتبر، شهروندی از طریق سرمایه‌گذاری و ویزای طلایی امارات را ارائه دهید. پذیرش سریع ۴ روزه، پشتیبانی کامل حقوقی و کمیسیون‌های بالای معرفی."
     },
     "nav": {
       "citizenship": "شهروندی",
@@ -774,8 +774,8 @@ window.PARTNER_I18N = {
       "dir": "rtl",
       "code": "AR",
       "name": "العربية",
-      "title": "كن شريكاً | مجموعة شريف دبي",
-      "description": "كن شريكاً لمجموعة شريف في دبي. يمكن للوكالات والشركات والمُعرّفين التقدّم لإحالة العملاء للجنسية الثانية والإقامة."
+      "title": "كن شريكاً | برنامج الشراكة والإحالة - مجموعة شريف دبي",
+      "description": "شارك مع مجموعة شريف دبي لتقديم جوازات سفر ثانية موثوقة وبرامج الجنسية عن طريق الاستثمار والإقامة الذهبية في الإمارات. انضمام سريع خلال ٤ أيام، ودعم قانوني كامل، وعمولات إحالة مرتفعة."
     },
     "nav": {
       "citizenship": "الجنسية",
@@ -1159,8 +1159,8 @@ window.PARTNER_I18N = {
       "dir": "ltr",
       "code": "中文",
       "name": "中文",
-      "title": "成为合作伙伴 | 谢里夫集团迪拜",
-      "description": "成为谢里夫集团（迪拜）的合作伙伴。中介机构、企业及个人推荐人均可申请，为客户推荐第二国籍与居留方案。"
+      "title": "成为合作伙伴 | 投资入籍与黄金签证合作计划 - 谢里夫集团迪拜",
+      "description": "与迪拜谢里夫集团合作，为客户提供可靠的第二护照、投资入籍及阿联酋黄金签证方案。4天快速签约上线、全程法律支持与高额推荐佣金回报。"
     },
     "nav": {
       "citizenship": "公民身份",

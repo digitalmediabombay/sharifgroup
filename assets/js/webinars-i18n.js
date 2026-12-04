@@ -9,7 +9,7 @@
    ========================================================================== */
 window.WEBINAR_I18N = {
   en: {
-    meta: { dir: "ltr", code: "EN", locale: "en-GB", name: "English", title: "Events | Sharif Group Dubai", description: "Exclusive live events and sessions by Sharif Group on second citizenship and residency — join from your phone, no installation." },
+    meta: { dir: "ltr", code: "EN", locale: "en-GB", name: "English", title: "Events & Free Live Webinars | Second Passport & Residency - Sharif Group Dubai", description: "Join free live online webinars by Sharif Group Dubai. Learn how to get a second passport, Dominica citizenship by investment, and residency visas with live specialist Q&A and full privacy." },
     nav: {
       citizenship: "Citizenship",
       residency: "Residency",
@@ -199,7 +199,7 @@ window.WEBINAR_I18N = {
   },
 
   fa: {
-    meta: { dir: "rtl", code: "FA", locale: "fa-AF", name: "فارسی", title: "رویدادها | شریف گروپ دبی", description: "رویدادها و جلسه‌های زنده شریف گروپ درباره شهروندی دوم و اقامت — ورود با گوشی، بدون نصب برنامه." },
+    meta: { dir: "rtl", code: "FA", locale: "fa-AF", name: "فارسی", title: "رویدادها و وبینارهای زنده رایگان | پاسپورت دوم و اقامت - شریف گروپ دبی", description: "در وبینارهای زنده و رایگان شریف گروپ دبی شرکت کنید. درباره اخذ پاسپورت دوم، شهروندی دومینیکا و ویزاهای اقامت با پرسش‌وپاسخ زنده و حفظ کامل حریم خصوصی بیاموزید." },
     nav: {
       citizenship: "شهروندی",
       residency: "اقامت",
@@ -389,7 +389,7 @@ window.WEBINAR_I18N = {
   },
 
   ar: {
-    meta: { dir: "rtl", code: "AR", locale: "ar-AE", name: "العربية", title: "الفعاليات | مجموعة شريف دبي", description: "جلسات وفعاليات مباشرة ومجانية من مجموعة شريف حول الجنسية الثانية والإقامة — انضم من هاتفك دون تثبيت أي تطبيق." },
+    meta: { dir: "rtl", code: "AR", locale: "ar-AE", name: "العربية", title: "الفعاليات والندوات المباشرة المجانية | الجنسية الثانية والإقامة - مجموعة شريف دبي", description: "انضم إلى الندوات المباشرة المجانية من مجموعة شريف دبي. تعرّف على كيفية الحصول على جواز سفر ثانٍ وجنسية دومينيكا وتأشيرات الإقامة مع أسئلة وأجوبة مباشرة وسرية تامة." },
     nav: {
       citizenship: "الجنسية",
       residency: "الإقامة",
@@ -579,7 +579,7 @@ window.WEBINAR_I18N = {
   },
 
   zh: {
-    meta: { dir: "ltr", code: "中文", locale: "zh-CN", name: "中文", title: "活动与讲座 | 谢里夫集团迪拜", description: "谢里夫集团免费独家活动与讲座：第二国籍与居留——手机即可参加，无需安装应用。" },
+    meta: { dir: "ltr", code: "中文", locale: "zh-CN", name: "中文", title: "活动与免费线上讲座 | 第二护照与居留权 - 谢里夫集团迪拜", description: "参加迪拜谢里夫集团免费在线直播讲座，了解第二护照、多米尼克投资入籍及居留签证方案，专家实时在线答疑，全程隐私保护。" },
     nav: {
       citizenship: "公民身份",
       residency: "居留",

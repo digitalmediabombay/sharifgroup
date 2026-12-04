@@ -1946,7 +1946,8 @@
     const ctaTextDisplay = M(activeSeriesId, 'cta_text', t('list.ctaText'));
     const ctaBtnDisplay = M(activeSeriesId, 'cta_btn', t('list.ctaBtn'));
 
-    document.title = M(activeSeriesId, 'hero_title', '') ? `${heroMainTitle} | Sharif Group Dubai` : L().meta.title;
+    const customHeroTitle = M(activeSeriesId, 'hero_title', '');
+    document.title = (customHeroTitle && customHeroTitle !== t('list.title')) ? `${customHeroTitle} | Sharif Group Dubai` : L().meta.title;
     return `
     <!-- HERO SECTION -->
     <section class="relative min-h-[55vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 bg-neutral-950 border-b border-neutral-800 overflow-hidden pt-36 pb-24">
