@@ -217,10 +217,14 @@ html[lang="zh"] .contact-hero-glow {
 }
 
 .session-scope-item .service-bg-img {
-  opacity: 0.45;
+  opacity: 0.16;
   transform: scale(1);
   transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
               transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.session-scope-item:hover .service-bg-img {
+  opacity: 0.22;
 }
 
 .session-scope-item .service-icon-box {
@@ -260,35 +264,35 @@ html[lang="zh"] .contact-hero-glow {
 }
 
 .session-scope-item.is-active .service-bg-img {
-  opacity: 0.72 !important;
+  opacity: 0.28 !important;
   transform: scale(1.05);
 }
 
 /* Events Hero, Featured Session & Watermark Layers */
 .events-featured-card .events-featured-bg {
-  opacity: 0.48;
+  opacity: 0.20;
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.7s ease;
 }
 
 .events-featured-card:hover .events-featured-bg {
-  opacity: 0.62;
+  opacity: 0.30;
 }
 
 .events-featured-scrim {
-  background: linear-gradient(90deg, rgba(5, 11, 20, 0.78) 0%, rgba(7, 14, 26, 0.56) 52%, rgba(5, 11, 20, 0.42) 100%);
+  background: linear-gradient(90deg, rgba(5, 11, 20, 0.88) 0%, rgba(7, 14, 26, 0.74) 52%, rgba(5, 11, 20, 0.60) 100%);
 }
 
 [dir="rtl"] .events-featured-scrim {
-  background: linear-gradient(270deg, rgba(5, 11, 20, 0.78) 0%, rgba(7, 14, 26, 0.56) 52%, rgba(5, 11, 20, 0.42) 100%);
+  background: linear-gradient(270deg, rgba(5, 11, 20, 0.88) 0%, rgba(7, 14, 26, 0.74) 52%, rgba(5, 11, 20, 0.60) 100%);
 }
 
 .events-accordion-scrim {
-  background: linear-gradient(90deg, rgba(5, 11, 20, 0.80) 0%, rgba(9, 18, 34, 0.58) 55%, rgba(5, 11, 20, 0.36) 100%);
+  background: linear-gradient(90deg, rgba(5, 11, 20, 0.90) 0%, rgba(9, 18, 34, 0.76) 55%, rgba(5, 11, 20, 0.58) 100%);
 }
 
 [dir="rtl"] .events-accordion-scrim {
-  background: linear-gradient(270deg, rgba(5, 11, 20, 0.80) 0%, rgba(9, 18, 34, 0.58) 55%, rgba(5, 11, 20, 0.36) 100%);
+  background: linear-gradient(270deg, rgba(5, 11, 20, 0.90) 0%, rgba(9, 18, 34, 0.76) 55%, rgba(5, 11, 20, 0.58) 100%);
 }
 
 .session-scope-item.is-active .service-details {
