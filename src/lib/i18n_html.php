@@ -121,22 +121,74 @@ function sg_i18n_replace_inner(string $inner, string $val, bool $hasOverride): ?
 }
 
 /**
- * Depth-aware SSR replacement for [data-i18n] elements across full HTML documents.
+ * Apply SSR replacements for [data-i18n-placeholder] and [data-i18n-label] attributes.
  */
-function sg_i18n_apply(string $html, array $localeData, array $overrides, bool $applyBase = false): string {
+function sg_i18n_apply_attrs(string $html, array $localeData, array $overrides, bool $applyBase = false): string {
     if (!$applyBase && empty($overrides)) {
         return $html;
+    }
+
+    $attrMap = [
+        'data-i18n-placeholder' => 'placeholder',
+        'data-i18n-label'       => 'label',
+    ];
+
+    foreach ($attrMap as $dataAttr => $targetAttr) {
+        $html = preg_replace_callback(
+            '/<([a-zA-Z0-9]+)\b[^>]*\b' . preg_quote($dataAttr, '/') . '="([^"]+)"[^>]*>/s',
+            function ($m) use ($localeData, $overrides, $applyBase, $targetAttr) {
+                $openTag = $m[0];
+                $key = $m[2];
+                $hasOverride = array_key_exists($key, $overrides) && trim((string)$overrides[$key]) !== '';
+                if (!$hasOverride && !$applyBase) {
+                    return $openTag;
+                }
+                $val = $hasOverride ? (string)$overrides[$key] : sg_i18n_get_nested($localeData, $key);
+                if ($val === null || trim($val) === '') {
+                    return $openTag;
+                }
+                $escaped = htmlspecialchars($val, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+                $safeAttr = str_replace(['\\', '$'], ['\\\\', '\\$'], $escaped);
+                $targetPat = '/(?<![a-zA-Z0-9_-])' . preg_quote($targetAttr, '/') . '="[^"]*"/s';
+                if (preg_match($targetPat, $openTag)) {
+                    return preg_replace(
+                        $targetPat,
+                        $targetAttr . '="' . $safeAttr . '"',
+                        $openTag,
+                        1
+                    );
+                }
+                return preg_replace('/\s*(\/?>)$/', ' ' . $targetAttr . '="' . $safeAttr . '"$1', $openTag, 1);
+            },
+            $html
+        );
+    }
+
+    return $html;
+}
+
+/**
+ * Depth-aware SSR replacement for [data-i18n] and [data-i18n-html] elements across full HTML documents.
+ */
+function sg_i18n_apply(string $html, array $localeData, array $overrides, bool $applyBase = false, bool $applyAttrs = true): string {
+    if (!$applyBase && empty($overrides)) {
+        return $html;
+    }
+
+    if ($applyAttrs) {
+        $html = sg_i18n_apply_attrs($html, $localeData, $overrides, $applyBase);
     }
 
     $len = strlen($html);
     $out = '';
     $cursor = 0;
 
-    while ($cursor < $len && preg_match('/<([a-zA-Z0-9]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>/s', $html, $m, PREG_OFFSET_CAPTURE, $cursor)) {
+    while ($cursor < $len && preg_match('/<([a-zA-Z0-9]+)\b[^>]*\b(data-i18n(?:-html)?)="([^"]+)"[^>]*>/s', $html, $m, PREG_OFFSET_CAPTURE, $cursor)) {
         $openTag  = $m[0][0];
         $openPos  = $m[0][1];
         $tag      = $m[1][0];
-        $key      = $m[2][0];
+        $attrName = $m[2][0];
+        $key      = $m[3][0];
         $innerPos = $openPos + strlen($openTag);
 
         $out .= substr($html, $cursor, $openPos - $cursor);
@@ -161,30 +213,34 @@ function sg_i18n_apply(string $html, array $localeData, array $overrides, bool $
         $hasOverride = array_key_exists($key, $overrides) && trim((string)$overrides[$key]) !== '';
 
         // If same key appears on an inner element, defer replacement to the innermost element
-        if (preg_match('/\bdata-i18n="' . preg_quote($key, '/') . '"/', $inner)) {
-            $out .= $openTag . sg_i18n_apply($inner, $localeData, $overrides, $applyBase) . $closeTag;
+        if (preg_match('/\bdata-i18n(?:-html)?="' . preg_quote($key, '/') . '"/', $inner)) {
+            $out .= $openTag . sg_i18n_apply($inner, $localeData, $overrides, $applyBase, false) . $closeTag;
             $cursor = $closeEnd;
             continue;
         }
 
         if (!$hasOverride && !$applyBase) {
-            $out .= $openTag . sg_i18n_apply($inner, $localeData, $overrides, $applyBase) . $closeTag;
+            $out .= $openTag . sg_i18n_apply($inner, $localeData, $overrides, $applyBase, false) . $closeTag;
             $cursor = $closeEnd;
             continue;
         }
 
         $val = $hasOverride ? (string)$overrides[$key] : sg_i18n_get_nested($localeData, $key);
         if ($val === null || trim($val) === '') {
-            $out .= $openTag . sg_i18n_apply($inner, $localeData, $overrides, $applyBase) . $closeTag;
+            $out .= $openTag . sg_i18n_apply($inner, $localeData, $overrides, $applyBase, false) . $closeTag;
             $cursor = $closeEnd;
             continue;
         }
 
-        $replaced = sg_i18n_replace_inner($inner, $val, $hasOverride);
-        if ($replaced === null) {
-            $out .= $openTag . sg_i18n_apply($inner, $localeData, $overrides, $applyBase) . $closeTag;
+        if ($attrName === 'data-i18n-html') {
+            $out .= $openTag . $val . $closeTag;
         } else {
-            $out .= $openTag . $replaced . $closeTag;
+            $replaced = sg_i18n_replace_inner($inner, $val, $hasOverride);
+            if ($replaced === null) {
+                $out .= $openTag . sg_i18n_apply($inner, $localeData, $overrides, $applyBase, false) . $closeTag;
+            } else {
+                $out .= $openTag . $replaced . $closeTag;
+            }
         }
         $cursor = $closeEnd;
     }

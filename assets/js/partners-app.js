@@ -1527,11 +1527,19 @@
 
       dialList.innerHTML = countryListSource.map(c => {
         const aliases = Array.isArray(c.aliases) ? c.aliases : [];
-        let displayName = c.name;
-        if (lang === 'fa' && aliases[0]) displayName = `${c.name} (${aliases[0]})`;
-        else if (lang === 'ar' && aliases[1]) displayName = `${c.name} (${aliases[1]})`;
-        else if (lang === 'zh' && aliases[2]) displayName = `${c.name} (${aliases[2]})`;
-        const searchIndex = normSearch([c.name, c.code, c.code.replace('+', ''), ...aliases].join(' '));
+        const localized = (typeof window.sgTranslateCountry === 'function')
+          ? window.sgTranslateCountry(c.name, lang)
+          : '';
+        const allLangNames = (window.SG_COUNTRIES_I18N && window.SG_COUNTRIES_I18N[c.name])
+          ? Object.values(window.SG_COUNTRIES_I18N[c.name])
+          : [];
+        let displayName = localized && lang !== 'en' ? localized : c.name;
+        if (!localized && lang !== 'en') {
+          if (lang === 'fa' && aliases[0]) displayName = aliases[0];
+          else if (lang === 'ar' && aliases[1]) displayName = aliases[1];
+          else if (lang === 'zh' && aliases[2]) displayName = aliases[2];
+        }
+        const searchIndex = normSearch([c.name, localized, c.code, c.code.replace('+', ''), ...aliases, ...allLangNames].filter(Boolean).join(' '));
         return `
         <div class="country-item" data-code="${c.code}" data-flag="${c.flag}" data-name="${esc(c.name.toLowerCase())}" data-search="${esc(searchIndex)}">
           <span>${c.flag}</span>

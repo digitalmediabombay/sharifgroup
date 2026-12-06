@@ -5,6 +5,8 @@
   "private": true,
   "scripts": {
     "build": "node build-vercel.mjs",
+    "check": "python scripts/build_site.py --check",
+    "sync": "python scripts/build_site.py --sync",
     "build:css": "tailwindcss -i assets/css/tailwind-input.css -o assets/css/tailwind.min.css --minify",
     "watch:css": "tailwindcss -i assets/css/tailwind-input.css -o assets/css/tailwind.min.css --watch"
   },

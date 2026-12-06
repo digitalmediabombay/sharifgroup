@@ -5,27 +5,253 @@
     "brand_name": {
       "en": "Sharif Group",
       "zh": "谢里夫集团",
-      "forbidden_zh": ["沙里夫集团", "谢里夫集团（谢里夫集团）"]
+      "forbidden_zh": [
+        "沙里夫集团",
+        "谢里夫集团（谢里夫集团）"
+      ]
     },
     "office_building": {
       "en": "The Binary Tower",
       "zh": "拜纳里大厦",
-      "forbidden_zh": ["双子塔"]
+      "forbidden_zh": [
+        "The Binary Tower",
+        "Binary Tower"
+      ],
+      "ar": "برج باينري",
+      "fa": "برج باینری",
+      "forbidden_ar": [
+        "The Binary Tower",
+        "Binary Tower"
+      ],
+      "forbidden_fa": [
+        "The Binary Tower",
+        "Binary Tower"
+      ]
     },
     "residency": {
       "en": "Residency",
       "zh": "居留权",
-      "forbidden_zh": ["住院医师"]
+      "forbidden_zh": [
+        "住院医师"
+      ]
     },
     "investment_costs": {
       "en": "Investment Costs",
       "zh": "投资费用",
-      "forbidden_zh": ["学费标准"]
+      "forbidden_zh": [
+        "学费标准"
+      ]
     },
     "cookie_policy": {
       "en": "Cookie Policy",
-      "zh": "Cookie 政策",
-      "forbidden_zh": ["信息记录程序政策"]
+      "zh": "信息记录程序政策",
+      "forbidden_zh": [
+        "Cookie 政策",
+        "Cookie政策"
+      ]
+    },
+    "whatsapp": {
+      "en": "WhatsApp",
+      "ar": "واتساب",
+      "fa": "واتس‌اپ",
+      "zh": "即时通讯",
+      "forbidden_zh": [
+        "WhatsApp",
+        "whatsapp"
+      ],
+      "forbidden_ar": [
+        "WhatsApp"
+      ],
+      "forbidden_fa": [
+        "WhatsApp"
+      ]
+    },
+    "business_bay": {
+      "en": "Business Bay",
+      "ar": "الخليج التجاري",
+      "fa": "بیزینس بی",
+      "zh": "迪拜商业湾",
+      "forbidden_zh": [
+        "Business Bay",
+        "BUSINESS BAY"
+      ],
+      "forbidden_ar": [
+        "Business Bay",
+        "BUSINESS BAY"
+      ],
+      "forbidden_fa": [
+        "Business Bay",
+        "BUSINESS BAY"
+      ]
     }
+  },
+  "qa_allowlist": {
+    "description": "Official abbreviations, brand names, and variable tokens intentionally permitted in localized content.",
+    "short_codes": [
+      "A2",
+      "B1",
+      "A",
+      "B",
+      "D",
+      "F",
+      "X",
+      "AFM",
+      "AIMA",
+      "AML",
+      "CAS",
+      "CBI",
+      "CBIU",
+      "CD",
+      "CIIP",
+      "CIU",
+      "CMVM",
+      "DLD",
+      "DSP",
+      "E-2",
+      "ECRCP",
+      "EDF",
+      "FIU",
+      "GCC",
+      "GDRFA",
+      "HIV",
+      "ICP",
+      "IHS",
+      "IMAT",
+      "IMC",
+      "KYC",
+      "MOFA",
+      "MOI",
+      "NAB",
+      "NDF",
+      "NEF",
+      "NIF",
+      "NOC",
+      "NTF",
+      "ORN",
+      "PBO",
+      "POA",
+      "RERA",
+      "SISC",
+      "SL1",
+      "SL2A",
+      "SL2B",
+      "SL3",
+      "SPA",
+      "UCAS",
+      "UTC",
+      "UWI",
+      "VCP",
+      "VIP",
+      "RBI",
+      "PS",
+      "TRC",
+      "PDF",
+      "CSV",
+      "ETIAS",
+      "CPLP",
+      "DIFC",
+      "JAFZA",
+      "ADGM",
+      "MPRP",
+      "DTAA",
+      "DTAAs",
+      "NDAs",
+      "PIFs",
+      "PFIC",
+      "CIPLE",
+      "ESTA",
+      "ENFIA",
+      "UCAT",
+      "RDSC",
+      "OECD",
+      "VARA",
+      "ESMA",
+      "ICAO",
+      "EB-5",
+      "E-2S",
+      "Mollak",
+      "OECS",
+      "OAS",
+      "UAE",
+      "UK",
+      "US",
+      "USA",
+      "EU",
+      "EEA",
+      "KPMG",
+      "PwC",
+      "EB-2",
+      "NIW",
+      "LNAT",
+      "STEP",
+      "ECCAS",
+      "CEMAC",
+      "XXXX"
+    ],
+    "blog_proper_nouns": [
+      "Emaar",
+      "Nakheel",
+      "Sobha",
+      "Meraas",
+      "Damac",
+      "Aldar",
+      "Millennium",
+      "BCP",
+      "Santander",
+      "Deloitte",
+      "Airbnb",
+      "Interpol",
+      "Clearance",
+      "Banco",
+      "Autorização",
+      "Residência",
+      "Permanente",
+      "Atividade",
+      "Investimento",
+      "Comissão",
+      "Mercado",
+      "Valores",
+      "Mobiliários",
+      "Certificado",
+      "Residencia",
+      "Fiscal",
+      "Paz",
+      "Salvo",
+      "Cartas",
+      "Naturaleza",
+      "Casco",
+      "Antiguo",
+      "Pacifica",
+      "Salud"
+    ],
+    "zh_developer_brand_suffixes": [
+      "EMAAR",
+      "MERAAS",
+      "OMNIYAT",
+      "JUMEIRAH",
+      "BEYOND",
+      "DUBAI",
+      "HOLDING"
+    ],
+    "forbidden_global_phrases": [
+      "](mailto:",
+      "undefined",
+      "[object Object]",
+      "John Doe",
+      "Alexander Vance",
+      "Series 01 · Dominica",
+      "Approved Private Home ($800k+)",
+      "استشارة حول الكتاب",
+      "مشاوره کتاب",
+      "Cookie usage范围",
+      "The programme places particular emphasis",
+      "The programme also permits the addition",
+      "Thank you. Your inquiry has been sent successfully",
+      "VANUATU VISA REQUIREMENTS",
+      "Program Integrity & FAQs",
+      "Clear and comprehensive answers regarding legal, investment, and residency parameters",
+      "Back to All Articles",
+      "Desk Answers"
+    ]
   }
 }

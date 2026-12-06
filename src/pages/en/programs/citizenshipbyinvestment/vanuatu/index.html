@@ -3020,7 +3020,8 @@
 			const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
 			
 			let filtered = vanuatuMobilityData.filter(item => {
-				const matchesQuery = !query || item[0].toLowerCase().includes(query);
+				const locName = (window.sgTranslateCountry ? window.sgTranslateCountry(item[0], (window.getCurrentLanguage ? window.getCurrentLanguage() : document.documentElement.lang) || 'en') : item[0]);
+				const matchesQuery = !query || item[0].toLowerCase().includes(query) || locName.toLowerCase().includes(query);
 				const categoryVal = item[1].toLowerCase();
 				let matchesCategory = false;
 
@@ -3053,49 +3054,14 @@
 								   isETA ? 'background-color: #E2C07C; color: #111111;' : 
 								   'background-color: #C57C6C; color: #ffffff;';
 
-				let badgeText = item[2];
-				if (currentLang === 'ar') {
-					badgeText = badgeText
-						.replace(/VISA-FREE/gi, 'بدون تأشيرة')
-						.replace(/VISA REQUIRED/gi, 'تأشيرة مطلوبة')
-						.replace(/VISA ON ARRIVAL/gi, 'تأشيرة عند الوصول')
-						.replace(/VOA/gi, 'تأشيرة وصول')
-						.replace(/EVISA/gi, 'تأشيرة إلكترونية')
-						.replace(/EVISITORS/gi, 'تأشيرة زائر إلكترونية')
-						.replace(/PRE-ENROLLMENT/gi, 'تسجيل مسبق')
-						.replace(/TOURIST REGISTRATION/gi, 'تسجيل سياحي')
-						.replace(/ETA/gi, 'تصريح سفر');
-					if (window.localizeNumbers) badgeText = window.localizeNumbers(badgeText, 'ar');
-				} else if (currentLang === 'fa') {
-					badgeText = badgeText
-						.replace(/VISA-FREE/gi, 'بدون ویزا')
-						.replace(/VISA REQUIRED/gi, 'نیاز به ویزا')
-						.replace(/VISA ON ARRIVAL/gi, 'ویزا در بدو ورود')
-						.replace(/VOA/gi, 'ویزا فرودگاهی')
-						.replace(/EVISA/gi, 'ویزای الکترونیکی')
-						.replace(/EVISITORS/gi, 'ویزای الکترونیکی بازدیدکننده')
-						.replace(/PRE-ENROLLMENT/gi, 'پیش‌ثبت‌نام')
-						.replace(/TOURIST REGISTRATION/gi, 'ثبت‌نام توریستی')
-						.replace(/ETA/gi, 'مجوز سفر');
-					if (window.localizeNumbers) badgeText = window.localizeNumbers(badgeText, 'fa');
-				} else if (currentLang === 'zh') {
-					badgeText = badgeText
-						.replace(/VISA-FREE/gi, '免签')
-						.replace(/VISA REQUIRED/gi, '需签证')
-						.replace(/VISA ON ARRIVAL/gi, '落地签证')
-						.replace(/VOA/gi, '落地签')
-						.replace(/EVISA/gi, '电子签')
-						.replace(/EVISITORS/gi, '电子访客签')
-						.replace(/PRE-ENROLLMENT/gi, '预登记')
-						.replace(/TOURIST REGISTRATION/gi, '游客登记')
-						.replace(/ETA/gi, '电子许可');
-				}
+				const badgeText = (window.sgTranslateVisaBadge ? window.sgTranslateVisaBadge(item[2], currentLang) : item[2]);
+				const countryLabel = (window.sgTranslateCountry ? window.sgTranslateCountry(item[0], currentLang) : item[0]);
 
 				return `
 					<div class="py-2.5 px-3 flex items-center justify-between bg-[#FAF6EE] hover:bg-white hover:border-luxury-gold transition-all duration-300 rounded-xl border border-neutral-200 text-xs shadow-sm group/item">
 						<div class="flex items-center space-x-2.5 truncate max-w-[150px]">
 							<span class="text-base leading-none inline-block shrink-0 transition-transform duration-300 group-hover/item:scale-125">${item[3]}</span>
-							<span class="font-sans text-[11px] font-semibold text-neutral-800 truncate group-hover/item:text-[#786142]">${item[0]}</span>
+							<span class="font-sans text-[11px] font-semibold text-neutral-800 truncate group-hover/item:text-[#786142]">${countryLabel}</span>
 						</div>
 						<div class="flex items-center space-x-1.5 shrink-0">
 							<span class="px-2.5 py-1 rounded-md text-[8px] font-bold uppercase tracking-wider" style="${badgeStyle}">

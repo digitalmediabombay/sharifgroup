@@ -357,7 +357,7 @@ window.PARTNER_I18N = {
           "name": "Name",
           "company": "Company",
           "country": "Country",
-          "wa": "WhatsApp",
+          "wa": "即时通讯",
           "email": "Email",
           "msg": "Message"
         }
@@ -628,14 +628,14 @@ window.PARTNER_I18N = {
         "company": "نام شرکت",
         "companyHint": "در صورت ثبت‌نام به‌عنوان فرد دارای شبکه ارتباطی الزامی نیست.",
         "prefLang": "زبان مورد نظر برای گفتگو",
-        "langEnglish": "انگلیسی (English)",
-        "langArabic": "عربی (العربية)",
+        "langEnglish": "انگلیسی",
+        "langArabic": "عربی",
         "langFarsi": "فارسی",
-        "langRussian": "روسی (Русский)",
-        "langFrench": "فرانسوی (Français)",
+        "langRussian": "روسی",
+        "langFrench": "فرانسوی",
         "langHindi": "هندی / اردو",
-        "langSpanish": "اسپانیایی (Español)",
-        "langChinese": "چینی (中文)",
+        "langSpanish": "اسپانیایی",
+        "langChinese": "چینی",
         "jobTitle": "عنوان شغلی / سمت",
         "website": "وب‌سایت یا لینکدین",
         "country": "کشور",
@@ -730,14 +730,14 @@ window.PARTNER_I18N = {
       },
       "admin": {
         "title": "پیش‌نمایش درخواست‌ها",
-        "intro": "شکل درخواست‌های همکاری در تب «Partner_Applications» گوگل‌شیت.",
+        "intro": "شکل درخواست‌های همکاری در برگه «درخواست‌های همکاری» جدول آنلاین.",
         "warn": "فقط دمو: در نسخه نهایی داده‌ها از گوگل‌شیت می‌آید.",
         "kTotal": "درخواست",
-        "export": "خروجی CSV (اکسل)",
+        "export": "خروجی جدول اکسل",
         "none": "هنوز درخواستی نیست — فرم صفحه همکاری را پر کنید تا ردیف آن این‌جا دیده شود.",
         "cols": {
           "id": "کد",
-          "at": "زمان ثبت (UTC)",
+          "at": "زمان ثبت",
           "type": "نوع",
           "name": "نام",
           "company": "شرکت",
@@ -764,7 +764,7 @@ window.PARTNER_I18N = {
         ],
         "urlRows": [
           "صفحه همکاری",
-          "صفحه تشکر (noindex)"
+          "صفحه تشکر"
         ]
       }
     }
@@ -1013,14 +1013,14 @@ window.PARTNER_I18N = {
         "company": "اسم الشركة",
         "companyHint": "غير مطلوب في حال التقديم بصفة فرد لديه شبكة علاقات.",
         "prefLang": "لغتك المفضلة للتواصل",
-        "langEnglish": "الإنجليزية (English)",
+        "langEnglish": "الإنجليزية",
         "langArabic": "العربية",
-        "langFarsi": "الفارسية (فارسی)",
-        "langRussian": "الروسية (Русский)",
-        "langFrench": "الفرنسية (Français)",
+        "langFarsi": "الفارسية",
+        "langRussian": "الروسية",
+        "langFrench": "الفرنسية",
         "langHindi": "الهندية / الأردية",
-        "langSpanish": "الإسبانية (Español)",
-        "langChinese": "الصينية (中文)",
+        "langSpanish": "الإسبانية",
+        "langChinese": "الصينية",
         "jobTitle": "المسمى الوظيفي",
         "website": "الموقع الإلكتروني أو لينكد إن",
         "country": "البلد",
@@ -1115,14 +1115,14 @@ window.PARTNER_I18N = {
       },
       "admin": {
         "title": "معاينة الطلبات",
-        "intro": "شكل طلبات الشراكة في تبويب «Partner_Applications» في Google Sheet.",
-        "warn": "للعرض فقط: في النسخة النهائية تأتي البيانات من Google Sheet.",
+        "intro": "شكل طلبات الشراكة في تبويب «طلبات الشركاء» في جداول جوجل.",
+        "warn": "للعرض فقط: في النسخة النهائية تأتي البيانات من جداول جوجل.",
         "kTotal": "الطلبات",
-        "export": "تصدير CSV (Excel)",
+        "export": "تصدير ملف بيانات",
         "none": "لا توجد طلبات بعد — املأ النموذج في صفحة الشراكة لترى صفاً هنا.",
         "cols": {
           "id": "المرجع",
-          "at": "وقت الإرسال (UTC)",
+          "at": "وقت الإرسال",
           "type": "النوع",
           "name": "الاسم",
           "company": "الشركة",
@@ -1149,7 +1149,7 @@ window.PARTNER_I18N = {
         ],
         "urlRows": [
           "صفحة الشراكة",
-          "صفحة الشكر (noindex)"
+          "صفحة الشكر"
         ]
       }
     }
@@ -1345,7 +1345,7 @@ window.PARTNER_I18N = {
             "time": "第 2-3 天",
             "t": "线上沟通与资质审核",
             "d": "通过视频会议或在迪拜总部面对面沟通，确立佣金层级、客户画像与合作模式。",
-            "note": "由谢里夫集团全球合作伙伴总监在迪拜商务港（Business Bay）直接对接。",
+            "note": "由谢里夫集团全球合作伙伴总监在迪拜商业湾直接对接。",
             "phaseFull": "第二阶段 • 第 2-3 天"
           },
           {
@@ -1373,7 +1373,7 @@ window.PARTNER_I18N = {
           "time": "第 2-3 天",
           "t": "线上沟通与资质审核",
           "d": "通过视频会议或在迪拜总部面对面沟通，确立佣金层级、客户画像与合作模式。",
-          "note": "由谢里夫集团全球合作伙伴总监在迪拜商务港（Business Bay）直接对接。",
+          "note": "由谢里夫集团全球合作伙伴总监在迪拜商业湾直接对接。",
           "phaseFull": "第二阶段 • 第 2-3 天"
         },
         "s3": {
@@ -1398,14 +1398,14 @@ window.PARTNER_I18N = {
         "company": "公司名称",
         "companyHint": "如以个人身份申请则无需填写。",
         "prefLang": "首选沟通语言",
-        "langEnglish": "英语 (English)",
-        "langArabic": "阿拉伯语 (Arabic)",
-        "langFarsi": "波斯语 (Farsi)",
-        "langRussian": "俄语 (Russian)",
-        "langFrench": "法语 (French)",
+        "langEnglish": "英语",
+        "langArabic": "阿拉伯语",
+        "langFarsi": "波斯语",
+        "langRussian": "俄语",
+        "langFrench": "法语",
         "langHindi": "印地语 / 乌尔都语",
-        "langSpanish": "西班牙语 (Spanish)",
-        "langChinese": "中文 (Mandarin)",
+        "langSpanish": "西班牙语",
+        "langChinese": "中文",
         "jobTitle": "职位头衔",
         "website": "网站或领英链接",
         "country": "国家",
@@ -1427,7 +1427,7 @@ window.PARTNER_I18N = {
         "heardOptReferral": "同行推荐 / 合作伙伴",
         "heardOptEvent": "线上研讨会 / 行业会议",
         "heardOptOther": "其他",
-        "wa": "WhatsApp / 手机号码",
+        "wa": "即时通讯 / 手机号码",
         "email": "电子邮箱",
         "message": "简要介绍您的人脉或业务",
         "consent": "我同意谢里夫集团就本申请与我联系。",
@@ -1439,7 +1439,7 @@ window.PARTNER_I18N = {
         "errName": "请输入姓名。",
         "errCompany": "请输入公司名称。",
         "errCountry": "请输入国家。",
-        "errPhone": "请输入有效的 WhatsApp 号码。",
+        "errPhone": "请输入有效的即时通讯号码。",
         "errEmail": "请输入有效的邮箱地址。",
         "errConsent": "请确认同意我们与您联系。",
         "alert": "提交前请填写以下所有带星号的必填信息。",
@@ -1460,12 +1460,12 @@ window.PARTNER_I18N = {
         "privacyLinkText": "隐私政策",
         "footerNote": "合作条款将在审核通过后通过正式书面协议提供。您的信息仅用于审核本申请及与您联系。",
         "successMsg": "感谢您的申请！我们已成功收到您的合作申请，迪拜合作部门将在 24 个工作小时内与您联系。",
-        "saveError": "提交未能确认，请检查网络后重试，或直接通过 WhatsApp 或 contact@sharifgroup.ae 联系我们。"
+        "saveError": "提交未能确认，请检查网络后重试，或直接通过即时通讯或 contact@sharifgroup.ae 联系我们。"
       },
       "thanks": {
         "eyebrow": "已收到申请",
         "title": "谢谢您，{name}！",
-        "text": "我们已收到您的申请。合作团队将通过 WhatsApp 或邮件与您联系。",
+        "text": "我们已收到您的申请。合作团队将通过即时通讯或邮件与您联系。",
         "already": "该邮箱已提交过申请，我们的团队会与您联系。",
         "ref": "申请编号",
         "back": "返回合作页面",
@@ -1500,19 +1500,19 @@ window.PARTNER_I18N = {
       },
       "admin": {
         "title": "申请预览",
-        "intro": "合作申请在 Google 表格“Partner_Applications”标签页中的样式。",
-        "warn": "仅供演示：正式版数据来自 Google 表格。",
+        "intro": "合作申请在在线表格“合作伙伴申请表”标签页中的样式。",
+        "warn": "仅供演示：正式版数据来自在线表格。",
         "kTotal": "申请数",
-        "export": "导出 CSV（Excel）",
+        "export": "导出数据表格",
         "none": "暂无申请——在合作页面提交表单后，此处将显示记录。",
         "cols": {
           "id": "编号",
-          "at": "提交时间 (UTC)",
+          "at": "提交时间",
           "type": "类型",
           "name": "姓名",
           "company": "公司",
           "country": "国家",
-          "wa": "WhatsApp",
+          "wa": "即时通讯",
           "email": "邮箱",
           "msg": "留言"
         }
@@ -1534,7 +1534,7 @@ window.PARTNER_I18N = {
         ],
         "urlRows": [
           "合作页面",
-          "感谢页（noindex）"
+          "感谢页面"
         ]
       }
     }

@@ -20,7 +20,7 @@
             'en': 'SHARIF GROUP',
             'ar': 'مجموعة شريف',
             'fa': 'شریف گروپ',
-            'zh': 'SHARIF GROUP'
+            'zh': '谢里夫集团'
         },
         title: {
             'en': 'Talk to Our Advisory Team',
@@ -94,13 +94,13 @@
             'en': 'Open WhatsApp Advisory Desk',
             'ar': 'فتح مكتب استشارات واتساب',
             'fa': 'باز کردن میز مشاوره واتس‌اپ',
-            'zh': '打开 WhatsApp 顾问咨询'
+            'zh': '打开即时通讯顾问咨询'
         },
         ariaClose: {
             'en': 'Close WhatsApp Advisory Desk',
             'ar': 'إغلاق مكتب استشارات واتساب',
             'fa': 'بستن میز مشاوره واتس‌اپ',
-            'zh': '关闭 WhatsApp 顾问咨询'
+            'zh': '关闭即时通讯顾问咨询'
         }
     };
 

@@ -109,16 +109,60 @@ function replaceInner(inner, val, hasOverride) {
   return escaped + suffix;
 }
 
-function applyI18n(html, localeData, overrides, applyBase = false) {
+function applyI18nAttrs(html, localeData, overrides, applyBase = false) {
   const hasOverrides = overrides && Object.keys(overrides).length > 0;
   if (!applyBase && !hasOverrides) {
     return html;
   }
 
+  const escapeAttrVal = (s) =>
+    String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+  const attrPairs = [
+    ['data-i18n-placeholder', 'placeholder'],
+    ['data-i18n-label', 'label'],
+  ];
+
+  let out = html;
+  for (const [dataAttr, targetAttr] of attrPairs) {
+    const tagRe = new RegExp(`<([a-zA-Z0-9]+)\\b[^>]*\\b${dataAttr}="([^"]+)"[^>]*>`, 'g');
+    out = out.replace(tagRe, (openTag, _tag, key) => {
+      const hasOverride =
+        overrides &&
+        Object.prototype.hasOwnProperty.call(overrides, key) &&
+        String(overrides[key]).trim() !== '';
+      if (!hasOverride && !applyBase) return openTag;
+      const val = hasOverride ? String(overrides[key]) : getNested(localeData, key);
+      if (val === null || val.trim() === '') return openTag;
+      const safeVal = escapeAttrVal(val);
+      const targetRe = new RegExp(`(?<![a-zA-Z0-9_-])${targetAttr}="[^"]*"`, 's');
+      if (targetRe.test(openTag)) {
+        return openTag.replace(targetRe, `${targetAttr}="${safeVal}"`);
+      }
+      return openTag.replace(/\s*(\/?>)$/, ` ${targetAttr}="${safeVal}"$1`);
+    });
+  }
+  return out;
+}
+
+function applyI18n(html, localeData, overrides, applyBase = false, applyAttrs = true) {
+  const hasOverrides = overrides && Object.keys(overrides).length > 0;
+  if (!applyBase && !hasOverrides) {
+    return html;
+  }
+
+  if (applyAttrs) {
+    html = applyI18nAttrs(html, localeData, overrides, applyBase);
+  }
+
   const len = html.length;
   let out = '';
   let cursor = 0;
-  const openTagRe = /<([a-zA-Z0-9]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>/g;
+  const openTagRe = /<([a-zA-Z0-9]+)\b[^>]*\b(data-i18n(?:-html)?)="([^"]+)"[^>]*>/g;
 
   while (cursor < len) {
     openTagRe.lastIndex = cursor;
@@ -128,7 +172,8 @@ function applyI18n(html, localeData, overrides, applyBase = false) {
     const openTag = m[0];
     const openPos = m.index;
     const tag = m[1];
-    const key = m[2];
+    const attrName = m[2];
+    const key = m[3];
     const innerPos = openPos + openTag.length;
 
     out += html.slice(cursor, openPos);
@@ -155,31 +200,35 @@ function applyI18n(html, localeData, overrides, applyBase = false) {
       Object.prototype.hasOwnProperty.call(overrides, key) &&
       String(overrides[key]).trim() !== '';
 
-    const nestedKeyRe = new RegExp(`\\bdata-i18n="${escapeRegExp(key)}"`);
+    const nestedKeyRe = new RegExp(`\\bdata-i18n(?:-html)?="${escapeRegExp(key)}"`);
     if (nestedKeyRe.test(inner)) {
-      out += openTag + applyI18n(inner, localeData, overrides, applyBase) + closeTag;
+      out += openTag + applyI18n(inner, localeData, overrides, applyBase, false) + closeTag;
       cursor = closeEnd;
       continue;
     }
 
     if (!hasOverride && !applyBase) {
-      out += openTag + applyI18n(inner, localeData, overrides, applyBase) + closeTag;
+      out += openTag + applyI18n(inner, localeData, overrides, applyBase, false) + closeTag;
       cursor = closeEnd;
       continue;
     }
 
     const val = hasOverride ? String(overrides[key]) : getNested(localeData, key);
     if (val === null || val.trim() === '') {
-      out += openTag + applyI18n(inner, localeData, overrides, applyBase) + closeTag;
+      out += openTag + applyI18n(inner, localeData, overrides, applyBase, false) + closeTag;
       cursor = closeEnd;
       continue;
     }
 
-    const replaced = replaceInner(inner, val, hasOverride);
-    if (replaced === null) {
-      out += openTag + applyI18n(inner, localeData, overrides, applyBase) + closeTag;
+    if (attrName === 'data-i18n-html') {
+      out += openTag + val + closeTag;
     } else {
-      out += openTag + replaced + closeTag;
+      const replaced = replaceInner(inner, val, hasOverride);
+      if (replaced === null) {
+        out += openTag + applyI18n(inner, localeData, overrides, applyBase, false) + closeTag;
+      } else {
+        out += openTag + replaced + closeTag;
+      }
     }
     cursor = closeEnd;
   }

@@ -308,14 +308,15 @@ function parsePhoneNumber(rawInput, defaultDial) {
 
 function initCountryPickers() {
   const list = DEFAULT_COUNTRY_CODES;
-  const currentLang = (document.documentElement.lang || 'en').toLowerCase();
+  const currentLang = (window.getCurrentLanguage ? window.getCurrentLanguage() : (document.documentElement.lang || 'en')).toLowerCase();
 
   document.querySelectorAll('.country-list-container').forEach(container => {
     if (container.closest('#partnerForm')) return;
-    // Re-populate if empty or if previously populated with un-aliased list
-    if (container.children.length > 0 && container.getAttribute('data-multilingual') === 'true') return;
+    // Re-populate if empty or if language changed
+    if (container.children.length > 0 && container.getAttribute('data-multilingual-lang') === currentLang) return;
     container.innerHTML = '';
     container.setAttribute('data-multilingual', 'true');
+    container.setAttribute('data-multilingual-lang', currentLang);
 
     const fragment = document.createDocumentFragment();
     list.forEach(c => {
@@ -323,17 +324,21 @@ function initCountryPickers() {
       item.className = 'country-item flex items-center space-x-2 p-2 hover:bg-neutral-100 cursor-pointer text-xs whitespace-nowrap';
 
       const aliases = c.aliases || [];
-      const keywords = [c.name, c.code, c.code.replace('+', ''), ...aliases].join(' ');
+      const localized = (typeof window.sgTranslateCountry === 'function')
+        ? window.sgTranslateCountry(c.name, currentLang)
+        : '';
+      const allLangNames = (window.SG_COUNTRIES_I18N && window.SG_COUNTRIES_I18N[c.name])
+        ? Object.values(window.SG_COUNTRIES_I18N[c.name])
+        : [];
+      const keywords = [c.name, localized, c.code, c.code.replace('+', ''), ...aliases, ...allLangNames].filter(Boolean).join(' ');
       item.setAttribute('data-keywords', keywords);
       item.setAttribute('data-search', normalizeSearchText(keywords));
 
-      let displayName = c.name;
-      if (currentLang === 'fa' && aliases[0]) {
-        displayName = `${c.name} (${aliases[0]})`;
-      } else if (currentLang === 'ar' && aliases[1]) {
-        displayName = `${c.name} (${aliases[1]})`;
-      } else if (currentLang === 'zh' && aliases[2]) {
-        displayName = `${c.name} (${aliases[2]})`;
+      let displayName = localized && currentLang !== 'en' ? localized : c.name;
+      if (!localized && currentLang !== 'en') {
+        if (currentLang === 'fa' && aliases[0]) displayName = aliases[0];
+        else if (currentLang === 'ar' && aliases[1]) displayName = aliases[1];
+        else if (currentLang === 'zh' && aliases[2]) displayName = aliases[2];
       }
 
       item.innerHTML = `<span>${c.flag}</span><span class="text-neutral-500 font-semibold" dir="ltr">${c.code}</span><span class="text-neutral-900 truncate">${displayName}</span>`;
@@ -344,6 +349,12 @@ function initCountryPickers() {
       fragment.appendChild(item);
     });
     container.appendChild(fragment);
+  });
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('languageChanged', function () {
+    initCountryPickers();
   });
 }
 
@@ -573,7 +584,7 @@ const CATEGORY_GROUP_TITLES = {
   },
   fa: {
     citizenship: 'اخذ شهروندی و پاسپورت از طریق سرمایه‌گذاری',
-    residency: 'اخذ اقامت و ویزای طلایی (Golden Visa)',
+    residency: 'اخذ اقامت و ویزای طلایی',
     'real-estate': 'املاک دبی و سرمایه‌گذاری ملکی',
     education: 'مشاوره تحصیلی و پذیرش دانشگاه‌های بین‌المللی'
   },
@@ -654,7 +665,7 @@ const TRANSMIT_MESSAGES = {
   zh: {
     transmitting: '正在提交...',
     success: '您的咨询已成功提交并确认。我们的资深顾问将在24个工作小时内与您联系。',
-    error: '提交确认超时或失败。请检查网络后重试，或直接通过 WhatsApp 与我们联系。'
+    error: '提交确认超时或失败。请检查网络后重试，或直接通过即时通讯与我们联系。'
   }
 };
 
