@@ -2754,7 +2754,12 @@
 				return matchesQuery && matchesCategory;
 			});
 
-			filtered.sort((a, b) => a[0].localeCompare(b[0]));
+			const sortLang = (window.getCurrentLanguage ? window.getCurrentLanguage() : document.documentElement.lang) || "en";
+			filtered.sort((a, b) => {
+				const la = (window.sgTranslateCountry ? window.sgTranslateCountry(a[0], sortLang) : a[0]);
+				const lb = (window.sgTranslateCountry ? window.sgTranslateCountry(b[0], sortLang) : b[0]);
+				return la.localeCompare(lb, sortLang);
+			});
 
 			const currentLang = (window.getCurrentLanguage ? window.getCurrentLanguage() : document.documentElement.lang) || 'en';
 

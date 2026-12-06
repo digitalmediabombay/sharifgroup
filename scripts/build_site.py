@@ -35,6 +35,8 @@ LEGAL_JS_PATH = os.path.join(BASE_DIR, "assets", "js", "legal-translations.js")
 JS_DIR = os.path.join(BASE_DIR, "assets", "js")
 COUNTRIES_SRC_PATH = os.path.join(DATA_DIR, "countries_i18n.json")
 LANG_SW_PATH = os.path.join(JS_DIR, "language-switcher.js")
+ISO_COUNTRIES_SRC_PATH = os.path.join(DATA_DIR, "iso_countries_i18n.json")
+WORLDMAP_JS_PATH = os.path.join(JS_DIR, "worldmap-i18n.js")
 
 LANGS = ("en", "ar", "fa", "zh")
 NON_EN_LANGS = ("ar", "fa", "zh")
@@ -309,6 +311,24 @@ def sync_countries_i18n(dry_run=False):
     if new_raw != raw:
         if not dry_run:
             with open(LANG_SW_PATH, "w", encoding="utf-8", newline="\n") as f:
+                f.write(new_raw)
+        return True
+    return False
+
+
+def sync_worldmap_i18n(dry_run=False):
+    if not os.path.exists(ISO_COUNTRIES_SRC_PATH) or not os.path.exists(WORLDMAP_JS_PATH):
+        return False
+    iso_countries = load_json(ISO_COUNTRIES_SRC_PATH)
+    compact = json.dumps(dict(sorted(iso_countries.items())), ensure_ascii=False, separators=(",", ":"))
+    raw = open(WORLDMAP_JS_PATH, "r", encoding="utf-8").read()
+    pat = re.compile(r'(window\.SG_ISO_COUNTRIES_I18N\s*=\s*)\{.*?\};', re.DOTALL)
+    if not pat.search(raw):
+        return False
+    new_raw = pat.sub(lambda m: f"{m.group(1)}{compact};", raw, count=1)
+    if new_raw != raw:
+        if not dry_run:
+            with open(WORLDMAP_JS_PATH, "w", encoding="utf-8", newline="\n") as f:
                 f.write(new_raw)
         return True
     return False
@@ -777,6 +797,37 @@ def run_qa_checks(programs_data, glossary_data, locales):
                 except Exception as ex:
                     errors.append(f"Invalid JSON in SG_COUNTRIES_I18N: {ex}")
 
+    # Verify iso_countries_i18n.json, worldmap-i18n.js & all 8 WorldMap iframes
+    if os.path.exists(ISO_COUNTRIES_SRC_PATH):
+        iso_data = load_json(ISO_COUNTRIES_SRC_PATH)
+        for iso_code, cvals in iso_data.items():
+            for l in NON_EN_LANGS:
+                val = cvals.get(l, "")
+                if not val or re.search(r'[A-Za-z]', val):
+                    errors.append(f"Invalid ISO country '{iso_code}' for lang '{l}' in iso_countries_i18n.json: '{val}'")
+        if os.path.exists(WORLDMAP_JS_PATH):
+            wm_raw = open(WORLDMAP_JS_PATH, "r", encoding="utf-8").read()
+            m_iso = re.search(r'window\.SG_ISO_COUNTRIES_I18N\s*=\s*(\{.*?\});', wm_raw, re.DOTALL)
+            if not m_iso:
+                errors.append("Missing window.SG_ISO_COUNTRIES_I18N block in assets/js/worldmap-i18n.js")
+            else:
+                try:
+                    if json.loads(m_iso.group(1)) != iso_data:
+                        errors.append("SG_ISO_COUNTRIES_I18N drift in worldmap-i18n.js vs iso_countries_i18n.json (run --sync)")
+                except Exception as ex:
+                    errors.append(f"Invalid JSON in SG_ISO_COUNTRIES_I18N: {ex}")
+    wm_dir = os.path.join(BASE_DIR, "assets", "media", "programs", "citizenshipbyinvestment")
+    if os.path.isdir(wm_dir):
+        for prog in os.listdir(wm_dir):
+            pdir = os.path.join(wm_dir, prog)
+            if not os.path.isdir(pdir):
+                continue
+            for fn in os.listdir(pdir):
+                if fn.endswith(".html"):
+                    wtxt = open(os.path.join(pdir, fn), "r", encoding="utf-8").read()
+                    if "sgLocalizeAmChartsMap" not in wtxt or "/assets/js/worldmap-i18n.js" not in wtxt:
+                        errors.append(f"WorldMap iframe missing localization wrapper: {prog}/{fn}")
+
     # Verify target programs in data config exist in locales
     for slug in programs_data.get("citizenship", {}):
         loc_key = "stkitts" if slug == "st-kitts" else ("stlucia" if slug == "st-lucia" else slug)
@@ -803,6 +854,7 @@ def main():
         synced_loc, changed_loc = sync_locales(dry_run=args.dry_run)
         legal_changed = sync_legal_translations(locales, dry_run=args.dry_run)
         geo_changed = sync_countries_i18n(dry_run=args.dry_run)
+        wm_changed = sync_worldmap_i18n(dry_run=args.dry_run)
 
         with open(os.path.join(PARTIALS_DIR, "navbar.html"), "r", encoding="utf-8") as f:
             nav_tpl = f.read()
@@ -815,7 +867,7 @@ def main():
         crm_scanned, crm_updated = sync_crm_generated_pages(rendered_nav, rendered_foot, dry_run=args.dry_run)
 
         mode_tag = "[DRY-RUN] " if args.dry_run else ""
-        print(f"{mode_tag}Synced {synced_loc} locale JSON files ({changed_loc} updated) | legal-translations.js: {'updated' if legal_changed else 'in sync'} | countries_i18n: {'updated' if geo_changed else 'in sync'}")
+        print(f"{mode_tag}Synced {synced_loc} locale JSON files ({changed_loc} updated) | legal-translations.js: {'updated' if legal_changed else 'in sync'} | countries_i18n: {'updated' if geo_changed else 'in sync'} | worldmap_i18n: {'updated' if wm_changed else 'in sync'}")
         print(f"{mode_tag}CRM pages synced: {crm_updated}/{crm_scanned}")
 
         if args.compile_root:

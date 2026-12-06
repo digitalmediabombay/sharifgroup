@@ -42,6 +42,7 @@ body {
   <body>
 
 
+<script src="/assets/js/worldmap-i18n.js"></script>
 <script src="https://cdn.amcharts.com/lib/editor/map/5/viewer.js"></script>
 <div id="chartdiv"></div>
 <script>
@@ -58,7 +59,7 @@ body {
  * -----------------------------------------------
  */
 
-am5viewer.create("chartdiv", {
+am5viewer.create("chartdiv", window.sgLocalizeAmChartsMap({
   "settings": {
     "editor": {
       "theme": "dark",
@@ -455,7 +456,7 @@ am5viewer.create("chartdiv", {
       { "id": "YE", "polygonSettings": { "fill": "#C57C6C" } }  // Yemen
 ]
   }
-});
+  }));
 
 </script>
 
