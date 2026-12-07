@@ -2163,26 +2163,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             const v1 = document.getElementById("footer-hidden-video");
             const v2 = document.getElementById("footer-hidden-video-2");
             const canvas = document.getElementById("footer-seamless-canvas");
-            if (!v1 || !v2 || !canvas) return;
+            if (!v1 || !v2 || !canvas || canvas._hasCanvasEngine) return;
+            canvas._hasCanvasEngine = true;
 
-            // T09: Prevent 13.5MB video decoding and 60fps canvas loop on mobile
+            // T09: Prevent video decoding and 60fps canvas loop on mobile/reduced motion
             if (window.innerWidth < 768 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 canvas.style.display = 'none';
                 return;
             }
 
             const ctx = canvas.getContext("2d", { alpha: false });
-            let videoSourcesAttached = false;
+            let v1Attached = false;
+            let v2Attached = false;
+
+            function prepareFooterVideo(v) {
+                if (!v || v._sgPrepared) return;
+                v._sgPrepared = true;
+                v.classList.remove('hidden');
+                v.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;opacity:0.001;pointer-events:none;z-index:-100;';
+                v.muted = true;
+                v.playsInline = true;
+                const s = v.querySelector('source[data-src]') || v.querySelector('source');
+                if (s && !s.getAttribute('src') && s.getAttribute('data-src')) {
+                    s.src = s.getAttribute('data-src');
+                }
+                v.preload = 'auto';
+                try { v.load(); } catch (_) {}
+            }
+
             function attachVideoSources() {
-                if (videoSourcesAttached) return;
-                videoSourcesAttached = true;
-                [v1, v2].forEach(v => {
-                    const s = v.querySelector('source[data-src]');
-                    if (s && !s.src) {
-                        s.src = s.getAttribute('data-src');
-                        v.load();
-                    }
-                });
+                if (v1Attached) return;
+                v1Attached = true;
+                prepareFooterVideo(v1);
+                v1.addEventListener('canplaythrough', () => {
+                    if (v2Attached) return;
+                    v2Attached = true;
+                    prepareFooterVideo(v2);
+                }, { once: true });
             }
 
             let activeVideo = v1;
@@ -2191,6 +2208,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             let isFading = false;
             let animationFrameId = null;
             let isFooterVisible = false;
+
+            [v1, v2].forEach(v => {
+                v.addEventListener('ended', () => {
+                    if (activeVideo === v && (!standbyVideo || standbyVideo.readyState < 2)) {
+                        try {
+                            v.currentTime = 0;
+                            v.play().catch(() => {});
+                        } catch (_) {}
+                    }
+                });
+            });
 
             function resizeCanvas() {
                 const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -2202,7 +2230,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             function renderFrame() {
                 if (!isFooterVisible) return;
-                if (activeVideo.duration && activeVideo.currentTime >= activeVideo.duration - 1.2 && !isFading) {
+                if (activeVideo.duration && activeVideo.currentTime >= activeVideo.duration - 1.2 && !isFading && standbyVideo && standbyVideo.readyState >= 2) {
                     isFading = true;
                     standbyVideo.currentTime = 0;
                     standbyVideo.play().catch(() => {});
@@ -2235,7 +2263,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     entries.forEach((entry) => {
                         isFooterVisible = entry.isIntersecting;
                         if (isFooterVisible) {
-                            if (typeof attachVideoSources === "function") attachVideoSources();
+                            attachVideoSources();
                             activeVideo.play().catch(() => {});
                             if (!animationFrameId) renderFrame();
                         } else {
@@ -2251,6 +2279,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 observer.observe(canvas.parentElement || canvas);
             } else {
                 isFooterVisible = true;
+                attachVideoSources();
                 activeVideo.play().catch(() => {});
                 renderFrame();
             }

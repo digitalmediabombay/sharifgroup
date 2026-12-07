@@ -978,7 +978,7 @@ html[lang="ar"] .cd-lbl {
 <div class="bg-neutral-900 rounded-[2rem] border border-luxury-gold/30 overflow-hidden shadow-xl flex flex-col justify-between hover:shadow-[0_0_25px_rgba(197,168,128,0.4)] transition duration-500 min-w-[320px] max-w-[320px] shrink-0 group dynamic-home-blog" data-cms-blog-id="static-portugal-gv" data-cms-slug="what-is-the-portugal-golden-visa-program">
 <div>
 <div class="relative aspect-[16/10] overflow-hidden">
-<img alt="ما هو برنامج التأشيرة الذهبية في البرتغال: دليل استراتيجي" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="/assets/images/portugal-golden-visa-1.webp" onerror="this.onerror=null;this.src='/assets/images/dubai-office-2.webp'" loading="lazy" decoding="async" width="400" height="250" />
+<img alt="ما هو برنامج التأشيرة الذهبية في البرتغال: دليل استراتيجي" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="/assets/images/portugal.webp" onerror="this.onerror=null;this.src='/assets/images/dubai-office-2.webp'" loading="lazy" decoding="async" width="400" height="250" />
 <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-60"></div>
 <span class="absolute top-3 left-3 px-3 py-1 bg-black/70 backdrop-blur-md text-[10px] uppercase font-bold tracking-wider text-luxury-gold border border-luxury-gold/30 rounded-full">البرتغال</span>
 </div>
@@ -996,7 +996,7 @@ html[lang="ar"] .cd-lbl {
 <div class="bg-neutral-900 rounded-[2rem] border border-luxury-gold/30 overflow-hidden shadow-xl flex flex-col justify-between hover:shadow-[0_0_25px_rgba(197,168,128,0.4)] transition duration-500 min-w-[320px] max-w-[320px] shrink-0 group dynamic-home-blog" data-cms-blog-id="static-greece-gv" data-cms-slug="what-is-the-greece-golden-visa-by-investment">
 <div>
 <div class="relative aspect-[16/10] overflow-hidden">
-<img alt="ما هي التأشيرة الذهبية اليونانية عن طريق الاستثمار: شروط 2026" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="/assets/images/greece-golden-visa-1.webp" onerror="this.onerror=null;this.src='/assets/images/dubai-office-2.webp'" loading="lazy" decoding="async" width="400" height="250" />
+<img alt="ما هي التأشيرة الذهبية اليونانية عن طريق الاستثمار: شروط 2026" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="/assets/images/greece.webp" onerror="this.onerror=null;this.src='/assets/images/dubai-office-2.webp'" loading="lazy" decoding="async" width="400" height="250" />
 <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-60"></div>
 <span class="absolute top-3 left-3 px-3 py-1 bg-black/70 backdrop-blur-md text-[10px] uppercase font-bold tracking-wider text-luxury-gold border border-luxury-gold/30 rounded-full">اليونان</span>
 </div>
@@ -1014,7 +1014,7 @@ html[lang="ar"] .cd-lbl {
 <div class="bg-neutral-900 rounded-[2rem] border border-luxury-gold/30 overflow-hidden shadow-xl flex flex-col justify-between hover:shadow-[0_0_25px_rgba(197,168,128,0.4)] transition duration-500 min-w-[320px] max-w-[320px] shrink-0 group dynamic-home-blog" data-cms-blog-id="static-dubai-re" data-cms-slug="buying-property-in-dubai-for-the-aed-2m-golden-visa">
 <div>
 <div class="relative aspect-[16/10] overflow-hidden">
-<img alt="شراء عقار في دبي للحصول على الإقامة الذهبية بقيمة 2 مليون درهم" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="/assets/images/uae-golden-visa-1.webp" onerror="this.onerror=null;this.src='/assets/images/dubai-office-2.webp'" loading="lazy" decoding="async" width="400" height="250" />
+<img alt="شراء عقار في دبي للحصول على الإقامة الذهبية بقيمة 2 مليون درهم" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="/assets/images/uae-dubai.webp" onerror="this.onerror=null;this.src='/assets/images/dubai-office-2.webp'" loading="lazy" decoding="async" width="400" height="250" />
 <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-60"></div>
 <span class="absolute top-3 left-3 px-3 py-1 bg-black/70 backdrop-blur-md text-[10px] uppercase font-bold tracking-wider text-luxury-gold border border-luxury-gold/30 rounded-full">الإمارات</span>
 </div>
@@ -2268,26 +2268,43 @@ html[lang="ar"] .cd-lbl {
             const v1 = document.getElementById("footer-hidden-video");
             const v2 = document.getElementById("footer-hidden-video-2");
             const canvas = document.getElementById("footer-seamless-canvas");
-            if (!v1 || !v2 || !canvas) return;
+            if (!v1 || !v2 || !canvas || canvas._hasCanvasEngine) return;
+            canvas._hasCanvasEngine = true;
 
-            // T09: Prevent 13.5MB video decoding and 60fps canvas loop on mobile
+            // T09: Prevent video decoding and 60fps canvas loop on mobile/reduced motion
             if (window.innerWidth < 768 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 canvas.style.display = 'none';
                 return;
             }
 
             const ctx = canvas.getContext("2d", { alpha: false });
-            let videoSourcesAttached = false;
+            let v1Attached = false;
+            let v2Attached = false;
+
+            function prepareFooterVideo(v) {
+                if (!v || v._sgPrepared) return;
+                v._sgPrepared = true;
+                v.classList.remove('hidden');
+                v.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;opacity:0.001;pointer-events:none;z-index:-100;';
+                v.muted = true;
+                v.playsInline = true;
+                const s = v.querySelector('source[data-src]') || v.querySelector('source');
+                if (s && !s.getAttribute('src') && s.getAttribute('data-src')) {
+                    s.src = s.getAttribute('data-src');
+                }
+                v.preload = 'auto';
+                try { v.load(); } catch (_) {}
+            }
+
             function attachVideoSources() {
-                if (videoSourcesAttached) return;
-                videoSourcesAttached = true;
-                [v1, v2].forEach(v => {
-                    const s = v.querySelector('source[data-src]');
-                    if (s && !s.src) {
-                        s.src = s.getAttribute('data-src');
-                        v.load();
-                    }
-                });
+                if (v1Attached) return;
+                v1Attached = true;
+                prepareFooterVideo(v1);
+                v1.addEventListener('canplaythrough', () => {
+                    if (v2Attached) return;
+                    v2Attached = true;
+                    prepareFooterVideo(v2);
+                }, { once: true });
             }
 
             let activeVideo = v1;
@@ -2296,6 +2313,17 @@ html[lang="ar"] .cd-lbl {
             let isFading = false;
             let animationFrameId = null;
             let isFooterVisible = false;
+
+            [v1, v2].forEach(v => {
+                v.addEventListener('ended', () => {
+                    if (activeVideo === v && (!standbyVideo || standbyVideo.readyState < 2)) {
+                        try {
+                            v.currentTime = 0;
+                            v.play().catch(() => {});
+                        } catch (_) {}
+                    }
+                });
+            });
 
             function resizeCanvas() {
                 const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -2307,7 +2335,7 @@ html[lang="ar"] .cd-lbl {
 
             function renderFrame() {
                 if (!isFooterVisible) return;
-                if (activeVideo.duration && activeVideo.currentTime >= activeVideo.duration - 1.2 && !isFading) {
+                if (activeVideo.duration && activeVideo.currentTime >= activeVideo.duration - 1.2 && !isFading && standbyVideo && standbyVideo.readyState >= 2) {
                     isFading = true;
                     standbyVideo.currentTime = 0;
                     standbyVideo.play().catch(() => {});
@@ -2340,7 +2368,7 @@ html[lang="ar"] .cd-lbl {
                     entries.forEach((entry) => {
                         isFooterVisible = entry.isIntersecting;
                         if (isFooterVisible) {
-                            if (typeof attachVideoSources === "function") attachVideoSources();
+                            attachVideoSources();
                             activeVideo.play().catch(() => {});
                             if (!animationFrameId) renderFrame();
                         } else {
@@ -2356,6 +2384,7 @@ html[lang="ar"] .cd-lbl {
                 observer.observe(canvas.parentElement || canvas);
             } else {
                 isFooterVisible = true;
+                attachVideoSources();
                 activeVideo.play().catch(() => {});
                 renderFrame();
             }

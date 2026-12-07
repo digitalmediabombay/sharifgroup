@@ -1646,7 +1646,6 @@
       '../admin/api/published_content.json'
     ] : [
       '/assets/data/published_content.json?v=' + Date.now(),
-      '/admin/api/published_content.json?v=' + Date.now(),
       '/admin/api/content.php?mode=live&v=' + Date.now()
     ];
     var idx = 0;

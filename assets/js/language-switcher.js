@@ -2087,15 +2087,20 @@
         if (!canvas || canvas._hasCanvasEngine) return;
         canvas._hasCanvasEngine = true;
 
+        if (window.innerWidth < 768 || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+            canvas.style.display = 'none';
+            return;
+        }
+
         const v1 = document.getElementById("footer-hidden-video");
         const v2 = document.getElementById("footer-hidden-video-2");
         if (!v1) return;
 
-        // Ensure video elements are active in browser rendering pipeline (not display: none)
-        // while remaining invisible to the user
+        // Defer video attachment until footer approaches viewport and load standby only after primary buffers
         const defaultVideoSrc = '/assets/videos/footer_bg_e58bba71.mp4';
-        [v1, v2].forEach(function(v) {
-            if (!v) return;
+        function prepareVideo(v) {
+            if (!v || v._sgPrepared) return;
+            v._sgPrepared = true;
             v.classList.remove('hidden');
             v.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;opacity:0.001;pointer-events:none;z-index:-100;';
             v.muted = true;
@@ -2105,7 +2110,6 @@
             v.setAttribute('webkit-playsinline', '');
             v.preload = 'auto';
 
-            // Resolve and attach source correctly from data-src or src
             var srcEl = v.querySelector('source');
             var rawSrc = '';
             if (srcEl) {
@@ -2130,15 +2134,43 @@
             try {
                 v.load();
             } catch(e) {}
-        });
+        }
 
-        const ctx = canvas.getContext("2d", { alpha: false });
         let activeVideo = v1;
         let standbyVideo = v2;
         let crossfadeAlpha = 0;
         let isFading = false;
         let animationFrameId = null;
         let isFooterVisible = false;
+        let v1Attached = false;
+        let v2Attached = false;
+
+        function attachPrimaryVideo() {
+            if (v1Attached) return;
+            v1Attached = true;
+            prepareVideo(v1);
+            if (v2 && !v2Attached) {
+                v1.addEventListener('canplaythrough', function() {
+                    if (v2Attached) return;
+                    v2Attached = true;
+                    prepareVideo(v2);
+                }, { once: true });
+            }
+        }
+
+        [v1, v2].forEach(function(v) {
+            if (!v) return;
+            v.addEventListener('ended', function() {
+                if (activeVideo === v && (!standbyVideo || standbyVideo.readyState < 2)) {
+                    try {
+                        v.currentTime = 0;
+                        v.play().catch(function() {});
+                    } catch(e) {}
+                }
+            });
+        });
+
+        const ctx = canvas.getContext("2d", { alpha: false });
 
         function resizeCanvas() {
             const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -2162,7 +2194,7 @@
         function renderFrame() {
             if (!isFooterVisible) return;
 
-            if (activeVideo && activeVideo.duration && activeVideo.currentTime >= activeVideo.duration - 1.2 && !isFading && standbyVideo) {
+            if (activeVideo && activeVideo.duration && activeVideo.currentTime >= activeVideo.duration - 1.2 && !isFading && standbyVideo && standbyVideo.readyState >= 2) {
                 isFading = true;
                 standbyVideo.currentTime = 0;
                 standbyVideo.play().catch(function() {});
@@ -2182,7 +2214,7 @@
             ctx.globalAlpha = 1;
             if (activeVideo && activeVideo.readyState >= 2) {
                 ctx.drawImage(activeVideo, 0, 0, canvas.width, canvas.height);
-            } else if (activeVideo && activeVideo.paused) {
+            } else if (activeVideo && v1Attached && activeVideo.paused) {
                 activeVideo.play().catch(function() {});
             }
             if (isFading && standbyVideo && standbyVideo.readyState >= 2) {
@@ -2193,6 +2225,7 @@
         }
 
         function startPlayback() {
+            attachPrimaryVideo();
             resizeCanvas();
             if (activeVideo && activeVideo.paused) {
                 var playPromise = activeVideo.play();

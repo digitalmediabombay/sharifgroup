@@ -1,0 +1,262 @@
+{
+  "generator": "Dotcom-Tools (https://www.dotcom-tools.com)",
+  "testType": "China Firewall Test",
+  "testId": null,
+  "target": "https://sharifgroup.ae/",
+  "submittedAt": "2026-12-07T11:55:47.061458+00:00",
+  "completedAt": "2026-12-07T11:57:26.438521+00:00",
+  "status": "Completed",
+  "configuration": {
+    "url": "https://sharifgroup.ae/",
+    "device": "desktop",
+    "cookies": [],
+    "dnsMode": "normal",
+    "headers": [],
+    "network": "none",
+    "basicAuth": false
+  },
+  "locations": [
+    {
+      "location": "Beijing, China",
+      "region": "Asia \u0026 Pacific",
+      "latitude": 39.916668,
+      "longitude": 116.383331,
+      "status": "Completed",
+      "startedAt": "2026-12-07T11:55:53.081188+00:00",
+      "finishedAt": "2026-12-07T11:57:26.438521+00:00",
+      "failureCategory": null,
+      "error": null,
+      "result": {
+        "cls": 0.016,
+        "tls": {
+          "chain": [
+            {
+              "issuer": "CN=YR2, O=Let\u0027s Encrypt, C=US",
+              "subject": "CN=*.sharifgroup.ae",
+              "validTo": "2027-01-09T05:03:43\u002B00:00",
+              "validFrom": "2026-10-11T05:03:44\u002B00:00",
+              "thumbprint": "9F8601F6C35D4B1255C51E8C7836E54FEC523886"
+            },
+            {
+              "issuer": "CN=Root YR, O=ISRG, C=US",
+              "subject": "CN=YR2, O=Let\u0027s Encrypt, C=US",
+              "validTo": "2028-09-02T23:59:59\u002B00:00",
+              "validFrom": "2025-09-03T00:00:00\u002B00:00",
+              "thumbprint": "2D74D6DFD96EEA55AD7BAAFA0D3C6552B2DADC37"
+            },
+            {
+              "issuer": "CN=ISRG Root X1, O=Internet Security Research Group, C=US",
+              "subject": "CN=Root YR, O=ISRG, C=US",
+              "validTo": "2032-09-02T23:59:59\u002B00:00",
+              "validFrom": "2026-05-13T00:00:00\u002B00:00",
+              "thumbprint": "AB9D0263244DD0326EB67015705A667E79CFE998"
+            },
+            {
+              "issuer": "CN=ISRG Root X1, O=Internet Security Research Group, C=US",
+              "subject": "CN=ISRG Root X1, O=Internet Security Research Group, C=US",
+              "validTo": "2035-06-04T11:04:38\u002B00:00",
+              "validFrom": "2015-06-04T11:04:38\u002B00:00",
+              "thumbprint": "CABD2A79A1076A31F21D253635CB039D4329A5E8"
+            }
+          ],
+          "errors": [],
+          "protocol": "Tls13",
+          "certificate": {
+            "issuer": "CN=YR2, O=Let\u0027s Encrypt, C=US",
+            "subject": "CN=*.sharifgroup.ae",
+            "validTo": "2027-01-09T05:03:43\u002B00:00",
+            "validFrom": "2026-10-11T05:03:44\u002B00:00",
+            "thumbprint": "9F8601F6C35D4B1255C51E8C7836E54FEC523886"
+          },
+          "cipherSuite": "TLS_AES_256_GCM_SHA384",
+          "chainTrusted": true,
+          "hostnameValid": true,
+          "daysUntilExpiry": 32,
+          "subjectAlternativeNames": [
+            "*.sharifgroup.ae",
+            "sharifgroup.ae"
+          ]
+        },
+        "fcpMs": 3640.044,
+        "inpMs": null,
+        "lcpMs": 3640.044,
+        "tbtMs": 129.172,
+        "ttiMs": 16592.475,
+        "device": "Desktop",
+        "ttfbMs": 265,
+        "dnsMode": "Normal",
+        "network": "None",
+        "finalUrl": "https://sharifgroup.ae/",
+        "protocol": "http/1.1",
+        "pageBytes": 4251016,
+        "redirects": [],
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "httpStatus": 200,
+        "lighthouse": {
+          "seo": 92,
+          "performance": 59,
+          "accessibility": 86,
+          "bestPractices": 92,
+          "lighthouseVersion": "13.5.0"
+        },
+        "loadTimeMs": 62501,
+        "thirdParty": [
+          {
+            "entity": "Google Tag Manager",
+            "category": "tag-manager",
+            "requests": 1,
+            "transferSize": 205255,
+            "blockingTimeMs": null,
+            "mainThreadTimeMs": 165
+          },
+          {
+            "entity": "Cloudflare CDN",
+            "category": "cdn",
+            "requests": 5,
+            "transferSize": 321905,
+            "blockingTimeMs": null,
+            "mainThreadTimeMs": 45
+          },
+          {
+            "entity": "Google Fonts",
+            "category": "cdn",
+            "requests": 4,
+            "transferSize": 110831,
+            "blockingTimeMs": null,
+            "mainThreadTimeMs": 0
+          },
+          {
+            "entity": "flagcdn.com",
+            "category": null,
+            "requests": 12,
+            "transferSize": 14121,
+            "blockingTimeMs": null,
+            "mainThreadTimeMs": 0
+          },
+          {
+            "entity": "bnw.ae",
+            "category": null,
+            "requests": 1,
+            "transferSize": 177064,
+            "blockingTimeMs": null,
+            "mainThreadTimeMs": 0
+          },
+          {
+            "entity": "Google Analytics",
+            "category": "analytics",
+            "requests": 1,
+            "transferSize": 557,
+            "blockingTimeMs": null,
+            "mainThreadTimeMs": 0
+          },
+          {
+            "entity": "unsplash.com",
+            "category": null,
+            "requests": 2,
+            "transferSize": 101543,
+            "blockingTimeMs": null,
+            "mainThreadTimeMs": 0
+          }
+        ],
+        "connectedIp": "72.60.30.151",
+        "contentTypes": {
+          "xhr": {
+            "bytes": 308797,
+            "requests": 6
+          },
+          "font": {
+            "bytes": 386213,
+            "requests": 7
+          },
+          "image": {
+            "bytes": 3025281,
+            "requests": 54
+          },
+          "media": {
+            "bytes": 3819,
+            "requests": 2
+          },
+          "other": {
+            "bytes": 90904,
+            "requests": 3
+          },
+          "script": {
+            "bytes": 338844,
+            "requests": 8
+          },
+          "document": {
+            "bytes": 42727,
+            "requests": 1
+          },
+          "stylesheet": {
+            "bytes": 54431,
+            "requests": 5
+          }
+        },
+        "requestCount": 86,
+        "runtimeError": null,
+        "speedIndexMs": 30504,
+        "largeRequests": [
+          {
+            "url": "https://sharifgroup.ae/assets/videos/footer_bg_e58bba71.mp4",
+            "bytes": 11110962
+          }
+        ],
+        "mainHostDnsMs": 2527.7,
+        "renderingMode": "software",
+        "browserVersion": "157.0.8103.78",
+        "failedRequests": [
+          {
+            "url": "https://sharifgroup.ae/assets/images/Dubai_realestate_market_soars.jpg",
+            "type": "image",
+            "error": "net::ERR_CONNECTION_CLOSED",
+            "status": 0
+          },
+          {
+            "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2",
+            "type": "font",
+            "error": "net::ERR_CONNECTION_CLOSED",
+            "status": 0
+          },
+          {
+            "url": "https://sharifgroup.ae/assets/images/portugal-golden-visa-1.webp",
+            "type": "image",
+            "error": null,
+            "status": 404
+          },
+          {
+            "url": "https://sharifgroup.ae/assets/images/greece-golden-visa-1.webp",
+            "type": "image",
+            "error": null,
+            "status": 404
+          },
+          {
+            "url": "https://sharifgroup.ae/assets/images/uae-golden-visa-1.webp",
+            "type": "image",
+            "error": null,
+            "status": 404
+          },
+          {
+            "url": "https://sharifgroup.ae/assets/data/published_content.json?v=1796644587831",
+            "type": "xhr",
+            "error": "net::ERR_CONNECTION_CLOSED",
+            "status": 0
+          },
+          {
+            "url": "https://sharifgroup.ae/admin/api/published_content.json?v=1796644587831",
+            "type": "xhr",
+            "error": "net::ERR_CONNECTION_CLOSED",
+            "status": 0
+          }
+        ],
+        "hostOverrideIp": null,
+        "navigationError": null,
+        "consoleErrorCount": 8,
+        "domContentLoadedMs": 16592,
+        "failedRequestCount": 7,
+        "lighthouseTimedOut": false,
+        "blockedDestinations": []
+      }
+    }
+  ]
+}

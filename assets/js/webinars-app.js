@@ -1236,6 +1236,10 @@
     const canvas = document.getElementById("footer-seamless-canvas");
     if (!v1 || !v2 || !canvas || canvas._hasCanvasEngine) return;
     canvas._hasCanvasEngine = true;
+    if (window.innerWidth < 768 || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      canvas.style.display = 'none';
+      return;
+    }
     const ctx = canvas.getContext("2d", { alpha: false });
 
     let activeVideo = v1;
@@ -1243,6 +1247,8 @@
     let crossfadeAlpha = 0;
     let isFading = false;
     let isFooterVisible = false;
+    let v1Attached = false;
+    let v2Attached = false;
 
     function resizeCanvas() {
       if (!canvas || !canvas.offsetWidth) return;
@@ -1256,7 +1262,7 @@
 
     function renderFrame() {
       if (!isFooterVisible) return;
-      if (activeVideo.duration && activeVideo.currentTime >= activeVideo.duration - 1.2 && !isFading) {
+      if (activeVideo.duration && activeVideo.currentTime >= activeVideo.duration - 1.2 && !isFading && standbyVideo && standbyVideo.readyState >= 2) {
         isFading = true;
         standbyVideo.currentTime = 0;
         standbyVideo.play().catch(() => {});
@@ -1284,31 +1290,51 @@
       footerCanvasAnimId = requestAnimationFrame(renderFrame);
     }
 
-    function hydrateFooterVideos() {
-      [v1, v2].forEach(v => {
-        if (!v || v._videoHydrated) return;
-        v._videoHydrated = true;
-        v.classList.remove('hidden');
-        v.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;opacity:0.001;pointer-events:none;z-index:-100;';
-        v.muted = true;
-        v.playsInline = true;
-        v.setAttribute('muted', '');
-        v.setAttribute('playsinline', '');
-        v.setAttribute('webkit-playsinline', '');
-        v.preload = 'auto';
-        const srcEl = v.querySelector('source');
-        let rawSrc = srcEl ? (srcEl.getAttribute('src') || srcEl.getAttribute('data-src') || '') : (v.getAttribute('src') || v.getAttribute('data-src') || '');
-        if (!rawSrc || rawSrc === 'none') rawSrc = FOOTER_VIDEO;
-        if (srcEl) {
-          srcEl.src = rawSrc;
-          srcEl.setAttribute('src', rawSrc);
-        }
-        if (!v.src || !v.src.endsWith(rawSrc.replace(/^\//, ''))) {
-          v.src = rawSrc;
-        }
-        try { v.load(); } catch (_) {}
-      });
+    function prepareFooterVideo(v) {
+      if (!v || v._videoHydrated) return;
+      v._videoHydrated = true;
+      v.classList.remove('hidden');
+      v.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;opacity:0.001;pointer-events:none;z-index:-100;';
+      v.muted = true;
+      v.playsInline = true;
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+      v.preload = 'auto';
+      const srcEl = v.querySelector('source');
+      let rawSrc = srcEl ? (srcEl.getAttribute('src') || srcEl.getAttribute('data-src') || '') : (v.getAttribute('src') || v.getAttribute('data-src') || '');
+      if (!rawSrc || rawSrc === 'none') rawSrc = FOOTER_VIDEO;
+      if (srcEl) {
+        srcEl.src = rawSrc;
+        srcEl.setAttribute('src', rawSrc);
+      }
+      if (!v.src || !v.src.endsWith(rawSrc.replace(/^\//, ''))) {
+        v.src = rawSrc;
+      }
+      try { v.load(); } catch (_) {}
     }
+
+    function hydrateFooterVideos() {
+      if (v1Attached) return;
+      v1Attached = true;
+      prepareFooterVideo(v1);
+      v1.addEventListener('canplaythrough', () => {
+        if (v2Attached) return;
+        v2Attached = true;
+        prepareFooterVideo(v2);
+      }, { once: true });
+    }
+
+    [v1, v2].forEach(v => {
+      v.addEventListener('ended', () => {
+        if (activeVideo === v && (!standbyVideo || standbyVideo.readyState < 2)) {
+          try {
+            v.currentTime = 0;
+            v.play().catch(() => {});
+          } catch (_) {}
+        }
+      });
+    });
 
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
@@ -1347,10 +1373,10 @@
       <div class="footer-video-layer">
         <canvas id="footer-seamless-canvas"></canvas>
         <video id="footer-hidden-video" style="display:none" muted playsinline preload="none">
-          <source src="${FOOTER_VIDEO}" type="video/mp4"/>
+          <source data-src="${FOOTER_VIDEO}" type="video/mp4"/>
         </video>
         <video id="footer-hidden-video-2" style="display:none" muted playsinline preload="none">
-          <source src="${FOOTER_VIDEO}" type="video/mp4"/>
+          <source data-src="${FOOTER_VIDEO}" type="video/mp4"/>
         </video>
         <div class="footer-video-overlay"></div>
       </div>

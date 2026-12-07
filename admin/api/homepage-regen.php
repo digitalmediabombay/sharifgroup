@@ -401,7 +401,7 @@ function regenerateHomepage($rootDir = null, $publishedSnapshot = null) {
                 'slug' => 'what-is-the-portugal-golden-visa-program',
                 'category' => 'Residency',
                 'subcategory' => 'portugal',
-                'featured_img' => '/assets/images/portugal-golden-visa-1.webp',
+                'featured_img' => '/assets/images/portugal.webp',
                 'publish_date' => '2026-09-10',
                 'en' => [
                     'title' => 'What is the Portugal Golden Visa Program: Strategic Guide',
@@ -425,7 +425,7 @@ function regenerateHomepage($rootDir = null, $publishedSnapshot = null) {
                 'slug' => 'what-is-the-greece-golden-visa-by-investment',
                 'category' => 'Residency',
                 'subcategory' => 'greece',
-                'featured_img' => '/assets/images/greece-golden-visa-1.webp',
+                'featured_img' => '/assets/images/greece.webp',
                 'publish_date' => '2026-09-05',
                 'en' => [
                     'title' => 'What is the Greece Golden Visa by Investment: 2026 Rules',
@@ -449,7 +449,7 @@ function regenerateHomepage($rootDir = null, $publishedSnapshot = null) {
                 'slug' => 'buying-property-in-dubai-for-the-aed-2m-golden-visa',
                 'category' => 'Residency',
                 'subcategory' => 'uae',
-                'featured_img' => '/assets/images/uae-golden-visa-1.webp',
+                'featured_img' => '/assets/images/uae-dubai.webp',
                 'publish_date' => '2026-08-28',
                 'en' => [
                     'title' => 'Buying Property in Dubai for the AED 2M Golden Visa',

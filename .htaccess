@@ -251,7 +251,7 @@ ErrorDocument 410 /404.html
     </FilesMatch>
 
     # Static Assets Cache-Control
-    <FilesMatch "\.(ico|jpe?g|png|gif|webp|svg|woff|woff2|ttf|css|js)$">
+    <FilesMatch "\.(ico|jpe?g|png|gif|webp|svg|woff|woff2|ttf|css|js|mp4|webm)$">
         Header set Cache-Control "max-age=2592000, public"
     </FilesMatch>
 
