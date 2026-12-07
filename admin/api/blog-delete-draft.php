@@ -20,15 +20,19 @@ if (!$id) {
     jsonResponse(['success' => false, 'error' => 'Missing draft ID.'], 400);
 }
 
-$draftSnapshot = readDraftSnapshot();
+$stores = readSyncedBlogStores(false);
+$draftSnapshot = $stores['draftSnapshot'];
 $draftBlogs = $draftSnapshot['sgcms_blog'] ?? [];
 
 $newDrafts = [];
 $deleted = false;
+$targetNorm = strtolower($id);
 
 foreach ($draftBlogs as $item) {
     if (!is_array($item)) continue;
-    if (($item['id'] ?? '') === $id || ($item['slug'] ?? '') === $id) {
+    $itemId = strtolower(trim((string)($item['id'] ?? '')));
+    $itemSlug = strtolower(trim((string)($item['slug'] ?? ($item['en']['slug'] ?? ''))));
+    if ($itemId === $targetNorm || $itemSlug === $targetNorm) {
         $deleted = true;
         continue; // skip
     }

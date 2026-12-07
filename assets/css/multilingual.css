@@ -1351,8 +1351,10 @@ main[class*="pt-28"],
 
 #main-header a[data-i18n="nav.eligibilityChecker"],
 #main-header a[data-i18n="nav.bookConsultation"],
-#main-header a[href*="eligibilitychecker"],
-#main-header a[href*="contact"] {
+#main-header .sg-pill-btn[href*="eligibilitychecker"],
+#main-header .sg-pill-btn[href*="contact"],
+#main-header a[href*="eligibilitychecker"]:not(.sg-lang-link):not(.lang-option):not(.sg-nav-link):not(.sg-mm-card):not(.sg-mm-all-btn),
+#main-header a[href*="contact"]:not(.sg-lang-link):not(.lang-option):not(.sg-nav-link):not(.sg-mm-card):not(.sg-mm-all-btn) {
     height: 34px !important;
     padding: 0 clamp(10px, 1vw, 16px) !important;
     font-size: 10px !important;
@@ -1403,8 +1405,10 @@ main[class*="pt-28"],
     }
     #main-header a[data-i18n="nav.eligibilityChecker"],
     #main-header a[data-i18n="nav.bookConsultation"],
-    #main-header a[href*="eligibilitychecker"],
-    #main-header a[href*="contact"] {
+    #main-header .sg-pill-btn[href*="eligibilitychecker"],
+    #main-header .sg-pill-btn[href*="contact"],
+    #main-header a[href*="eligibilitychecker"]:not(.sg-lang-link):not(.lang-option):not(.sg-nav-link):not(.sg-mm-card):not(.sg-mm-all-btn),
+    #main-header a[href*="contact"]:not(.sg-lang-link):not(.lang-option):not(.sg-nav-link):not(.sg-mm-card):not(.sg-mm-all-btn) {
         height: 32px !important;
         padding: 0 10px !important;
         font-size: 9.5px !important;
@@ -1425,8 +1429,10 @@ main[class*="pt-28"],
     }
     #main-header a[data-i18n="nav.eligibilityChecker"],
     #main-header a[data-i18n="nav.bookConsultation"],
-    #main-header a[href*="eligibilitychecker"],
-    #main-header a[href*="contact"] {
+    #main-header .sg-pill-btn[href*="eligibilitychecker"],
+    #main-header .sg-pill-btn[href*="contact"],
+    #main-header a[href*="eligibilitychecker"]:not(.sg-lang-link):not(.lang-option):not(.sg-nav-link):not(.sg-mm-card):not(.sg-mm-all-btn),
+    #main-header a[href*="contact"]:not(.sg-lang-link):not(.lang-option):not(.sg-nav-link):not(.sg-mm-card):not(.sg-mm-all-btn) {
         height: 30px !important;
         padding: 0 8px !important;
         font-size: 9px !important;

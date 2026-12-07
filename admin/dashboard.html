@@ -578,6 +578,28 @@
     window.location.replace('/admin/index.html');
   }
 
+  function getAuthHeaders(extra) {
+    const h = Object.assign({}, extra || {});
+    if (token) {
+      h['Authorization'] = 'Bearer ' + token;
+      h['X-CMS-Token'] = token;
+      h['X-Auth-Token'] = token;
+    }
+    return h;
+  }
+
+  function clearStoredAuth() {
+    ['sgcms_auth', 'sgcms_user', 'sgcms_token'].forEach(function (k) {
+      sessionStorage.removeItem(k);
+      localStorage.removeItem(k);
+    });
+  }
+
+  function handleUnauthorized() {
+    clearStoredAuth();
+    window.location.replace('/admin/index.html?expired=1');
+  }
+
   // ── 2. POPULATE USER INFO ─────────────────────────────────────────────
   const name = session && (session.name || session.email || 'Admin');
   const firstName = name.split(' ')[0];
@@ -594,17 +616,13 @@
   // ── 3. LOGOUT ─────────────────────────────────────────────────────────
   document.getElementById('logoutBtn').addEventListener('click', function () {
     // Fire-and-forget server logout with token revocation
-    const tok = localStorage.getItem('sgcms_token') || sessionStorage.getItem('sgcms_token') || '';
     fetch('/admin/api/auth.php?action=logout', {
       method: 'POST',
       credentials: 'include',
-      headers: tok ? { 'X-CMS-Token': tok, 'Authorization': 'Bearer ' + tok } : {}
+      headers: getAuthHeaders()
     }).catch(function () {});
     // Clear client storage
-    ['sgcms_auth', 'sgcms_token'].forEach(function (k) {
-      sessionStorage.removeItem(k);
-      localStorage.removeItem(k);
-    });
+    clearStoredAuth();
     window.location.replace('/admin/index.html');
   });
 
@@ -619,20 +637,28 @@
   // 4a. Blog count — from published list API
   (async function loadBlogStats() {
     try {
-      const res = await fetch('/admin/api/blog-list-published.php', {
+      const res = await fetch('/admin/api/blog-list-published.php?t=' + Date.now(), {
         credentials: 'include',
-        headers: { 'X-Auth-Token': token }
+        headers: getAuthHeaders()
       });
+      if (res.status === 401 || res.status === 403) {
+        handleUnauthorized();
+        return;
+      }
       if (!res.ok) throw new Error('not ok');
       const data = await res.json();
       const count = data.count || (data.published ? data.published.length : 0);
       setStat('blogStat', 'fa-solid fa-file-lines', count + ' Published');
 
       // Also try drafts
-      const resD = await fetch('/admin/api/blog-list-drafts.php', {
+      const resD = await fetch('/admin/api/blog-list-drafts.php?t=' + Date.now(), {
         credentials: 'include',
-        headers: { 'X-Auth-Token': token }
+        headers: getAuthHeaders()
       });
+      if (resD.status === 401 || resD.status === 403) {
+        handleUnauthorized();
+        return;
+      }
       if (resD.ok) {
         const dataD = await resD.json();
         const draftCount = dataD.count || (dataD.drafts ? dataD.drafts.length : 0);
@@ -693,10 +719,14 @@
   // 4c. Leads — from secure API /admin/api/leads-get.php
   (async function loadLeadsStats() {
     try {
-      const token = localStorage.getItem('sgcms_token') || sessionStorage.getItem('sgcms_token');
       const r = await fetch('/admin/api/leads-get.php?t=' + Date.now(), {
-        headers: { 'Authorization': 'Bearer ' + token }
+        credentials: 'include',
+        headers: getAuthHeaders()
       });
+      if (r.status === 401 || r.status === 403) {
+        handleUnauthorized();
+        return;
+      }
       if (r.ok) {
         const ct = r.headers.get('content-type') || '';
         if (ct.includes('application/json')) {

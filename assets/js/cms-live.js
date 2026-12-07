@@ -509,6 +509,41 @@
     return Array.from(new Set(res)).join(' ');
   }
 
+  function parseBlogDayMs(dateStr) {
+    if (!dateStr) return 0;
+    var s = String(dateStr).trim();
+    if (!s) return 0;
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) {
+      return Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+    }
+    var parsed = Date.parse(s);
+    return isNaN(parsed) ? 0 : parsed;
+  }
+
+  function parseBlogTimestampMs(tsStr) {
+    if (!tsStr) return 0;
+    var s = String(tsStr).trim();
+    if (!s) return 0;
+    if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(s)) {
+      s = s.replace(' ', 'T');
+    }
+    var ms = Date.parse(s);
+    return isNaN(ms) ? 0 : ms;
+  }
+
+  function compareBlogsNewestFirst(a, b) {
+    var da = parseBlogDayMs(a && a.publish_date);
+    var db = parseBlogDayMs(b && b.publish_date);
+    if (db !== da) return db - da;
+
+    var ta = parseBlogTimestampMs(a && (a.published_at || a.updated_at));
+    var tb = parseBlogTimestampMs(b && (b.published_at || b.updated_at));
+    if (tb !== ta) return tb - ta;
+
+    return 0;
+  }
+
   function hydrateBlog(l) {
     var blogs = (_data && _data.sgcms_blog) || [];
     if (!Array.isArray(blogs) || !blogs.length) {
@@ -571,6 +606,9 @@
         if (art) art.remove();
       }
     }
+
+    blogs.sort(compareBlogsNewestFirst);
+    var orderedCards = [];
 
     blogs.forEach(function (b) {
       if (!b) return;
@@ -654,6 +692,7 @@
         if (existingImgEl && b.featured_img) existingImgEl.src = normalizeImageUrl(b.featured_img);
         var rm = existingCard.querySelector('a[onclick*="openBlogDetailBySlug"]');
         if (rm) rm.textContent = readMoreLabel;
+        orderedCards.push(existingCard);
       } else {
         var articleEl = document.createElement('article');
         articleEl.className = 'space-y-4 text-left flex flex-col justify-between blog-item dynamic-cms-blog';
@@ -678,9 +717,16 @@
           readMoreLabel +
           '</a>';
 
-        grid.prepend(articleEl);
+        orderedCards.push(articleEl);
       }
     });
+
+    // Place all CMS cards at the very top of #all-blogs-grid in exact newest-first order
+    for (var oi = orderedCards.length - 1; oi >= 0; oi--) {
+      orderedCards[oi].style.display = 'flex';
+      orderedCards[oi].removeAttribute('data-paginated');
+      grid.prepend(orderedCards[oi]);
+    }
 
     if (typeof window.initPagination === 'function') {
       window.initPagination();
@@ -854,6 +900,8 @@
 
     if (!publishedBlogs.length) return;
 
+    publishedBlogs.sort(compareBlogsNewestFirst);
+
     // Prepend new blogs (newest first: iterate reversed so the first blog ends up at index 0)
     publishedBlogs.slice().reverse().forEach(function(b) {
       var ld = b[l] || b.en || b;
@@ -922,6 +970,7 @@
           var sp = rm.querySelector('span');
           if (sp) sp.textContent = readMoreText;
         }
+        slider.prepend(existing);
         return;
       }
 
@@ -965,6 +1014,7 @@
           var stSp = staticRm.querySelector('span');
           if (stSp) stSp.textContent = readMoreText;
         }
+        slider.prepend(foundStatic);
         return;
       }
 
@@ -1189,6 +1239,8 @@
 
     if (!matchedBlogs.length) return;
 
+    matchedBlogs.sort(compareBlogsNewestFirst);
+
     // Prepend matched blogs to the slider (preserve newest-first ordering)
     matchedBlogs.slice().reverse().forEach(function(b) {
       var ld = b[l] || b.en || b;
@@ -1251,6 +1303,7 @@
           rm.setAttribute('href', blogUrl);
           rm.textContent = readMoreLabel + ' →';
         }
+        slider.prepend(existing);
         return;
       }
 
@@ -1290,6 +1343,7 @@
           staticRm.setAttribute('href', blogUrl);
           staticRm.textContent = readMoreLabel + ' →';
         }
+        slider.prepend(foundStatic);
         return;
       }
 
@@ -1639,6 +1693,8 @@
                 var bSlug = (b.slug || (b.en && b.en.slug) || '').toLowerCase();
                 return !liveDelMap[bId] && !liveDelMap[bSlug];
               });
+              cleanBlogs.sort(compareBlogsNewestFirst);
+              json.sgcms_blog = cleanBlogs;
               try {
                 var serializedLive = JSON.stringify(cleanBlogs);
                 if (serializedLive.length < 3500000) {

@@ -178,8 +178,9 @@ $blogItem = [
     'zh'              => $langData['zh']
 ];
 
-// 1. Read current draft snapshot
-$draftSnapshot = readDraftSnapshot();
+// 1. Read synchronized draft snapshot (merges MySQL draft_data + disk JSON)
+$stores = readSyncedBlogStores(false);
+$draftSnapshot = $stores['draftSnapshot'];
 if (!isset($draftSnapshot['sgcms_blog']) || !is_array($draftSnapshot['sgcms_blog'])) {
     $draftSnapshot['sgcms_blog'] = [];
 }

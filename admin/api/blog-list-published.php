@@ -13,10 +13,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 startSecureSession();
 requireAdminAuth();
 
-$pubSnapshot = readPublishedSnapshot();
-$pubBlogs = $pubSnapshot['sgcms_blog'] ?? [];
-$deletedSlugs = array_map('strtolower', array_map('trim', $pubSnapshot['sgcms_deleted_slugs'] ?? []));
-$delMap = array_flip($deletedSlugs);
+$stores = readSyncedBlogStores(true);
+$pubBlogs = $stores['published'];
+$delMap = $stores['deletedMap'];
 
 $publishedList = [];
 
@@ -45,18 +44,15 @@ foreach ($pubBlogs as $item) {
         'title'        => $enTitle ?: ($arTitle ?: ($faTitle ?: ($zhTitle ?: 'Untitled Article'))),
         'featured_img' => $item['featured_img'] ?? ($item['en']['featured_img'] ?? ''),
         'publish_date' => $item['publish_date'] ?? date('Y-m-d'),
+        'published_at' => $item['published_at'] ?? '',
         'updated_at'   => $item['updated_at'] ?? ($item['publish_date'] ?? date('Y-m-d')),
         'url'          => '/blog/' . rawurlencode($slug) . '/',
         'status'       => 'published'
     ];
 }
 
-// Sort newest publish_date first
-usort($publishedList, function($a, $b) {
-    $da = strtotime($a['publish_date'] ?? '1970-01-01');
-    $db = strtotime($b['publish_date'] ?? '1970-01-01');
-    return $db <=> $da;
-});
+// Sort newest publish_date first (tie-broken by published_at / updated_at)
+sortBlogsNewestFirst($publishedList);
 
 jsonResponse([
     'success'   => true,

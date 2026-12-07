@@ -144,27 +144,27 @@ if ($method === 'POST' && ($action === 'login' || empty($action))) {
 // ── SESSION STATUS ────────────────────────────────────────────────
 if ($method === 'GET' && $action === 'status') {
     $token = extractAuthTokenFromRequest();
+    $cached = getCachedTokens();
+
     if (!empty($_SESSION['sgcms_user'])) {
         $sessTok = $_SESSION['sgcms_token'] ?? '';
-        $cached = getCachedTokens();
-        if (!empty($sessTok) && !isset($cached[$sessTok])) {
-            $_SESSION = [];
-            jsonResponse(['authenticated' => false]);
-        }
-        jsonResponse([
-            'authenticated' => true,
-            'user'          => $_SESSION['sgcms_user']
-        ]);
-    } elseif (!empty($token)) {
-        $cached = getCachedTokens();
-        if (isset($cached[$token]) && !empty($cached[$token]['user'])) {
-            $_SESSION['sgcms_user'] = $cached[$token]['user'];
-            $_SESSION['sgcms_token'] = $token;
+        if (empty($sessTok) || isset($cached[$sessTok])) {
             jsonResponse([
                 'authenticated' => true,
-                'user'          => $cached[$token]['user']
+                'user'          => $_SESSION['sgcms_user']
             ]);
         }
+        // Stale/expired session token: clear session and check request header token next
+        $_SESSION = [];
+    }
+
+    if (!empty($token) && isset($cached[$token]) && !empty($cached[$token]['user'])) {
+        $_SESSION['sgcms_user'] = $cached[$token]['user'];
+        $_SESSION['sgcms_token'] = $token;
+        jsonResponse([
+            'authenticated' => true,
+            'user'          => $cached[$token]['user']
+        ]);
     }
     jsonResponse(['authenticated' => false]);
 }

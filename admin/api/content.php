@@ -103,6 +103,9 @@ if ($db !== null) {
                 $cleanData = cleanJsonValue($raw, $fallback, $key, $db);
 
                 if ($cleanData !== null) {
+                    if ($key === 'sgcms_blog' && $mode === 'live' && is_array($cleanData)) {
+                        sortBlogsNewestFirst($cleanData);
+                    }
                     jsonResponse([
                         'success'      => true,
                         'key'          => $row['content_key'],
@@ -143,6 +146,9 @@ if ($db !== null) {
                 }
 
                 if (!empty($contentBundle)) {
+                    if ($mode === 'live' && isset($contentBundle['sgcms_blog']) && is_array($contentBundle['sgcms_blog'])) {
+                        sortBlogsNewestFirst($contentBundle['sgcms_blog']);
+                    }
                     jsonResponse([
                         'success'    => true,
                         'mode'       => $mode,
@@ -162,6 +168,10 @@ if ($db !== null) {
 // 2. File-based fallback (Guarantees zero downtime even during DB maintenance)
 if (empty($snapshot)) {
     $snapshot = readPublishedSnapshot();
+}
+
+if ($mode === 'live' && isset($snapshot['sgcms_blog']) && is_array($snapshot['sgcms_blog'])) {
+    sortBlogsNewestFirst($snapshot['sgcms_blog']);
 }
 
 if (!empty($key)) {

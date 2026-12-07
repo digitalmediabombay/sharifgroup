@@ -384,16 +384,12 @@
     (function () {
       'use strict';
 
-      // ── If already logged in, skip to dashboard ──────────────────────────
-      (function checkExistingSession() {
-        try {
-          const user = JSON.parse(sessionStorage.getItem('sgcms_auth') || localStorage.getItem('sgcms_auth'));
-          const token = sessionStorage.getItem('sgcms_token') || localStorage.getItem('sgcms_token');
-          if (user && token) {
-            window.location.replace('dashboard.html');
-          }
-        } catch (_) { }
-      })();
+      function clearStoredSession() {
+        ['sgcms_auth', 'sgcms_user', 'sgcms_token'].forEach(function (k) {
+          sessionStorage.removeItem(k);
+          localStorage.removeItem(k);
+        });
+      }
 
       // ── Elements ──────────────────────────────────────────────────────────
       const form = document.getElementById('loginForm');
@@ -443,9 +439,7 @@
         setLoading(true);
 
         try {
-            const authEndpoint = (window.location.pathname.includes('/admin/') || window.location.pathname.endsWith('/admin'))
-              ? 'api/auth.php?action=login'
-              : '/admin/api/auth.php?action=login';
+            const authEndpoint = '/admin/api/auth.php?action=login';
 
             const res = await fetch(authEndpoint, {
               method: 'POST',
@@ -484,6 +478,56 @@
       [emailEl, passEl].forEach(function (el) {
         el.addEventListener('input', hideError);
       });
+
+      // ── Verify stored session with backend before auto-redirecting ────────
+      (async function checkExistingSession() {
+        try {
+          const urlParams = new URLSearchParams(window.location.search || '');
+          if (urlParams.get('expired') === '1') {
+            clearStoredSession();
+            showError('Your session has expired. Please sign in again.');
+            return;
+          }
+
+          const user = JSON.parse(sessionStorage.getItem('sgcms_auth') || localStorage.getItem('sgcms_auth'));
+          const token = sessionStorage.getItem('sgcms_token') || localStorage.getItem('sgcms_token');
+          if (!user || !token) return;
+
+          if (window.location.hostname.includes('vercel.app') || window.location.protocol === 'file:') {
+            window.location.replace('dashboard.html');
+            return;
+          }
+
+          const res = await fetch('/admin/api/auth.php?action=status&t=' + Date.now(), {
+            method: 'GET',
+            credentials: 'include',
+            headers: {
+              'Authorization': 'Bearer ' + token,
+              'X-CMS-Token': token,
+              'X-Auth-Token': token
+            }
+          });
+
+          if (res.status === 404 || res.status === 405) {
+            window.location.replace('dashboard.html');
+            return;
+          }
+
+          const ct = res.headers.get('content-type') || '';
+          if (res.ok && ct.includes('application/json')) {
+            const data = await res.json();
+            if (data && data.authenticated) {
+              window.location.replace('dashboard.html');
+              return;
+            }
+          }
+
+          clearStoredSession();
+          showError('Your previous session expired. Please sign in again.');
+        } catch (_) {
+          // Stay on login page cleanly instead of looping on an invalid local token
+        }
+      })();
 
     })();
   </script>

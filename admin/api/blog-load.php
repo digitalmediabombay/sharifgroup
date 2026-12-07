@@ -20,11 +20,9 @@ if (!$id) {
     jsonResponse(['success' => false, 'error' => 'Missing blog ID or slug.'], 400);
 }
 
-$draftSnapshot = readDraftSnapshot();
-$publishedSnapshot = readPublishedSnapshot();
-
-$draftBlogs = $draftSnapshot['sgcms_blog'] ?? [];
-$pubBlogs = $publishedSnapshot['sgcms_blog'] ?? [];
+$stores = readSyncedBlogStores(false);
+$draftBlogs = $stores['drafts'];
+$pubBlogs = $stores['published'];
 
 $found = null;
 

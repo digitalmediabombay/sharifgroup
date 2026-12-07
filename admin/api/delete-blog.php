@@ -56,8 +56,10 @@ $filterBlogs = function($list) use ($targets) {
     return $filtered;
 };
 
+$stores = readSyncedBlogStores(false);
+
 // 1. Update published_content.json (LIVE)
-$pubSnapshot = readPublishedSnapshot();
+$pubSnapshot = $stores['pubSnapshot'];
 $pubBlogs = $pubSnapshot['sgcms_blog'] ?? [];
 if ($incomingList !== null) {
     $updatedPubBlogs = $filterBlogs($incomingList);
@@ -78,7 +80,7 @@ foreach (array_keys($targets) as $t) {
 $pubWritten = writePublishedSnapshot($pubSnapshot);
 
 // 2. Update draft_content.json (DRAFT)
-$draftSnapshot = readDraftSnapshot();
+$draftSnapshot = $stores['draftSnapshot'];
 $draftBlogs = $draftSnapshot['sgcms_blog'] ?? [];
 if ($incomingList !== null) {
     $updatedDraftBlogs = $filterBlogs($incomingList);
@@ -120,13 +122,13 @@ if ($db !== null) {
         $delJson = json_encode($pubSnapshot['sgcms_deleted_slugs'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $dStmt = $db->prepare("
             INSERT INTO cms_content (content_key, draft_data, live_data, updated_at)
-            VALUES ('sgcms_deleted_slugs', :d, :d, NOW())
+            VALUES ('sgcms_deleted_slugs', :d, :d2, NOW())
             ON DUPLICATE KEY UPDATE
                 draft_data = VALUES(draft_data),
                 live_data = VALUES(live_data),
                 updated_at = NOW()
         ");
-        $dStmt->execute([':d' => $delJson]);
+        $dStmt->execute([':d' => $delJson, ':d2' => $delJson]);
 
         $dbUpdated = true;
     } catch (Exception $e) {

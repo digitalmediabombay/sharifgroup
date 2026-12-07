@@ -893,7 +893,7 @@
       <!-- Publish Date -->
       <div class="form-group">
         <label class="form-label" for="publishDateInput">Publish Date</label>
-        <input type="date" id="publishDateInput" class="form-control" onchange="markDirty()">
+        <input type="date" id="publishDateInput" class="form-control" onchange="onPublishDateChange()">
       </div>
     </div>
 
@@ -1152,6 +1152,38 @@
     window.location.replace('/admin/index.html');
   }
 
+  function getAuthHeaders(extra) {
+    const h = Object.assign({}, extra || {});
+    if (token) {
+      h['Authorization'] = 'Bearer ' + token;
+      h['X-CMS-Token'] = token;
+      h['X-Auth-Token'] = token;
+    }
+    return h;
+  }
+
+  function handleUnauthorized() {
+    ['sgcms_auth', 'sgcms_user', 'sgcms_token'].forEach(function(k) {
+      sessionStorage.removeItem(k);
+      localStorage.removeItem(k);
+    });
+    window.location.replace('/admin/index.html?expired=1');
+  }
+
+  function getTodayLocalYmd() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  let publishDateManuallySet = false;
+  window.onPublishDateChange = function() {
+    publishDateManuallySet = true;
+    markDirty();
+  };
+
   // ── 2. STATE MODEL ──────────────────────────────────────────────────
   const blogState = {
     id: null,
@@ -1160,7 +1192,7 @@
     category: 'Citizenship',
     subcategory: '',
     author: 'Sharif Group Legal Desk',
-    publish_date: new Date().toISOString().split('T')[0],
+    publish_date: getTodayLocalYmd(),
     featured_img: '',
     status: 'draft',
     currentLang: 'en',
@@ -1307,10 +1339,14 @@
   async function loadBlogFromServer(idOrSlug) {
     try {
       showToast('Loading article data…', 'warning');
-      const res = await fetch('/admin/api/blog-load.php?id=' + encodeURIComponent(idOrSlug), {
+      const res = await fetch('/admin/api/blog-load.php?id=' + encodeURIComponent(idOrSlug) + '&t=' + Date.now(), {
         credentials: 'include',
-        headers: { 'X-Auth-Token': token }
+        headers: getAuthHeaders()
       });
+      if (res.status === 401 || res.status === 403) {
+        handleUnauthorized();
+        return;
+      }
       const data = await res.json();
 
       if (res.ok && data.success && data.blog) {
@@ -1331,9 +1367,10 @@
     blogState.category = b.category || 'Citizenship';
     blogState.subcategory = b.subcategory || '';
     blogState.author = b.author || 'Sharif Group Legal Desk';
-    blogState.publish_date = (b.publish_date || new Date().toISOString().split('T')[0]).split('T')[0];
+    blogState.publish_date = (b.publish_date || getTodayLocalYmd()).split('T')[0];
     blogState.featured_img = b.featured_img || '';
     blogState.status = b.status || 'draft';
+    publishDateManuallySet = false;
 
     // Status display
     const isPub = (blogState.status === 'published');
@@ -1526,13 +1563,14 @@
         const res = await fetch('/admin/api/upload.php', {
           method: 'POST',
           credentials: 'include',
-          headers: {
-            'Authorization': 'Bearer ' + token,
-            'X-CMS-Token': token,
-            'X-Auth-Token': token
-          },
+          headers: getAuthHeaders(),
           body: formData
         });
+
+        if (res.status === 401 || res.status === 403) {
+          handleUnauthorized();
+          return;
+        }
 
         if (res.status === 405) {
           // Vercel static hosting fallback: base64 preview is already loaded and working!
@@ -1785,14 +1823,15 @@
       const res = await fetch('/admin/api/blog-save-draft.php', {
         method: 'POST',
         credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + token,
-          'X-CMS-Token': token,
-          'X-Auth-Token': token
-        },
+        headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(payload)
       });
+
+      if (res.status === 401 || res.status === 403) {
+        safeSaveDraft(payload);
+        handleUnauthorized();
+        return;
+      }
 
       if (res.status === 405) {
         safeSaveDraft(payload);
@@ -1830,6 +1869,10 @@
       document.getElementById('articleTitle').focus();
       return;
     }
+    if (blogState.status !== 'published' && !publishDateManuallySet) {
+      blogState.publish_date = getTodayLocalYmd();
+      document.getElementById('publishDateInput').value = blogState.publish_date;
+    }
     document.getElementById('publishModal').classList.add('show');
   };
 
@@ -1848,14 +1891,16 @@
       const res = await fetch('/admin/api/blog-publish.php', {
         method: 'POST',
         credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + token,
-          'X-CMS-Token': token,
-          'X-Auth-Token': token
-        },
+        headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(payload)
       });
+
+      if (res.status === 401 || res.status === 403) {
+        safeSaveDraft(payload);
+        closePublishModal();
+        handleUnauthorized();
+        return;
+      }
 
       if (res.status === 405) {
         safeSaveDraft(payload);

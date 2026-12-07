@@ -13,35 +13,41 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 startSecureSession();
 requireAdminAuth();
 
-$draftSnapshot = readDraftSnapshot();
-$publishedSnapshot = readPublishedSnapshot();
-
-$draftBlogs = $draftSnapshot['sgcms_blog'] ?? [];
-$pubBlogs = $publishedSnapshot['sgcms_blog'] ?? [];
+$stores = readSyncedBlogStores(true);
+$draftBlogs = $stores['drafts'];
+$pubBlogs = $stores['published'];
+$delMap = $stores['deletedMap'];
 
 // Create quick lookup of published slugs/ids
 $pubMap = [];
 foreach ($pubBlogs as $pb) {
     if (!is_array($pb)) continue;
-    $pid = $pb['id'] ?? '';
-    $pslug = $pb['slug'] ?? '';
-    if ($pid) $pubMap[$pid] = $pb;
-    if ($pslug) $pubMap[$pslug] = $pb;
+    $pid = strtolower(trim((string)($pb['id'] ?? '')));
+    $pslug = strtolower(trim((string)($pb['slug'] ?? ($pb['en']['slug'] ?? ''))));
+    if ($pid !== '') $pubMap[$pid] = $pb;
+    if ($pslug !== '') $pubMap[$pslug] = $pb;
 }
 
 $draftsList = [];
 
 foreach ($draftBlogs as $item) {
     if (!is_array($item)) continue;
-    $id = $item['id'] ?? '';
-    $slug = $item['slug'] ?? ($item['en']['slug'] ?? '');
+    $id = trim((string)($item['id'] ?? ''));
+    $slug = trim((string)($item['slug'] ?? ($item['en']['slug'] ?? '')));
+    $idNorm = strtolower($id);
+    $slugNorm = strtolower($slug);
+
+    if ($idNorm !== '' && isset($delMap[$idNorm])) continue;
+    if ($slugNorm !== '' && isset($delMap[$slugNorm])) continue;
+
     $status = strtolower($item['status'] ?? ($item['status_en'] ?? 'draft'));
+    if ($status === 'deleted') continue;
 
     // Check if this item is a draft
     $isDraft = ($status === 'draft');
     if (!$isDraft) {
         // If not in published map, it's also effectively a draft
-        if (!isset($pubMap[$id]) && !isset($pubMap[$slug])) {
+        if (!isset($pubMap[$idNorm]) && !isset($pubMap[$slugNorm])) {
             $isDraft = true;
         }
     }

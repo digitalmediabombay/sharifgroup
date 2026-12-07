@@ -585,12 +585,20 @@ function regenerateBlogListings($rootDir = null, $publishedSnapshot = null) {
         $activeBlogs[] = $b;
     }
 
-    // Sort newest publish_date first
-    usort($activeBlogs, function($a, $b) {
-        $da = $a['publish_date'] ?? '2026-01-01';
-        $db = $b['publish_date'] ?? '2026-01-01';
-        return strcmp($db, $da);
-    });
+    // Sort newest publish_date first (tie-broken by published_at / updated_at)
+    if (function_exists('sortBlogsNewestFirst')) {
+        sortBlogsNewestFirst($activeBlogs);
+    } else {
+        usort($activeBlogs, function($a, $b) {
+            $da = $a['publish_date'] ?? '2026-01-01';
+            $db = $b['publish_date'] ?? '2026-01-01';
+            $cmp = strcmp($db, $da);
+            if ($cmp !== 0) return $cmp;
+            $ta = strtotime(($a['published_at'] ?? '') ?: ($a['updated_at'] ?? '')) ?: 0;
+            $tb = strtotime(($b['published_at'] ?? '') ?: ($b['updated_at'] ?? '')) ?: 0;
+            return $tb <=> $ta;
+        });
+    }
 
     // Auto-translate only genuinely missing, corrupted, or untranslated-English fields
     $blogsChanged = $dbRecovered;

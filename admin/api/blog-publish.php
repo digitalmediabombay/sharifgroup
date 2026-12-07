@@ -24,8 +24,9 @@ if (empty($body) || !is_array($body)) {
 }
 
 $id = trim($body['id'] ?? '');
-$draftSnapshot = readDraftSnapshot();
-$publishedSnapshot = readPublishedSnapshot();
+$stores = readSyncedBlogStores(false);
+$draftSnapshot = $stores['draftSnapshot'];
+$publishedSnapshot = $stores['pubSnapshot'];
 
 if (!isset($draftSnapshot['sgcms_blog']) || !is_array($draftSnapshot['sgcms_blog'])) {
     $draftSnapshot['sgcms_blog'] = [];
@@ -35,6 +36,7 @@ if (!isset($publishedSnapshot['sgcms_blog']) || !is_array($publishedSnapshot['sg
 }
 
 $blogItem = null;
+$isQuickDraftPublish = false;
 
 // Case 1: Full blog object passed directly in request
 if (!empty($body['en']['title']) || !empty($body['slug'])) {
@@ -195,6 +197,10 @@ if (!empty($body['en']['title']) || !empty($body['slug'])) {
         if (!is_array($existing)) continue;
         if (($existing['id'] ?? '') === $id || ($existing['slug'] ?? '') === $id) {
             $blogItem = $existing;
+            $priorStatus = strtolower((string)($existing['status'] ?? ($existing['status_en'] ?? 'draft')));
+            if ($priorStatus !== 'published') {
+                $isQuickDraftPublish = true;
+            }
             if (function_exists('ssgSanitizeBlogItemMedia')) {
                 ssgSanitizeBlogItemMedia($blogItem, $rootDir);
             }
@@ -214,15 +220,41 @@ if (!$blogItem) {
     jsonResponse(['success' => false, 'error' => 'Blog item not found or invalid payload.'], 404);
 }
 
+// Locate any previous live version so re-editing typos doesn't reorder old posts unless republished with a new date
+$blogId = $blogItem['id'];
+$blogSlug = $blogItem['slug'];
+$prevLiveEntry = null;
+foreach ($publishedSnapshot['sgcms_blog'] as $existing) {
+    if (!is_array($existing)) continue;
+    if (($existing['id'] ?? '') === $blogId || ($existing['slug'] ?? '') === $blogSlug) {
+        $prevLiveEntry = $existing;
+        break;
+    }
+}
+
+$nowStamp = date('Y-m-d H:i:s');
+$todayYmd = date('Y-m-d');
+if ($isQuickDraftPublish && !$prevLiveEntry) {
+    // Quick-promoting an older draft to live defaults publish_date to today unless previously published
+    $blogItem['publish_date'] = $todayYmd;
+}
+if (empty($blogItem['publish_date'])) {
+    $blogItem['publish_date'] = $todayYmd;
+}
+
+$sameLiveDate = $prevLiveEntry && (($prevLiveEntry['publish_date'] ?? '') === $blogItem['publish_date']);
+$wasAlreadyLive = $prevLiveEntry && strtolower((string)($prevLiveEntry['status'] ?? 'published')) === 'published';
+
 // Mark statuses as published
 $blogItem['status'] = 'published';
 $blogItem['status_en'] = 'published';
 $blogItem['status_ar'] = 'published';
 $blogItem['status_fa'] = 'published';
 $blogItem['status_zh'] = 'published';
-$blogItem['updated_at'] = date('Y-m-d H:i:s');
-$blogId = $blogItem['id'];
-$blogSlug = $blogItem['slug'];
+$blogItem['updated_at'] = $nowStamp;
+$blogItem['published_at'] = ($wasAlreadyLive && $sameLiveDate && !empty($prevLiveEntry['published_at']))
+    ? $prevLiveEntry['published_at']
+    : $nowStamp;
 
 // 1. Update draft snapshot with published status
 $foundDraft = false;
@@ -239,15 +271,22 @@ if (!$foundDraft) {
 }
 writeDraftSnapshot($draftSnapshot);
 
-// 2. Remove slug from deleted blacklist if present
-if (!empty($publishedSnapshot['sgcms_deleted_slugs']) && is_array($publishedSnapshot['sgcms_deleted_slugs'])) {
-    $publishedSnapshot['sgcms_deleted_slugs'] = array_values(array_filter(
-        $publishedSnapshot['sgcms_deleted_slugs'],
-        function($s) use ($blogSlug, $blogId) {
-            $sl = strtolower(trim($s));
-            return $sl !== strtolower($blogSlug) && $sl !== strtolower($blogId);
+// 2. Remove slug/ID from deleted blacklist if present across disk and DB
+$unblacklisted = false;
+foreach (['publishedSnapshot', 'draftSnapshot'] as $snapVarName) {
+    if (!empty(${$snapVarName}['sgcms_deleted_slugs']) && is_array(${$snapVarName}['sgcms_deleted_slugs'])) {
+        $beforeCount = count(${$snapVarName}['sgcms_deleted_slugs']);
+        ${$snapVarName}['sgcms_deleted_slugs'] = array_values(array_filter(
+            ${$snapVarName}['sgcms_deleted_slugs'],
+            function($s) use ($blogSlug, $blogId) {
+                $sl = strtolower(trim((string)$s));
+                return $sl !== strtolower($blogSlug) && $sl !== strtolower($blogId);
+            }
+        ));
+        if (count(${$snapVarName}['sgcms_deleted_slugs']) !== $beforeCount) {
+            $unblacklisted = true;
         }
-    ));
+    }
 }
 
 // 3. Update published snapshot: replace or unshift
@@ -263,6 +302,7 @@ foreach ($publishedSnapshot['sgcms_blog'] as $idx => $existing) {
 if (!$foundPub) {
     array_unshift($publishedSnapshot['sgcms_blog'], $blogItem);
 }
+sortBlogsNewestFirst($publishedSnapshot['sgcms_blog']);
 writePublishedSnapshot($publishedSnapshot);
 
 // 4. Update MySQL database
@@ -282,6 +322,16 @@ try {
             ':draft_up' => $jsonDraft,
             ':live_up'  => $jsonPub
         ]);
+
+        if ($unblacklisted) {
+            $delJson = json_encode($publishedSnapshot['sgcms_deleted_slugs'] ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            $dStmt = $pdo->prepare("
+                INSERT INTO cms_content (content_key, draft_data, live_data, updated_at)
+                VALUES ('sgcms_deleted_slugs', :d, :d2, NOW())
+                ON DUPLICATE KEY UPDATE draft_data = VALUES(draft_data), live_data = VALUES(live_data), updated_at = NOW()
+            ");
+            $dStmt->execute([':d' => $delJson, ':d2' => $delJson]);
+        }
 
         // Publish log entry
         $logStmt = $pdo->prepare("

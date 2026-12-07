@@ -1567,6 +1567,41 @@
     }
   }
 
+  function parseBlogDayMs(dateStr) {
+    if (!dateStr) return 0;
+    const s = String(dateStr).trim();
+    if (!s) return 0;
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) {
+      return Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+    }
+    const parsed = Date.parse(s);
+    return isNaN(parsed) ? 0 : parsed;
+  }
+
+  function parseBlogTimestampMs(tsStr) {
+    if (!tsStr) return 0;
+    let s = String(tsStr).trim();
+    if (!s) return 0;
+    if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(s)) {
+      s = s.replace(' ', 'T');
+    }
+    const ms = Date.parse(s);
+    return isNaN(ms) ? 0 : ms;
+  }
+
+  function compareBlogsNewestFirst(a, b) {
+    const da = parseBlogDayMs(a && a.publish_date);
+    const db = parseBlogDayMs(b && b.publish_date);
+    if (db !== da) return db - da;
+
+    const ta = parseBlogTimestampMs(a && (a.published_at || a.updated_at));
+    const tb = parseBlogTimestampMs(b && (b.published_at || b.updated_at));
+    if (tb !== ta) return tb - ta;
+
+    return 0;
+  }
+
   function hydrateBlog(lang) {
     let blogs = store('sgcms_blog') || [];
     const l = lang || getLang();
@@ -1615,6 +1650,10 @@
       }
       return;
     }
+
+    // Sort blogs newest-first and collect cards in sorted order before inserting
+    blogs.sort(compareBlogsNewestFirst);
+    const orderedCards = [];
 
     // Process every blog created or edited in CMS
     blogs.forEach((b) => {
@@ -1704,12 +1743,7 @@
             ${readMoreLabel}
           </a>
         `;
-        const draftCard = document.getElementById('cms-live-draft-card');
-        if (draftCard && draftCard.nextSibling) {
-          grid.insertBefore(articleEl, draftCard.nextSibling);
-        } else {
-          grid.prepend(articleEl);
-        }
+        orderedCards.push(articleEl);
       } else {
         // Update existing card
         existingCard.setAttribute('data-cat', dataCat);
@@ -1724,22 +1758,20 @@
         if (p && ld.excerpt) p.textContent = ld.excerpt;
         const rm = existingCard.querySelector('a[onclick*="openBlogDetailBySlug"]');
         if (rm) rm.textContent = readMoreLabel;
+        orderedCards.push(existingCard);
       }
     });
 
-    // Force all CMS-added cards to stay visible at the top of the grid (pinned before hardcoded articles)
+    // Anchor all CMS cards at the very top of the grid in exact newest-first order
     const draftCard = document.getElementById('cms-live-draft-card');
-    const dynamicCards = grid.querySelectorAll('.dynamic-cms-blog');
+    for (let oi = orderedCards.length - 1; oi >= 0; oi--) {
+      orderedCards[oi].style.display = 'flex';
+      orderedCards[oi].removeAttribute('data-paginated');
+      grid.prepend(orderedCards[oi]);
+    }
     if (draftCard) {
       grid.prepend(draftCard);
     }
-    Array.from(dynamicCards).reverse().forEach(card => {
-      if (draftCard) {
-        draftCard.after(card);
-      } else {
-        grid.prepend(card);
-      }
-    });
 
     // Re-run pagination if available
     if (typeof window.paginateBlogs === 'function') {

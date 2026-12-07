@@ -818,17 +818,36 @@
     window.location.replace('/admin/index.html');
   }
 
+  function getAuthHeaders(extra) {
+    const h = Object.assign({}, extra || {});
+    if (token) {
+      h['Authorization'] = 'Bearer ' + token;
+      h['X-CMS-Token'] = token;
+      h['X-Auth-Token'] = token;
+    }
+    return h;
+  }
+
+  function clearStoredAuth() {
+    ['sgcms_auth', 'sgcms_user', 'sgcms_token'].forEach(function(k) {
+      sessionStorage.removeItem(k);
+      localStorage.removeItem(k);
+    });
+  }
+
+  function handleUnauthorized() {
+    clearStoredAuth();
+    window.location.replace('/admin/index.html?expired=1');
+  }
+
   // Logout Handler
   document.getElementById('logoutBtn').addEventListener('click', function() {
     fetch('/admin/api/auth.php?action=logout', {
       method: 'POST',
       credentials: 'include',
-      headers: token ? { 'X-CMS-Token': token, 'Authorization': 'Bearer ' + token } : {}
+      headers: getAuthHeaders()
     }).catch(function(){});
-    ['sgcms_auth', 'sgcms_token'].forEach(function(k) {
-      sessionStorage.removeItem(k);
-      localStorage.removeItem(k);
-    });
+    clearStoredAuth();
     window.location.replace('/admin/index.html');
   });
 
@@ -859,16 +878,26 @@
   // ── 4. LOAD BLOG LISTS ──────────────────────────────────────────────
   async function loadAllBlogs() {
     try {
+      const authHeaders = getAuthHeaders();
       const [resPub, resDraft] = await Promise.all([
-        fetch('/admin/api/blog-list-published.php', {
+        fetch('/admin/api/blog-list-published.php?t=' + Date.now(), {
           credentials: 'include',
-          headers: { 'X-Auth-Token': token }
+          headers: authHeaders
         }),
-        fetch('/admin/api/blog-list-drafts.php', {
+        fetch('/admin/api/blog-list-drafts.php?t=' + Date.now(), {
           credentials: 'include',
-          headers: { 'X-Auth-Token': token }
+          headers: authHeaders
         })
       ]);
+
+      if (resPub.status === 401 || resDraft.status === 401 || resPub.status === 403 || resDraft.status === 403) {
+        handleUnauthorized();
+        return;
+      }
+
+      if (!resPub.ok && !resDraft.ok && resPub.status !== 405 && resDraft.status !== 405) {
+        showToast('Failed to load blogs from server (HTTP ' + resPub.status + ').', 'error');
+      }
 
       if (resPub.ok) {
         const ct = resPub.headers.get('content-type') || '';
@@ -1045,12 +1074,14 @@
       const res = await fetch(endpoint, {
         method: 'POST',
         credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Auth-Token': token
-        },
+        headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(bodyPayload)
       });
+
+      if (res.status === 401 || res.status === 403) {
+        handleUnauthorized();
+        return;
+      }
 
       const data = await res.json();
       if (res.ok && (data.success || data.deleted)) {
@@ -1132,12 +1163,14 @@
       const res = await fetch('/admin/api/blog-publish.php', {
         method: 'POST',
         credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Auth-Token': token
-        },
+        headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ id: pendingPublish.id })
       });
+
+      if (res.status === 401 || res.status === 403) {
+        handleUnauthorized();
+        return;
+      }
 
       const data = await res.json();
       if (res.ok && data.success) {

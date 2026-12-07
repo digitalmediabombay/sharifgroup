@@ -479,11 +479,18 @@ function regenerateHomepage($rootDir = null, $publishedSnapshot = null) {
                 $publishedBlogs[] = $b;
             }
 
-            usort($publishedBlogs, function($a, $b) {
-                $da = strtotime($a['publish_date'] ?? '1970-01-01');
-                $db = strtotime($b['publish_date'] ?? '1970-01-01');
-                return $db <=> $da;
-            });
+            if (function_exists('sortBlogsNewestFirst')) {
+                sortBlogsNewestFirst($publishedBlogs);
+            } else {
+                usort($publishedBlogs, function($a, $b) {
+                    $da = strtotime($a['publish_date'] ?? '1970-01-01');
+                    $db = strtotime($b['publish_date'] ?? '1970-01-01');
+                    if ($db !== $da) return $db <=> $da;
+                    $ta = strtotime(($a['published_at'] ?? '') ?: ($a['updated_at'] ?? '')) ?: 0;
+                    $tb = strtotime(($b['published_at'] ?? '') ?: ($b['updated_at'] ?? '')) ?: 0;
+                    return $tb <=> $ta;
+                });
+            }
         }
 
         // Combine CMS published blogs with cornerstone articles to guarantee at least 4 full cards
